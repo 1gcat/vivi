@@ -37,3 +37,33 @@ msgstr "专辑封面"
 
 msgid "OpenSubtitles: daily download limit reached"
 msgstr "OpenSubtitles：已达每日下载上限"
+
+msgid "Auto-tagger"
+msgstr "自动标签"
+
+msgid "Free Music"
+msgstr "免费音乐"
+
+msgid "Network Streams"
+msgstr "网络流媒体"
+
+msgid "Built-in (tags, cover, licence)"
+msgstr "内置（标签、封面、许可）"
+
+msgid "6 hours"
+msgstr "6 小时"
+
+msgid "All sources"
+msgstr "全部来源"
+
+msgid "Popular"
+msgstr "热门"
+
+msgid "Any country"
+msgstr "任意国家"
+
+msgid "Guide off"
+msgstr "关闭节目单"
+
+msgid "Queue"
+msgstr "队列"

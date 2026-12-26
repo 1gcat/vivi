@@ -6,39 +6,43 @@ impl Plugin for NetworkStreams {
     fn manifest(&self) -> Manifest {
         Manifest::builtin(
             ID,
-            "Network Streams",
-            "Internet radio (radio-browser.info, SomaFM), iptv-org TV by country and category, your own M3U/IPTV playlists that refresh themselves, favorites, Search all (TV + radio), group and category chips, channel logos as a list or a grid, an XMLTV program guide (now / next) and stream info.",
+            i18n::tr_mark("Network Streams"),
+            i18n::tr_mark("Internet radio (radio-browser.info, SomaFM), iptv-org TV by country and category, your own M3U/IPTV playlists that refresh themselves, favorites, Search all (TV + radio), group and category chips, channel logos as a list or a grid, an XMLTV program guide (now / next) and stream info."),
             "streams",
         )
         // Its browser is the Streams hub's Radio and TV tabs now (#86): no sidebar
         // source, palette entry or Home widget of its own.
-        .contribute(contrib::CONTEXT_PLAYER, "Stream info", "info")
+        .contribute(contrib::CONTEXT_PLAYER, i18n::tr_mark("Stream info"), "info")
         .when(&["stream"])
-        .contribute(contrib::DRAWER_PANEL, "Network Streams", "drawer")
+        .contribute(contrib::DRAWER_PANEL, i18n::tr_mark("Network Streams"), "drawer")
         .setting(SettingSpec::action(
             "info",
-            "Stream info",
-            "Shows the now-playing title, codec, bitrate and buffer of the current stream.",
-            "Show",
+            i18n::tr_mark("Stream info"),
+            i18n::tr_mark("Shows the now-playing title, codec, bitrate and buffer of the current stream."),
+            i18n::tr_mark("Show"),
         ))
         .setting(SettingSpec::text(
             "epg",
-            "Program guide (XMLTV)",
-            "Optional XMLTV guide URL(s) (.xml or .xml.gz) for channels with a tvg-id, in addition to the playlist's own url-tvg. Only the next 12 hours are kept.",
+            i18n::tr_mark("Program guide (XMLTV)"),
+            i18n::tr_mark("Optional XMLTV guide URL(s) (.xml or .xml.gz) for channels with a tvg-id, in addition to the playlist's own url-tvg. Only the next 12 hours are kept."),
             "https://example.com/guide.xml.gz",
             "",
         ))
         .setting(SettingSpec::choice(
             "view",
-            "Browser view",
-            "Show stations as a list or as a grid of logos. The buttons in the browser's header switch it too.",
-            &["List", "Grid"],
+            i18n::tr_mark("Browser view"),
+            i18n::tr_mark("Show stations as a list or as a grid of logos. The buttons in the browser's header switch it too."),
+            &[i18n::tr_mark("List"), i18n::tr_mark("Grid")],
         ))
         .setting(SettingSpec::choice(
             "refresh",
-            "Refresh my playlists",
-            "How often saved M3U playlist URLs are downloaded again. A broken link keeps the last good copy.",
-            &["24 hours", "6 hours", "7 days"],
+            i18n::tr_mark("Refresh my playlists"),
+            i18n::tr_mark("How often saved M3U playlist URLs are downloaded again. A broken link keeps the last good copy."),
+            &[
+                i18n::tr_mark("24 hours"),
+                i18n::tr_mark("6 hours"),
+                i18n::tr_mark("7 days"),
+            ],
         ))
     }
     fn disable(&mut self, cx: &Ctx) {
@@ -122,9 +126,9 @@ impl Plugin for NetworkStreams {
                     self.ui(
                         cx,
                         if mode == MY_PL {
-                            "Refreshing your playlists…"
+                            i18n::tr("Refreshing your playlists…")
                         } else {
-                            "Loading…"
+                            i18n::tr("Loading…")
                         },
                         true,
                     );
@@ -132,7 +136,7 @@ impl Plugin for NetworkStreams {
                     if mode == MY_PL && playlists().is_empty() {
                         self.ui(
                             cx,
-                            "No playlists yet. Load an M3U URL in the M3U / IPTV source, then Add to My playlists.",
+                            i18n::tr("No playlists yet. Load an M3U URL in the M3U / IPTV source, then Add to My playlists."),
                             false,
                         );
                         return;
@@ -147,15 +151,13 @@ impl Plugin for NetworkStreams {
                     return;
                 }
                 if q.is_empty() && mode != 1 {
-                    self.ui(cx, "Type something first", false);
+                    self.ui(cx, i18n::tr("Type something first"), false);
                     return;
                 }
                 self.note = None;
                 let tv_search = mode == M3U && !is_playlist_source(&q);
                 if tv_search {
-                    self.note = Some(format!(
-                        "TV channels named “{q}” from iptv-org. Paste a URL or use Choose file… to import a playlist."
-                    ));
+                    self.note = Some(Note::TvSearch(q.clone()));
                 } else if mode == M3U {
                     self.loaded_src = q.clone();
                 }
@@ -164,13 +166,13 @@ impl Plugin for NetworkStreams {
                 self.ui(
                     cx,
                     if tv_search {
-                        "Searching iptv-org channels…"
+                        i18n::tr("Searching iptv-org channels…")
                     } else if mode == M3U {
-                        "Loading playlist…"
+                        i18n::tr("Loading playlist…")
                     } else if mode == ALL {
-                        "Searching TV and radio…"
+                        i18n::tr("Searching TV and radio…")
                     } else {
-                        "Searching radio-browser.info…"
+                        i18n::tr("Searching radio-browser.info…")
                     },
                     true,
                 );
@@ -198,7 +200,10 @@ impl Plugin for NetworkStreams {
                     .set_detail("".into());
                 self.ui(
                     cx,
-                    &format!("{} of {}", self.list.len(), self.all.len()),
+                    &i18n::tr_fmt(
+                        "{shown} of {total}",
+                        &[("shown", &self.list.len()), ("total", &self.all.len())],
+                    ),
                     false,
                 );
             }
@@ -208,16 +213,23 @@ impl Plugin for NetworkStreams {
                 if let Some(s) = self.selected.and_then(|i| self.list.get(i)) {
                     let mut d = s.detail();
                     if !s.tvg_id.is_empty() {
-                        d += &format!("\nGuide id: {}", s.tvg_id);
+                        d += "\n";
+                        d += &i18n::tr1("Guide id: {}", &s.tvg_id);
                     }
                     if let Some(v) = self.guide_for(s) {
                         let l = crate::plugins::epg::describe(v, crate::plugins::epg::now());
                         if !l.is_empty() {
-                            d += &format!("\n\n— Program guide —\n{}", l.join("\n"));
+                            d += "\n\n";
+                            d += i18n::tr("— Program guide —");
+                            d += "\n";
+                            d += &l.join("\n");
                         }
                     }
                     if cx.player.get("path").as_deref() == Some(s.url.as_str()) {
-                        d += &format!("\n\n— Playing —\n{}", now_info(|p| cx.player.get(p)));
+                        d += "\n\n";
+                        d += i18n::tr("— Playing —");
+                        d += "\n";
+                        d += &now_info(|p| cx.player.get(p));
                     }
                     cx.app
                         .global::<crate::MusicDialogState>()
@@ -226,7 +238,7 @@ impl Plugin for NetworkStreams {
             }
             "primary" => {
                 let Some(s) = idx().and_then(|i| self.list.get(i)).cloned() else {
-                    self.ui(cx, "Select a stream first", false);
+                    self.ui(cx, i18n::tr("Select a stream first"), false);
                     return;
                 };
                 if s.source == PICK {
@@ -240,7 +252,7 @@ impl Plugin for NetworkStreams {
                 match &n[4..] {
                     "Add to queue" | "Mini player" => {
                         let Some(s) = sel.filter(|s| s.source != PICK) else {
-                            self.ui(cx, "Select a stream first", false);
+                            self.ui(cx, i18n::tr("Select a stream first"), false);
                             return;
                         };
                         self.play(cx, &s, if n.ends_with("queue") { 1 } else { 2 });
@@ -250,8 +262,8 @@ impl Plugin for NetworkStreams {
                         else {
                             return;
                         };
-                        self.ui(cx, "Refreshing…", true);
-                        self.note = Some("Refreshed. {n} playlists.".into());
+                        self.ui(cx, i18n::tr("Refreshing…"), true);
+                        self.note = Some(Note::Refreshed);
                         self.clear(cx);
                         let ttl = Self::ttl(cx);
                         self.spawn(move || {
@@ -264,7 +276,7 @@ impl Plugin for NetworkStreams {
                         let src = self.loaded_src.clone();
                         let mut v = playlists();
                         if v.iter().any(|p| p.url == src) {
-                            self.ui(cx, "Already in My playlists", false);
+                            self.ui(cx, i18n::tr("Already in My playlists"), false);
                             return;
                         }
                         v.push(Playlist {
@@ -280,7 +292,7 @@ impl Plugin for NetworkStreams {
                         });
                         self.ui(
                             cx,
-                            "Added to My playlists. It refreshes itself; see the My playlists source.",
+                            i18n::tr("Added to My playlists. It refreshes itself; see the My playlists source."),
                             false,
                         );
                         self.buttons(cx);
@@ -290,8 +302,8 @@ impl Plugin for NetworkStreams {
             }
             "secondary" if self.choose_file => {
                 let Some(f) = rfd::FileDialog::new()
-                    .set_title("Import a playlist")
-                    .add_filter("Playlists", &["m3u", "m3u8"])
+                    .set_title(i18n::tr("Import a playlist"))
+                    .add_filter(i18n::tr("Playlists"), &["m3u", "m3u8"])
                     .pick_file()
                 else {
                     return;
@@ -303,7 +315,7 @@ impl Plugin for NetworkStreams {
             }
             "secondary" => {
                 let Some(i) = idx().filter(|i| *i < self.list.len()) else {
-                    self.ui(cx, "Select a stream first", false);
+                    self.ui(cx, i18n::tr("Select a stream first"), false);
                     return;
                 };
                 let s = self.list[i].clone();
@@ -320,7 +332,7 @@ impl Plugin for NetworkStreams {
                     cx.app
                         .global::<crate::MusicDialogState>()
                         .set_detail("".into());
-                    self.ui(cx, &format!("Removed {}", s.name), false);
+                    self.ui(cx, &i18n::tr1("Removed {}", &s.name), false);
                 } else if s.source == PICK {
                     if let Some(src) = s.url.strip_prefix(PL) {
                         let mut v = playlists();
@@ -329,9 +341,9 @@ impl Plugin for NetworkStreams {
                         let _ = std::fs::remove_file(playlist_cache(src));
                         self.all.retain(|o| o.url != s.url);
                         self.apply_view(cx);
-                        self.ui(cx, &format!("Removed playlist {}", s.name), false);
+                        self.ui(cx, &i18n::tr1("Removed playlist {}", &s.name), false);
                     } else {
-                        self.ui(cx, "Open it first, then favorite a stream", false);
+                        self.ui(cx, i18n::tr("Open it first, then favorite a stream"), false);
                     }
                 } else {
                     // The hub's ★: the same favorites as every other stream.
@@ -344,9 +356,9 @@ impl Plugin for NetworkStreams {
                     self.ui(
                         cx,
                         &if was {
-                            format!("Removed {} from favorites", s.name)
+                            i18n::tr1("Removed {} from favorites", &s.name)
                         } else {
-                            format!("★ {} added to favorites", s.name)
+                            i18n::tr1("★ {} added to favorites", &s.name)
                         },
                         false,
                     );
@@ -378,9 +390,9 @@ impl Plugin for NetworkStreams {
                     self.choose_file = m == M3U;
                     cx.app.global::<crate::MusicDialogState>().set_secondary(
                         if self.choose_file {
-                            "Choose file…"
+                            i18n::tr("Choose file…")
                         } else {
-                            "Favorite"
+                            i18n::tr("Favorite")
                         }
                         .into(),
                     );
@@ -402,7 +414,10 @@ impl Plugin for NetworkStreams {
                 self.apply_view(cx);
                 self.ui(
                     cx,
-                    &format!("{} of {}", self.list.len(), self.all.len()),
+                    &i18n::tr_fmt(
+                        "{shown} of {total}",
+                        &[("shown", &self.list.len()), ("total", &self.all.len())],
+                    ),
                     false,
                 );
             }
@@ -457,11 +472,12 @@ impl Plugin for NetworkStreams {
                 self.apply_view(cx);
                 self.want_epg(cx);
                 let msg = if let Some(note) = self.note.take() {
-                    note.replace("{n}", &n.to_string())
+                    note.format(n)
                 } else if n == 0 {
-                    "Nothing found".to_string()
+                    i18n::tr("Nothing found").to_string()
                 } else {
-                    format!("{n} streams. Double-click to play.")
+                    let count = i18n::tr_n("{n} stream", "{n} streams", n as u64);
+                    i18n::tr1("{}. Double-click to play.", count)
                 };
                 self.ui(cx, &msg, false);
             }

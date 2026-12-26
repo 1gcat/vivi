@@ -532,7 +532,9 @@ pub fn dialog(a: &crate::AppWindow, id: &str, u: DialogUpdate) {
         st.set_action_ids(strings(&[]));
         st.set_copy_action_id("".into());
         st.set_sources(strings(&[]));
+        st.set_source_labels(strings(&[]));
         st.set_chips(strings(&[]));
+        st.set_chip_labels(strings(&[]));
         st.set_detail("".into());
         st.set_copy("".into());
         st.set_status("".into());
@@ -606,6 +608,7 @@ pub fn dialog(a: &crate::AppWindow, id: &str, u: DialogUpdate) {
             .map(|f| crate::MdFilter {
                 name: f.name.as_str().into(),
                 options: strings(&f.options),
+                labels: ModelRc::default(),
                 value: f.value.as_str().into(),
             })
             .collect();

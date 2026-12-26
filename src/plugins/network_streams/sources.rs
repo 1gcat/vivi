@@ -271,19 +271,23 @@ pub fn is_playlist_source(q: &str) -> bool {
 /// Placeholder of the query field per source.
 pub fn placeholder(mode: usize) -> &'static str {
     match mode {
-        0 => "Station name, e.g. jazz fm",
-        1 => "Press Go for the most popular stations",
-        2 => "Country or code, e.g. Ukraine or UA",
-        3 => "Genre tag, e.g. folk, rock, news",
-        M3U => "Playlist path or URL (.m3u / .m3u8), Choose file…, or a TV channel name",
-        TV_COUNTRY => "Filter countries, then channels by name (Go = back to countries)",
-        TV_CATEGORY => "Filter categories, then channels by name (Go = back to categories)",
-        GENRES => "Filter genres, then stations (Go = back to genres)",
-        SOMAFM => "Filter SomaFM channels by name or genre",
-        SAVED => "Press Go to show favorites",
-        RECENT => "Press Go to show recently played streams",
-        MY_PL => "Filter your playlists, then channels (Go = back). Add one from the M3U source.",
-        _ => "Channel or station name, e.g. news, jazz, bbc",
+        0 => i18n::tr("Station name, e.g. jazz fm"),
+        1 => i18n::tr("Press Go for the most popular stations"),
+        2 => i18n::tr("Country or code, e.g. Ukraine or UA"),
+        3 => i18n::tr("Genre tag, e.g. folk, rock, news"),
+        M3U => i18n::tr("Playlist path or URL (.m3u / .m3u8), Choose file…, or a TV channel name"),
+        TV_COUNTRY => i18n::tr("Filter countries, then channels by name (Go = back to countries)"),
+        TV_CATEGORY => {
+            i18n::tr("Filter categories, then channels by name (Go = back to categories)")
+        }
+        GENRES => i18n::tr("Filter genres, then stations (Go = back to genres)"),
+        SOMAFM => i18n::tr("Filter SomaFM channels by name or genre"),
+        SAVED => i18n::tr("Press Go to show favorites"),
+        RECENT => i18n::tr("Press Go to show recently played streams"),
+        MY_PL => i18n::tr(
+            "Filter your playlists, then channels (Go = back). Add one from the M3U source.",
+        ),
+        _ => i18n::tr("Channel or station name, e.g. news, jazz, bbc"),
     }
 }
 
@@ -308,14 +312,26 @@ pub(crate) fn radio_click(uuid: &str) {
 /// Picker of genres: Popular, Trending, then the biggest radio-browser tags.
 pub fn parse_tags(v: &serde_json::Value) -> Vec<Stream> {
     let mut out = vec![
-        pick("Popular", "Most voted stations", "@topvote"),
-        pick("Trending", "Most played right now", "@topclick"),
+        pick(
+            i18n::tr("Popular"),
+            i18n::tr("Most voted stations"),
+            "@topvote",
+        ),
+        pick(
+            i18n::tr("Trending"),
+            i18n::tr("Most played right now"),
+            "@topclick",
+        ),
     ];
     for t in v.as_array().into_iter().flatten() {
         let name = t["name"].as_str().unwrap_or("").trim();
         let n = t["stationcount"].as_u64().unwrap_or(0);
         if name.len() > 1 && n > 0 {
-            out.push(pick(name, &format!("{n} stations"), name));
+            out.push(pick(
+                name,
+                &i18n::tr_n("{n} station", "{n} stations", n),
+                name,
+            ));
         }
     }
     out
@@ -746,7 +762,7 @@ pub const HUB_LANGUAGES: [&str; 12] = [
 ];
 /// Bitrate filter (label, minimum kbps).
 pub const HUB_BITRATES: [(&str, u32); 5] = [
-    ("Any bitrate", 0),
+    (i18n::tr_mark("Any bitrate"), 0),
     ("64+ kbps", 64),
     ("128+ kbps", 128),
     ("192+ kbps", 192),
@@ -755,10 +771,10 @@ pub const HUB_BITRATES: [(&str, u32); 5] = [
 /// Sort filter (label, radio-browser `order`). "Trending" and "Newest" are the
 /// top-new choices.
 pub const HUB_SORTS: [(&str, &str); 4] = [
-    ("Top voted", "votes"),
-    ("Most played", "clickcount"),
-    ("Trending", "clicktrend"),
-    ("Newest", "changetimestamp"),
+    (i18n::tr_mark("Top voted"), "votes"),
+    (i18n::tr_mark("Most played"), "clickcount"),
+    (i18n::tr_mark("Trending"), "clicktrend"),
+    (i18n::tr_mark("Newest"), "changetimestamp"),
 ];
 
 /// The Radio tab's search: name words (may be empty) and its filters.

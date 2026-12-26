@@ -30,18 +30,30 @@ impl NetworkStreams {
             });
             self.grid = cx.get("view") == "Grid";
             st.set_grid(self.grid);
-            st.set_title(if tab == "tv" { "TV" } else { "Radio" }.into());
-            st.set_search_label("Search".into());
-            st.set_primary("Play".into());
-            let src: Vec<SharedString> = if tab == "tv" {
-                HUB_TV_SOURCES.iter().map(|s| (*s).into()).collect()
+            st.set_title(
+                if tab == "tv" {
+                    i18n::tr("TV")
+                } else {
+                    i18n::tr("Radio")
+                }
+                .into(),
+            );
+            st.set_search_label(i18n::tr("Search").into());
+            st.set_primary(i18n::tr("Play").into());
+            let (src, src_labels): (Vec<SharedString>, Vec<SharedString>) = if tab == "tv" {
+                (
+                    HUB_TV_SOURCES.iter().map(|s| (*s).into()).collect(),
+                    source_labels(&HUB_TV_SOURCES),
+                )
             } else {
-                Vec::new()
+                (Vec::new(), Vec::new())
             };
             if tab == "tv" && !HUB_TV_SOURCES.contains(&st.get_source().as_str()) {
                 st.set_source(HUB_TV_SOURCES[0].into());
             }
             st.set_sources(ModelRc::new(VecModel::from(src)));
+            st.set_source_labels(ModelRc::new(VecModel::from(src_labels)));
+            st.set_chip_labels(ModelRc::new(VecModel::from(Vec::<SharedString>::new())));
             if tab == "radio" {
                 st.set_source("".into());
             }
@@ -50,16 +62,16 @@ impl NetworkStreams {
             self.last_source = st.get_source().to_string();
             st.set_placeholder(
                 if tab == "tv" {
-                    "Channel name; the filters pick a country or category"
+                    i18n::tr("Channel name; the filters pick a country or category")
                 } else {
-                    "Station name; the filters narrow it down"
+                    i18n::tr("Station name; the filters narrow it down")
                 }
                 .into(),
             );
             self.choose_file = false;
             st.set_action_ids(ModelRc::new(VecModel::from(Vec::<SharedString>::new())));
             st.set_copy_action_id("".into());
-            st.set_secondary("Favorite".into());
+            st.set_secondary(i18n::tr("Favorite").into());
             st.set_secondary_enabled(false);
             self.hub_filters(cx);
             crate::streams::open_dialog(a);
@@ -73,36 +85,48 @@ impl NetworkStreams {
         }
     }
 
-    /// The tab's dropdown filters.
-    pub(super) fn hub_filters(&self, cx: &Ctx) {
-        let f = |name: &str, opts: Vec<String>, i: usize| crate::MdFilter {
-            name: name.into(),
-            value: opts.get(i).cloned().unwrap_or_default().into(),
-            options: ModelRc::new(VecModel::from(
-                opts.into_iter().map(SharedString::from).collect::<Vec<_>>(),
-            )),
+    /// The tab's dropdown filters (canonical keys in `options`/`value`, localized `labels`).
+    pub(super) fn hub_filter_models(&self) -> Vec<crate::MdFilter> {
+        let f = |name: &str, opts: Vec<String>, i: usize| {
+            let labels = opts
+                .iter()
+                .map(|o| SharedString::from(i18n::tr_dyn(o).into_owned()))
+                .collect::<Vec<_>>();
+            crate::MdFilter {
+                name: name.into(),
+                value: opts.get(i).cloned().unwrap_or_default().into(),
+                options: ModelRc::new(VecModel::from(
+                    opts.into_iter().map(SharedString::from).collect::<Vec<_>>(),
+                )),
+                labels: ModelRc::new(VecModel::from(labels)),
+            }
         };
-        // "Any country" etc.: the dropdowns have no label of their own.
-        let any = |what: &str, l: &mut dyn Iterator<Item = String>| {
-            std::iter::once(format!("Any {what}"))
+        let with_any = |any: &'static str, l: &mut dyn Iterator<Item = String>| {
+            std::iter::once(any.to_string())
                 .chain(l)
                 .collect::<Vec<_>>()
         };
-        let countries = any(
-            "country",
+        let countries = with_any(
+            i18n::tr_mark("Any country"),
             &mut HUB_COUNTRIES.iter().map(|c| c.0.to_string()),
         );
-        let v = if self.hub == "tv" {
+        if self.hub == "tv" {
             vec![
                 f("Country", countries, self.t_country),
                 f(
                     "Category",
-                    any("group", &mut CATEGORY_CHIPS.iter().map(|c| c.0.to_string())),
+                    with_any(
+                        i18n::tr_mark("Any group"),
+                        &mut CATEGORY_CHIPS.iter().map(|c| c.0.to_string()),
+                    ),
                     self.t_category,
                 ),
                 f(
                     "Guide",
-                    vec!["Guide on".into(), "Guide off".into()],
+                    vec![
+                        i18n::tr_mark("Guide on").into(),
+                        i18n::tr_mark("Guide off").into(),
+                    ],
                     usize::from(self.guide_off),
                 ),
             ]
@@ -111,12 +135,18 @@ impl NetworkStreams {
                 f("Country", countries, self.r_country),
                 f(
                     "Genre",
-                    any("genre", &mut HUB_GENRES.iter().map(|g| g.to_string())),
+                    with_any(
+                        i18n::tr_mark("Any genre"),
+                        &mut HUB_GENRES.iter().map(|g| g.to_string()),
+                    ),
                     self.r_genre,
                 ),
                 f(
                     "Language",
-                    any("language", &mut HUB_LANGUAGES.iter().map(|g| g.to_string())),
+                    with_any(
+                        i18n::tr_mark("Any language"),
+                        &mut HUB_LANGUAGES.iter().map(|g| g.to_string()),
+                    ),
                     self.r_lang,
                 ),
                 f(
@@ -130,7 +160,12 @@ impl NetworkStreams {
                     self.r_sort,
                 ),
             ]
-        };
+        }
+    }
+
+    /// The tab's dropdown filters.
+    pub(super) fn hub_filters(&self, cx: &Ctx) {
+        let v = self.hub_filter_models();
         cx.app
             .global::<crate::MusicDialogState>()
             .set_filters(ModelRc::new(VecModel::from(v)));
@@ -199,7 +234,7 @@ impl NetworkStreams {
         if self.hub == "radio" {
             self.mode = 0;
             self.clear(cx);
-            self.ui(cx, "Searching radio-browser.info…", true);
+            self.ui(cx, i18n::tr("Searching radio-browser.info…"), true);
             let q = self.radio_query(&words);
             self.spawn(move || radio_filtered(&q));
             return;
@@ -213,10 +248,10 @@ impl NetworkStreams {
                 self.choose_file = true;
                 cx.app
                     .global::<crate::MusicDialogState>()
-                    .set_secondary("Choose file…".into());
+                    .set_secondary(i18n::tr("Choose file…").into());
                 self.ui(
                     cx,
-                    "Paste a playlist URL or path (.m3u / .m3u8), or Choose file…",
+                    i18n::tr("Paste a playlist URL or path (.m3u / .m3u8), or Choose file…"),
                     false,
                 );
                 return;
@@ -263,13 +298,13 @@ impl NetworkStreams {
             (None, None) if !words.is_empty() => {
                 self.mode = M3U;
                 self.clear(cx);
-                self.ui(cx, "Searching iptv-org channels…", true);
+                self.ui(cx, i18n::tr("Searching iptv-org channels…"), true);
                 self.spawn(move || iptv_search(&words));
             }
             (None, None) => {
                 self.clear(cx);
-                self.ui(cx, "Loading countries…", true);
-                self.note = Some("{n} countries. Pick one, or use the filters.".into());
+                self.ui(cx, i18n::tr("Loading countries…"), true);
+                self.note = Some(Note::Countries);
                 self.spawn(|| iptv_index(true));
             }
         }

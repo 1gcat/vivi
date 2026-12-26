@@ -1938,6 +1938,92 @@ mod tests {
     }
 
     #[test]
+    fn plugin_ipc_and_settings_locale_invariance() {
+        let en_manifests: Vec<Manifest> = {
+            let _guard = crate::i18n::TestLocaleGuard::set("en");
+            builtin().into_iter().map(|p| p.manifest()).collect()
+        };
+        let _guard = crate::i18n::TestLocaleGuard::set("zh-CN");
+        let zh_manifests: Vec<Manifest> = builtin().into_iter().map(|p| p.manifest()).collect();
+        let cfg = Config::default();
+
+        // Canonical manifests, Choice options, and persisted setting defaults stay identical
+        // across locales for every built-in plugin (including lyrics, free-music, auto-tagger,
+        // and network-streams).
+        assert_eq!(en_manifests, zh_manifests);
+        for id in [
+            lyrics::ID,
+            free_music::ID,
+            auto_tagger::ID,
+            network_streams::ID,
+        ] {
+            let en = en_manifests.iter().find(|m| m.id == id).unwrap();
+            let zh = zh_manifests.iter().find(|m| m.id == id).unwrap();
+            assert_eq!(zh.name, en.name, "{id} name");
+            assert_eq!(zh.description, en.description, "{id} description");
+            for (es, zs) in en.settings.iter().zip(&zh.settings) {
+                assert_eq!(zs.key, es.key, "{id}.{}", es.key);
+                assert_eq!(zs.title, es.title, "{id}.{}.title", es.key);
+                assert_eq!(zs.info, es.info, "{id}.{}.info", es.key);
+                assert_eq!(zs.default, es.default, "{id}.{}.default", es.key);
+                assert_eq!(
+                    setting_value(&cfg, zh, &zs.key),
+                    setting_value(&cfg, en, &es.key),
+                    "{id}.{}.value",
+                    es.key
+                );
+                if let (SettingKind::Choice(eo), SettingKind::Choice(zo)) = (&es.kind, &zs.kind) {
+                    assert_eq!(zo, eo, "{id}.{}.options", es.key);
+                }
+            }
+            #[cfg(unix)]
+            {
+                let summary = crate::ipc::plugins::plugin_summary_json(zh, true);
+                assert_eq!(summary["name"], en.name.as_str(), "{id} ipc summary name");
+                let info = crate::ipc::plugins::plugin_info_json(zh, true);
+                assert_eq!(info["name"], en.name.as_str(), "{id} ipc info name");
+                assert_eq!(
+                    info["description"],
+                    en.description.as_str(),
+                    "{id} ipc info description"
+                );
+                for (i, es) in en.settings.iter().enumerate() {
+                    assert_eq!(
+                        info["settings"][i]["title"],
+                        es.title.as_str(),
+                        "{id}.{} ipc title",
+                        es.key
+                    );
+                }
+            }
+        }
+
+        // Verify Task 11 built-in manifests and Choice options actually resolve through i18n.
+        let fm = zh_manifests
+            .iter()
+            .find(|m| m.id == free_music::ID)
+            .unwrap();
+        let at = zh_manifests
+            .iter()
+            .find(|m| m.id == auto_tagger::ID)
+            .unwrap();
+        let ns = zh_manifests
+            .iter()
+            .find(|m| m.id == network_streams::ID)
+            .unwrap();
+        assert_eq!(fm.display_name(), "免费音乐");
+        assert_eq!(at.display_name(), "自动标签");
+        assert_eq!(ns.display_name(), "网络流媒体");
+        let fm_dl = fm.settings.iter().find(|s| s.key == "downloader").unwrap();
+        assert_eq!(
+            fm.display_setting_option(fm_dl, "Built-in (tags, cover, licence)"),
+            "内置（标签、封面、许可）"
+        );
+        let ns_ref = ns.settings.iter().find(|s| s.key == "refresh").unwrap();
+        assert_eq!(ns.display_setting_option(ns_ref, "6 hours"), "6 小时");
+    }
+
+    #[test]
     fn defaults_and_overrides() {
         let m = Manifest::builtin("x", "X", "", "plugins")
             .setting(SettingSpec::toggle("a", "A", "", true))

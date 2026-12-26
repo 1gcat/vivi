@@ -43,12 +43,28 @@ msgstr ""
 msgid "1:1 Original"
 msgstr ""
 
+#: src/plugins/network_streams/plugin.rs:42
+msgid "24 hours"
+msgstr ""
+
 #: ui/state/status.slint:24
 msgid "30 min"
 msgstr ""
 
+#: src/plugins/free_music/mod.rs:77
+msgid "3–6 min"
+msgstr ""
+
+#: src/plugins/network_streams/plugin.rs:43
+msgid "6 hours"
+msgstr ""
+
 #: ui/state/status.slint:24
 msgid "60 min"
+msgstr ""
+
+#: src/plugins/network_streams/plugin.rs:44
+msgid "7 days"
 msgstr ""
 
 #: src/abloop.rs:58
@@ -121,6 +137,18 @@ msgstr ""
 
 #: ui/onboarding.slint:149
 msgid "Accent colour {}"
+msgstr ""
+
+#: src/plugins/auto_tagger/plugin.rs:19
+msgid "AcoustID API key"
+msgstr ""
+
+#: src/plugins/auto_tagger/mod.rs:734
+msgid "AcoustID match from the plugin: looking up MusicBrainz…"
+msgstr ""
+
+#: src/plugins/auto_tagger/mod.rs:742
+msgid "AcoustID: no match for the fingerprint"
 msgstr ""
 
 #: ui/drawer.slint:90
@@ -254,6 +282,10 @@ msgstr ""
 msgid "Add the folders that hold your videos and music. Vivi scans them, including sub-folders."
 msgstr ""
 
+#: src/plugins/network_streams/mod.rs:185
+msgid "Add to My playlists"
+msgstr ""
+
 #: src/menus.rs:597
 msgid "Add to Playlist"
 msgstr ""
@@ -270,7 +302,9 @@ msgid "Add to favorites"
 msgstr ""
 
 #: src/app/session.rs:211
+#: src/plugins/network_streams/mod.rs:178
 #: ui/panel.slint:723
+#: ui/plugins/music.slint:92
 msgid "Add to queue"
 msgstr ""
 
@@ -283,6 +317,10 @@ msgstr ""
 msgid "Add {}"
 msgstr ""
 
+#: src/plugins/network_streams/plugin.rs:295
+msgid "Added to My playlists. It refreshes itself; see the My playlists source."
+msgstr ""
+
 #: src/settings/rows.rs:1257
 msgid "Added to the ReplayGain value."
 msgstr ""
@@ -291,14 +329,30 @@ msgstr ""
 msgid "Added to “{}”"
 msgstr ""
 
+#: src/plugins/free_music/mod.rs:982
+msgid "Added {artist} — {title} to the queue"
+msgstr ""
+
+#: src/plugins/free_music/mod.rs:958
+msgid "Added {artist} — {title} to the queue (downloaded copy)"
+msgstr ""
+
 #: src/libview.rs:1050
 msgid "Added {n} item to the queue"
 msgid_plural "Added {n} items to the queue"
 msgstr[0] ""
 msgstr[1] ""
 
+#: src/plugins/network_streams/mod.rs:616
+msgid "Added {} to the queue"
+msgstr ""
+
 #: src/libview.rs:1514
 msgid "Added “{}” to the queue"
+msgstr ""
+
+#: src/plugins/auto_tagger/plugin.rs:53
+msgid "Adds LRCLIB lyrics to the review: MP3 gets SYLT + USLT, FLAC/Ogg/Opus a LYRICS comment, M4A ©lyr (LRC text)."
 msgstr ""
 
 #: ui/filters.slint:421
@@ -325,6 +379,8 @@ msgstr ""
 
 #: src/config.rs:806
 #: src/libview.rs:1982
+#: src/plugins/auto_tagger/review.rs:242
+#: src/plugins/free_music/mod.rs:367
 msgid "Album"
 msgstr ""
 
@@ -344,11 +400,21 @@ msgstr ""
 msgid "Album art: the visuals take up to five main colors of the playing song's cover (a gradient from bass to treble), made readable on the theme; a cover with one clear color gives that color, and covers without one (black and white, grey) keep the theme accent. Frequency: a hue per frequency, warm bass to cool treble."
 msgstr ""
 
+#: src/plugins/auto_tagger/review.rs:243
+msgid "Album artist"
+msgstr ""
+
+#: src/plugins/free_music/mod.rs:756
+#: src/plugins/free_music/plugin.rs:191
+msgid "Album: {}"
+msgstr ""
+
 #: src/libview.rs:553
 #: src/libview.rs:582
 msgid "Albums"
 msgstr ""
 
+#: src/plugins/network_streams/mod.rs:147
 #: src/settings/rows.rs:1029
 msgid "All"
 msgstr ""
@@ -366,6 +432,10 @@ msgstr ""
 msgid "All shortcuts: press ? at any time."
 msgstr ""
 
+#: src/plugins/free_music/mod.rs:34
+msgid "All sources"
+msgstr ""
+
 #: src/settings/extensions.rs:384
 msgid "Allow & install"
 msgstr ""
@@ -378,12 +448,24 @@ msgstr ""
 msgid "Already bookmarked at {}"
 msgstr ""
 
+#: src/plugins/network_streams/plugin.rs:279
+msgid "Already in My playlists"
+msgstr ""
+
+#: src/plugins/free_music/mod.rs:1085
+msgid "Already in the download queue"
+msgstr ""
+
 #: src/settings/rows.rs:1447
 msgid "Also add files whose names start with a dot."
 msgstr ""
 
 #: src/plugins/lyrics/plugin.rs:28
 msgid "Also store lyrics found on LRCLIB with the song: a .lrc file next to it (never replaces one) or embedded in its tags (a tag backup is kept, Auto-tagger → Restore)."
+msgstr ""
+
+#: ui/plugins/tagger.slint:157
+msgid "Alternatives: {}"
 msgstr ""
 
 #: src/config.rs:523
@@ -400,6 +482,11 @@ msgstr ""
 msgid "Always skip the {} of this show"
 msgstr ""
 
+#: src/plugins/free_music/mod.rs:50
+msgid "Ambient"
+msgstr ""
+
+#: src/plugins/network_streams/mod.rs:72
 #: src/settings/rows.rs:647
 msgid "Animation"
 msgstr ""
@@ -408,12 +495,44 @@ msgstr ""
 msgid "Another plugin is being installed"
 msgstr ""
 
+#: src/plugins/network_streams/sources.rs:757
+msgid "Any bitrate"
+msgstr ""
+
+#: src/plugins/network_streams/hub.rs:108
+msgid "Any country"
+msgstr ""
+
+#: src/plugins/network_streams/hub.rs:137
+msgid "Any genre"
+msgstr ""
+
+#: src/plugins/network_streams/hub.rs:117
+msgid "Any group"
+msgstr ""
+
 #: src/settings/schema.rs:74
 msgid "Any key"
 msgstr ""
 
 #: src/settings/rows.rs:639
 msgid "Any key shows the controls for the whole delay. Seek and volume keys can show them for about a second and a half instead, and other keys not at all."
+msgstr ""
+
+#: src/plugins/network_streams/hub.rs:145
+msgid "Any language"
+msgstr ""
+
+#: src/plugins/free_music/mod.rs:75
+msgid "Any length"
+msgstr ""
+
+#: src/plugins/free_music/mod.rs:67
+msgid "Any licence"
+msgstr ""
+
+#: src/plugins/free_music/mod.rs:57
+msgid "Any mood"
 msgstr ""
 
 #: src/settings/schema.rs:66
@@ -434,11 +553,25 @@ msgstr ""
 msgid "Appearance"
 msgstr ""
 
+#: ui/plugins/tagger.slint:243
+msgid "Apply all"
+msgstr ""
+
+#: ui/plugins/tagger.slint:138
+msgid "Apply field"
+msgstr ""
+
+#: ui/plugins/tagger.slint:246
+msgid "Apply selected"
+msgstr ""
+
 #: src/plugins/subtitle_search/mod.rs:68
 msgid "Arabic"
 msgstr ""
 
 #: src/libview.rs:1981
+#: src/plugins/auto_tagger/review.rs:241
+#: src/plugins/free_music/mod.rs:370
 #: ui/plugins/lyrics.slint:500
 msgid "Artist"
 msgstr ""
@@ -455,6 +588,10 @@ msgstr ""
 msgid "Artist Z-A"
 msgstr ""
 
+#: src/plugins/free_music/plugin.rs:200
+msgid "Artist: {}"
+msgstr ""
+
 #: src/libview.rs:554
 #: src/libview.rs:583
 msgid "Artists"
@@ -462,6 +599,10 @@ msgstr ""
 
 #: src/settings/rows.rs:448
 msgid "Ask GitHub for a newer Vivi release when Vivi starts. Nothing else is sent. Settings → About can also check now."
+msgstr ""
+
+#: src/plugins/auto_tagger/mod.rs:482
+msgid "Asking more sources and fetching cover art…"
 msgstr ""
 
 #: ui/panel.slint:514
@@ -475,6 +616,14 @@ msgstr ""
 
 #: ui/filters.slint:493
 msgid "Attack"
+msgstr ""
+
+#: src/plugins/free_music/mod.rs:786
+msgid "Attribution (Copy credit; also saved in the tags and a .licence.txt):"
+msgstr ""
+
+#: src/plugins/free_music/plugin.rs:203
+msgid "Attribution copied to the clipboard"
 msgstr ""
 
 #: src/library.rs:59
@@ -515,6 +664,10 @@ msgstr ""
 msgid "Audio visualizer, {}"
 msgstr ""
 
+#: src/plugins/network_streams/library.rs:38
+msgid "Audio: {}"
+msgstr ""
+
 #: ui/panel.slint:523
 #: ui/panel.slint:526
 #: ui/panel.slint:541
@@ -540,6 +693,56 @@ msgstr ""
 
 #: ui/panel.slint:607
 msgid "Auto-sync to audio"
+msgstr ""
+
+#: src/plugins/auto_tagger/plugin.rs:16
+msgid "Auto-tag the playing file"
+msgstr ""
+
+#: src/plugins/auto_tagger/plugin.rs:14
+msgid "Auto-tag this file…"
+msgstr ""
+
+#: src/plugins/auto_tagger/mod.rs:211
+#: src/plugins/auto_tagger/mod.rs:700
+#: src/plugins/auto_tagger/plugin.rs:9
+msgid "Auto-tagger"
+msgstr ""
+
+#: ui/plugins/tagger.slint:91
+msgid "Auto-tagger · Done"
+msgstr ""
+
+#: ui/plugins/tagger.slint:91
+msgid "Auto-tagger · Review changes"
+msgstr ""
+
+#: src/plugins/auto_tagger/plugin.rs:189
+msgid "Auto-tagger: could not clear the cache: {}"
+msgstr ""
+
+#: src/plugins/auto_tagger/plugin.rs:184
+msgid "Auto-tagger: forgot the cached results of {}"
+msgstr ""
+
+#: src/plugins/auto_tagger/mod.rs:821
+msgid "Auto-tagger: identifying untagged songs needs an AcoustID key (Extensions → Auto-tagger)"
+msgstr ""
+
+#: src/plugins/auto_tagger/plugin.rs:176
+msgid "Auto-tagger: the identified file is gone"
+msgstr ""
+
+#: src/plugins/auto_tagger/plugin.rs:383
+msgid "Auto-tagger: {tagged} tagged, {failed} failed"
+msgstr ""
+
+#: src/plugins/auto_tagger/plugin.rs:388
+msgid "Auto-tagger: {} tagged"
+msgstr ""
+
+#: src/plugins/auto_tagger/plugin.rs:13
+msgid "Auto-tag…"
 msgstr ""
 
 #: src/settings/rows.rs:1163
@@ -600,6 +803,10 @@ msgstr ""
 msgid "Back to {}"
 msgstr ""
 
+#: src/plugins/auto_tagger/plugin.rs:379
+msgid "Backups kept in ~/.local/share/vivi/tag-backups · Undo restores tags, covers and names"
+msgstr ""
+
 #: ui/toolbar.slint:44
 msgid "Backward 10s"
 msgstr ""
@@ -624,8 +831,16 @@ msgstr ""
 msgid "Best available"
 msgstr ""
 
+#: src/plugins/free_music/mod.rs:81
+msgid "Best match"
+msgstr ""
+
 #: src/settings/rows.rs:1285
 msgid "Between tracks"
+msgstr ""
+
+#: src/plugins/network_streams/mod.rs:231
+msgid "Bitrate: {} kbps"
 msgstr ""
 
 #: src/settings/rows.rs:1372
@@ -680,6 +895,18 @@ msgstr ""
 msgid "Browse"
 msgstr ""
 
+#: src/plugins/network_streams/plugin.rs:33
+msgid "Browser view"
+msgstr ""
+
+#: src/plugins/free_music/plugin.rs:47
+msgid "Browse…"
+msgstr ""
+
+#: src/plugins/network_streams/library.rs:44
+msgid "Buffer: {} s"
+msgstr ""
+
 #: src/settings/rows.rs:1453
 #: src/settings/rows.rs:1456
 msgid "Buffering"
@@ -703,8 +930,20 @@ msgstr ""
 msgid "Built-in"
 msgstr ""
 
+#: src/plugins/free_music/mod.rs:118
+msgid "Built-in (tags, cover, licence)"
+msgstr ""
+
+#: src/plugins/free_music/plugin.rs:40
+msgid "Built-in saves tags, cover, licence and attribution. Offline Downloads (plugin) adds the file to its queue instead, without tags."
+msgstr ""
+
 #: src/settings/rows.rs:865
 msgid "Buttons on the video"
+msgstr ""
+
+#: src/plugins/free_music/mod.rs:72
+msgid "CC0 / public domain"
 msgstr ""
 
 #: ui/about.slint:152
@@ -733,11 +972,16 @@ msgid "Cancel"
 msgstr ""
 
 #: src/downloads.rs:608
+#: src/plugins/free_music/api.rs:724
 msgid "Cancelled"
 msgstr ""
 
 #: src/downloads.rs:614
 msgid "Cancelled · {}"
+msgstr ""
+
+#: src/plugins/free_music/plugin.rs:318
+msgid "Cancelled “{}”"
 msgstr ""
 
 #: ui/filters.slint:474
@@ -754,8 +998,24 @@ msgstr[1] ""
 msgid "Catalog: {url}. Last checked {when}."
 msgstr ""
 
+#: ui/plugins/tagger.slint:92
+msgid "Changed"
+msgstr ""
+
 #: ui/about.slint:114
 msgid "Changelog"
+msgstr ""
+
+#: src/plugins/auto_tagger/mod.rs:563
+msgid "Changes undone"
+msgstr ""
+
+#: src/plugins/network_streams/hub.rs:65
+msgid "Channel name; the filters pick a country or category"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:286
+msgid "Channel or station name, e.g. news, jazz, bbc"
 msgstr ""
 
 #: ui/panel.slint:689
@@ -827,8 +1087,22 @@ msgstr ""
 msgid "Choose a folder…"
 msgstr ""
 
+#: src/plugins/auto_tagger/mod.rs:933
+msgid "Choose an audio file or a folder"
+msgstr ""
+
 #: ui/dialogs.slint:154
 msgid "Choose cover image"
+msgstr ""
+
+#: src/plugins/free_music/plugin.rs:33
+msgid "Choose download folder"
+msgstr ""
+
+#: src/plugins/network_streams/hub.rs:249
+#: src/plugins/network_streams/mod.rs:479
+#: src/plugins/network_streams/plugin.rs:397
+msgid "Choose file…"
 msgstr ""
 
 #: src/settings/mod.rs:418
@@ -841,6 +1115,10 @@ msgstr ""
 
 #: src/settings/rows.rs:557
 msgid "Choose, order and remove bottom-bar buttons."
+msgstr ""
+
+#: src/plugins/free_music/plugin.rs:35
+msgid "Choose…"
 msgstr ""
 
 #: ui/filters.slint:27
@@ -856,6 +1134,7 @@ msgid "Classic (full width on top)"
 msgstr ""
 
 #: src/fx.rs:27
+#: src/plugins/free_music/mod.rs:49
 msgid "Classical"
 msgstr ""
 
@@ -976,7 +1255,10 @@ msgstr ""
 #: ui/dialogs.slint:29
 #: ui/overlays/dialogs.slint:200
 #: ui/plugins/lyrics.slint:494
+#: ui/plugins/music.slint:226
+#: ui/plugins/music.slint:479
 #: ui/plugins/subtitles.slint:215
+#: ui/plugins/tagger.slint:97
 msgid "Close"
 msgstr ""
 
@@ -994,6 +1276,10 @@ msgstr ""
 
 #: ui/drawer.slint:49
 msgid "Close drawer"
+msgstr ""
+
+#: ui/plugins/tagger.slint:260
+msgid "Close enlarged cover"
 msgstr ""
 
 #: ui/extensions.slint:133
@@ -1020,6 +1306,10 @@ msgstr ""
 msgid "Club"
 msgstr ""
 
+#: src/plugins/network_streams/mod.rs:219
+msgid "Codec"
+msgstr ""
+
 #: ui/filters.slint:137
 msgid "Collapse Settings"
 msgstr ""
@@ -1044,6 +1334,10 @@ msgstr ""
 msgid "Colors & effects"
 msgstr ""
 
+#: src/plugins/network_streams/mod.rs:71
+msgid "Comedy"
+msgstr ""
+
 #: ui/panel.slint:439
 msgid "Coming soon"
 msgstr ""
@@ -1059,6 +1353,14 @@ msgstr ""
 
 #: src/plugins/contrib.rs:407
 msgid "Command palette (Ctrl+K)"
+msgstr ""
+
+#: src/plugins/auto_tagger/review.rs:254
+msgid "Comment"
+msgstr ""
+
+#: src/plugins/free_music/mod.rs:68
+msgid "Commercial use OK"
 msgstr ""
 
 #: src/about.rs:246
@@ -1155,8 +1457,16 @@ msgstr ""
 msgid "Copy"
 msgstr ""
 
+#: src/plugins/free_music/mod.rs:372
+msgid "Copy credit"
+msgstr ""
+
 #: ui/about.slint:124
 msgid "Copy system info"
+msgstr ""
+
+#: src/plugins/auto_tagger/review.rs:252
+msgid "Copyright"
 msgstr ""
 
 #: ui/about.slint:91
@@ -1221,8 +1531,40 @@ msgstr ""
 msgid "Counting the current one"
 msgstr ""
 
+#: src/plugins/network_streams/mod.rs:218
+msgid "Country"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:276
+msgid "Country or code, e.g. Ukraine or UA"
+msgstr ""
+
+#: ui/plugins/tagger.slint:169
+msgid "Cover art"
+msgstr ""
+
+#: ui/plugins/tagger.slint:56
+msgid "Cover image"
+msgstr ""
+
+#: src/plugins/auto_tagger/jobs.rs:140
+msgid "Cover:  embedded"
+msgstr ""
+
+#: src/plugins/auto_tagger/mod.rs:312
+msgid "Cover:  front cover from the Cover Art Archive, if there is one"
+msgstr ""
+
+#: src/plugins/auto_tagger/jobs.rs:138
+msgid "Cover:  replaced"
+msgstr ""
+
 #: src/libview.rs:694
 msgid "Create playlist"
+msgstr ""
+
+#: src/plugins/free_music/catalog.rs:194
+msgid "Credit the artist"
 msgstr ""
 
 #: ui/filters.slint:436
@@ -1237,6 +1579,25 @@ msgstr ""
 
 #: ui/filters.slint:522
 msgid "Crossfeed"
+msgstr ""
+
+#: src/plugins/network_streams/mod.rs:74
+msgid "Culture"
+msgstr ""
+
+#: ui/plugins/tagger.slint:128
+#: ui/plugins/tagger.slint:176
+msgid "Current"
+msgstr ""
+
+#: ui/plugins/tagger.slint:176
+msgid ""
+"Current\n"
+"{}"
+msgstr ""
+
+#: ui/plugins/tagger.slint:175
+msgid "Current · {}"
 msgstr ""
 
 #: src/settings/rows.rs:551
@@ -1286,6 +1647,7 @@ msgstr ""
 msgid "Dance"
 msgstr ""
 
+#: src/plugins/free_music/mod.rs:62
 #: src/settings/rows.rs:491
 #: ui/onboarding.slint:141
 msgid "Dark"
@@ -1293,6 +1655,10 @@ msgstr ""
 
 #: ui/about.slint:154
 msgid "Data sources: LRCLIB, OpenSubtitles, Jamendo, Internet Archive, AcoustID / MusicBrainz, Discogs, Deezer, iTunes, Last.fm"
+msgstr ""
+
+#: src/plugins/auto_tagger/review.rs:244
+msgid "Date"
 msgstr ""
 
 #: src/settings/rows.rs:1510
@@ -1305,6 +1671,10 @@ msgstr ""
 
 #: src/settings/rows.rs:1525
 msgid "Decoding threads"
+msgstr ""
+
+#: src/plugins/auto_tagger/mod.rs:491
+msgid "Deezer / iTunes / Last.fm / Discogs / lyrics {i}/{total}…"
 msgstr ""
 
 #: src/config.rs:849
@@ -1445,6 +1815,14 @@ msgstr ""
 msgid "Discarded: {}"
 msgstr ""
 
+#: src/plugins/auto_tagger/plugin.rs:47
+msgid "Discogs token"
+msgstr ""
+
+#: src/plugins/free_music/plugin.rs:16
+msgid "Discover free music"
+msgstr ""
+
 #: ui/plugins/skip.slint:28
 msgid "Dismiss"
 msgstr ""
@@ -1465,6 +1843,10 @@ msgstr ""
 msgid "Display"
 msgstr ""
 
+#: src/plugins/network_streams/mod.rs:69
+msgid "Documentary"
+msgstr ""
+
 #: src/plugins/lyrics/plugin.rs:30
 msgid "Don't save"
 msgstr ""
@@ -1480,6 +1862,7 @@ msgstr ""
 #: src/downloads.rs:603
 #: ui/dialogs.slint:244
 #: ui/library.slint:869
+#: ui/plugins/tagger.slint:252
 msgid "Done"
 msgstr ""
 
@@ -1487,7 +1870,9 @@ msgstr ""
 msgid "Done · {}"
 msgstr ""
 
+#: src/plugins/free_music/mod.rs:704
 #: ui/about.slint:19
+#: ui/plugins/music.slint:93
 msgid "Download"
 msgstr ""
 
@@ -1499,13 +1884,25 @@ msgstr ""
 msgid "Download finished"
 msgstr ""
 
+#: src/plugins/free_music/plugin.rs:26
+msgid "Download folder"
+msgstr ""
+
 #: ui/streams.slint:136
 msgid "Download for offline"
+msgstr ""
+
+#: src/plugins/auto_tagger/plugin.rs:25
+msgid "Download the front cover from the Cover Art Archive."
 msgstr ""
 
 #: src/settings/extensions.rs:63
 #: src/settings/extensions.rs:349
 msgid "Download the plugin catalog at most once a day when Vivi starts. Nothing else is sent."
+msgstr ""
+
+#: src/plugins/free_music/plugin.rs:39
+msgid "Download with"
 msgstr ""
 
 #: src/about.rs:400
@@ -1524,6 +1921,10 @@ msgstr ""
 
 #: src/plugins/packages.rs:1109
 msgid "Downloading {name} {version}…"
+msgstr ""
+
+#: src/plugins/free_music/mod.rs:492
+msgid "Downloading “{title}” {pct}%"
 msgstr ""
 
 #: src/downloads.rs:634
@@ -1557,6 +1958,10 @@ msgstr ""
 
 #: src/plugins/contrib.rs:415
 msgid "Downloads panel: paste a link"
+msgstr ""
+
+#: src/plugins/free_music/mod.rs:795
+msgid "Downloads to {}"
 msgstr ""
 
 #: src/tray.rs:101
@@ -1604,6 +2009,10 @@ msgstr ""
 msgid "Dutch"
 msgstr ""
 
+#: src/plugins/auto_tagger/plugin.rs:103
+msgid "Each file's AcoustID answer is remembered (by path, size and modification time, at most 300 files) so identifying it again, playing it again or tagging its folder needs no new fingerprint. Clear it to look every file up again."
+msgstr ""
+
 #: src/settings/extensions.rs:52
 msgid "Each plugin has a tab in the Extensions window (Ctrl+E) with its actions and settings."
 msgstr ""
@@ -1614,6 +2023,10 @@ msgstr ""
 
 #: src/menus.rs:517
 msgid "Edit Subtitle Tracks"
+msgstr ""
+
+#: src/plugins/network_streams/mod.rs:73
+msgid "Education"
 msgstr ""
 
 #: ui/panel.slint:561
@@ -1628,8 +2041,17 @@ msgstr ""
 msgid "Elapsed time"
 msgstr ""
 
+#: src/plugins/free_music/mod.rs:44
+msgid "Electronic"
+msgstr ""
+
 #: ui/plugins/lyrics.slint:418
+#: ui/plugins/tagger.slint:170
 msgid "Embed"
+msgstr ""
+
+#: src/plugins/auto_tagger/plugin.rs:24
+msgid "Embed cover art"
 msgstr ""
 
 #: ui/panel.slint:491
@@ -1638,6 +2060,10 @@ msgstr ""
 
 #: src/plugins/lyrics/plugin.rs:32
 msgid "Embed in the file's tags"
+msgstr ""
+
+#: src/plugins/auto_tagger/plugin.rs:52
+msgid "Embed synced lyrics"
 msgstr ""
 
 #: src/plugins/lyrics/sources.rs:22
@@ -1690,8 +2116,16 @@ msgstr ""
 msgid "End of file"
 msgstr ""
 
+#: src/plugins/free_music/mod.rs:60
+msgid "Energetic"
+msgstr ""
+
 #: src/plugins/subtitle_search/mod.rs:57
 msgid "English"
+msgstr ""
+
+#: ui/plugins/tagger.slint:60
+msgid "Enlarge cover"
 msgstr ""
 
 #: src/plugins/lyrics/mod.rs:658
@@ -1704,6 +2138,14 @@ msgstr ""
 
 #: src/dialogs.rs:39
 msgid "Enter at least one link."
+msgstr ""
+
+#: src/plugins/network_streams/mod.rs:68
+msgid "Entertainment"
+msgstr ""
+
+#: src/plugins/free_music/mod.rs:64
+msgid "Epic"
 msgstr ""
 
 #: ui/filters.slint:318
@@ -1848,6 +2290,7 @@ msgid "Fade the ending track out and the next one in, half of this time each (a 
 msgstr ""
 
 #: src/downloads.rs:604
+#: ui/plugins/tagger.slint:220
 msgid "Failed"
 msgstr ""
 
@@ -1868,10 +2311,14 @@ msgid "Faster decoding of H.264 video on slow systems, at some cost in picture q
 msgstr ""
 
 #: src/menus.rs:505
+#: src/plugins/network_streams/hub.rs:74
+#: src/plugins/network_streams/mod.rs:481
+#: src/plugins/network_streams/plugin.rs:399
 msgid "Favorite"
 msgstr ""
 
 #: src/home.rs:129
+#: src/plugins/network_streams/mod.rs:47
 #: src/streams/route.rs:30
 #: ui/streams.slint:265
 msgid "Favorites"
@@ -1879,6 +2326,10 @@ msgstr ""
 
 #: src/extwin.rs:401
 msgid "Feature"
+msgstr ""
+
+#: src/plugins/free_music/mod.rs:43
+msgid "Featured"
 msgstr ""
 
 #: ui/extensions.slint:92
@@ -1889,6 +2340,10 @@ msgstr ""
 msgid "Feedback Gain"
 msgstr ""
 
+#: src/plugins/auto_tagger/mod.rs:499
+msgid "Fetching covers {i}/{total}…"
+msgstr ""
+
 #: src/plugins/subtitle_search/mod.rs:480
 msgid "Fetching preview…"
 msgstr ""
@@ -1897,8 +2352,32 @@ msgstr ""
 msgid "Fewer"
 msgstr ""
 
+#: ui/plugins/tagger.slint:127
+msgid "Field"
+msgstr ""
+
+#: src/plugins/auto_tagger/plugin.rs:65
+msgid "Fields: {artist} {title} {album} {albumartist} {year} {date} {track} {genre}."
+msgstr ""
+
 #: src/libview.rs:1945
 msgid "File"
+msgstr ""
+
+#: src/plugins/auto_tagger/jobs.rs:157
+#: src/plugins/auto_tagger/mod.rs:308
+#: src/plugins/auto_tagger/mod.rs:351
+#: src/plugins/auto_tagger/review.rs:249
+msgid "File name"
+msgstr ""
+
+#: src/plugins/auto_tagger/plugin.rs:64
+msgid "File name pattern"
+msgstr ""
+
+#: src/plugins/auto_tagger/mod.rs:212
+#: src/plugins/auto_tagger/mod.rs:701
+msgid "File or folder to tag"
 msgstr ""
 
 #: src/plugins/subtitle_search/mod.rs:159
@@ -1921,6 +2400,14 @@ msgstr ""
 msgid "Fill 50%"
 msgstr ""
 
+#: src/plugins/auto_tagger/plugin.rs:31
+msgid "Fill album, track, date and add a 1000 px cover from Deezer (no account needed)."
+msgstr ""
+
+#: src/plugins/auto_tagger/plugin.rs:37
+msgid "Fill album, track, date, genre and add a 1400 px cover from the iTunes Search API (no account needed)."
+msgstr ""
+
 #: src/plugins/skip_intro/plugin.rs:45
 msgid "Filled in by that offer. Format: show name = intro, credits; other show = intro"
 msgstr ""
@@ -1929,12 +2416,38 @@ msgstr ""
 msgid "Film Grain Variance"
 msgstr ""
 
+#: src/plugins/network_streams/sources.rs:282
+msgid "Filter SomaFM channels by name or genre"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:280
+msgid "Filter categories, then channels by name (Go = back to categories)"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:279
+msgid "Filter countries, then channels by name (Go = back to countries)"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:281
+msgid "Filter genres, then stations (Go = back to genres)"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:285
+msgid "Filter your playlists, then channels (Go = back). Add one from the M3U source."
+msgstr ""
+
 #: ui/panel.slint:529
 msgid "Filters"
 msgstr ""
 
 #: ui/plugins/lyrics.slint:489
 msgid "Find Lyrics"
+msgstr ""
+
+#: src/plugins/free_music/plugin.rs:14
+#: src/plugins/free_music/plugin.rs:18
+#: src/plugins/free_music/plugin.rs:45
+msgid "Find free music"
 msgstr ""
 
 #: src/keymap.rs:192
@@ -1953,6 +2466,26 @@ msgstr ""
 
 #: src/plugins/subtitle_search/mod.rs:601
 msgid "Find subtitles on OpenSubtitles in the Add Subtitles dialog: by file hash first, then by name, episode (S01E05), year or IMDb id, with a text preview. The pick is remembered per file, and exact matches can load by themselves when a video opens without subtitles."
+msgstr ""
+
+#: src/plugins/free_music/plugin.rs:74
+msgid "Find the track in Free Music again to download it"
+msgstr ""
+
+#: src/plugins/auto_tagger/plugin.rs:85
+msgid "Finds confident matches for every audio file; you review before writing."
+msgstr ""
+
+#: src/plugins/auto_tagger/jobs.rs:189
+msgid "Fingerprint: AcoustID plugin (fpcalc)"
+msgstr ""
+
+#: src/plugins/auto_tagger/mod.rs:745
+msgid "Fingerprinted by the AcoustID plugin"
+msgstr ""
+
+#: src/plugins/auto_tagger/mod.rs:908
+msgid "Fingerprinting and looking up AcoustID…"
 msgstr ""
 
 #: src/config.rs:524
@@ -1991,6 +2524,10 @@ msgstr ""
 msgid "Folder"
 msgstr ""
 
+#: src/plugins/auto_tagger/plugin.rs:72
+msgid "Folder for Tag library folder; empty = first library folder."
+msgstr ""
+
 #: src/settings/rows.rs:1183
 msgid "Folder for snapshots of the video."
 msgstr ""
@@ -2001,6 +2538,10 @@ msgstr ""
 
 #: ui/panel.slint:713
 msgid "Folders are set in Settings → Library."
+msgstr ""
+
+#: src/plugins/free_music/mod.rs:52
+msgid "Folk"
 msgstr ""
 
 #: src/settings/schema.rs:102
@@ -2028,12 +2569,21 @@ msgstr ""
 msgid "Font size"
 msgstr ""
 
+#: src/plugins/free_music/plugin.rs:22
+msgid "For Jamendo (the biggest catalogue; searched together with the Internet Archive once set). Get a free client ID at https://devportal.jamendo.com (sign up → My Apps → Add application). Only the public client ID is needed, never the secret. The Internet Archive needs no key."
+msgstr ""
+
 #: ui/panel.slint:626
 msgid "Force these settings on ASS subs"
 msgstr ""
 
+#: src/plugins/auto_tagger/plugin.rs:104
 #: ui/panel.slint:584
 msgid "Forget"
+msgstr ""
+
+#: src/plugins/auto_tagger/plugin.rs:102
+msgid "Forget cached results"
 msgstr ""
 
 #: src/settings/rows.rs:754
@@ -2106,8 +2656,23 @@ msgstr ""
 msgid "Framing"
 msgstr ""
 
+#: src/plugins/free_music/mod.rs:746
+#: src/plugins/free_music/plugin.rs:9
+#: src/plugins/free_music/plugin.rs:15
 #: src/store.rs:115
 msgid "Free Music"
+msgstr ""
+
+#: src/plugins/free_music/mod.rs:748
+msgid "Free Music  ›  {}"
+msgstr ""
+
+#: src/plugins/free_music/plugin.rs:80
+msgid "Free Music download folder"
+msgstr ""
+
+#: src/plugins/free_music/plugin.rs:96
+msgid "Free Music downloads go to {}"
 msgstr ""
 
 #: src/plugins/subtitle_search/mod.rs:60
@@ -2128,6 +2693,10 @@ msgstr ""
 
 #: src/home.rs:164
 msgid "Frequently Visited Playlists"
+msgstr ""
+
+#: src/plugins/network_streams/mod.rs:223
+msgid "From"
 msgstr ""
 
 #: ui/plugins/subtitles.slint:224
@@ -2200,7 +2769,12 @@ msgid "General"
 msgstr ""
 
 #: src/libview.rs:1983
+#: src/plugins/auto_tagger/review.rs:247
 msgid "Genre"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:277
+msgid "Genre tag, e.g. folk, rock, news"
 msgstr ""
 
 #: src/libview.rs:555
@@ -2233,8 +2807,32 @@ msgstr ""
 msgid "Gradient"
 msgstr ""
 
+#: src/plugins/network_streams/plugin.rs:35
+msgid "Grid"
+msgstr ""
+
 #: src/menus.rs:734
 msgid "Grid View"
+msgstr ""
+
+#: ui/plugins/music.slint:148
+msgid "Grid view"
+msgstr ""
+
+#: src/plugins/auto_tagger/review.rs:446
+msgid "Group front"
+msgstr ""
+
+#: src/plugins/network_streams/plugin.rs:217
+msgid "Guide id: {}"
+msgstr ""
+
+#: src/plugins/network_streams/hub.rs:126
+msgid "Guide off"
+msgstr ""
+
+#: src/plugins/network_streams/hub.rs:125
+msgid "Guide on"
 msgstr ""
 
 #: ui/panel.slint:522
@@ -2248,6 +2846,10 @@ msgstr ""
 
 #: src/settings/rows.rs:1483
 msgid "HTTP proxy"
+msgstr ""
+
+#: src/plugins/free_music/mod.rs:59
+msgid "Happy"
 msgstr ""
 
 #: ui/panel.slint:525
@@ -2324,6 +2926,10 @@ msgstr ""
 msgid "Hints"
 msgstr ""
 
+#: src/plugins/free_music/mod.rs:47
+msgid "Hip-hop"
+msgstr ""
+
 #: src/settings/rows.rs:744
 msgid "History"
 msgstr ""
@@ -2334,6 +2940,10 @@ msgstr ""
 #: src/settings/rows.rs:699
 #: ui/library.slint:732
 msgid "Home"
+msgstr ""
+
+#: src/plugins/network_streams/mod.rs:221
+msgid "Homepage"
 msgstr ""
 
 #: ui/panel.slint:500
@@ -2368,6 +2978,10 @@ msgstr ""
 msgid "How much the log records."
 msgstr ""
 
+#: src/plugins/network_streams/plugin.rs:40
+msgid "How often saved M3U playlist URLs are downloaded again. A broken link keeps the last good copy."
+msgstr ""
+
 #: src/settings/rows.rs:1142
 msgid "How strong the colors are; -100 is black and white."
 msgstr ""
@@ -2393,12 +3007,37 @@ msgstr ""
 msgid "Icons on the player's top and bottom bars: two-tone with an accent detail, or single-tone. Other icons stay two-tone; small icons are always single-tone."
 msgstr ""
 
+#: src/plugins/auto_tagger/mod.rs:839
+msgid "Identified: {title} ({score}%)"
+msgstr ""
+
+#: src/plugins/auto_tagger/plugin.rs:10
+msgid "Identifies songs by their audio (AcoustID fingerprint) or tags, looks them up on MusicBrainz, Deezer, iTunes, Last.fm and Discogs and writes tags, hi-res covers and optional LRCLIB synced lyrics after a preview that shows each field's source. Originals are backed up."
+msgstr ""
+
+#: src/plugins/auto_tagger/mod.rs:213
+#: src/plugins/auto_tagger/mod.rs:702
+msgid "Identify"
+msgstr ""
+
+#: src/plugins/auto_tagger/plugin.rs:96
+msgid "Identify untagged songs while playing"
+msgstr ""
+
+#: src/plugins/auto_tagger/review.rs:427
+msgid "Image"
+msgstr ""
+
 #: src/settings/mod.rs:640
 msgid "Image cache cleared"
 msgstr ""
 
 #: src/dialogs.rs:172
 msgid "Images"
+msgstr ""
+
+#: src/plugins/network_streams/plugin.rs:305
+msgid "Import a playlist"
 msgstr ""
 
 #: src/fx.rs:911
@@ -2411,6 +3050,10 @@ msgstr ""
 
 #: ui/toolbar.slint:331
 msgid "In the player"
+msgstr ""
+
+#: ui/plugins/tagger.slint:112
+msgid "Include file"
 msgstr ""
 
 #: src/settings/rows.rs:1446
@@ -2494,6 +3137,10 @@ msgstr ""
 msgid "Interface language"
 msgstr ""
 
+#: src/plugins/network_streams/plugin.rs:10
+msgid "Internet radio (radio-browser.info, SomaFM), iptv-org TV by country and category, your own M3U/IPTV playlists that refresh themselves, favorites, Search all (TV + radio), group and category chips, channel logos as a list or a grid, an XMLTV program guide (now / next) and stream info."
+msgstr ""
+
 #: src/downloads.rs:369
 msgid "Interrupted when Vivi closed"
 msgstr ""
@@ -2520,12 +3167,36 @@ msgstr ""
 msgid "JSON"
 msgstr ""
 
+#: src/plugins/free_music/plugin.rs:21
+msgid "Jamendo client ID"
+msgstr ""
+
+#: src/plugins/free_music/mod.rs:36
+msgid "Jamendo is off (no client ID in the settings)."
+msgstr ""
+
+#: src/plugins/free_music/mod.rs:35
+msgid "Jamendo needs a client ID (free at devportal.jamendo.com → Settings → Extensions → Free Music). Showing the Internet Archive only."
+msgstr ""
+
+#: src/plugins/free_music/mod.rs:295
+msgid "Jamendo tracks stream here; download them on jamendo.com (Open on Jamendo). Jamendo's API terms do not allow in-app downloads."
+msgstr ""
+
+#: src/plugins/free_music/api.rs:481
+msgid "Jamendo: failed"
+msgstr ""
+
 #: src/plugins/subtitle_search/mod.rs:70
 msgid "Japanese"
 msgstr ""
 
 #: src/settings/schema.rs:120
 msgid "Japanese (Shift JIS)"
+msgstr ""
+
+#: src/plugins/free_music/mod.rs:48
+msgid "Jazz"
 msgstr ""
 
 #: src/home.rs:101
@@ -2581,6 +3252,10 @@ msgstr ""
 msgid "Keep a read-ahead cache. Automatic uses it for network streams only."
 msgstr ""
 
+#: ui/plugins/tagger.slint:170
+msgid "Keep current"
+msgstr ""
+
 #: src/plugins/lyrics/plugin.rs:27
 msgid "Keep downloaded lyrics"
 msgstr ""
@@ -2631,6 +3306,10 @@ msgstr ""
 msgid "Keyboard shortcuts"
 msgstr ""
 
+#: src/plugins/network_streams/mod.rs:66
+msgid "Kids"
+msgstr ""
+
 #: ui/filters.slint:497
 msgid "Knee Radius"
 msgstr ""
@@ -2654,6 +3333,14 @@ msgstr ""
 
 #: src/plugins/lyrics/sources.rs:23
 msgid "LRCLIB (cached)"
+msgstr ""
+
+#: src/plugins/auto_tagger/review.rs:264
+msgid "LRCLIB plain"
+msgstr ""
+
+#: src/plugins/auto_tagger/review.rs:263
+msgid "LRCLIB synced"
 msgstr ""
 
 #: src/settings/rows.rs:831
@@ -2694,6 +3381,10 @@ msgstr ""
 msgid "Largest First"
 msgstr ""
 
+#: src/plugins/auto_tagger/plugin.rs:42
+msgid "Last.fm API key"
+msgstr ""
+
 #: ui/filters.slint:446
 msgid "Left"
 msgstr ""
@@ -2717,12 +3408,28 @@ msgstr ""
 msgid "Library"
 msgstr ""
 
+#: src/plugins/auto_tagger/plugin.rs:71
+msgid "Library folder"
+msgstr ""
+
 #: ui/settings.slint:253
 msgid "Library folder: {}"
 msgstr ""
 
 #: src/settings/rows.rs:373
 msgid "Library folders"
+msgstr ""
+
+#: src/plugins/auto_tagger/review.rs:253
+msgid "Licence"
+msgstr ""
+
+#: src/plugins/free_music/catalog.rs:191
+msgid "Licence unknown: check the source page before reusing."
+msgstr ""
+
+#: src/plugins/free_music/mod.rs:780
+msgid "Licence: {}"
 msgstr ""
 
 #: ui/about.slint:145
@@ -2750,12 +3457,20 @@ msgstr ""
 msgid "Link to download"
 msgstr ""
 
+#: src/plugins/network_streams/plugin.rs:35
+msgid "List"
+msgstr ""
+
 #: src/menus.rs:738
 msgid "List View"
 msgstr ""
 
 #: src/extwin.rs:237
 msgid "List this plugin under Sources in the sidebar and on Home."
+msgstr ""
+
+#: ui/plugins/music.slint:145
+msgid "List view"
 msgstr ""
 
 #: src/home.rs:122
@@ -2768,6 +3483,10 @@ msgstr ""
 
 #: ui/plugins/lyrics.slint:62
 msgid "Live stream · click the line being sung to sync"
+msgstr ""
+
+#: src/plugins/free_music/mod.rs:51
+msgid "Lo-fi"
 msgstr ""
 
 #: ui/plugins/subtitles.slint:127
@@ -2798,6 +3517,13 @@ msgstr ""
 msgid "Load from Computer…"
 msgstr ""
 
+#: ui/plugins/music.slint:365
+#: ui/plugins/music.slint:366
+#: ui/plugins/music.slint:382
+#: ui/plugins/music.slint:383
+msgid "Load more"
+msgstr ""
+
 #: ui/panel.slint:767
 msgid "Load playlist {}"
 msgstr ""
@@ -2814,6 +3540,14 @@ msgstr ""
 msgid "Load {}"
 msgstr ""
 
+#: src/plugins/network_streams/hub.rs:304
+msgid "Loading countries…"
+msgstr ""
+
+#: src/plugins/network_streams/plugin.rs:171
+msgid "Loading playlist…"
+msgstr ""
+
 #: src/settings/rows.rs:1343
 msgid "Loading subtitles"
 msgstr ""
@@ -2822,10 +3556,12 @@ msgstr ""
 msgid "Loading the catalog…"
 msgstr ""
 
+#: src/plugins/network_streams/mod.rs:642
 #: ui/streams.slint:327
 msgid "Loading {}…"
 msgstr ""
 
+#: src/plugins/network_streams/plugin.rs:131
 #: ui/streams.slint:307
 msgid "Loading…"
 msgstr ""
@@ -2848,6 +3584,10 @@ msgstr ""
 msgid "Logged-in users get more downloads per day."
 msgstr ""
 
+#: src/plugins/network_streams/mod.rs:222
+msgid "Logo"
+msgstr ""
+
 #: src/settings/rows.rs:822
 msgid "Long skip"
 msgstr ""
@@ -2858,6 +3598,10 @@ msgstr ""
 
 #: src/mouse.rs:23
 msgid "Long skip forward"
+msgstr ""
+
+#: src/plugins/free_music/mod.rs:85
+msgid "Longest"
 msgstr ""
 
 #: ui/panel.slint:443
@@ -2921,6 +3665,7 @@ msgstr ""
 msgid "Lowers the volume before pausing"
 msgstr ""
 
+#: src/plugins/auto_tagger/review.rs:248
 #: src/plugins/lyrics/plugin.rs:9
 #: src/plugins/lyrics/plugin.rs:18
 #: ui/panel.slint:469
@@ -2986,6 +3731,11 @@ msgstr ""
 
 #: src/plugins/lyrics/mod.rs:348
 msgid "Lyrics: {}"
+msgstr ""
+
+#: src/plugins/network_streams/mod.rs:42
+#: src/plugins/network_streams/mod.rs:98
+msgid "M3U / IPTV playlist"
 msgstr ""
 
 #: src/about.rs:27
@@ -3070,8 +3820,16 @@ msgstr ""
 msgid "Metadata and artwork"
 msgstr ""
 
+#: src/plugins/free_music/mod.rs:53
+msgid "Metal"
+msgstr ""
+
 #: src/mouse.rs:44
 msgid "Middle click"
+msgstr ""
+
+#: src/plugins/network_streams/mod.rs:179
+msgid "Mini player"
 msgstr ""
 
 #: src/config.rs:849
@@ -3132,6 +3890,18 @@ msgstr ""
 msgid "More options: {}"
 msgstr ""
 
+#: src/plugins/network_streams/sources.rs:767
+msgid "Most played"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:314
+msgid "Most played right now"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:311
+msgid "Most voted stations"
+msgstr ""
+
 #: src/settings/mod.rs:64
 msgid "Mouse"
 msgstr ""
@@ -3174,8 +3944,13 @@ msgstr ""
 msgid "Move {} up"
 msgstr ""
 
+#: src/plugins/network_streams/mod.rs:65
+msgid "Movies"
+msgstr ""
+
 #: src/libview.rs:548
 #: src/libview.rs:571
+#: src/plugins/network_streams/mod.rs:67
 #: src/streams/mod.rs:553
 #: src/streams/route.rs:33
 #: ui/library.slint:734
@@ -3195,6 +3970,27 @@ msgstr ""
 msgid "Music and radio without a video track."
 msgstr ""
 
+#: src/plugins/network_streams/mod.rs:46
+msgid "Music: SomaFM"
+msgstr ""
+
+#: src/plugins/network_streams/mod.rs:45
+msgid "Music: genres"
+msgstr ""
+
+#: src/plugins/auto_tagger/review.rs:250
+msgid "MusicBrainz recording"
+msgstr ""
+
+#: src/plugins/auto_tagger/review.rs:251
+msgid "MusicBrainz release"
+msgstr ""
+
+#: src/plugins/auto_tagger/mod.rs:388
+#: src/plugins/auto_tagger/review.rs:266
+msgid "MusicBrainz search"
+msgstr ""
+
 #: src/keymap.rs:180
 #: src/menus.rs:280
 #: src/mouse.rs:17
@@ -3203,6 +3999,15 @@ msgstr ""
 
 #: src/plugins/skip_intro/mod.rs:214
 msgid "Mute {}"
+msgstr ""
+
+#: src/plugins/network_streams/mod.rs:49
+#: src/plugins/network_streams/mod.rs:99
+msgid "My playlists"
+msgstr ""
+
+#: ui/plugins/music.slint:525
+msgid "NOW PLAYING"
 msgstr ""
 
 #: src/settings/schema.rs:88
@@ -3225,6 +4030,11 @@ msgstr ""
 msgid "Network"
 msgstr ""
 
+#: src/plugins/network_streams/plugin.rs:9
+#: src/plugins/network_streams/plugin.rs:17
+msgid "Network Streams"
+msgstr ""
+
 #: ui/dialogs.slint:66
 #: ui/dialogs.slint:83
 msgid "Network URL"
@@ -3238,6 +4048,10 @@ msgstr ""
 #: src/settings/rows.rs:685
 #: src/settings/schema.rs:63
 msgid "Never"
+msgstr ""
+
+#: src/plugins/free_music/mod.rs:42
+msgid "New"
 msgstr ""
 
 #: ui/dialogs.slint:134
@@ -3256,8 +4070,17 @@ msgstr ""
 msgid "New playlist"
 msgstr ""
 
+#: src/plugins/free_music/mod.rs:83
+#: src/plugins/network_streams/sources.rs:769
+msgid "Newest"
+msgstr ""
+
 #: src/menus.rs:45
 msgid "Newest First"
+msgstr ""
+
+#: src/plugins/network_streams/mod.rs:63
+msgid "News"
 msgstr ""
 
 #: src/tray.rs:88
@@ -3312,8 +4135,17 @@ msgstr ""
 msgid "No bookmarks yet"
 msgstr ""
 
+#: ui/plugins/tagger.slint:170
+msgid "No candidates"
+msgstr ""
+
 #: ui/panel.slint:670
 msgid "No chapters"
+msgstr ""
+
+#: ui/plugins/tagger.slint:55
+#: ui/plugins/tagger.slint:56
+msgid "No cover"
 msgstr ""
 
 #: src/settings/extensions.rs:194
@@ -3327,6 +4159,10 @@ msgstr ""
 #: ui/panel.slint:464
 #: ui/state/status.slint:32
 msgid "No fade"
+msgstr ""
+
+#: src/plugins/network_streams/mod.rs:545
+msgid "No favorite streams yet"
 msgstr ""
 
 #: ui/streams.slint:286
@@ -3371,6 +4207,10 @@ msgstr ""
 msgid "No lyrics to shift for this track"
 msgstr ""
 
+#: src/plugins/auto_tagger/plugin.rs:313
+msgid "No match found on MusicBrainz"
+msgstr ""
+
 #: ui/palette.slint:76
 msgid "No matching commands."
 msgstr ""
@@ -3388,8 +4228,16 @@ msgstr ""
 msgid "No music services"
 msgstr ""
 
+#: src/plugins/network_streams/mod.rs:698
+msgid "No network stream is playing. Pick a radio station or TV channel in Library → Streams."
+msgstr ""
+
 #: ui/library.slint:1013
 msgid "No playlists yet"
+msgstr ""
+
+#: src/plugins/network_streams/plugin.rs:139
+msgid "No playlists yet. Load an M3U URL in the M3U / IPTV source, then Add to My playlists."
 msgstr ""
 
 #: src/drawer.rs:105
@@ -3404,8 +4252,16 @@ msgstr ""
 msgid "No recent streams"
 msgstr ""
 
+#: src/plugins/network_streams/mod.rs:546
+msgid "No recent streams yet"
+msgstr ""
+
 #: src/about.rs:311
 msgid "No releases published yet."
+msgstr ""
+
+#: src/plugins/free_music/catalog.rs:192
+msgid "No rights reserved: use it for anything."
 msgstr ""
 
 #: ui/panel.slint:761
@@ -3438,6 +4294,14 @@ msgstr ""
 
 #: src/plugins/subtitle_search/mod.rs:822
 msgid "No subtitles found. Try another query, an IMDb id (tt…) or more languages."
+msgstr ""
+
+#: src/plugins/auto_tagger/mod.rs:630
+msgid "No such file"
+msgstr ""
+
+#: src/plugins/auto_tagger/review.rs:58
+msgid "No tag backup for this file"
 msgstr ""
 
 #: src/sublocal.rs:209
@@ -3487,6 +4351,14 @@ msgstr ""
 msgid "Nothing"
 msgstr ""
 
+#: src/plugins/network_streams/plugin.rs:481
+msgid "Nothing found"
+msgstr ""
+
+#: src/plugins/free_music/mod.rs:525
+msgid "Nothing found. Try other words, another genre or fewer filters."
+msgstr ""
+
 #: ui/library.slint:1020
 msgid "Nothing here yet"
 msgstr ""
@@ -3497,6 +4369,10 @@ msgstr ""
 
 #: ui/library.slint:1002
 msgid "Nothing in the library matches “{}”. Try another search, or add more folders."
+msgstr ""
+
+#: src/plugins/network_streams/library.rs:47
+msgid "Nothing is playing"
 msgstr ""
 
 #: ui/library.slint:1007
@@ -3512,16 +4388,38 @@ msgstr ""
 msgid "Nothing playing"
 msgstr ""
 
+#: src/plugins/auto_tagger/mod.rs:523
+msgid "Nothing selected to change"
+msgstr ""
+
+#: src/plugins/auto_tagger/jobs.rs:111
+msgid "Nothing to change: tags already match"
+msgstr ""
+
 #: src/plugins/skip_intro/mod.rs:355
 msgid "Nothing to skip here"
 msgstr ""
 
+#: src/plugins/auto_tagger/mod.rs:627
 #: src/plugins/skip_intro/mod.rs:321
 msgid "Nothing to undo"
 msgstr ""
 
+#: src/plugins/auto_tagger/mod.rs:565
+msgid "Nothing was written"
+msgstr ""
+
 #: src/menus.rs:416
 msgid "Nothing yet"
+msgstr ""
+
+#: src/plugins/network_streams/library.rs:26
+#: ui/plugins/music.slint:510
+msgid "Now playing: {}"
+msgstr ""
+
+#: ui/plugins/music.slint:510
+msgid "Now playing: {}, {}"
 msgstr ""
 
 #: ui/dialogs.slint:269
@@ -3585,6 +4483,14 @@ msgstr ""
 
 #: src/plugins/skip_intro/plugin.rs:38
 msgid "Offer to always skip for a show"
+msgstr ""
+
+#: src/plugins/free_music/mod.rs:1076
+msgid "Offline Downloads is not enabled; using the built-in downloader."
+msgstr ""
+
+#: src/plugins/free_music/mod.rs:119
+msgid "Offline Downloads queue"
 msgstr ""
 
 #: ui/panel.slint:591
@@ -3720,11 +4626,25 @@ msgstr ""
 
 #: src/app/wiring/transport.rs:114
 #: src/settings/extensions.rs:83
+#: ui/plugins/tagger.slint:227
 msgid "Open folder"
+msgstr ""
+
+#: src/plugins/network_streams/plugin.rs:348
+msgid "Open it first, then favorite a stream"
 msgstr ""
 
 #: src/app/wiring/transport.rs:53
 msgid "Open media"
+msgstr ""
+
+#: src/plugins/free_music/mod.rs:309
+msgid "Open on Internet Archive"
+msgstr ""
+
+#: src/plugins/free_music/mod.rs:308
+#: src/plugins/free_music/mod.rs:702
+msgid "Open on Jamendo"
 msgstr ""
 
 #: src/about.rs:402
@@ -3823,8 +4743,36 @@ msgstr ""
 msgid "Opens submenu"
 msgstr ""
 
+#: src/plugins/auto_tagger/plugin.rs:79
+msgid "Opens the preview dialog for the current file."
+msgstr ""
+
+#: src/plugins/free_music/plugin.rs:46
+msgid "Opens the search and browse dialog."
+msgstr ""
+
+#: src/plugins/network_streams/plugin.rs:27
+msgid "Optional XMLTV guide URL(s) (.xml or .xml.gz) for channels with a tvg-id, in addition to the playlist's own url-tvg. Only the next 12 hours are kept."
+msgstr ""
+
+#: src/plugins/auto_tagger/plugin.rs:43
+msgid "Optional. Genre from Last.fm's top tags; create a free key at last.fm/api/account/create."
+msgstr ""
+
+#: src/plugins/auto_tagger/plugin.rs:20
+msgid "Optional. Register a free application at acoustid.org/new-application for audio fingerprint matching; without it songs are matched by tags or file name."
+msgstr ""
+
+#: src/plugins/auto_tagger/plugin.rs:48
+msgid "Optional. Year, genre/style and cover from Discogs; personal access token from discogs.com/settings/developers."
+msgstr ""
+
 #: src/settings/rows.rs:1019
 msgid "Order"
+msgstr ""
+
+#: src/plugins/auto_tagger/plugin.rs:160
+msgid "Original tags restored"
 msgstr ""
 
 #: ui/plugins/subtitles.slint:254
@@ -3859,6 +4807,10 @@ msgstr ""
 
 #: src/settings/rows.rs:1222
 msgid "Output device"
+msgstr ""
+
+#: src/plugins/free_music/mod.rs:78
+msgid "Over 6 min"
 msgstr ""
 
 #: src/settings/rows.rs:595
@@ -3900,6 +4852,10 @@ msgstr ""
 
 #: ui/downloads.slint:83
 msgid "Paste a link to download"
+msgstr ""
+
+#: src/plugins/network_streams/hub.rs:252
+msgid "Paste a playlist URL or path (.m3u / .m3u8), or Choose file…"
 msgstr ""
 
 #: ui/streams.slint:212
@@ -3970,6 +4926,10 @@ msgstr ""
 msgid "Phone remote control"
 msgstr ""
 
+#: src/plugins/free_music/plugin.rs:34
+msgid "Pick the download folder with a dialog."
+msgstr ""
+
 #: src/settings/extensions.rs:279
 msgid "Pick up scripts added since Vivi started."
 msgstr ""
@@ -3995,14 +4955,21 @@ msgstr ""
 msgid "Plain thin"
 msgstr ""
 
+#: src/plugins/auto_tagger/review.rs:292
+msgid "Plain, {count}: {first}"
+msgstr ""
+
 #: src/menus.rs:136
 #: src/menus.rs:475
 #: src/menus.rs:539
 #: src/menus.rs:584
+#: src/plugins/free_music/mod.rs:879
+#: src/plugins/network_streams/hub.rs:42
 #: src/tray.rs:82
 #: ui/chrome/bottom-bar.slint:64
 #: ui/chrome/miniplayer.slint:36
 #: ui/chrome/miniplayer.slint:56
+#: ui/plugins/music.slint:91
 #: ui/toolbar.slint:63
 msgid "Play"
 msgstr ""
@@ -4015,6 +4982,10 @@ msgstr ""
 
 #: src/keymap.rs:226
 msgid "Play / pause (default, Settings → Controls → Mouse)"
+msgstr ""
+
+#: src/plugins/auto_tagger/plugin.rs:163
+msgid "Play a local file first"
 msgstr ""
 
 #: ui/panel.slint:447
@@ -4089,6 +5060,19 @@ msgstr ""
 msgid "Playing at {}"
 msgstr ""
 
+#: src/plugins/free_music/mod.rs:988
+msgid "Playing {artist} — {title}"
+msgstr ""
+
+#: src/plugins/free_music/mod.rs:964
+msgid "Playing {artist} — {title} (downloaded copy)"
+msgstr ""
+
+#: src/plugins/network_streams/mod.rs:627
+#: src/plugins/network_streams/mod.rs:628
+msgid "Playing {}"
+msgstr ""
+
 #: src/menus.rs:182
 #: src/store.rs:112
 msgid "Playlist"
@@ -4108,6 +5092,10 @@ msgstr ""
 msgid "Playlist name"
 msgstr ""
 
+#: src/plugins/network_streams/sources.rs:278
+msgid "Playlist path or URL (.m3u / .m3u8), Choose file…, or a TV channel name"
+msgstr ""
+
 #: src/dialogs.rs:171
 msgid "Playlist thumbnail"
 msgstr ""
@@ -4115,9 +5103,14 @@ msgstr ""
 #: src/libview.rs:638
 #: src/libview.rs:673
 #: src/libview.rs:687
+#: src/plugins/network_streams/plugin.rs:306
 #: ui/library.slint:736
 #: ui/panel.slint:759
 msgid "Playlists"
+msgstr ""
+
+#: ui/plugins/music.slint:162
+msgid "Plugin"
 msgstr ""
 
 #: src/settings/extensions.rs:325
@@ -4147,11 +5140,18 @@ msgid "Polish"
 msgstr ""
 
 #: src/fx.rs:75
+#: src/plugins/free_music/mod.rs:46
 msgid "Pop"
 msgstr ""
 
 #: ui/toolbar.slint:325
 msgid "Pop-up slider"
+msgstr ""
+
+#: src/plugins/free_music/mod.rs:41
+#: src/plugins/free_music/mod.rs:82
+#: src/plugins/network_streams/sources.rs:311
+msgid "Popular"
 msgstr ""
 
 #: src/config.rs:760
@@ -4218,12 +5218,28 @@ msgstr ""
 msgid "Press ? or Esc to close · also in Settings → Controls → Keyboard Shortcuts"
 msgstr ""
 
+#: src/plugins/network_streams/sources.rs:275
+msgid "Press Go for the most popular stations"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:283
+msgid "Press Go to show favorites"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:284
+msgid "Press Go to show recently played streams"
+msgstr ""
+
 #: src/plugins/skip_intro/plugin.rs:59
 msgid "Press once at the start of the intro (or credits) and again at its end."
 msgstr ""
 
 #: src/settings/rows.rs:1265
 msgid "Prevent clipping"
+msgstr ""
+
+#: src/plugins/free_music/mod.rs:703
+msgid "Preview only"
 msgstr ""
 
 #: src/plugins/subtitle_search/mod.rs:876
@@ -4249,6 +5265,14 @@ msgstr ""
 msgid "Previous in queue"
 msgstr ""
 
+#: src/plugins/auto_tagger/mod.rs:644
+msgid "Previous tags, cover and name restored"
+msgstr ""
+
+#: src/plugins/auto_tagger/mod.rs:667
+msgid "Previous tags, covers and file names restored"
+msgstr ""
+
 #: src/viz/mod.rs:183
 msgid "Previous visualizer mode"
 msgstr ""
@@ -4263,6 +5287,10 @@ msgstr ""
 
 #: ui/toolbar.slint:273
 msgid "Profile: {}"
+msgstr ""
+
+#: src/plugins/network_streams/plugin.rs:26
+msgid "Program guide (XMLTV)"
 msgstr ""
 
 #: ui/toolbar.slint:288
@@ -4282,8 +5310,24 @@ msgstr ""
 msgid "Properties: {}"
 msgstr ""
 
+#: ui/plugins/tagger.slint:130
+msgid "Proposed"
+msgstr ""
+
 #: src/settings/rows.rs:1480
 msgid "Proxy"
+msgstr ""
+
+#: src/plugins/free_music/catalog.rs:157
+msgid "Public Domain Mark"
+msgstr ""
+
+#: src/plugins/free_music/catalog.rs:158
+msgid "Public domain"
+msgstr ""
+
+#: src/plugins/auto_tagger/plugin.rs:91
+msgid "Puts back the tags of the playing file from before the first auto-tag."
 msgstr ""
 
 #: src/dialogs.rs:323
@@ -4294,6 +5338,7 @@ msgstr ""
 msgid "Quality picked for online videos (links and streams played with yt-dlp)."
 msgstr ""
 
+#: src/plugins/free_music/mod.rs:364
 #: ui/chrome/miniplayer.slint:91
 #: ui/chrome/miniplayer.slint:109
 #: ui/panel.slint:399
@@ -4311,6 +5356,14 @@ msgstr ""
 
 #: src/downloads.rs:596
 msgid "Queued"
+msgstr ""
+
+#: src/plugins/network_streams/mod.rs:617
+msgid "Queued {}"
+msgstr ""
+
+#: src/plugins/free_music/mod.rs:1048
+msgid "Queued {}."
 msgstr ""
 
 #: src/config.rs:202
@@ -4332,6 +5385,7 @@ msgstr ""
 msgid "RMS / Peak"
 msgstr ""
 
+#: src/plugins/network_streams/hub.rs:37
 #: src/streams/mod.rs:551
 #: src/streams/route.rs:31
 #: ui/streams.slint:266
@@ -4344,6 +5398,22 @@ msgstr ""
 
 #: src/plugins/lyrics/plugin.rs:37
 msgid "Radio lyrics"
+msgstr ""
+
+#: src/plugins/network_streams/mod.rs:40
+msgid "Radio: by country"
+msgstr ""
+
+#: src/plugins/network_streams/mod.rs:41
+msgid "Radio: by genre"
+msgstr ""
+
+#: src/plugins/network_streams/mod.rs:38
+msgid "Radio: search"
+msgstr ""
+
+#: src/plugins/network_streams/mod.rs:39
+msgid "Radio: top voted"
 msgstr ""
 
 #: src/plugins/skip_intro/plugin.rs:146
@@ -4363,6 +5433,7 @@ msgid "Read ahead (s)"
 msgstr ""
 
 #: src/libview.rs:565
+#: src/plugins/network_streams/mod.rs:48
 #: src/streams/route.rs:29
 #: ui/panel.slint:696
 #: ui/streams.slint:264
@@ -4412,7 +5483,24 @@ msgid "Recording to {path} · press {key} to stop"
 msgstr ""
 
 #: src/menus.rs:678
+#: src/plugins/network_streams/mod.rs:182
 msgid "Refresh"
+msgstr ""
+
+#: src/plugins/network_streams/plugin.rs:39
+msgid "Refresh my playlists"
+msgstr ""
+
+#: src/plugins/network_streams/mod.rs:123
+msgid "Refreshed. {}."
+msgstr ""
+
+#: src/plugins/network_streams/plugin.rs:129
+msgid "Refreshing your playlists…"
+msgstr ""
+
+#: src/plugins/network_streams/plugin.rs:265
+msgid "Refreshing…"
 msgstr ""
 
 #: src/settings/rows.rs:1492
@@ -4421,6 +5509,10 @@ msgstr ""
 
 #: src/fx.rs:79
 msgid "Reggae"
+msgstr ""
+
+#: src/plugins/free_music/mod.rs:58
+msgid "Relaxing"
 msgstr ""
 
 #: ui/filters.slint:494
@@ -4437,6 +5529,10 @@ msgstr ""
 
 #: src/settings/rows.rs:668
 msgid "Remember window size and position"
+msgstr ""
+
+#: src/plugins/free_music/mod.rs:69
+msgid "Remix allowed"
 msgstr ""
 
 #: src/settings/rows.rs:919
@@ -4467,6 +5563,8 @@ msgstr ""
 msgid "Remotes"
 msgstr ""
 
+#: src/plugins/network_streams/mod.rs:477
+#: src/plugins/network_streams/mod.rs:478
 #: ui/panel.slint:204
 msgid "Remove"
 msgstr ""
@@ -4518,6 +5616,18 @@ msgstr ""
 msgid "Remove {}"
 msgstr ""
 
+#: src/plugins/network_streams/plugin.rs:344
+msgid "Removed playlist {}"
+msgstr ""
+
+#: src/plugins/network_streams/plugin.rs:335
+msgid "Removed {}"
+msgstr ""
+
+#: src/plugins/network_streams/plugin.rs:363
+msgid "Removed {} from favorites"
+msgstr ""
+
 #: ui/filters.slint:328
 #: ui/panel.slint:262
 msgid "Rename"
@@ -4543,6 +5653,14 @@ msgstr ""
 
 #: src/menus.rs:218
 msgid "Repeat Queue"
+msgstr ""
+
+#: ui/plugins/tagger.slint:170
+msgid "Replace"
+msgstr ""
+
+#: ui/plugins/tagger.slint:166
+msgid "Replace cover"
 msgstr ""
 
 #: ui/chrome/miniplayer.slint:56
@@ -4628,8 +5746,26 @@ msgstr ""
 msgid "Restarts the timer"
 msgstr ""
 
+#: src/plugins/auto_tagger/plugin.rs:92
+msgid "Restore"
+msgstr ""
+
+#: src/plugins/auto_tagger/plugin.rs:90
+msgid "Restore original tags"
+msgstr ""
+
+#: ui/plugins/music.slint:295
+#: ui/plugins/music.slint:393
+msgid "Results"
+msgstr ""
+
 #: ui/settings.slint:445
 msgid "Results for “{}”"
+msgstr ""
+
+#: ui/plugins/music.slint:295
+#: ui/plugins/music.slint:393
+msgid "Results, grid"
 msgstr ""
 
 #: ui/downloads.slint:60
@@ -4674,6 +5810,21 @@ msgstr ""
 msgid "Reverse scroll direction"
 msgstr ""
 
+#: src/plugins/auto_tagger/mod.rs:215
+#: src/plugins/auto_tagger/mod.rs:704
+msgid "Review all files…"
+msgstr ""
+
+#: src/plugins/auto_tagger/mod.rs:214
+#: src/plugins/auto_tagger/mod.rs:703
+msgid "Review changes…"
+msgstr ""
+
+#: src/plugins/auto_tagger/mod.rs:843
+#: ui/plugins/tagger.slint:79
+msgid "Review tags"
+msgstr ""
+
 #: ui/filters.slint:446
 msgid "Right"
 msgstr ""
@@ -4687,6 +5838,7 @@ msgid "Right-click on the player"
 msgstr ""
 
 #: src/fx.rs:83
+#: src/plugins/free_music/mod.rs:45
 msgid "Rock"
 msgstr ""
 
@@ -4696,6 +5848,10 @@ msgstr ""
 
 #: src/plugins/packages.rs:1250
 msgid "Rolled back to {}. Restart Vivi to use it"
+msgstr ""
+
+#: src/plugins/free_music/mod.rs:63
+msgid "Romantic"
 msgstr ""
 
 #: ui/panel.slint:507
@@ -4717,6 +5873,10 @@ msgstr ""
 
 #: src/settings/rows.rs:720
 msgid "S is ⅓ of the row, M is ⅔, L is full width."
+msgstr ""
+
+#: src/plugins/free_music/mod.rs:61
+msgid "Sad"
 msgstr ""
 
 #: src/settings/schema.rs:48
@@ -4821,6 +5981,10 @@ msgstr ""
 msgid "Saved {}"
 msgstr ""
 
+#: src/plugins/free_music/plugin.rs:305
+msgid "Saved “{}”"
+msgstr ""
+
 #: src/libview.rs:1038
 msgid "Saved “{}” to Playlists"
 msgstr ""
@@ -4831,6 +5995,10 @@ msgstr ""
 
 #: src/settings/rows.rs:374
 msgid "Scanned for video and music, sub-folders included. Vivi also rescans on start."
+msgstr ""
+
+#: src/plugins/auto_tagger/mod.rs:900
+msgid "Scanning folder…"
 msgstr ""
 
 #: ui/library.slint:815
@@ -4855,8 +6023,11 @@ msgstr ""
 msgid "Scrolling down raises the volume or speed and seeks forward."
 msgstr ""
 
+#: src/plugins/free_music/mod.rs:877
+#: src/plugins/network_streams/hub.rs:41
 #: ui/plugins/lyrics.slint:412
 #: ui/plugins/lyrics.slint:507
+#: ui/plugins/music.slint:171
 #: ui/plugins/subtitles.slint:245
 #: ui/settings.slint:388
 #: ui/settings.slint:434
@@ -4866,6 +6037,14 @@ msgstr ""
 #: ui/library.slint:793
 #: ui/library.slint:826
 msgid "Search (Ctrl+F)"
+msgstr ""
+
+#: src/plugins/network_streams/mod.rs:50
+msgid "Search all (TV + radio)"
+msgstr ""
+
+#: src/plugins/free_music/plugin.rs:10
+msgid "Search and browse Creative Commons and public-domain music from Jamendo, the Internet Archive and the Free Music Archive: genres, moods, licence filters, album and artist pages, play similar, the licence on every track and on the now-playing card, and Internet Archive downloads with tags, cover and licence attribution that play from disk once saved (Jamendo tracks link to jamendo.com for downloading)."
 msgstr ""
 
 #: src/plugins/lyrics/mod.rs:739
@@ -4894,6 +6073,10 @@ msgstr ""
 msgid "Search settings"
 msgstr ""
 
+#: src/plugins/free_music/mod.rs:875
+msgid "Search songs, artists, albums, genres…"
+msgstr ""
+
 #: src/plugins/subtitle_search/mod.rs:605
 #: src/plugins/subtitle_search/mod.rs:606
 msgid "Search subtitles online"
@@ -4913,12 +6096,38 @@ msgstr ""
 msgid "Searching LRCLIB…"
 msgstr ""
 
+#: src/plugins/auto_tagger/mod.rs:906
+msgid "Searching MusicBrainz…"
+msgstr ""
+
 #: src/plugins/subtitle_search/mod.rs:511
 msgid "Searching OpenSubtitles by file hash…"
 msgstr ""
 
 #: src/plugins/subtitle_search/mod.rs:513
 msgid "Searching OpenSubtitles…"
+msgstr ""
+
+#: src/plugins/network_streams/plugin.rs:173
+msgid "Searching TV and radio…"
+msgstr ""
+
+#: src/plugins/network_streams/hub.rs:299
+#: src/plugins/network_streams/plugin.rs:169
+msgid "Searching iptv-org channels…"
+msgstr ""
+
+#: src/plugins/network_streams/hub.rs:235
+#: src/plugins/network_streams/plugin.rs:175
+msgid "Searching radio-browser.info…"
+msgstr ""
+
+#: src/plugins/free_music/mod.rs:511
+msgid "Searching {a} and {b}…"
+msgstr ""
+
+#: src/plugins/free_music/mod.rs:510
+msgid "Searching {}…"
 msgstr ""
 
 #: ui/panel.slint:488
@@ -4983,6 +6192,10 @@ msgstr ""
 msgid "Select Files"
 msgstr ""
 
+#: src/plugins/auto_tagger/mod.rs:445
+msgid "Select a match first"
+msgstr ""
+
 #: ui/plugins/lyrics.slint:534
 msgid "Select a result to preview its lyrics."
 msgstr ""
@@ -4991,8 +6204,23 @@ msgstr ""
 msgid "Select a result to see its details. Exact matches were made for this very file and need no syncing."
 msgstr ""
 
+#: ui/plugins/music.slint:468
+msgid "Select a result to see the details."
+msgstr ""
+
+#: src/plugins/network_streams/plugin.rs:241
+#: src/plugins/network_streams/plugin.rs:255
+#: src/plugins/network_streams/plugin.rs:318
+msgid "Select a stream first"
+msgstr ""
+
 #: src/plugins/subtitle_search/mod.rs:454
 msgid "Select a subtitle first"
+msgstr ""
+
+#: src/plugins/free_music/plugin.rs:157
+#: src/plugins/free_music/plugin.rs:163
+msgid "Select a track first"
 msgstr ""
 
 #: src/sublocal.rs:236
@@ -5011,8 +6239,16 @@ msgstr ""
 msgid "Sensitivity"
 msgstr ""
 
+#: src/plugins/free_music/mod.rs:1069
+msgid "Sent “{}” to Offline Downloads (credit: Copy credit)"
+msgstr ""
+
 #: ui/filters.slint:475
 msgid "Sepia Intensity"
+msgstr ""
+
+#: src/plugins/network_streams/mod.rs:70
+msgid "Series"
 msgstr ""
 
 #: ui/panel.slint:467
@@ -5068,6 +6304,11 @@ msgstr ""
 msgid "Short skip forward"
 msgstr ""
 
+#: src/plugins/free_music/mod.rs:84
+msgid "Shortest"
+msgstr ""
+
+#: src/plugins/network_streams/plugin.rs:22
 #: src/settings/extensions.rs:24
 #: src/settings/rows.rs:443
 msgid "Show"
@@ -5125,6 +6366,10 @@ msgstr ""
 msgid "Show preset"
 msgstr ""
 
+#: src/plugins/network_streams/plugin.rs:34
+msgid "Show stations as a list or as a grid of logos. The buttons in the browser's header switch it too."
+msgstr ""
+
 #: src/settings/rows.rs:1325
 msgid "Show subtitles when a file has them."
 msgstr ""
@@ -5161,6 +6406,10 @@ msgstr ""
 msgid "Shows skipped automatically"
 msgstr ""
 
+#: src/plugins/network_streams/plugin.rs:21
+msgid "Shows the now-playing title, codec, bitrate and buffer of the current stream."
+msgstr ""
+
 #: src/menus.rs:223
 #: src/menus.rs:476
 #: src/menus.rs:540
@@ -5188,8 +6437,16 @@ msgstr ""
 msgid "Sidebar → Sources"
 msgstr ""
 
+#: src/plugins/free_music/mod.rs:365
+msgid "Similar"
+msgstr ""
+
 #: src/menus.rs:630
 msgid "Similar to This Track"
+msgstr ""
+
+#: src/plugins/free_music/mod.rs:1012
+msgid "Similar to {}"
 msgstr ""
 
 #: ui/filters.slint:469
@@ -5220,6 +6477,7 @@ msgstr ""
 
 #: ui/onboarding.slint:112
 #: ui/onboarding.slint:113
+#: ui/plugins/tagger.slint:242
 msgid "Skip"
 msgstr ""
 
@@ -5249,6 +6507,10 @@ msgstr ""
 
 #: src/plugins/skip_intro/mod.rs:213
 msgid "Skip {}"
+msgstr ""
+
+#: ui/plugins/tagger.slint:220
+msgid "Skipped"
 msgstr ""
 
 #: src/plugins/skip_intro/mod.rs:255
@@ -5354,8 +6616,13 @@ msgstr ""
 msgid "Sort by name"
 msgstr ""
 
+#: src/plugins/free_music/mod.rs:54
+msgid "Soundtrack"
+msgstr ""
+
 #: src/extwin.rs:399
 #: ui/panel.slint:485
+#: ui/plugins/tagger.slint:131
 msgid "Source"
 msgstr ""
 
@@ -5371,6 +6638,14 @@ msgstr ""
 #: src/palette.rs:110
 #: ui/extensions.slint:88
 msgid "Sources"
+msgstr ""
+
+#: src/plugins/auto_tagger/mod.rs:476
+msgid "Sources: {} · lyrics embedding off"
+msgstr ""
+
+#: src/plugins/auto_tagger/mod.rs:474
+msgid "Sources: {} · lyrics: LRCLIB"
 msgstr ""
 
 #: src/plugins/subtitle_search/mod.rs:59
@@ -5407,6 +6682,10 @@ msgstr ""
 msgid "Speed {}×"
 msgstr ""
 
+#: src/plugins/network_streams/mod.rs:64
+msgid "Sports"
+msgstr ""
+
 #: ui/streams.slint:287
 msgid "Star a stream (★ on its card or in the now-playing card) to keep it here."
 msgstr ""
@@ -5435,6 +6714,18 @@ msgstr ""
 
 #: src/settings/rows.rs:1239
 msgid "Startup volume"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:274
+msgid "Station name, e.g. jazz fm"
+msgstr ""
+
+#: src/plugins/network_streams/hub.rs:67
+msgid "Station name; the filters narrow it down"
+msgstr ""
+
+#: src/plugins/network_streams/library.rs:29
+msgid "Station: {}"
 msgstr ""
 
 #: src/settings/rows.rs:514
@@ -5478,6 +6769,11 @@ msgstr ""
 
 #: ui/streams.slint:210
 msgid "Stream URL or search"
+msgstr ""
+
+#: src/plugins/network_streams/plugin.rs:15
+#: src/plugins/network_streams/plugin.rs:20
+msgid "Stream info"
 msgstr ""
 
 #: src/home.rs:136
@@ -5612,6 +6908,10 @@ msgstr ""
 msgid "Subtitles menu"
 msgstr ""
 
+#: src/plugins/auto_tagger/plugin.rs:58
+msgid "Suggest file names"
+msgstr ""
+
 #: src/settings/rows.rs:693
 msgid "Suggest seek-bar frame previews"
 msgstr ""
@@ -5636,6 +6936,10 @@ msgstr ""
 
 #: src/plugins/lyrics/plugin.rs:10
 msgid "Synced lyrics as a karaoke overlay, a full-screen karaoke view with word highlight or a side-drawer list, from your pick, a .lrc file, the file's tags or LRCLIB; click a line to jump there, per-track timing offset, save as .lrc or embed, radio lyrics by stream title, instrumental tracks recognised."
+msgstr ""
+
+#: src/plugins/auto_tagger/review.rs:287
+msgid "Synced, {count}: {first}"
 msgstr ""
 
 #: ui/panel.slint:552
@@ -5666,10 +6970,67 @@ msgstr ""
 msgid "System, Light, Dark or OLED (pure black) interface colors. System follows the desktop color scheme when it can be detected, and Light when it cannot (for example a bare session with no portal)."
 msgstr ""
 
+#: src/plugins/network_streams/hub.rs:35
 #: src/streams/mod.rs:552
 #: src/streams/route.rs:32
 #: ui/streams.slint:267
 msgid "TV"
+msgstr ""
+
+#: src/plugins/network_streams/mod.rs:97
+msgid "TV channels"
+msgstr ""
+
+#: src/plugins/network_streams/mod.rs:119
+msgid "TV channels named “{}” from iptv-org. Paste a URL or use Choose file… to import a playlist."
+msgstr ""
+
+#: src/plugins/network_streams/mod.rs:44
+msgid "TV: by category"
+msgstr ""
+
+#: src/plugins/network_streams/mod.rs:43
+msgid "TV: by country"
+msgstr ""
+
+#: src/plugins/auto_tagger/plugin.rs:80
+msgid "Tag file…"
+msgstr ""
+
+#: src/plugins/auto_tagger/plugin.rs:86
+msgid "Tag folder…"
+msgstr ""
+
+#: src/plugins/auto_tagger/plugin.rs:84
+msgid "Tag library folder"
+msgstr ""
+
+#: src/plugins/auto_tagger/plugin.rs:78
+msgid "Tag the playing file"
+msgstr ""
+
+#: ui/plugins/tagger.slint:220
+msgid "Tagged"
+msgstr ""
+
+#: ui/plugins/tagger.slint:220
+msgid "Tagged + renamed"
+msgstr ""
+
+#: src/plugins/network_streams/mod.rs:220
+msgid "Tags / group"
+msgstr ""
+
+#: src/plugins/auto_tagger/mod.rs:298
+msgid "Tags already match."
+msgstr ""
+
+#: src/plugins/auto_tagger/jobs.rs:118
+msgid "Tags not written: {}"
+msgstr ""
+
+#: src/plugins/free_music/mod.rs:776
+msgid "Tags: {}"
 msgstr ""
 
 #: src/menus.rs:265
@@ -5716,6 +7077,15 @@ msgstr ""
 
 #: src/settings/rows.rs:339
 msgid "The Scrobbler extension is on: accounts, filters and the offline queue are in its settings."
+msgstr ""
+
+#: src/plugins/free_music/mod.rs:793
+msgid "The artist allows streaming only, no download."
+msgstr ""
+
+#: src/plugins/free_music/api.rs:686
+#: src/plugins/free_music/mod.rs:1060
+msgid "The artist does not allow downloads of this track (preview only)"
 msgstr ""
 
 #: src/settings/rows.rs:581
@@ -5848,6 +7218,7 @@ msgstr ""
 msgid "Timing Offset"
 msgstr ""
 
+#: src/plugins/auto_tagger/review.rs:240
 #: ui/plugins/lyrics.slint:503
 msgid "Title"
 msgstr ""
@@ -5896,6 +7267,10 @@ msgstr ""
 msgid "Top this week, Most played and the other smart playlists start over. Your files and playlists are not touched."
 msgstr ""
 
+#: src/plugins/network_streams/sources.rs:766
+msgid "Top voted"
+msgstr ""
+
 #: src/libview.rs:1932
 msgid "Total length"
 msgstr ""
@@ -5910,6 +7285,7 @@ msgstr ""
 
 #: src/config.rs:805
 #: src/libview.rs:1990
+#: src/plugins/auto_tagger/review.rs:246
 #: ui/panel.slint:538
 #: ui/panel.slint:570
 msgid "Track"
@@ -5921,6 +7297,10 @@ msgstr ""
 
 #: src/menus.rs:54
 msgid "Track Number Descending"
+msgstr ""
+
+#: src/plugins/free_music/plugin.rs:17
+msgid "Track downloads"
 msgstr ""
 
 #: src/settings/rows.rs:1300
@@ -5937,6 +7317,11 @@ msgstr ""
 
 #: src/plugins/contrib.rs:411
 msgid "Tray menu"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:313
+#: src/plugins/network_streams/sources.rs:768
+msgid "Trending"
 msgstr ""
 
 #: ui/plugins/subtitles.slint:113
@@ -5984,6 +7369,10 @@ msgstr ""
 msgid "Type a command or plugin action"
 msgstr ""
 
+#: src/plugins/network_streams/plugin.rs:154
+msgid "Type something first"
+msgstr ""
+
 #: src/menus.rs:55
 msgid "URI Ascending"
 msgstr ""
@@ -6004,12 +7393,40 @@ msgstr ""
 msgid "Ukrainian (KOI8-U)"
 msgstr ""
 
+#: ui/plugins/tagger.slint:93
+msgid "Unchanged"
+msgstr ""
+
+#: src/plugins/free_music/mod.rs:76
+msgid "Under 3 min"
+msgstr ""
+
+#: ui/plugins/tagger.slint:228
+msgid "Undo"
+msgstr ""
+
+#: ui/plugins/tagger.slint:249
+msgid "Undo all"
+msgstr ""
+
+#: src/plugins/auto_tagger/mod.rs:669
+msgid "Undo failed: {}"
+msgstr ""
+
 #: src/plugins/skip_intro/plugin.rs:14
 msgid "Undo last skip"
 msgstr ""
 
 #: src/keymap.rs:213
 msgid "Undo the last skip or mute"
+msgstr ""
+
+#: ui/plugins/tagger.slint:220
+msgid "Undone"
+msgstr ""
+
+#: src/plugins/network_streams/mod.rs:480
+msgid "Unfavorite"
 msgstr ""
 
 #: src/settings/schema.rs:115
@@ -6040,12 +7457,20 @@ msgstr ""
 msgid "Uninstall…"
 msgstr ""
 
+#: src/plugins/free_music/catalog.rs:159
+msgid "Unknown licence"
+msgstr ""
+
 #: src/plugins/skip_intro/mod.rs:218
 msgid "Unmute {}"
 msgstr ""
 
 #: src/plugins/skip_intro/mod.rs:317
 msgid "Unmuted: the segment plays with sound"
+msgstr ""
+
+#: src/plugins/auto_tagger/jobs.rs:107
+msgid "Unticked in the review"
 msgstr ""
 
 #: src/menus.rs:43
@@ -6145,6 +7570,10 @@ msgstr ""
 
 #: src/plugins/contrib.rs:404
 msgid "Video menu"
+msgstr ""
+
+#: src/plugins/network_streams/library.rs:41
+msgid "Video: {}"
 msgstr ""
 
 #: src/settings/schema.rs:90
@@ -6315,6 +7744,10 @@ msgstr ""
 msgid "What's new: {}"
 msgstr ""
 
+#: src/plugins/auto_tagger/plugin.rs:97
+msgid "When a local song without title / artist tags starts, identify it in the background by its audio fingerprint (AcoustID). When the match is at least 70% sure, the player, the now-playing card, MPRIS and extensions show its title, artist and album; the file is not changed until you review and apply the tags."
+msgstr ""
+
 #: src/plugins/subtitle_search/mod.rs:636
 msgid "When a local video opens without subtitles in your languages, load the most downloaded subtitle made for that exact file (hash match). Uses one download per new file."
 msgstr ""
@@ -6323,8 +7756,16 @@ msgstr ""
 msgid "When a video starts, size the window to the video (at most 90 % of the screen). Not while full screen or maximized, and not for windows your window manager tiles."
 msgstr ""
 
+#: src/plugins/auto_tagger/plugin.rs:59
+msgid "When the audio fingerprint identifies a song, the review offers a new file name (unticked: renaming is opt-in). Never overwrites a file; characters not allowed in file names become _."
+msgstr ""
+
 #: src/settings/rows.rs:564
 msgid "When the bars and the mouse pointer get out of the way of the video. Never keeps them on screen."
+msgstr ""
+
+#: src/plugins/free_music/plugin.rs:27
+msgid "Where downloads go (one folder per artist). Add it to the library to see them there."
 msgstr ""
 
 #: ui/extensions.slint:156
@@ -6363,6 +7804,18 @@ msgstr ""
 msgid "Write a log of the player to a file, for bug reports (mpv log-file)."
 msgstr ""
 
+#: src/plugins/auto_tagger/mod.rs:546
+msgid "Writing tags {i}/{total}…"
+msgstr ""
+
+#: src/plugins/auto_tagger/mod.rs:537
+msgid "Writing tags…"
+msgstr ""
+
+#: src/plugins/auto_tagger/review.rs:245
+msgid "Year"
+msgstr ""
+
 #: ui/onboarding.slint:152
 msgid "You can change this later in Settings → Interface."
 msgstr ""
@@ -6391,6 +7844,11 @@ msgstr ""
 msgid "Your library is empty"
 msgstr ""
 
+#: src/plugins/auto_tagger/mod.rs:362
+#: src/plugins/auto_tagger/review.rs:265
+msgid "Your pattern"
+msgstr ""
+
 #: src/plugins/lyrics/sources.rs:20
 #: ui/plugins/subtitles.slint:110
 msgid "Your pick"
@@ -6413,6 +7871,14 @@ msgstr ""
 msgid "audio"
 msgstr ""
 
+#: src/plugins/auto_tagger/review.rs:112
+msgid "cannot create a tag"
+msgstr ""
+
+#: src/plugins/free_music/catalog.rs:198
+msgid "commercial use OK"
+msgstr ""
+
 #: src/plugins/packages.rs:53
 msgid "connect to the internet"
 msgstr ""
@@ -6427,6 +7893,10 @@ msgstr ""
 
 #: ui/filters.slint:370
 msgid "dB · preamp 12 dB = unity · auto pre-amp {} dB"
+msgstr ""
+
+#: src/plugins/free_music/api.rs:696
+msgid "download failed ({})"
 msgstr ""
 
 #: src/settings/rows.rs:1484
@@ -6448,6 +7918,10 @@ msgstr ""
 
 #: ui/dialogs.slint:76
 msgid "e.g., https://www.example.com/stream.avi"
+msgstr ""
+
+#: src/plugins/free_music/api.rs:728
+msgid "empty download"
 msgstr ""
 
 #: src/plugins/skip_intro/plugin.rs:163
@@ -6478,6 +7952,7 @@ msgstr ""
 msgid "intro"
 msgstr ""
 
+#: src/plugins/network_streams/library.rs:108
 #: src/settings/extensions.rs:300
 msgid "just now"
 msgstr ""
@@ -6511,8 +7986,21 @@ msgstr ""
 msgid "mpv stats overlay"
 msgstr ""
 
+#: src/plugins/network_streams/library.rs:104
 #: src/settings/extensions.rs:316
 msgid "never"
+msgstr ""
+
+#: src/plugins/free_music/catalog.rs:201
+msgid "no remixes / edits"
+msgstr ""
+
+#: src/plugins/free_music/catalog.rs:196
+msgid "non-commercial use only"
+msgstr ""
+
+#: src/plugins/auto_tagger/jobs.rs:166
+msgid "not renamed: {}"
 msgstr ""
 
 #: src/about.rs:141
@@ -6529,6 +8017,18 @@ msgstr ""
 
 #: src/plugins/packages.rs:56
 msgid "read and write files outside its own folder"
+msgstr ""
+
+#: src/plugins/free_music/catalog.rs:205
+msgid "remixes OK"
+msgstr ""
+
+#: src/plugins/free_music/catalog.rs:203
+msgid "remixes must use the same licence"
+msgstr ""
+
+#: src/plugins/free_music/api.rs:442
+msgid "request failed (check the client ID)"
 msgstr ""
 
 #: src/plugins/packages.rs:58
@@ -6600,8 +8100,20 @@ msgstr ""
 msgid "word-synced"
 msgstr ""
 
+#: src/plugins/network_streams/library.rs:208
+msgid "{channels} · updated {when}"
+msgstr ""
+
 #: src/downloads.rs:618
 msgid "{done} of {total}"
+msgstr ""
+
+#: src/plugins/network_streams/mod.rs:704
+msgid "{favs} · {recents}"
+msgstr ""
+
+#: src/plugins/auto_tagger/jobs.rs:247
+msgid "{files}: {matches} to review, {skipped} unchanged or not found"
 msgstr ""
 
 #: src/downloads.rs:579
@@ -6644,6 +8156,10 @@ msgstr ""
 msgid "{name} needs Vivi {version}"
 msgstr ""
 
+#: src/plugins/network_streams/mod.rs:112
+msgid "{name}: {count}. Type to filter, Go to go back."
+msgstr ""
+
 #: ui/panel.slint:642
 msgid "{n} Bookmark"
 msgid_plural "{n} Bookmarks"
@@ -6656,6 +8172,12 @@ msgid_plural "{n} Items in Queue"
 msgstr[0] ""
 msgstr[1] ""
 
+#: src/plugins/auto_tagger/jobs.rs:241
+msgid "{n} audio file"
+msgid_plural "{n} audio files"
+msgstr[0] ""
+msgstr[1] ""
+
 #: src/bookmarks.rs:668
 msgid "{n} bookmark added as chapters"
 msgid_plural "{n} bookmarks added as chapters"
@@ -6665,6 +8187,30 @@ msgstr[1] ""
 #: src/settings/mod.rs:569
 msgid "{n} bookmark cleared"
 msgid_plural "{n} bookmarks cleared"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/plugins/auto_tagger/plugin.rs:316
+msgid "{n} candidate"
+msgid_plural "{n} candidates"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/plugins/network_streams/library.rs:207
+msgid "{n} channel"
+msgid_plural "{n} channels"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/plugins/auto_tagger/jobs.rs:242
+msgid "{n} confident match"
+msgid_plural "{n} confident matches"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/plugins/network_streams/mod.rs:129
+msgid "{n} country"
+msgid_plural "{n} countries"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -6693,6 +8239,26 @@ msgid_plural "{n} exact matches for this file · searching by name…"
 msgstr[0] ""
 msgstr[1] ""
 
+#: src/plugins/network_streams/mod.rs:700
+msgid "{n} favorite"
+msgid_plural "{n} favorites"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/plugins/network_streams/mod.rs:547
+msgid "{n} favorite stream"
+msgid_plural "{n} favorite streams"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/plugins/auto_tagger/jobs.rs:146
+msgid "{n} field"
+msgid_plural "{n} fields"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/plugins/auto_tagger/mod.rs:567
+#: src/plugins/auto_tagger/plugin.rs:183
 #: src/settings/rows.rs:390
 #: ui/dialogs.slint:175
 msgid "{n} file"
@@ -6707,6 +8273,12 @@ msgstr[1] ""
 #: ui/panel.slint:460
 msgid "{n} item"
 msgid_plural "{n} items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/plugins/auto_tagger/review.rs:284
+msgid "{n} line"
+msgid_plural "{n} lines"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -6728,9 +8300,22 @@ msgid_plural "{n} plays forgotten"
 msgstr[0] ""
 msgstr[1] ""
 
+#: src/plugins/network_streams/mod.rs:125
+msgid "{n} playlist"
+msgid_plural "{n} playlists"
+msgstr[0] ""
+msgstr[1] ""
+
 #: src/plugins/packages.rs:1049
 msgid "{n} plugin update available"
 msgid_plural "{n} plugin updates available"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/plugins/network_streams/mod.rs:552
+#: src/plugins/network_streams/mod.rs:701
+msgid "{n} recent stream"
+msgid_plural "{n} recent streams"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -6740,9 +8325,28 @@ msgid_plural "{n} results · synced first, then closest duration"
 msgstr[0] ""
 msgstr[1] ""
 
+#: src/plugins/free_music/mod.rs:1047
+msgid "{n} similar track"
+msgid_plural "{n} similar tracks"
+msgstr[0] ""
+msgstr[1] ""
+
 #: src/libview.rs:605
 msgid "{n} song"
 msgid_plural "{n} songs"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/plugins/network_streams/sources.rs:324
+msgid "{n} station"
+msgid_plural "{n} stations"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/plugins/network_streams/mod.rs:116
+#: src/plugins/network_streams/plugin.rs:483
+msgid "{n} stream"
+msgid_plural "{n} streams"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -6764,6 +8368,13 @@ msgid_plural "{n} subtitles found"
 msgstr[0] ""
 msgstr[1] ""
 
+#: src/plugins/free_music/mod.rs:517
+#: src/plugins/free_music/mod.rs:527
+msgid "{n} track"
+msgid_plural "{n} tracks"
+msgstr[0] ""
+msgstr[1] ""
+
 #: src/libview.rs:504
 #: src/libview.rs:535
 msgid "{n} video"
@@ -6777,8 +8388,21 @@ msgid_plural "{n} votes"
 msgstr[0] ""
 msgstr[1] ""
 
+#: src/plugins/auto_tagger/jobs.rs:213
+msgid "{pct}% · identifying {i}/{total}: {name} · {found} matched, {skipped} skipped"
+msgstr ""
+
 #: src/extwin.rs:201
 msgid "{point}: {label}"
+msgstr ""
+
+#: src/plugins/auto_tagger/mod.rs:416
+msgid "{selected} of {total} files selected · {changes} changes · ⇄ switches to another source's value · 🔍 enlarges a cover"
+msgstr ""
+
+#: src/plugins/network_streams/plugin.rs:203
+#: src/plugins/network_streams/plugin.rs:421
+msgid "{shown} of {total}"
 msgstr ""
 
 #: src/plugins/lyrics/mod.rs:251
@@ -6787,6 +8411,18 @@ msgstr ""
 
 #: src/plugins/subtitle_search/mod.rs:831
 msgid "{total} · {matched}"
+msgstr ""
+
+#: ui/plugins/tagger.slint:265
+msgid "{}  ·  click to close"
+msgstr ""
+
+#: src/plugins/free_music/mod.rs:530
+msgid "{} (scroll for more). Double-click plays; Download saves with tags and the licence."
+msgstr ""
+
+#: src/plugins/auto_tagger/jobs.rs:148
+msgid "{} + cover"
 msgstr ""
 
 #: ui/extensions.slint:116
@@ -6802,6 +8438,10 @@ msgstr ""
 msgid "{} available"
 msgstr ""
 
+#: src/plugins/network_streams/library.rs:111
+msgid "{} d ago"
+msgstr ""
+
 #: ui/panel.slint:226
 msgid "{} down"
 msgstr ""
@@ -6810,7 +8450,12 @@ msgstr ""
 msgid "{} downloading"
 msgstr ""
 
+#: src/plugins/auto_tagger/mod.rs:637
+msgid "{} exists again"
+msgstr ""
+
 #: src/downloads.rs:671
+#: src/plugins/auto_tagger/mod.rs:578
 msgid "{} failed"
 msgstr ""
 
@@ -6818,6 +8463,7 @@ msgstr ""
 msgid "{} fps"
 msgstr ""
 
+#: src/plugins/network_streams/library.rs:110
 #: src/settings/extensions.rs:307
 msgid "{} h ago"
 msgstr ""
@@ -6838,8 +8484,13 @@ msgstr ""
 msgid "{} min"
 msgstr ""
 
+#: src/plugins/network_streams/library.rs:109
 #: src/settings/extensions.rs:303
 msgid "{} min ago"
+msgstr ""
+
+#: src/plugins/free_music/mod.rs:498
+msgid "{} more queued"
 msgstr ""
 
 #: ui/chrome/seek-bar.slint:131
@@ -6852,6 +8503,10 @@ msgstr ""
 
 #: src/downloads.rs:552
 msgid "{} queued"
+msgstr ""
+
+#: src/plugins/auto_tagger/mod.rs:572
+msgid "{} renamed"
 msgstr ""
 
 #: src/settings/rows.rs:519
@@ -6882,6 +8537,18 @@ msgstr ""
 #: ui/drawer.slint:42
 #: ui/extensions.slint:123
 msgid "{} settings"
+msgstr ""
+
+#: src/plugins/auto_tagger/mod.rs:575
+msgid "{} skipped"
+msgstr ""
+
+#: src/plugins/auto_tagger/mod.rs:568
+msgid "{} tagged"
+msgstr ""
+
+#: src/plugins/auto_tagger/mod.rs:581
+msgid "{} undone"
 msgstr ""
 
 #: ui/panel.slint:226
@@ -6920,8 +8587,29 @@ msgstr ""
 msgid "{}, {}% played, favorite"
 msgstr ""
 
+#: ui/plugins/music.slint:104
+#: ui/plugins/music.slint:135
+msgid "{}, {}, downloaded"
+msgstr ""
+
+#: src/plugins/free_music/mod.rs:535
+msgid "{}. Double-click plays; Download saves with tags and the licence."
+msgstr ""
+
+#: src/plugins/network_streams/plugin.rs:484
+msgid "{}. Double-click to play."
+msgstr ""
+
+#: src/plugins/network_streams/mod.rs:127
+msgid "{}. Pick one, or use the filters."
+msgstr ""
+
 #: src/settings/extensions.rs:379
 msgid "{}. Plugins run as mpv scripts with your user's rights; install only ones you trust."
+msgstr ""
+
+#: src/plugins/auto_tagger/plugin.rs:317
+msgid "{}. Select one to preview the changes."
 msgstr ""
 
 #: src/downloads.rs:626
@@ -6930,6 +8618,7 @@ msgid "{}/s"
 msgstr ""
 
 #: ui/about.slint:45
+#: ui/plugins/music.slint:99
 msgid "{}: {}"
 msgstr ""
 
@@ -6937,8 +8626,28 @@ msgstr ""
 msgid "{}s left"
 msgstr ""
 
+#: src/plugins/network_streams/plugin.rs:230
+msgid "— Playing —"
+msgstr ""
+
+#: src/plugins/network_streams/plugin.rs:223
+msgid "— Program guide —"
+msgstr ""
+
+#: src/plugins/free_music/plugin.rs:320
+msgid "“{title}” failed: {err}"
+msgstr ""
+
+#: src/plugins/free_music/mod.rs:1079
+msgid "“{}” is already downloaded"
+msgstr ""
+
 #: src/libview.rs:1033
 msgid "“{}” is empty"
+msgstr ""
+
+#: src/plugins/free_music/mod.rs:361
+msgid "‹ Back"
 msgstr ""
 
 #: ui/palette.slint:86
@@ -6946,6 +8655,10 @@ msgid "↑ ↓ select  ·  Enter run  ·  Esc close  ·  {n} command"
 msgid_plural "↑ ↓ select  ·  Enter run  ·  Esc close  ·  {n} commands"
 msgstr[0] ""
 msgstr[1] ""
+
+#: src/plugins/network_streams/plugin.rs:365
+msgid "★ {} added to favorites"
+msgstr ""
 
 #: ui/plugins/subtitles.slint:109
 msgid "✓ Exact match"

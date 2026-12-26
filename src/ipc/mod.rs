@@ -15,7 +15,7 @@ mod bookmarks;
 #[cfg(unix)]
 mod playback;
 #[cfg(unix)]
-mod plugins;
+pub(crate) mod plugins;
 #[cfg(unix)]
 mod queue;
 #[cfg(unix)]
