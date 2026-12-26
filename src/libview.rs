@@ -672,7 +672,7 @@ impl Lib {
             Nav::Smart => {
                 crumbs.push(("playlists".into(), i18n::tr("Playlists").into()));
                 if let Some(l) = smart_list(&nav) {
-                    crumbs.push((nav.clone(), l.name.clone()));
+                    crumbs.push((nav.clone(), crate::smart::display_name(&l).into_owned()));
                     let rows = self
                         .db
                         .as_ref()
@@ -710,7 +710,7 @@ impl Lib {
                     let items = i18n::tr_n("{n} item", "{n} items", n as u64);
                     let mut it = Self::group(
                         format!("smart:{}", l.id),
-                        &l.name,
+                        crate::smart::display_name(l).as_ref(),
                         i18n::tr_fmt(
                             "{items} · {desc}",
                             &[("items", &items), ("desc", &crate::smart::describe(l))],
@@ -968,7 +968,7 @@ impl Lib {
                 (n > 0).then(|| {
                     let mut it = Self::group(
                         format!("smart:{}", l.id),
-                        &l.name,
+                        crate::smart::display_name(l).as_ref(),
                         format!("{n}"),
                         "playlist",
                         false,

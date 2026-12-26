@@ -24,15 +24,15 @@ msgstr "（可选）"
 msgid ".lrc file"
 msgstr ".lrc 文件"
 
-#: src/settings/rows.rs:1526
+#: src/settings/rows.rs:1535
 msgid "0 picks the number automatically."
 msgstr "设为 0 表示自动选择数量。"
 
-#: src/settings/rows.rs:1367
+#: src/settings/rows.rs:1376
 msgid "1.0 is the normal size."
 msgstr "1.0 为正常大小。"
 
-#: src/settings/rows.rs:1418
+#: src/settings/rows.rs:1427
 msgid "100 is the bottom edge of the picture; lower values move subtitles up."
 msgstr "100 为画面底部边缘；数值越小，字幕越靠上。"
 
@@ -40,7 +40,7 @@ msgstr "100 为画面底部边缘；数值越小，字幕越靠上。"
 msgid "15 min"
 msgstr "15 分钟"
 
-#: ui/panel.slint:511
+#: ui/panel.slint:513
 msgid "1:1 Original"
 msgstr "1:1 原始比例"
 
@@ -80,7 +80,7 @@ msgstr "90 年代"
 msgid "A = {}, set B"
 msgstr "A = {}，请设置 B"
 
-#: src/settings/rows.rs:868
+#: src/settings/rows.rs:877
 msgid "A double-click also counts as two clicks."
 msgstr "双击同时会计作两次单击。"
 
@@ -96,7 +96,7 @@ msgstr "几个值得记住的快捷键"
 msgid "A playlist called “{}” already exists."
 msgstr "名为“{}”的播放列表已存在。"
 
-#: ui/panel.slint:466
+#: ui/panel.slint:468
 msgid "A-B Loop"
 msgstr "A-B 循环"
 
@@ -128,7 +128,7 @@ msgstr "A-B 循环：在此设置 B 点"
 msgid "A-B loop: {}"
 msgstr "A-B 循环：{}"
 
-#: src/settings/rows.rs:931
+#: src/settings/rows.rs:940
 msgid "AI agents and scripts"
 msgstr "AI 智能体与脚本"
 
@@ -204,7 +204,7 @@ msgstr "添加字幕"
 msgid "Add a folder to the library"
 msgstr "将文件夹添加到媒体库"
 
-#: src/settings/rows.rs:960
+#: src/settings/rows.rs:969
 msgid "Add a vivi-mcp entry to {path} (a .bak backup is kept)."
 msgstr "向 {path} 添加 vivi-mcp 条目（将保留 .bak 备份）。"
 
@@ -217,23 +217,23 @@ msgid "Add audio tracks"
 msgstr "添加音轨"
 
 #: src/keymap.rs:208
-#: ui/panel.slint:649
+#: ui/panel.slint:651
 msgid "Add bookmark"
 msgstr "添加书签"
 
-#: ui/panel.slint:643
+#: ui/panel.slint:645
 msgid "Add bookmark (Ctrl+B)"
 msgstr "添加书签 (Ctrl+B)"
 
 #: ui/chrome/miniplayer.slint:116
 #: ui/dialogs.slint:171
 #: ui/dialogs.slint:178
-#: ui/panel.slint:735
-#: ui/panel.slint:741
+#: ui/panel.slint:737
+#: ui/panel.slint:743
 msgid "Add files"
 msgstr "添加文件"
 
-#: ui/panel.slint:740
+#: ui/panel.slint:742
 msgid "Add files or drop them on the window."
 msgstr "添加文件或将其拖放到窗口上。"
 
@@ -245,7 +245,7 @@ msgstr "将文件添加到播放列表"
 msgid "Add files to the queue"
 msgstr "将文件添加到播放队列"
 
-#: ui/panel.slint:577
+#: ui/panel.slint:579
 msgid "Add file…"
 msgstr "添加文件…"
 
@@ -253,12 +253,12 @@ msgstr "添加文件…"
 msgid "Add folder"
 msgstr "添加文件夹"
 
-#: ui/library.slint:855
-#: ui/library.slint:1022
+#: ui/library.slint:864
+#: ui/library.slint:1031
 msgid "Add folders"
 msgstr "添加文件夹"
 
-#: ui/library.slint:1021
+#: ui/library.slint:1030
 msgid "Add folders in Settings → Library, or open a file to start this collection."
 msgstr "请在 设置 → 媒体库 中添加文件夹，或打开文件以开始创建此合集。"
 
@@ -312,12 +312,12 @@ msgstr "添加到收藏"
 
 #: src/app/session.rs:211
 #: src/plugins/network_streams/mod.rs:178
-#: ui/panel.slint:723
+#: ui/panel.slint:725
 #: ui/plugins/music.slint:92
 msgid "Add to queue"
 msgstr "添加到播放队列"
 
-#: ui/panel.slint:725
+#: ui/panel.slint:727
 msgid "Add to queue: {}"
 msgstr "添加到播放队列：{}"
 
@@ -330,7 +330,7 @@ msgstr "添加 {}"
 msgid "Added to My playlists. It refreshes itself; see the My playlists source."
 msgstr "已添加到“我的播放列表”。该列表会自动刷新；可在“我的播放列表”来源中查看。"
 
-#: src/settings/rows.rs:1257
+#: src/settings/rows.rs:1266
 msgid "Added to the ReplayGain value."
 msgstr "在 ReplayGain 增益值基础上叠加。"
 
@@ -367,7 +367,7 @@ msgstr "在预览中加入 LRCLIB 歌词：MP3 写入 SYLT + USLT，FLAC/Ogg/Opu
 msgid "Adjustments"
 msgstr "画面调整"
 
-#: src/settings/rows.rs:1676
+#: src/settings/rows.rs:1685
 #: ui/core/controls.slint:158
 #: ui/core/controls.slint:165
 msgid "Advanced Options"
@@ -423,7 +423,7 @@ msgid "Albums"
 msgstr "专辑"
 
 #: src/plugins/network_streams/mod.rs:147
-#: src/settings/rows.rs:1029
+#: src/settings/rows.rs:1038
 msgid "All"
 msgstr "全部"
 
@@ -444,11 +444,11 @@ msgstr "全部快捷键：随时按 ? 查看。"
 msgid "All sources"
 msgstr "全部来源"
 
-#: src/settings/extensions.rs:385
+#: src/settings/extensions.rs:387
 msgid "Allow & install"
 msgstr "允许并安装"
 
-#: src/settings/rows.rs:934
+#: src/settings/rows.rs:943
 msgid "Allow AI agents and scripts"
 msgstr "允许 AI 智能体与脚本"
 
@@ -464,7 +464,7 @@ msgstr "已在“我的播放列表”中"
 msgid "Already in the download queue"
 msgstr "已在下载队列中"
 
-#: src/settings/rows.rs:1447
+#: src/settings/rows.rs:1456
 msgid "Also add files whose names start with a dot."
 msgstr "同时添加文件名以点号开头的文件。"
 
@@ -551,13 +551,13 @@ msgstr "任意鼠标移动"
 msgid "App"
 msgstr "应用"
 
-#: src/about.rs:139
+#: src/about.rs:142
 msgid "AppImage"
 msgstr "AppImage"
 
 #: src/settings/rows.rs:481
-#: src/settings/rows.rs:1353
-#: ui/panel.slint:621
+#: src/settings/rows.rs:1362
+#: ui/panel.slint:623
 msgid "Appearance"
 msgstr "外观"
 
@@ -613,12 +613,12 @@ msgstr "启动时向 GitHub 查询是否有新版 Vivi。不会发送其他信�
 msgid "Asking more sources and fetching cover art…"
 msgstr "正在查询更多来源并获取封面…"
 
-#: ui/panel.slint:514
-#: ui/panel.slint:515
+#: ui/panel.slint:516
+#: ui/panel.slint:517
 msgid "Aspect Ratio"
 msgstr "宽高比"
 
-#: src/settings/rows.rs:1158
+#: src/settings/rows.rs:1167
 msgid "Aspect ratio"
 msgstr "宽高比"
 
@@ -638,12 +638,12 @@ msgstr "署名信息已复制到剪贴板"
 #: src/menus.rs:179
 #: src/settings/mod.rs:68
 #: src/store.rs:110
-#: ui/panel.slint:397
+#: ui/panel.slint:399
 #: ui/toolbar.slint:38
 msgid "Audio"
 msgstr "音频"
 
-#: ui/panel.slint:553
+#: ui/panel.slint:555
 msgid "Audio Delay"
 msgstr "音频延迟"
 
@@ -651,8 +651,8 @@ msgstr "音频延迟"
 msgid "Audio Settings…"
 msgstr "音频设置…"
 
-#: ui/panel.slint:441
-#: ui/panel.slint:442
+#: ui/panel.slint:443
+#: ui/panel.slint:444
 msgid "Audio Visualizer"
 msgstr "音频可视化"
 
@@ -660,15 +660,15 @@ msgstr "音频可视化"
 msgid "Audio menu"
 msgstr "音频菜单"
 
-#: src/settings/rows.rs:1016
+#: src/settings/rows.rs:1025
 msgid "Audio only"
 msgstr "仅音频"
 
-#: ui/viz.slint:80
+#: ui/viz.slint:83
 msgid "Audio visualizer"
 msgstr "音频可视化"
 
-#: ui/viz.slint:80
+#: ui/viz.slint:83
 msgid "Audio visualizer, {}"
 msgstr "音频可视化，{}"
 
@@ -684,9 +684,9 @@ msgstr "澳大利亚"
 msgid "Austria"
 msgstr "奥地利"
 
-#: ui/panel.slint:523
-#: ui/panel.slint:526
-#: ui/panel.slint:541
+#: ui/panel.slint:525
+#: ui/panel.slint:528
+#: ui/panel.slint:543
 msgid "Auto"
 msgstr "自动"
 
@@ -703,11 +703,11 @@ msgstr "自动隐藏"
 msgid "Auto-load exact matches"
 msgstr "自动加载精确匹配"
 
-#: ui/panel.slint:607
+#: ui/panel.slint:609
 msgid "Auto-sync (plugin)"
 msgstr "自动同步（插件）"
 
-#: ui/panel.slint:607
+#: ui/panel.slint:609
 msgid "Auto-sync to audio"
 msgstr "与音频自动同步"
 
@@ -761,7 +761,7 @@ msgstr "自动标签：已标记 {} 个"
 msgid "Auto-tag…"
 msgstr "自动标签…"
 
-#: src/settings/rows.rs:1163
+#: src/settings/rows.rs:1172
 #: src/settings/schema.rs:42
 msgid "Automatic"
 msgstr "自动"
@@ -778,7 +778,7 @@ msgstr "自动（安全）"
 msgid "Available items"
 msgstr "可用项"
 
-#: src/settings/extensions.rs:366
+#: src/settings/extensions.rs:368
 msgid "Available plugins"
 msgstr "可用插件"
 
@@ -794,7 +794,7 @@ msgstr "底部栏（从左到右）"
 msgid "BUILD"
 msgstr "构建信息"
 
-#: ui/library.slint:771
+#: ui/library.slint:780
 #: ui/onboarding.slint:178
 msgid "Back"
 msgstr "返回"
@@ -811,7 +811,7 @@ msgstr "后退 10 秒"
 msgid "Back button (4)"
 msgstr "后退键 (4)"
 
-#: ui/library.slint:809
+#: ui/library.slint:818
 msgid "Back to the player"
 msgstr "返回播放器"
 
@@ -839,6 +839,10 @@ msgstr "滑条"
 msgid "Bar density"
 msgstr "频谱柱密度"
 
+#: src/viz/modes.rs:51
+msgid "Bars"
+msgstr "柱状条"
+
 #: src/fx.rs:23
 msgid "Bass"
 msgstr "低音"
@@ -847,7 +851,7 @@ msgstr "低音"
 msgid "Belgium"
 msgstr "比利时"
 
-#: src/settings/rows.rs:1011
+#: src/settings/rows.rs:1020
 msgid "Best available"
 msgstr "最佳可用"
 
@@ -855,7 +859,7 @@ msgstr "最佳可用"
 msgid "Best match"
 msgstr "最佳匹配"
 
-#: src/settings/rows.rs:1285
+#: src/settings/rows.rs:1294
 msgid "Between tracks"
 msgstr "曲目之间"
 
@@ -863,7 +867,7 @@ msgstr "曲目之间"
 msgid "Bitrate: {} kbps"
 msgstr "码率：{} kbps"
 
-#: src/settings/rows.rs:1372
+#: src/settings/rows.rs:1381
 msgid "Bold"
 msgstr "粗体"
 
@@ -889,11 +893,11 @@ msgstr "已添加书签 {}"
 
 #: src/libview.rs:639
 #: src/libview.rs:699
-#: ui/panel.slint:400
+#: ui/panel.slint:402
 msgid "Bookmarks"
 msgstr "书签"
 
-#: src/settings/rows.rs:1391
+#: src/settings/rows.rs:1400
 msgid "Border around the letters."
 msgstr "字幕文字周围的描边。"
 
@@ -905,11 +909,11 @@ msgstr "底部"
 msgid "Brazil"
 msgstr "巴西"
 
-#: src/settings/rows.rs:1150
+#: src/settings/rows.rs:1159
 msgid "Brightens or darkens the mid-tones."
 msgstr "提亮或压暗中间调。"
 
-#: src/settings/rows.rs:1125
+#: src/settings/rows.rs:1134
 #: ui/filters.slint:427
 msgid "Brightness"
 msgstr "亮度"
@@ -931,8 +935,8 @@ msgstr "浏览…"
 msgid "Buffer: {} s"
 msgstr "缓冲：{} 秒"
 
-#: src/settings/rows.rs:1453
-#: src/settings/rows.rs:1456
+#: src/settings/rows.rs:1462
+#: src/settings/rows.rs:1465
 msgid "Buffering"
 msgstr "缓冲"
 
@@ -944,7 +948,7 @@ msgstr "正在缓冲。{}"
 msgid "Buffering…"
 msgstr "正在缓冲…"
 
-#: src/about.rs:247
+#: src/about.rs:250
 msgid "Build date"
 msgstr "构建日期"
 
@@ -962,7 +966,7 @@ msgstr "内置（标签、封面、许可）"
 msgid "Built-in saves tags, cover, licence and attribution. Offline Downloads (plugin) adds the file to its queue instead, without tags."
 msgstr "内置方式会保存标签、封面、许可与署名信息；离线下载插件则仅将文件加入其下载队列，不写入标签。"
 
-#: src/settings/rows.rs:865
+#: src/settings/rows.rs:874
 msgid "Buttons on the video"
 msgstr "画面上的按钮"
 
@@ -974,7 +978,7 @@ msgstr "CC0 / 公共领域"
 msgid "CREDITS"
 msgstr "鸣谢"
 
-#: src/settings/rows.rs:1466
+#: src/settings/rows.rs:1475
 msgid "Cache"
 msgstr "缓存"
 
@@ -986,12 +990,12 @@ msgstr "可以{}"
 msgid "Canada"
 msgstr "加拿大"
 
-#: src/settings/extensions.rs:385
+#: src/settings/extensions.rs:387
 #: ui/dialogs.slint:108
 #: ui/dialogs.slint:203
 #: ui/dialogs.slint:298
 #: ui/downloads.slint:62
-#: ui/library.slint:868
+#: ui/library.slint:877
 #: ui/panel.slint:278
 #: ui/plugins/lyrics.slint:543
 #: ui/plugins/subtitles.slint:322
@@ -1021,7 +1025,7 @@ msgid "Catalog updated: {n} plugin, everything is up to date"
 msgid_plural "Catalog updated: {n} plugins, everything is up to date"
 msgstr[0] "插件目录已更新：共 {n} 个插件，全部为最新版本"
 
-#: src/settings/extensions.rs:322
+#: src/settings/extensions.rs:324
 msgid "Catalog: {url}. Last checked {when}."
 msgstr "目录：{url}。上次检查时间：{when}。"
 
@@ -1045,11 +1049,11 @@ msgstr "频道名称；筛选器可选择国家或分类"
 msgid "Channel or station name, e.g. news, jazz, bbc"
 msgstr "频道或电台名称，例如 news、jazz、bbc"
 
-#: ui/panel.slint:689
+#: ui/panel.slint:691
 msgid "Chapter {}: {}"
 msgstr "章节 {}：{}"
 
-#: ui/panel.slint:401
+#: ui/panel.slint:403
 #: ui/toolbar.slint:42
 msgid "Chapters"
 msgstr "章节"
@@ -1062,7 +1066,7 @@ msgstr "名称为 Intro、Opening、OP、Credits、Ending 或 ED 的章节。像
 msgid "Chapters saved to {}"
 msgstr "章节已保存到 {}"
 
-#: src/settings/rows.rs:1338
+#: src/settings/rows.rs:1347
 msgid "Character set of text subtitles; Detect automatically suits most files. Change it when letters show up garbled."
 msgstr "文本字幕的字符编码；“自动检测”适用于大多数文件。如果出现乱码，请手动更改。"
 
@@ -1072,12 +1076,12 @@ msgid "Check automatically on startup"
 msgstr "启动时自动检查"
 
 #: src/settings/extensions.rs:63
-#: src/settings/extensions.rs:349
+#: src/settings/extensions.rs:351
 msgid "Check for plugin updates daily"
 msgstr "每天检查插件更新"
 
-#: src/settings/extensions.rs:329
-#: src/settings/extensions.rs:330
+#: src/settings/extensions.rs:331
+#: src/settings/extensions.rs:332
 #: ui/about.slint:96
 msgid "Check for updates"
 msgstr "检查更新"
@@ -1086,7 +1090,7 @@ msgstr "检查更新"
 msgid "Check for updates automatically"
 msgstr "自动检查更新"
 
-#: src/settings/extensions.rs:337
+#: src/settings/extensions.rs:339
 msgid "Check now"
 msgstr "立即检查"
 
@@ -1098,7 +1102,7 @@ msgstr "正在检查插件更新…"
 msgid "Checking for updates…"
 msgstr "正在检查更新…"
 
-#: src/settings/extensions.rs:335
+#: src/settings/extensions.rs:337
 msgid "Checking…"
 msgstr "正在检查…"
 
@@ -1132,6 +1136,7 @@ msgstr "选择下载文件夹"
 msgid "Choose file…"
 msgstr "选择文件…"
 
+#: src/plugins/mod.rs:1295
 #: src/settings/mod.rs:418
 msgid "Choose folder"
 msgstr "选择文件夹"
@@ -1165,19 +1170,19 @@ msgstr "经典（顶部全宽）"
 msgid "Classical"
 msgstr "古典"
 
-#: src/settings/rows.rs:943
+#: src/settings/rows.rs:952
 msgid "Claude Desktop, Cursor and VS Code were not found. Add vivi-mcp by hand from viviplayer.app/ai-agents.html, or with the Add to Cursor / Add to VS Code buttons there."
 msgstr "未找到 Claude Desktop、Cursor 和 VS Code。可从 viviplayer.app/ai-agents.html 手动添加 vivi-mcp，或点击该页面上的“添加到 Cursor / 添加到 VS Code”按钮。"
 
 #: src/plugins/skip_intro/plugin.rs:66
 #: src/settings/mod.rs:564
 #: src/settings/mod.rs:596
-#: src/settings/rows.rs:755
-#: src/settings/rows.rs:761
-#: src/settings/rows.rs:773
-#: src/settings/rows.rs:779
-#: src/settings/rows.rs:1442
-#: ui/library.slint:957
+#: src/settings/rows.rs:764
+#: src/settings/rows.rs:770
+#: src/settings/rows.rs:782
+#: src/settings/rows.rs:788
+#: src/settings/rows.rs:1451
+#: ui/library.slint:966
 #: ui/streams.slint:271
 msgid "Clear"
 msgstr "清除"
@@ -1203,7 +1208,7 @@ msgid "Clear URL history"
 msgstr "清除 URL 历史"
 
 #: src/settings/mod.rs:557
-#: src/settings/rows.rs:777
+#: src/settings/rows.rs:786
 msgid "Clear bookmarks"
 msgstr "清除书签"
 
@@ -1220,21 +1225,21 @@ msgstr "清除已完成"
 msgid "Clear history"
 msgstr "清除历史"
 
-#: src/settings/rows.rs:1437
-#: src/settings/rows.rs:1438
+#: src/settings/rows.rs:1446
+#: src/settings/rows.rs:1447
 msgid "Clear image cache"
 msgstr "清除图片缓存"
 
 #: src/settings/mod.rs:593
-#: src/settings/rows.rs:771
+#: src/settings/rows.rs:780
 msgid "Clear play history"
 msgstr "清除播放历史"
 
-#: ui/panel.slint:735
+#: ui/panel.slint:737
 msgid "Clear queue"
 msgstr "清空播放队列"
 
-#: src/settings/rows.rs:753
+#: src/settings/rows.rs:762
 msgid "Clear recent files"
 msgstr "清除最近文件"
 
@@ -1242,11 +1247,11 @@ msgstr "清除最近文件"
 msgid "Clear recent streams"
 msgstr "清除最近网络流"
 
-#: src/settings/rows.rs:759
+#: src/settings/rows.rs:768
 msgid "Clear resume positions"
 msgstr "清除续播位置"
 
-#: ui/library.slint:1003
+#: ui/library.slint:1012
 msgid "Clear search"
 msgstr "清除搜索"
 
@@ -1270,11 +1275,11 @@ msgstr "点击歌词行进行同步"
 msgid "Click or Enter on the line being sung to sync   ·   L  Off / Text / Karaoke   ·   Ctrl L  search"
 msgstr "点击正在演唱的歌词行或按 Enter 进行同步   ·   L  关 / 文本 / 卡拉 OK   ·   Ctrl L  搜索"
 
-#: src/plugins/lyrics/mod.rs:524
+#: src/plugins/lyrics/mod.rs:536
 msgid "Click the line being sung to sync the lyrics first"
 msgstr "请先点击正在演唱的歌词行以同步歌词"
 
-#: src/settings/rows.rs:1541
+#: src/settings/rows.rs:1550
 msgid "Clock synchronisation"
 msgstr "时钟同步"
 
@@ -1317,7 +1322,7 @@ msgstr "关闭扩展"
 msgid "Close karaoke"
 msgstr "关闭卡拉 OK"
 
-#: ui/panel.slint:406
+#: ui/panel.slint:408
 msgid "Close panel"
 msgstr "关闭侧边栏"
 
@@ -1365,7 +1370,7 @@ msgstr "颜色与效果"
 msgid "Comedy"
 msgstr "喜剧"
 
-#: ui/panel.slint:439
+#: ui/panel.slint:441
 msgid "Coming soon"
 msgstr "即将推出"
 
@@ -1390,7 +1395,7 @@ msgstr "注释"
 msgid "Commercial use OK"
 msgstr "可商用"
 
-#: src/about.rs:246
+#: src/about.rs:249
 msgid "Commit"
 msgstr "提交"
 
@@ -1411,16 +1416,16 @@ msgstr "压缩器"
 msgid "Cone"
 msgstr "楔形"
 
-#: src/settings/rows.rs:964
+#: src/settings/rows.rs:973
 msgid "Connect"
 msgstr "连接"
 
-#: src/settings/rows.rs:942
-#: src/settings/rows.rs:948
+#: src/settings/rows.rs:951
+#: src/settings/rows.rs:957
 msgid "Connect to…"
 msgstr "连接到…"
 
-#: src/settings/rows.rs:955
+#: src/settings/rows.rs:964
 msgid "Connected"
 msgstr "已连接"
 
@@ -1440,28 +1445,28 @@ msgstr "右键菜单"
 msgid "Continue Watching"
 msgstr "继续观看"
 
-#: src/settings/rows.rs:748
+#: src/settings/rows.rs:757
 msgid "Continue every file where you left off."
 msgstr "从上次离开的位置继续播放每个文件。"
 
-#: ui/library.slint:442
+#: ui/library.slint:451
 msgid "Continue watching"
 msgstr "继续观看"
 
-#: src/settings/rows.rs:1133
+#: src/settings/rows.rs:1142
 #: ui/filters.slint:428
 msgid "Contrast"
 msgstr "对比度"
 
-#: ui/panel.slint:446
+#: ui/panel.slint:448
 msgid "Control"
 msgstr "控制"
 
-#: src/settings/rows.rs:911
+#: src/settings/rows.rs:920
 msgid "Control Vivi from a phone or tablet browser on the same network (QR pairing, PIN). Installs the Remote Control extension."
 msgstr "通过同一局域网下的手机或平板浏览器控制 Vivi（二维码配对、PIN 码）。将安装“远程控制”扩展。"
 
-#: src/settings/rows.rs:915
+#: src/settings/rows.rs:924
 msgid "Control Vivi from a phone or tablet browser on the same network (QR pairing, PIN). The Remote Control extension is installed but off."
 msgstr "通过同一局域网下的手机或平板浏览器控制 Vivi（二维码配对、PIN 码）。“远程控制”扩展已安装但未启用。"
 
@@ -1504,7 +1509,7 @@ msgstr "无法检查更新"
 msgid "Could not connect: {}"
 msgstr "无法连接：{}"
 
-#: src/plugins/lyrics/mod.rs:584
+#: src/plugins/lyrics/mod.rs:596
 msgid "Could not embed lyrics: {}"
 msgstr "无法嵌入歌词：{}"
 
@@ -1529,7 +1534,7 @@ msgstr "无法连接 OpenSubtitles，请检查网络连接"
 msgid "Could not roll back: {}"
 msgstr "无法回滚：{}"
 
-#: src/plugins/lyrics/mod.rs:565
+#: src/plugins/lyrics/mod.rs:577
 msgid "Could not save lyrics: {}"
 msgstr "无法保存歌词：{}"
 
@@ -1550,11 +1555,11 @@ msgstr "无法卸载 {name}：{error}"
 msgid "Could not uninstall: {}"
 msgstr "无法卸载：{}"
 
-#: src/settings/rows.rs:766
+#: src/settings/rows.rs:775
 msgid "Count the songs and videos you play, on this computer only. Smart playlists such as Top this week and Most played are built from it."
 msgstr "仅在本机记录您播放过的歌曲和视频。诸如“本周热门”和“最常播放”等智能播放列表会据此生成。"
 
-#: ui/panel.slint:459
+#: ui/panel.slint:461
 msgid "Counting the current one"
 msgstr "包含当前项"
 
@@ -1565,6 +1570,10 @@ msgstr "国家/地区"
 #: src/plugins/network_streams/sources.rs:276
 msgid "Country or code, e.g. Ukraine or UA"
 msgstr "国家/地区名称或代码，例如 Ukraine 或 UA"
+
+#: src/viz/modes.rs:81
+msgid "Cover"
+msgstr "封面"
 
 #: ui/plugins/tagger.slint:169
 msgid "Cover art"
@@ -1595,12 +1604,12 @@ msgid "Credit the artist"
 msgstr "署名艺术家"
 
 #: ui/filters.slint:436
-#: ui/panel.slint:517
-#: ui/panel.slint:518
+#: ui/panel.slint:519
+#: ui/panel.slint:520
 msgid "Crop"
 msgstr "裁剪"
 
-#: src/settings/rows.rs:1294
+#: src/settings/rows.rs:1303
 msgid "Crossfade (s)"
 msgstr "交叉淡入淡出（秒）"
 
@@ -1640,8 +1649,8 @@ msgstr "自定义"
 msgid "Customize"
 msgstr "自定义"
 
-#: ui/library.slint:865
-#: ui/library.slint:876
+#: ui/library.slint:874
+#: ui/library.slint:885
 msgid "Customize Home"
 msgstr "自定义主页"
 
@@ -1694,15 +1703,15 @@ msgstr "数据来源：LRCLIB、OpenSubtitles、Jamendo、Internet Archive、Aco
 msgid "Date"
 msgstr "日期"
 
-#: src/settings/rows.rs:1510
+#: src/settings/rows.rs:1519
 msgid "Decode video on the graphics card. Automatic (safe) uses it where it is known to work; Off decodes on the processor."
 msgstr "使用显卡解码视频。“自动（安全）”会在已知稳定工作的环境下启用；“关闭”则使用处理器解码。"
 
-#: src/settings/rows.rs:1506
+#: src/settings/rows.rs:1515
 msgid "Decoding"
 msgstr "解码"
 
-#: src/settings/rows.rs:1525
+#: src/settings/rows.rs:1534
 msgid "Decoding threads"
 msgstr "解码线程数"
 
@@ -1712,8 +1721,8 @@ msgstr "Deezer / iTunes / Last.fm / Discogs / 歌词 {i}/{total}…"
 
 #: src/config.rs:849
 #: src/settings/rows.rs:549
-#: ui/panel.slint:515
-#: ui/panel.slint:518
+#: ui/panel.slint:517
+#: ui/panel.slint:520
 #: ui/toolbar.slint:68
 msgid "Default"
 msgstr "默认"
@@ -1722,20 +1731,20 @@ msgstr "默认"
 msgid "Default aspect"
 msgstr "默认宽高比"
 
-#: src/settings/rows.rs:1311
+#: src/settings/rows.rs:1320
 msgid "Default audio delay (s)"
 msgstr "默认音频延迟（秒）"
 
-#: src/settings/rows.rs:991
+#: src/settings/rows.rs:1000
 msgid "Default playback speed"
 msgstr "默认播放速度"
 
-#: src/settings/rows.rs:1173
+#: src/settings/rows.rs:1182
 msgid "Deinterlacing"
 msgstr "去隔行"
 
 #: src/settings/rows.rs:571
-#: ui/panel.slint:611
+#: ui/panel.slint:613
 msgid "Delay"
 msgstr "延迟"
 
@@ -1747,7 +1756,7 @@ msgstr "延迟 / 回声"
 msgid "Delay Time"
 msgstr "延迟时间"
 
-#: src/settings/rows.rs:1091
+#: src/settings/rows.rs:1100
 #: ui/panel.slint:262
 msgid "Delete"
 msgstr "删除"
@@ -1768,15 +1777,15 @@ msgstr "删除智能播放列表"
 msgid "Delete cached lyrics, including songs remembered as not found and your manual picks."
 msgstr "删除已缓存的歌词，包括标记为未找到的歌曲以及您的手动选择。"
 
-#: src/settings/rows.rs:778
+#: src/settings/rows.rs:787
 msgid "Delete every saved bookmark and its saved frame (asks first)."
 msgstr "删除所有已保存的书签及其截图帧（会先询问确认）。"
 
-#: ui/panel.slint:773
+#: ui/panel.slint:775
 msgid "Delete playlist"
 msgstr "删除播放列表"
 
-#: ui/panel.slint:775
+#: ui/panel.slint:777
 msgid "Delete playlist {}"
 msgstr "删除播放列表 {}"
 
@@ -1802,7 +1811,7 @@ msgstr "丹麦"
 msgid "Deprecated — {}"
 msgstr "已弃用 — {}"
 
-#: src/settings/extensions.rs:426
+#: src/settings/extensions.rs:428
 msgid "Deprecated: {}"
 msgstr "已弃用：{}"
 
@@ -1837,6 +1846,10 @@ msgstr "对话框"
 #: src/settings/schema.rs:91
 msgid "Direct3D 11 (Windows)"
 msgstr "Direct3D 11（Windows）"
+
+#: src/viz/mod.rs:540
+msgid "Disabled"
+msgstr "已禁用"
 
 #: ui/downloads.slint:61
 msgid "Discard (stop and delete what was saved)"
@@ -1875,7 +1888,7 @@ msgstr "关闭 {}"
 msgid "Dismiss: {}"
 msgstr "关闭：{}"
 
-#: ui/panel.slint:436
+#: ui/panel.slint:438
 msgid "Display"
 msgstr "显示"
 
@@ -1897,7 +1910,7 @@ msgstr "不同步"
 
 #: src/downloads.rs:603
 #: ui/dialogs.slint:244
-#: ui/library.slint:869
+#: ui/library.slint:878
 #: ui/plugins/tagger.slint:252
 msgid "Done"
 msgstr "完成"
@@ -1905,6 +1918,10 @@ msgstr "完成"
 #: src/downloads.rs:602
 msgid "Done · {}"
 msgstr "完成 · {}"
+
+#: src/viz/modes.rs:54
+msgid "Dots"
+msgstr "圆点"
 
 #: src/plugins/free_music/mod.rs:704
 #: ui/about.slint:19
@@ -1933,7 +1950,7 @@ msgid "Download the front cover from the Cover Art Archive."
 msgstr "从 Cover Art Archive 下载正面封面。"
 
 #: src/settings/extensions.rs:64
-#: src/settings/extensions.rs:350
+#: src/settings/extensions.rs:352
 msgid "Download the plugin catalog at most once a day when Vivi starts. Nothing else is sent."
 msgstr "Vivi 启动时每天最多下载一次插件目录。不会发送其他信息。"
 
@@ -1941,7 +1958,7 @@ msgstr "Vivi 启动时每天最多下载一次插件目录。不会发送其他�
 msgid "Download with"
 msgstr "下载方式"
 
-#: src/about.rs:400
+#: src/about.rs:403
 msgid "Download {}"
 msgstr "下载 {}"
 
@@ -1965,16 +1982,16 @@ msgstr "正在下载“{title}” {pct}%"
 
 #: src/downloads.rs:634
 #: src/plugins/subtitle_search/mod.rs:482
-#: src/settings/extensions.rs:377
+#: src/settings/extensions.rs:379
 msgid "Downloading…"
 msgstr "正在下载…"
 
 #: src/libview.rs:634
-#: ui/library.slint:742
+#: ui/library.slint:751
 msgid "Downloads"
 msgstr "下载"
 
-#: ui/library.slint:742
+#: ui/library.slint:751
 msgid "Downloads ({n} active)"
 msgid_plural "Downloads ({n} active)"
 msgstr[0] "下载（{n} 项进行中）"
@@ -2012,11 +2029,11 @@ msgstr "将文件拖入框内，或点击此处选择文件。"
 msgid "Drag sideways or use the move buttons"
 msgstr "横向拖动或使用移动按钮"
 
-#: ui/library.slint:866
+#: ui/library.slint:875
 msgid "Drag the handle or use the arrows. The switch hides a widget."
 msgstr "拖动把手或使用方向键排序，开关可隐藏小组件。"
 
-#: ui/library.slint:598
+#: ui/library.slint:607
 msgid "Drag to move {}"
 msgstr "拖动以移动 {}"
 
@@ -2028,11 +2045,11 @@ msgstr "拖动以重新排序 {}"
 msgid "Drop files"
 msgstr "拖放文件"
 
-#: src/settings/rows.rs:1534
+#: src/settings/rows.rs:1543
 msgid "Drop frames when the system can't keep up"
 msgstr "系统跟不上时丢弃帧"
 
-#: src/settings/rows.rs:1411
+#: src/settings/rows.rs:1420
 msgid "Drop shadow under the text."
 msgstr "在文字下方添加阴影。"
 
@@ -2068,7 +2085,7 @@ msgstr "编辑字幕轨道"
 msgid "Education"
 msgstr "教育"
 
-#: ui/panel.slint:561
+#: ui/panel.slint:563
 msgid "Effects"
 msgstr "音效"
 
@@ -2093,7 +2110,7 @@ msgstr "嵌入"
 msgid "Embed cover art"
 msgstr "嵌入封面"
 
-#: ui/panel.slint:491
+#: ui/panel.slint:493
 msgid "Embed in tags"
 msgstr "嵌入标签"
 
@@ -2114,20 +2131,20 @@ msgid "Empty"
 msgstr "空"
 
 #: src/preview.rs:106
-#: src/settings/rows.rs:740
-#: src/settings/rows.rs:916
+#: src/settings/rows.rs:749
+#: src/settings/rows.rs:925
 msgid "Enable"
 msgstr "启用"
 
-#: src/settings/rows.rs:1216
+#: src/settings/rows.rs:1225
 msgid "Enable audio"
 msgstr "启用音频"
 
-#: src/settings/rows.rs:1324
+#: src/settings/rows.rs:1333
 msgid "Enable subtitles"
 msgstr "启用字幕"
 
-#: src/settings/rows.rs:1100
+#: src/settings/rows.rs:1109
 msgid "Enable video"
 msgstr "启用视频"
 
@@ -2167,11 +2184,11 @@ msgstr "英语"
 msgid "Enlarge cover"
 msgstr "放大封面"
 
-#: src/plugins/lyrics/mod.rs:658
+#: src/plugins/lyrics/mod.rs:670
 msgid "Enter a title."
 msgstr "请输入标题。"
 
-#: src/plugins/lyrics/mod.rs:638
+#: src/plugins/lyrics/mod.rs:650
 msgid "Enter an artist and a title."
 msgstr "请输入艺术家和标题。"
 
@@ -2183,12 +2200,16 @@ msgstr "请至少输入一个链接。"
 msgid "Entertainment"
 msgstr "娱乐"
 
+#: src/viz/modes.rs:508
+msgid "Envelope"
+msgstr "包络"
+
 #: src/plugins/free_music/mod.rs:64
 msgid "Epic"
 msgstr "史诗"
 
 #: ui/filters.slint:318
-#: ui/panel.slint:558
+#: ui/panel.slint:560
 msgid "Equalizer"
 msgstr "均衡器"
 
@@ -2216,6 +2237,10 @@ msgstr "均衡器预设"
 msgid "Equalizer: {}"
 msgstr "均衡器：{}"
 
+#: src/plugins/mod.rs:620
+msgid "Error: {}"
+msgstr "错误：{}"
+
 #: src/settings/rows.rs:472
 msgid "Errors only"
 msgstr "仅错误"
@@ -2224,7 +2249,7 @@ msgstr "仅错误"
 msgid "Estonia"
 msgstr "爱沙尼亚"
 
-#: src/settings/rows.rs:1249
+#: src/settings/rows.rs:1258
 msgid "Even out the volume between tracks with the ReplayGain tags in the files: per track, or per album so an album keeps its own dynamics. Album uses the track value where a file has no album value."
 msgstr "使用文件中的 ReplayGain 标签平衡曲目音量：可按单曲或按专辑均衡，以保留专辑自身的动态范围。若文件缺少专辑值，按专辑模式将回退使用单曲值。"
 
@@ -2295,7 +2320,7 @@ msgstr "已导出至 {}"
 msgid "Extensions"
 msgstr "扩展"
 
-#: ui/library.slint:760
+#: ui/library.slint:769
 msgid "Extensions (Ctrl+E)"
 msgstr "扩展 (Ctrl+E)"
 
@@ -2319,16 +2344,16 @@ msgstr "FFmpeg 元数据"
 msgid "Fade"
 msgstr "渐隐"
 
-#: ui/panel.slint:462
-#: ui/panel.slint:463
+#: ui/panel.slint:464
+#: ui/panel.slint:465
 msgid "Fade Out"
 msgstr "淡出"
 
-#: src/settings/rows.rs:1035
+#: src/settings/rows.rs:1044
 msgid "Fade out before pausing"
 msgstr "暂停前淡出"
 
-#: src/settings/rows.rs:1295
+#: src/settings/rows.rs:1304
 msgid "Fade the ending track out and the next one in, half of this time each (a short dip, not an overlap). Music only; skipped between tracks of the same album while gapless playback is on."
 msgstr "在上一曲结束与下一曲开始处各用一半时间进行淡出淡入（短暂过渡，不重叠）。仅对音乐生效；开启无缝播放时，同一专辑内曲目之间不适用。"
 
@@ -2336,6 +2361,10 @@ msgstr "在上一曲结束与下一曲开始处各用一半时间进行淡出淡
 #: ui/plugins/tagger.slint:220
 msgid "Failed"
 msgstr "失败"
+
+#: src/plugins/mod.rs:619
+msgid "Failed to load: {}"
+msgstr "加载失败：{}"
 
 #: src/downloads.rs:605
 msgid "Failed · {}"
@@ -2349,7 +2378,7 @@ msgstr "快"
 msgid "Fast, lightweight media player built on libmpv and Slint."
 msgstr "基于 libmpv 和 Slint 构建的轻量快速媒体播放器。"
 
-#: src/settings/rows.rs:1518
+#: src/settings/rows.rs:1527
 msgid "Faster decoding of H.264 video on slow systems, at some cost in picture quality."
 msgstr "在较慢设备上加快 H.264 视频解码，但画质略有下降。"
 
@@ -2427,19 +2456,19 @@ msgstr "要标记的文件或文件夹"
 msgid "File: {}"
 msgstr "文件：{}"
 
-#: ui/panel.slint:710
+#: ui/panel.slint:712
 msgid "Files"
 msgstr "文件"
 
-#: src/settings/rows.rs:1272
+#: src/settings/rows.rs:1281
 msgid "Files without tags (dB)"
 msgstr "无标签文件增益 (dB)"
 
-#: ui/panel.slint:518
+#: ui/panel.slint:520
 msgid "Fill"
 msgstr "填充"
 
-#: ui/panel.slint:518
+#: ui/panel.slint:520
 msgid "Fill 50%"
 msgstr "填充 50%"
 
@@ -2479,7 +2508,7 @@ msgstr "筛选流派，然后筛选电台（点击“前往”返回流派）"
 msgid "Filter your playlists, then channels (Go = back). Add one from the M3U source."
 msgstr "筛选你的播放列表，然后筛选频道（点击“前往”返回）。可在 M3U 来源中添加列表。"
 
-#: ui/panel.slint:529
+#: ui/panel.slint:531
 msgid "Filters"
 msgstr "滤镜"
 
@@ -2503,7 +2532,7 @@ msgstr "查找歌词"
 msgid "Find lyrics…"
 msgstr "查找歌词…"
 
-#: ui/panel.slint:581
+#: ui/panel.slint:583
 msgid "Find online…"
 msgstr "在线查找…"
 
@@ -2540,7 +2569,7 @@ msgstr "芬兰"
 msgid "First video only"
 msgstr "仅第一个视频"
 
-#: src/settings/rows.rs:899
+#: src/settings/rows.rs:908
 msgid "Fixed actions"
 msgstr "固定操作"
 
@@ -2553,7 +2582,7 @@ msgstr "平坦"
 msgid "Flat bar"
 msgstr "扁平滑条"
 
-#: src/about.rs:140
+#: src/about.rs:143
 msgid "Flatpak"
 msgstr "Flatpak"
 
@@ -2561,8 +2590,8 @@ msgstr "Flatpak"
 msgid "Flexible space"
 msgstr "弹性间距"
 
-#: ui/panel.slint:499
-#: ui/panel.slint:500
+#: ui/panel.slint:501
+#: ui/panel.slint:502
 msgid "Flip"
 msgstr "翻转"
 
@@ -2575,7 +2604,7 @@ msgstr "文件夹"
 msgid "Folder for Tag library folder; empty = first library folder."
 msgstr "“标记媒体库文件夹”使用的文件夹；留空则使用第一个媒体库文件夹。"
 
-#: src/settings/rows.rs:1183
+#: src/settings/rows.rs:1192
 msgid "Folder for snapshots of the video."
 msgstr "视频截图保存文件夹。"
 
@@ -2583,7 +2612,7 @@ msgstr "视频截图保存文件夹。"
 msgid "Folder with subtitles"
 msgstr "包含字幕的文件夹"
 
-#: ui/panel.slint:713
+#: ui/panel.slint:715
 msgid "Folders are set in Settings → Library."
 msgstr "文件夹可在 设置 → 媒体库 中设置。"
 
@@ -2603,16 +2632,16 @@ msgstr "跟随显示器并调整音频"
 msgid "Follow the display, drop frames"
 msgstr "跟随显示器并丢帧"
 
-#: src/settings/rows.rs:1359
-#: ui/panel.slint:628
+#: src/settings/rows.rs:1368
+#: ui/panel.slint:630
 msgid "Font"
 msgstr "字体"
 
-#: src/settings/rows.rs:1360
+#: src/settings/rows.rs:1369
 msgid "Font family name, e.g. Noto Sans."
 msgstr "字体家族名称，例如 Noto Sans。"
 
-#: src/settings/rows.rs:1366
+#: src/settings/rows.rs:1375
 msgid "Font size"
 msgstr "字号"
 
@@ -2620,12 +2649,12 @@ msgstr "字号"
 msgid "For Jamendo (the biggest catalogue; searched together with the Internet Archive once set). Get a free client ID at https://devportal.jamendo.com (sign up → My Apps → Add application). Only the public client ID is needed, never the secret. The Internet Archive needs no key."
 msgstr "用于 Jamendo（最大的曲库；设置后将与 Internet Archive 一起搜索）。在 https://devportal.jamendo.com 免费获取客户端 ID（注册 → My Apps → Add application）。只需公开的客户端 ID，切勿填写密钥。Internet Archive 无需密钥。"
 
-#: ui/panel.slint:626
+#: ui/panel.slint:628
 msgid "Force these settings on ASS subs"
 msgstr "对 ASS 字幕强制使用这些设置"
 
 #: src/plugins/auto_tagger/plugin.rs:104
-#: ui/panel.slint:584
+#: ui/panel.slint:586
 msgid "Forget"
 msgstr "清除"
 
@@ -2633,7 +2662,7 @@ msgstr "清除"
 msgid "Forget cached results"
 msgstr "清除缓存结果"
 
-#: src/settings/rows.rs:754
+#: src/settings/rows.rs:763
 msgid "Forget the list on the start screen."
 msgstr "清除开始屏幕上的列表。"
 
@@ -2641,11 +2670,11 @@ msgstr "清除开始屏幕上的列表。"
 msgid "Forget this show"
 msgstr "清除此剧记录"
 
-#: src/settings/rows.rs:760
+#: src/settings/rows.rs:769
 msgid "Forget where you left off in every file."
 msgstr "清除所有文件的续播位置。"
 
-#: src/settings/rows.rs:772
+#: src/settings/rows.rs:781
 msgid "Forget which files you played and how often. Smart playlists start over (asks first)."
 msgstr "清除你播放过哪些文件及播放次数。智能播放列表将重新开始（会先询问确认）。"
 
@@ -2658,7 +2687,7 @@ msgstr[0] "清除 {n} 条播放记录？"
 msgid "Forgot ranges and automatic skipping for “{}”"
 msgstr "已清除“{}”的片段范围与自动跳过设置"
 
-#: src/settings/rows.rs:1188
+#: src/settings/rows.rs:1197
 msgid "Format"
 msgstr "格式"
 
@@ -2666,7 +2695,7 @@ msgstr "格式"
 msgid "Format: show name = 0:30-2:00, 21:10-end; other show = …  The show name is the file name without the episode number."
 msgstr "格式：剧名 = 0:30-2:00, 21:10-end; 其他剧名 = …  剧名即不含集数编号的文件名。"
 
-#: ui/library.slint:772
+#: ui/library.slint:781
 msgid "Forward"
 msgstr "前进"
 
@@ -2698,7 +2727,7 @@ msgstr "帧预览 — 安装章节缩略图"
 msgid "Frame rate: {} fps"
 msgstr "帧率：{} fps"
 
-#: src/settings/rows.rs:1155
+#: src/settings/rows.rs:1164
 msgid "Framing"
 msgstr "构图"
 
@@ -2757,7 +2786,7 @@ msgstr "来自电脑"
 msgid "From OpenSubtitles"
 msgstr "来自 OpenSubtitles"
 
-#: ui/panel.slint:578
+#: ui/panel.slint:580
 msgid "From computer…"
 msgstr "从电脑选择…"
 
@@ -2801,16 +2830,16 @@ msgstr "全屏（默认，设置 → 控制 → 鼠标）"
 msgid "Fwd 10s"
 msgstr "快进 10 秒"
 
-#: src/settings/rows.rs:1273
+#: src/settings/rows.rs:1282
 msgid "Gain for files that have no ReplayGain tags."
 msgstr "应用于没有 ReplayGain 标签的文件的增益。"
 
-#: src/settings/rows.rs:1149
+#: src/settings/rows.rs:1158
 #: ui/filters.slint:430
 msgid "Gamma"
 msgstr "伽马"
 
-#: src/settings/rows.rs:1288
+#: src/settings/rows.rs:1297
 msgid "Gapless playback"
 msgstr "无缝播放"
 
@@ -2832,7 +2861,7 @@ msgstr "流派标签，例如 folk、rock、news"
 msgid "Genres"
 msgstr "流派"
 
-#: ui/panel.slint:498
+#: ui/panel.slint:500
 msgid "Geometry"
 msgstr "几何"
 
@@ -2848,7 +2877,7 @@ msgstr "德国"
 msgid "Get started"
 msgstr "开始使用"
 
-#: src/about.rs:314
+#: src/about.rs:317
 msgid "GitHub answered HTTP {}."
 msgstr "GitHub 返回了 HTTP {}。"
 
@@ -2893,12 +2922,12 @@ msgstr "关闭节目单"
 msgid "Guide on"
 msgstr "开启节目单"
 
-#: ui/panel.slint:522
-#: ui/panel.slint:523
+#: ui/panel.slint:524
+#: ui/panel.slint:525
 msgid "HDR"
 msgstr "HDR"
 
-#: src/settings/rows.rs:1483
+#: src/settings/rows.rs:1492
 msgid "HTTP proxy"
 msgstr "HTTP 代理"
 
@@ -2906,12 +2935,12 @@ msgstr "HTTP 代理"
 msgid "Happy"
 msgstr "欢快"
 
-#: ui/panel.slint:525
-#: ui/panel.slint:526
+#: ui/panel.slint:527
+#: ui/panel.slint:528
 msgid "Hardware Decoding"
 msgstr "硬件解码"
 
-#: src/settings/rows.rs:1509
+#: src/settings/rows.rs:1518
 msgid "Hardware-accelerated decoding"
 msgstr "硬件加速解码"
 
@@ -2923,7 +2952,7 @@ msgstr "耳机"
 msgid "Heat"
 msgstr "热力图"
 
-#: ui/library.slint:902
+#: ui/library.slint:911
 msgid "Hidden. Turn it on to show it here."
 msgstr "已隐藏。开启开关即可在此显示。"
 
@@ -2963,11 +2992,11 @@ msgstr "隐藏顶部栏"
 msgid "Hide window"
 msgstr "隐藏窗口"
 
-#: ui/library.slint:622
+#: ui/library.slint:631
 msgid "Hide {}"
 msgstr "隐藏 {}"
 
-#: src/settings/rows.rs:1462
+#: src/settings/rows.rs:1471
 #: src/viz/mod.rs:48
 msgid "High"
 msgstr "高"
@@ -2984,7 +3013,7 @@ msgstr "提示"
 msgid "Hip-hop"
 msgstr "嘻哈"
 
-#: src/settings/rows.rs:744
+#: src/settings/rows.rs:753
 msgid "History"
 msgstr "历史"
 
@@ -2992,7 +3021,7 @@ msgstr "历史"
 #: src/libview.rs:765
 #: src/plugins/contrib.rs:409
 #: src/settings/rows.rs:699
-#: ui/library.slint:732
+#: ui/library.slint:741
 msgid "Home"
 msgstr "主页"
 
@@ -3000,15 +3029,15 @@ msgstr "主页"
 msgid "Homepage"
 msgstr "官网"
 
-#: ui/panel.slint:500
+#: ui/panel.slint:502
 msgid "Horizontal"
 msgstr "水平"
 
-#: src/settings/rows.rs:1499
+#: src/settings/rows.rs:1508
 msgid "How Vivi introduces itself to web servers. Empty uses mpv's default."
 msgstr "Vivi 向 Web 服务器发送的用户代理标识。留空则使用 mpv 默认值。"
 
-#: src/settings/rows.rs:1232
+#: src/settings/rows.rs:1241
 msgid "How far the volume goes. Above 100% makes quiet files louder but may distort."
 msgstr "音量可调的上限。超过 100% 可放大安静文件，但可能失真。"
 
@@ -3020,7 +3049,7 @@ msgstr "频谱仪的滚动速度。"
 msgid "How many bars or dots the Spectrum styles draw across the window."
 msgstr "频谱样式在窗口中绘制的柱状条或圆点数量。"
 
-#: src/settings/rows.rs:1457
+#: src/settings/rows.rs:1466
 msgid "How much of a stream is loaded ahead: Low 32 MiB, Normal 150 MiB, High 512 MiB."
 msgstr "网络流的预加载大小：低 32 MiB、标准 150 MiB、高 512 MiB。"
 
@@ -3036,7 +3065,7 @@ msgstr "日志记录的详细程度。"
 msgid "How often saved M3U playlist URLs are downloaded again. A broken link keeps the last good copy."
 msgstr "已保存 M3U 播放列表 URL 的重新下载间隔。链接失效时会保留上一次成功获取的副本。"
 
-#: src/settings/rows.rs:1142
+#: src/settings/rows.rs:1151
 msgid "How strong the colors are; -100 is black and white."
 msgstr "颜色的鲜艳程度；-100 为黑白。"
 
@@ -3048,7 +3077,7 @@ msgstr "可视化对音量电平的敏感度：响度较高的母带选低，安
 msgid "How the bars hide and come back."
 msgstr "控制栏自动隐藏和重新显示的方式。"
 
-#: src/settings/rows.rs:1117
+#: src/settings/rows.rs:1126
 #: ui/filters.slint:426
 msgid "Hue"
 msgstr "色调"
@@ -3110,7 +3139,7 @@ msgstr "播放器内"
 msgid "Include file"
 msgstr "包含文件"
 
-#: src/settings/rows.rs:1446
+#: src/settings/rows.rs:1455
 msgid "Include hidden files"
 msgstr "包含隐藏文件"
 
@@ -3119,9 +3148,9 @@ msgid "Info"
 msgstr "信息"
 
 #: src/preview.rs:108
-#: src/settings/extensions.rs:411
-#: src/settings/rows.rs:739
-#: src/settings/rows.rs:912
+#: src/settings/extensions.rs:413
+#: src/settings/rows.rs:748
+#: src/settings/rows.rs:921
 msgid "Install"
 msgstr "安装"
 
@@ -3130,7 +3159,7 @@ msgstr "安装"
 msgid "Install Subtitle Auto-Sync (Settings → Extensions → Browse) to align subtitles to the audio"
 msgstr "安装字幕自动同步插件（设置 → 扩展 → 浏览）以将字幕与音频对齐"
 
-#: src/about.rs:255
+#: src/about.rs:258
 msgid "Install type"
 msgstr "安装方式"
 
@@ -3154,15 +3183,15 @@ msgstr "已安装 {name} {version}"
 msgid "Installed {name} {version} (enable it to load)"
 msgstr "已安装 {name} {version}（启用后即可加载）"
 
-#: src/settings/extensions.rs:407
+#: src/settings/extensions.rs:409
 msgid "Installed {}"
 msgstr "已安装 {}"
 
-#: src/settings/extensions.rs:402
+#: src/settings/extensions.rs:404
 msgid "Installed {} · update available"
 msgstr "已安装 {} · 有可用更新"
 
-#: src/about.rs:31
+#: src/about.rs:19
 msgid "Installed: v{version} ({install})"
 msgstr "已安装：v{version} ({install})"
 
@@ -3175,7 +3204,7 @@ msgstr "立即"
 msgid "Instrumental track: LRCLIB lists no lyrics for it."
 msgstr "纯音乐曲目：LRCLIB 未收录其歌词。"
 
-#: src/plugins/lyrics/mod.rs:261
+#: src/plugins/lyrics/mod.rs:268
 msgid "Instrumental · LRCLIB"
 msgstr "纯音乐 · LRCLIB"
 
@@ -3208,7 +3237,7 @@ msgid "Italy"
 msgstr "意大利"
 
 #: src/libview.rs:1946
-#: ui/panel.slint:459
+#: ui/panel.slint:461
 msgid "Items"
 msgstr "项目"
 
@@ -3287,8 +3316,8 @@ msgid "Jump to {}, {}"
 msgstr "跳转至 {}，{}"
 
 #: src/plugins/lyrics/plugin.rs:62
-#: ui/panel.slint:471
-#: ui/panel.slint:588
+#: ui/panel.slint:473
+#: ui/panel.slint:590
 #: ui/plugins/lyrics.slint:246
 msgid "Karaoke"
 msgstr "卡拉 OK"
@@ -3306,11 +3335,11 @@ msgstr "卡拉 OK：{}"
 msgid "Karaoke: {}, {}"
 msgstr "卡拉 OK：{}，{}"
 
-#: src/settings/rows.rs:765
+#: src/settings/rows.rs:774
 msgid "Keep a play history"
 msgstr "保留播放历史"
 
-#: src/settings/rows.rs:1467
+#: src/settings/rows.rs:1476
 msgid "Keep a read-ahead cache. Automatic uses it for network streams only."
 msgstr "保留预读缓存。“自动”仅对网络流启用。"
 
@@ -3346,7 +3375,7 @@ msgstr "暂停时保持显示"
 msgid "Keep shown while the pointer is over a bar"
 msgstr "指针悬停在控制栏上时保持显示"
 
-#: src/settings/rows.rs:1107
+#: src/settings/rows.rs:1116
 msgid "Keep the screen on while a video plays."
 msgstr "播放视频时保持屏幕常亮。"
 
@@ -3354,7 +3383,7 @@ msgstr "播放视频时保持屏幕常亮。"
 msgid "Keep window above other windows"
 msgstr "保持窗口置于其他窗口上方"
 
-#: src/settings/rows.rs:1535
+#: src/settings/rows.rs:1544
 msgid "Keeps the picture in time with the sound on slow systems."
 msgstr "在较慢设备上保持画面与声音同步。"
 
@@ -3384,10 +3413,14 @@ msgstr "韩语"
 msgid "L  Off / Text / Karaoke   ·   Ctrl L  search"
 msgstr "L  关 / 文本 / 卡拉 OK   ·   Ctrl L  搜索"
 
-#: ui/panel.slint:470
-#: ui/panel.slint:587
+#: ui/panel.slint:472
+#: ui/panel.slint:589
 msgid "L cycles Off, Text and Karaoke"
 msgstr "L 切换关/文本/卡拉 OK"
+
+#: src/viz/modes.rs:52
+msgid "LED"
+msgstr "LED"
 
 #: src/viz/mod.rs:213
 msgid "LED peak caps"
@@ -3405,7 +3438,7 @@ msgstr "LRCLIB 纯文本"
 msgid "LRCLIB synced"
 msgstr "LRCLIB 同步歌词"
 
-#: src/settings/rows.rs:831
+#: src/settings/rows.rs:840
 msgid "Land on the exact frame instead of the nearest keyframe. Slower on some files."
 msgstr "精确跳转到目标帧而非最近的关键帧。在某些文件上可能较慢。"
 
@@ -3413,8 +3446,8 @@ msgstr "精确跳转到目标帧而非最近的关键帧。在某些文件上可
 msgid "Language"
 msgstr "语言"
 
-#: src/settings/rows.rs:1304
-#: src/settings/rows.rs:1331
+#: src/settings/rows.rs:1313
+#: src/settings/rows.rs:1340
 msgid "Language codes in order of preference, separated by commas, e.g. uk,en."
 msgstr "按偏好顺序排列的语言代码，以逗号分隔，例如 uk,en。"
 
@@ -3470,7 +3503,7 @@ msgstr "时长"
 #: src/menus.rs:373
 #: src/settings/mod.rs:70
 #: ui/chrome/top-bar.slint:37
-#: ui/panel.slint:402
+#: ui/panel.slint:404
 msgid "Library"
 msgstr "媒体库"
 
@@ -3566,12 +3599,12 @@ msgid "Load"
 msgstr "加载"
 
 #: src/settings/extensions.rs:76
-#: src/settings/extensions.rs:267
+#: src/settings/extensions.rs:269
 msgid "Load add-ons on startup"
 msgstr "启动时加载附加组件"
 
 #: src/settings/extensions.rs:77
-#: src/settings/extensions.rs:268
+#: src/settings/extensions.rs:270
 msgid "Load enabled mpv scripts and downloaded plugins when Vivi starts."
 msgstr "启动 Vivi 时加载已启用的 mpv 脚本和已下载的插件。"
 
@@ -3594,21 +3627,29 @@ msgstr "从电脑加载…"
 msgid "Load more"
 msgstr "加载更多"
 
-#: ui/panel.slint:767
+#: ui/panel.slint:769
 msgid "Load playlist {}"
 msgstr "加载播放列表 {}"
 
-#: src/settings/rows.rs:1347
+#: src/settings/rows.rs:1356
 msgid "Load subtitle files (.srt, .ass, …) found next to the video."
 msgstr "加载在视频旁找到的字幕文件（.srt、.ass 等）。"
 
-#: src/settings/rows.rs:1346
+#: src/settings/rows.rs:1355
 msgid "Load subtitle files automatically"
 msgstr "自动加载字幕文件"
 
 #: ui/plugins/subtitles.slint:128
 msgid "Load {}"
 msgstr "加载 {}"
+
+#: src/plugins/mod.rs:616
+msgid "Loaded"
+msgstr "已加载"
+
+#: src/plugins/mod.rs:1942
+msgid "Loaded {}"
+msgstr "已加载 {}"
 
 #: src/plugins/network_streams/hub.rs:310
 msgid "Loading countries…"
@@ -3618,11 +3659,11 @@ msgstr "正在加载国家/地区…"
 msgid "Loading playlist…"
 msgstr "正在加载播放列表…"
 
-#: src/settings/rows.rs:1343
+#: src/settings/rows.rs:1352
 msgid "Loading subtitles"
 msgstr "字幕加载"
 
-#: src/settings/extensions.rs:357
+#: src/settings/extensions.rs:359
 msgid "Loading the catalog…"
 msgstr "正在加载目录…"
 
@@ -3658,7 +3699,7 @@ msgstr "登录用户每天可获得更多下载次数。"
 msgid "Logo"
 msgstr "徽标"
 
-#: src/settings/rows.rs:822
+#: src/settings/rows.rs:831
 msgid "Long skip"
 msgstr "长步进"
 
@@ -3674,7 +3715,7 @@ msgstr "大幅快进"
 msgid "Longest"
 msgstr "最长"
 
-#: ui/panel.slint:443
+#: ui/panel.slint:445
 msgid "Look of the current mode"
 msgstr "当前模式的外观"
 
@@ -3722,35 +3763,35 @@ msgstr "正在循环 {a} → {b}"
 msgid "Loudness normalization is on"
 msgstr "响度均衡已开启"
 
-#: src/settings/rows.rs:1462
+#: src/settings/rows.rs:1471
 #: src/viz/mod.rs:46
 msgid "Low"
 msgstr "低"
 
-#: src/settings/rows.rs:1266
+#: src/settings/rows.rs:1275
 msgid "Lower the gain where ReplayGain would push the peaks of a track past full scale."
 msgstr "当 ReplayGain 可能使音轨峰值超过满刻度时降低增益。"
 
-#: ui/panel.slint:462
+#: ui/panel.slint:464
 msgid "Lowers the volume before pausing"
 msgstr "暂停前逐渐降低音量"
 
 #: src/plugins/auto_tagger/review.rs:250
 #: src/plugins/lyrics/plugin.rs:9
 #: src/plugins/lyrics/plugin.rs:18
-#: ui/panel.slint:469
-#: ui/panel.slint:470
 #: ui/panel.slint:471
-#: ui/panel.slint:586
-#: ui/panel.slint:587
+#: ui/panel.slint:472
+#: ui/panel.slint:473
 #: ui/panel.slint:588
+#: ui/panel.slint:589
+#: ui/panel.slint:590
 #: ui/plugins/lyrics.slint:89
 #: ui/plugins/lyrics.slint:385
 #: ui/streams.slint:133
 msgid "Lyrics"
 msgstr "歌词"
 
-#: src/plugins/lyrics/plugin.rs:109
+#: src/plugins/lyrics/plugin.rs:112
 msgid "Lyrics cache cleared"
 msgstr "已清除歌词缓存"
 
@@ -3762,7 +3803,7 @@ msgstr "歌词显示"
 msgid "Lyrics display: Off / Text / Karaoke"
 msgstr "歌词显示：关 / 文本 / 卡拉 OK"
 
-#: src/plugins/lyrics/mod.rs:582
+#: src/plugins/lyrics/mod.rs:594
 msgid "Lyrics embedded in the file's tags"
 msgstr "嵌入文件标签中的歌词"
 
@@ -3770,20 +3811,20 @@ msgstr "嵌入文件标签中的歌词"
 msgid "Lyrics offset +0.1 s"
 msgstr "歌词偏移 +0.1 秒"
 
-#: ui/panel.slint:483
+#: ui/panel.slint:485
 msgid "Lyrics offset +{} s"
 msgstr "歌词偏移 +{} 秒"
 
-#: src/plugins/lyrics/mod.rs:538
+#: src/plugins/lyrics/mod.rs:550
 msgid "Lyrics offset {}"
 msgstr "歌词偏移 {}"
 
-#: ui/panel.slint:480
+#: ui/panel.slint:482
 #: ui/plugins/lyrics.slint:404
 msgid "Lyrics offset {} (double-click to reset)"
 msgstr "歌词偏移 {}（双击重置）"
 
-#: ui/panel.slint:477
+#: ui/panel.slint:479
 msgid "Lyrics offset {} s"
 msgstr "歌词偏移 {} 秒"
 
@@ -3791,7 +3832,7 @@ msgstr "歌词偏移 {} 秒"
 msgid "Lyrics offset −0.1 s"
 msgstr "歌词偏移 −0.1 秒"
 
-#: src/plugins/lyrics/mod.rs:807
+#: src/plugins/lyrics/mod.rs:819
 msgid "Lyrics saved for this track"
 msgstr "已为此曲目保存歌词"
 
@@ -3799,7 +3840,7 @@ msgstr "已为此曲目保存歌词"
 msgid "Lyrics timing offset ±0.1 s (Shift: 0.5 s)"
 msgstr "歌词时间偏移 ±0.1 秒（Shift：0.5 秒）"
 
-#: src/plugins/lyrics/mod.rs:348
+#: src/plugins/lyrics/mod.rs:360
 msgid "Lyrics: {}"
 msgstr "歌词：{}"
 
@@ -3808,7 +3849,7 @@ msgstr "歌词：{}"
 msgid "M3U / IPTV playlist"
 msgstr "M3U / IPTV 播放列表"
 
-#: src/about.rs:27
+#: src/about.rs:39
 msgid "MIT License"
 msgstr "MIT 许可证"
 
@@ -3820,11 +3861,11 @@ msgstr "机器翻译"
 msgid "Magma"
 msgstr "Magma"
 
-#: src/settings/rows.rs:1282
+#: src/settings/rows.rs:1291
 msgid "Make quiet and loud passages more even while playing (dynamic range compression)."
 msgstr "播放时让轻声和响亮的段落音量更均衡（动态范围压缩）。"
 
-#: src/settings/rows.rs:1431
+#: src/settings/rows.rs:1440
 msgid "Make video thumbnails and album covers with ffmpeg (if installed), cached in ~/.cache/vivi/thumbs."
 msgstr "使用 ffmpeg（若已安装）生成视频缩略图和专辑封面，并缓存在 ~/.cache/vivi/thumbs 中。"
 
@@ -3832,11 +3873,11 @@ msgstr "使用 ffmpeg（若已安装）生成视频缩略图和专辑封面，�
 msgid "Makeup Gain"
 msgstr "补偿增益"
 
-#: ui/library.slint:968
+#: ui/library.slint:977
 msgid "Manage"
 msgstr "管理"
 
-#: src/plugins/lyrics/plugin.rs:172
+#: src/plugins/lyrics/plugin.rs:175
 msgid "Manual lyrics removed"
 msgstr "已移除手动选择的歌词"
 
@@ -3861,7 +3902,7 @@ msgstr "在此标记片头 / 片尾"
 msgid "Mark range for this show"
 msgstr "标记此剧的片段范围"
 
-#: src/settings/rows.rs:1231
+#: src/settings/rows.rs:1240
 msgid "Maximum volume"
 msgstr "最大音量"
 
@@ -3886,7 +3927,7 @@ msgstr "中度（B 帧）"
 msgid "Menu"
 msgstr "菜单"
 
-#: src/settings/rows.rs:1427
+#: src/settings/rows.rs:1436
 msgid "Metadata and artwork"
 msgstr "元数据与封面"
 
@@ -3930,7 +3971,7 @@ msgstr "迷你播放器 (P)"
 msgid "Miniplayer on / off"
 msgstr "迷你播放器开关"
 
-#: ui/panel.slint:456
+#: ui/panel.slint:458
 msgid "Minutes"
 msgstr "分钟"
 
@@ -3938,13 +3979,13 @@ msgstr "分钟"
 msgid "Moldova"
 msgstr "摩尔多瓦"
 
-#: ui/panel.slint:541
+#: ui/panel.slint:543
 msgid "Mono"
 msgstr "单声道"
 
 #: src/viz/mod.rs:53
 #: ui/chrome/bottom-bar.slint:120
-#: ui/library.slint:799
+#: ui/library.slint:808
 msgid "More"
 msgstr "更多"
 
@@ -3960,11 +4001,12 @@ msgstr "更多信息"
 msgid "More options (several URLs, playlist name)"
 msgstr "更多选项（多个 URL、播放列表名称）"
 
-#: ui/library.slint:251
+#: ui/library.slint:260
 msgid "More options: {}"
 msgstr "更多选项：{}"
 
 #: src/plugins/network_streams/sources.rs:775
+#: src/smart.rs:247
 msgid "Most played"
 msgstr "最常播放"
 
@@ -3975,6 +4017,10 @@ msgstr "当前最常播放"
 #: src/plugins/network_streams/sources.rs:317
 msgid "Most voted stations"
 msgstr "得票最高电台"
+
+#: src/viz/modes.rs:53
+msgid "Mountain"
+msgstr "山脉"
 
 #: src/settings/mod.rs:64
 msgid "Mouse"
@@ -3990,7 +4036,7 @@ msgstr "鼠标靠近顶部或底部边缘"
 
 #: src/extwin.rs:246
 #: src/extwin.rs:265
-#: src/settings/rows.rs:732
+#: src/settings/rows.rs:741
 #: ui/panel.slint:155
 msgid "Move down"
 msgstr "下移"
@@ -4005,16 +4051,16 @@ msgstr "右移"
 
 #: src/extwin.rs:246
 #: src/extwin.rs:265
-#: src/settings/rows.rs:732
+#: src/settings/rows.rs:741
 #: ui/panel.slint:152
 msgid "Move up"
 msgstr "上移"
 
-#: ui/library.slint:621
+#: ui/library.slint:630
 msgid "Move {} down"
 msgstr "将 {} 下移"
 
-#: ui/library.slint:620
+#: ui/library.slint:629
 msgid "Move {} up"
 msgstr "将 {} 上移"
 
@@ -4025,9 +4071,9 @@ msgstr "电影"
 #: src/libview.rs:548
 #: src/libview.rs:571
 #: src/plugins/network_streams/mod.rs:67
-#: src/streams/mod.rs:553
+#: src/streams/mod.rs:556
 #: src/streams/route.rs:33
-#: ui/library.slint:734
+#: ui/library.slint:743
 #: ui/streams.slint:268
 msgid "Music"
 msgstr "音乐"
@@ -4036,7 +4082,7 @@ msgstr "音乐"
 msgid "Music Visualizer"
 msgstr "音乐可视化"
 
-#: ui/panel.slint:441
+#: ui/panel.slint:443
 msgid "Music and radio (no video)"
 msgstr "音乐和电台（无视频）"
 
@@ -4092,7 +4138,7 @@ msgstr "NVDEC（NVIDIA）"
 msgid "Names containing the video's name"
 msgstr "包含视频名称的文件"
 
-#: src/settings/extensions.rs:389
+#: src/settings/extensions.rs:391
 msgid "Needs Vivi {} or newer"
 msgstr "需要 Vivi {} 或更高版本"
 
@@ -4128,6 +4174,10 @@ msgstr "网络流：当流标题变化时查找歌词。由于无法得知歌曲
 msgid "Never"
 msgstr "从不"
 
+#: src/smart.rs:249
+msgid "Never played"
+msgstr "从未播放"
+
 #: src/plugins/free_music/mod.rs:42
 msgid "New"
 msgstr "最新"
@@ -4144,7 +4194,7 @@ msgstr "新建播放列表…"
 msgid "New Preset"
 msgstr "新建预设"
 
-#: ui/library.slint:1015
+#: ui/library.slint:1024
 msgid "New playlist"
 msgstr "新建播放列表"
 
@@ -4209,7 +4259,7 @@ msgstr "未检测到 OpenGL 驱动：正在使用软件渲染，视频可能较�
 msgid "No OpenGL driver: video output is off, audio still plays"
 msgstr "未检测到 OpenGL 驱动：已关闭视频输出，音频仍可正常播放"
 
-#: ui/panel.slint:539
+#: ui/panel.slint:541
 msgid "No audio tracks"
 msgstr "无音轨"
 
@@ -4217,7 +4267,7 @@ msgstr "无音轨"
 msgid "No bookmarks to clear"
 msgstr "没有可清除的书签"
 
-#: ui/panel.slint:647
+#: ui/panel.slint:649
 msgid "No bookmarks yet"
 msgstr "暂无书签"
 
@@ -4225,7 +4275,7 @@ msgstr "暂无书签"
 msgid "No candidates"
 msgstr "无候选结果"
 
-#: ui/panel.slint:670
+#: ui/panel.slint:672
 msgid "No chapters"
 msgstr "无章节"
 
@@ -4242,7 +4292,7 @@ msgstr "尚未下载任何插件。打开“浏览”以安装插件。"
 msgid "No downloads yet"
 msgstr "暂无下载"
 
-#: ui/panel.slint:464
+#: ui/panel.slint:466
 #: ui/state/status.slint:32
 msgid "No fade"
 msgstr "无淡出"
@@ -4273,23 +4323,23 @@ msgstr "无歌词"
 msgid "No lyrics for this track yet."
 msgstr "此曲目暂无歌词。"
 
-#: src/plugins/lyrics/mod.rs:262
+#: src/plugins/lyrics/mod.rs:271
 msgid "No lyrics found"
 msgstr "未找到歌词"
 
-#: src/plugins/lyrics/mod.rs:724
+#: src/plugins/lyrics/mod.rs:736
 msgid "No lyrics found. Try another spelling, or only the title."
 msgstr "未找到歌词。请尝试其他拼写，或仅搜索标题。"
 
-#: src/plugins/lyrics/mod.rs:571
+#: src/plugins/lyrics/mod.rs:583
 msgid "No lyrics to embed"
 msgstr "没有可嵌入的歌词"
 
-#: src/plugins/lyrics/mod.rs:549
+#: src/plugins/lyrics/mod.rs:561
 msgid "No lyrics to save"
 msgstr "没有可保存的歌词"
 
-#: src/plugins/lyrics/mod.rs:515
+#: src/plugins/lyrics/mod.rs:527
 msgid "No lyrics to shift for this track"
 msgstr "此曲目没有可偏移的歌词"
 
@@ -4301,8 +4351,8 @@ msgstr "在 MusicBrainz 上未找到匹配项"
 msgid "No matching commands."
 msgstr "没有匹配的命令。"
 
-#: ui/library.slint:1001
-#: ui/panel.slint:712
+#: ui/library.slint:1010
+#: ui/panel.slint:714
 msgid "No matching files"
 msgstr "没有匹配的文件"
 
@@ -4318,7 +4368,7 @@ msgstr "无音乐服务"
 msgid "No network stream is playing. Pick a radio station or TV channel in Library → Streams."
 msgstr "当前未播放网络流。请在 媒体库 → 网络流 中选择电台或电视频道。"
 
-#: ui/library.slint:1013
+#: ui/library.slint:1022
 msgid "No playlists yet"
 msgstr "暂无播放列表"
 
@@ -4330,7 +4380,7 @@ msgstr "暂无播放列表。请在 M3U / IPTV 来源中加载 M3U URL，然后�
 msgid "No plugin offers a drawer panel: turn one on in Extensions"
 msgstr "没有插件提供侧抽屉面板：请在“扩展”中启用一个插件"
 
-#: src/settings/rows.rs:1049
+#: src/settings/rows.rs:1058
 msgid "No presets yet. Save one from the side panel → Subtitles."
 msgstr "暂无预设。可在 侧边栏 → 字幕 中保存一个预设。"
 
@@ -4342,7 +4392,7 @@ msgstr "暂无最近播放的网络流"
 msgid "No recent streams yet"
 msgstr "暂无最近播放的网络流"
 
-#: src/about.rs:311
+#: src/about.rs:314
 msgid "No releases published yet."
 msgstr "尚未发布任何版本。"
 
@@ -4350,11 +4400,11 @@ msgstr "尚未发布任何版本。"
 msgid "No rights reserved: use it for anything."
 msgstr "不保留任何权利：可用于任何用途。"
 
-#: ui/panel.slint:761
+#: ui/panel.slint:763
 msgid "No saved playlists"
 msgstr "没有已保存的播放列表"
 
-#: src/settings/extensions.rs:251
+#: src/settings/extensions.rs:252
 msgid "No scripts yet. Put mpv .lua or .js scripts in {} and press Rescan."
 msgstr "暂无脚本。请将 mpv .lua 或 .js 脚本放入 {} 并点击“重新扫描”。"
 
@@ -4374,7 +4424,7 @@ msgstr "无字幕文件"
 msgid "No subtitle files in this folder."
 msgstr "此文件夹中没有字幕文件。"
 
-#: ui/panel.slint:575
+#: ui/panel.slint:577
 msgid "No subtitle tracks"
 msgstr "无字幕轨道"
 
@@ -4394,14 +4444,14 @@ msgstr "此文件没有标签备份"
 msgid "No videos in this folder."
 msgstr "此文件夹中没有视频。"
 
-#: src/settings/rows.rs:1395
+#: src/settings/rows.rs:1404
 #: ui/panel.slint:25
-#: ui/panel.slint:500
+#: ui/panel.slint:502
 msgid "None"
 msgstr "无"
 
-#: src/settings/rows.rs:1397
-#: src/settings/rows.rs:1462
+#: src/settings/rows.rs:1406
+#: src/settings/rows.rs:1471
 #: src/viz/mod.rs:47
 #: src/viz/mod.rs:52
 #: src/viz/mod.rs:57
@@ -4412,7 +4462,7 @@ msgstr "标准"
 msgid "Normal speed"
 msgstr "正常速度"
 
-#: src/settings/rows.rs:1281
+#: src/settings/rows.rs:1290
 msgid "Normalize loudness"
 msgstr "响度均衡"
 
@@ -4420,9 +4470,21 @@ msgstr "响度均衡"
 msgid "Norway"
 msgstr "挪威"
 
-#: src/settings/extensions.rs:395
+#: src/settings/extensions.rs:397
 msgid "Not available for {} yet"
 msgstr "暂不支持 {}"
+
+#: src/plugins/mod.rs:618
+msgid "Not loaded: \"Load add-ons on startup\" is off"
+msgstr "未加载：“启动时加载附加组件”已关闭"
+
+#: src/plugins/mod.rs:617
+msgid "Not loaded: disabled"
+msgstr "未加载：已禁用"
+
+#: src/smart.rs:248
+msgid "Not played for a month"
+msgstr "一个月未播放"
 
 #: ui/settings.slint:307
 msgid "Not set"
@@ -4449,15 +4511,15 @@ msgstr "未找到任何内容"
 msgid "Nothing found. Try other words, another genre or fewer filters."
 msgstr "未找到结果。请尝试其他关键词、流派或减少筛选条件。"
 
-#: ui/library.slint:1020
+#: ui/library.slint:1029
 msgid "Nothing here yet"
 msgstr "这里还是空的"
 
-#: ui/library.slint:903
+#: ui/library.slint:912
 msgid "Nothing here yet. It fills in as you use Vivi."
 msgstr "这里还是空的。随着你使用 Vivi，内容会自动填充。"
 
-#: ui/library.slint:1002
+#: ui/library.slint:1011
 msgid "Nothing in the library matches “{}”. Try another search, or add more folders."
 msgstr "媒体库中没有匹配“{}”的内容。请尝试其他搜索词，或添加更多文件夹。"
 
@@ -4465,11 +4527,11 @@ msgstr "媒体库中没有匹配“{}”的内容。请尝试其他搜索词，�
 msgid "Nothing is playing"
 msgstr "当前未播放内容"
 
-#: ui/library.slint:1007
+#: ui/library.slint:1016
 msgid "Nothing matches yet"
 msgstr "暂无匹配项"
 
-#: ui/library.slint:874
+#: ui/library.slint:883
 msgid "Nothing on Home"
 msgstr "主页上没有内容"
 
@@ -4512,6 +4574,7 @@ msgstr "正在播放：{}"
 msgid "Now playing: {}, {}"
 msgstr "正在播放：{}，{}"
 
+#: src/plugins/host.rs:706
 #: ui/dialogs.slint:269
 #: ui/overlays/dialogs.slint:240
 #: ui/overlays/dialogs.slint:241
@@ -4529,16 +4592,16 @@ msgstr "OLED"
 #: src/mini.rs:164
 #: src/plugins/lyrics/plugin.rs:42
 #: src/plugins/lyrics/plugin.rs:61
-#: src/settings/rows.rs:982
-#: src/settings/rows.rs:1027
-#: src/settings/rows.rs:1207
+#: src/settings/rows.rs:991
+#: src/settings/rows.rs:1036
+#: src/settings/rows.rs:1216
 #: src/settings/schema.rs:44
 #: src/settings/schema.rs:47
 #: src/settings/schema.rs:95
-#: ui/panel.slint:471
-#: ui/panel.slint:526
-#: ui/panel.slint:572
-#: ui/panel.slint:588
+#: ui/panel.slint:473
+#: ui/panel.slint:528
+#: ui/panel.slint:574
+#: ui/panel.slint:590
 #: ui/state/status.slint:24
 msgid "Off"
 msgstr "关"
@@ -4555,19 +4618,19 @@ msgstr "“关”隐藏歌词，“文本”在播放器上叠加显示，“卡
 msgid "Off hides the controls of a paused video too."
 msgstr "关闭时，暂停的视频也会隐藏控制栏。"
 
-#: src/settings/rows.rs:1101
+#: src/settings/rows.rs:1110
 msgid "Off plays only the sound of video files."
 msgstr "关闭时仅播放视频文件的声音。"
 
-#: src/settings/rows.rs:1217
+#: src/settings/rows.rs:1226
 msgid "Off plays video without sound."
 msgstr "关闭时静音播放视频。"
 
-#: src/settings/rows.rs:1023
+#: src/settings/rows.rs:1032
 msgid "Off, repeat the current file, or repeat the whole queue."
 msgstr "关、单文件循环或播放队列循环。"
 
-#: src/settings/rows.rs:1000
+#: src/settings/rows.rs:1009
 msgid "Off: files open paused, ready to play."
 msgstr "关闭：文件打开时保持暂停，等待播放。"
 
@@ -4583,8 +4646,8 @@ msgstr "未启用离线下载插件；已改用内置下载器。"
 msgid "Offline Downloads queue"
 msgstr "离线下载队列"
 
-#: ui/panel.slint:591
-#: ui/panel.slint:592
+#: ui/panel.slint:593
+#: ui/panel.slint:594
 msgid "Offset"
 msgstr "偏移"
 
@@ -4592,7 +4655,7 @@ msgstr "偏移"
 msgid "Oldest First"
 msgstr "最早优先"
 
-#: src/settings/rows.rs:1028
+#: src/settings/rows.rs:1037
 msgid "One"
 msgstr "单曲"
 
@@ -4604,7 +4667,7 @@ msgstr "为片头、片尾及 SponsorBlock 等扩展标记的片段提供统一�
 msgid "One frame back / forward (paused; 1 s while playing)"
 msgstr "后退 / 前进一帧（暂停时；播放时步进 1 秒）"
 
-#: src/settings/rows.rs:1003
+#: src/settings/rows.rs:1012
 msgid "Online video"
 msgstr "在线视频"
 
@@ -4612,14 +4675,14 @@ msgstr "在线视频"
 msgid "Only in fullscreen"
 msgstr "仅全屏时"
 
-#: src/settings/rows.rs:1383
+#: src/settings/rows.rs:1392
 msgid "Opacity of the text color."
 msgstr "文字颜色的不透明度。"
 
 #: src/extwin.rs:436
 #: src/menus.rs:512
 #: src/plugins/packages.rs:1074
-#: src/settings/extensions.rs:275
+#: src/settings/extensions.rs:277
 #: ui/dialogs.slint:111
 #: ui/dialogs.slint:243
 #: ui/streams.slint:219
@@ -4652,7 +4715,7 @@ msgstr "打开文件夹"
 msgid "Open Media"
 msgstr "打开媒体"
 
-#: ui/library.slint:1009
+#: ui/library.slint:1018
 msgid "Open Music"
 msgstr "打开音乐"
 
@@ -4684,11 +4747,11 @@ msgstr "按上次关闭时的大小打开 Vivi。Wayland 合成器会自行决�
 msgid "Open a file first"
 msgstr "请先打开一个文件"
 
-#: ui/library.slint:854
+#: ui/library.slint:863
 msgid "Open a file, or add folders in Settings → Library (Ctrl+,). Drop files anywhere to play."
 msgstr "打开文件，或在 设置 → 媒体库 (Ctrl+,) 中添加文件夹。拖放文件到任意位置即可播放。"
 
-#: src/settings/rows.rs:935
+#: src/settings/rows.rs:944
 msgid "Open a local control socket for vivi-mcp (MCP server for AI agents). Off: agents and scripts are refused at once."
 msgstr "为 vivi-mcp（面向 AI 智能体的 MCP 服务）打开本地控制套接字。关闭后将立即拒绝智能体和脚本的连接。"
 
@@ -4696,17 +4759,17 @@ msgstr "为 vivi-mcp（面向 AI 智能体的 MCP 服务）打开本地控制套
 msgid "Open a local file or click the folder bar to choose a folder."
 msgstr "打开本地文件，或点击文件夹栏选择文件夹。"
 
-#: src/settings/extensions.rs:470
+#: src/settings/extensions.rs:472
 msgid "Open catalog"
 msgstr "打开目录"
 
 #: src/keymap.rs:205
 #: ui/chrome/top-bar.slint:36
 #: ui/downloads.slint:65
-#: ui/library.slint:753
-#: ui/library.slint:809
-#: ui/library.slint:855
-#: ui/library.slint:1022
+#: ui/library.slint:762
+#: ui/library.slint:818
+#: ui/library.slint:864
+#: ui/library.slint:1031
 msgid "Open file"
 msgstr "打开文件"
 
@@ -4737,22 +4800,22 @@ msgstr "在 Internet Archive 打开"
 msgid "Open on Jamendo"
 msgstr "在 Jamendo 打开"
 
-#: src/about.rs:402
+#: src/about.rs:405
 msgid "Open release page"
 msgstr "打开发布页面"
 
-#: ui/library.slint:855
+#: ui/library.slint:864
 msgid "Open stream"
 msgstr "打开流"
 
 #: src/palette.rs:109
 #: ui/dialogs.slint:237
 #: ui/extensions.slint:154
-#: ui/library.slint:331
+#: ui/library.slint:340
 msgid "Open {}"
 msgstr "打开 {}"
 
-#: ui/panel.slint:702
+#: ui/panel.slint:704
 msgid "Open {} ({})"
 msgstr "打开 {} ({})"
 
@@ -4760,7 +4823,7 @@ msgstr "打开 {} ({})"
 msgid "OpenSubtitles API key"
 msgstr "OpenSubtitles API 密钥"
 
-#: ui/panel.slint:583
+#: ui/panel.slint:585
 msgid "OpenSubtitles Pick"
 msgstr "OpenSubtitles 选择"
 
@@ -4857,7 +4920,7 @@ msgstr "可选。在 acoustid.org/new-application 免费注册应用以启用音
 msgid "Optional. Year, genre/style and cover from Discogs; personal access token from discogs.com/settings/developers."
 msgstr "可选。从 Discogs 获取年份、流派/风格和封面；请在 discogs.com/settings/developers 获取个人访问令牌。"
 
-#: src/settings/rows.rs:1019
+#: src/settings/rows.rs:1028
 msgid "Order"
 msgstr "播放顺序"
 
@@ -4869,33 +4932,33 @@ msgstr "已恢复原始标签"
 msgid "Other codes…"
 msgstr "其他代码…"
 
-#: src/settings/rows.rs:1376
-#: src/settings/rows.rs:1404
+#: src/settings/rows.rs:1385
+#: src/settings/rows.rs:1413
 msgid "Other colors can be set as #RRGGBB in config.toml."
 msgstr "其他颜色可在 config.toml 中以 #RRGGBB 格式设置。"
 
-#: ui/panel.slint:632
+#: ui/panel.slint:634
 msgid "Outline Color"
 msgstr "描边颜色"
 
-#: src/settings/rows.rs:1403
+#: src/settings/rows.rs:1412
 msgid "Outline color"
 msgstr "描边颜色"
 
-#: src/settings/rows.rs:1390
+#: src/settings/rows.rs:1399
 msgid "Outline thickness"
 msgstr "描边粗细"
 
-#: src/settings/rows.rs:1097
-#: src/settings/rows.rs:1213
+#: src/settings/rows.rs:1106
+#: src/settings/rows.rs:1222
 msgid "Output"
 msgstr "输出"
 
-#: ui/panel.slint:549
+#: ui/panel.slint:551
 msgid "Output Device"
 msgstr "输出设备"
 
-#: src/settings/rows.rs:1222
+#: src/settings/rows.rs:1231
 msgid "Output device"
 msgstr "输出设备"
 
@@ -4907,16 +4970,16 @@ msgstr "6 分钟以上"
 msgid "Over the video, together with the bars."
 msgstr "与控制栏一起叠加在视频上方。"
 
-#: ui/panel.slint:626
-#: ui/panel.slint:627
+#: ui/panel.slint:628
+#: ui/panel.slint:629
 msgid "Override Embedded Style"
 msgstr "覆盖内嵌样式"
 
-#: src/settings/rows.rs:1189
+#: src/settings/rows.rs:1198
 msgid "PNG keeps every pixel; JPG and WebP files are smaller."
 msgstr "PNG 保留每个像素；JPG 和 WebP 文件更小。"
 
-#: ui/panel.slint:517
+#: ui/panel.slint:519
 msgid "Pan & scan to fill"
 msgstr "平移并缩放以填充"
 
@@ -4924,11 +4987,15 @@ msgstr "平移并缩放以填充"
 msgid "Panel transparency"
 msgstr "面板透明度"
 
+#: src/viz/modes.rs:675
+msgid "Particles"
+msgstr "粒子"
+
 #: src/fx.rs:71
 msgid "Party"
 msgstr "派对"
 
-#: ui/panel.slint:523
+#: ui/panel.slint:525
 msgid "Passthrough"
 msgstr "直通"
 
@@ -4991,7 +5058,7 @@ msgstr "将在 {} 后暂停"
 msgid "Per category or source"
 msgstr "按类别或来源"
 
-#: src/settings/rows.rs:1042
+#: src/settings/rows.rs:1051
 msgid "Per-show presets"
 msgstr "剧集专属预设"
 
@@ -5007,11 +5074,11 @@ msgstr "百分比"
 msgid "Performance"
 msgstr "性能"
 
-#: src/settings/rows.rs:924
+#: src/settings/rows.rs:933
 msgid "Phone or tablet"
 msgstr "手机或平板"
 
-#: src/settings/rows.rs:927
+#: src/settings/rows.rs:936
 msgid "Phone remote control"
 msgstr "手机远程控制"
 
@@ -5019,13 +5086,17 @@ msgstr "手机远程控制"
 msgid "Pick the download folder with a dialog."
 msgstr "通过对话框选择下载文件夹。"
 
-#: src/settings/extensions.rs:280
+#: src/settings/extensions.rs:282
 msgid "Pick up scripts added since Vivi started."
 msgstr "重新加载自 Vivi 启动以来新增的脚本。"
 
-#: src/settings/rows.rs:1111
+#: src/settings/rows.rs:1120
 msgid "Picture"
 msgstr "画面"
+
+#: src/viz/modes.rs:739
+msgid "Pitch"
+msgstr "音高"
 
 #: src/config.rs:743
 #: ui/plugins/lyrics.slint:459
@@ -5036,7 +5107,7 @@ msgstr "纯文本"
 msgid "Plain lyrics"
 msgstr "纯文本歌词"
 
-#: src/plugins/lyrics/mod.rs:519
+#: src/plugins/lyrics/mod.rs:531
 msgid "Plain lyrics have no timing to shift"
 msgstr "纯文本歌词没有可偏移的时间轴"
 
@@ -5053,6 +5124,7 @@ msgstr "纯文本，{count}：{first}"
 #: src/menus.rs:539
 #: src/menus.rs:584
 #: src/plugins/free_music/mod.rs:879
+#: src/plugins/host.rs:548
 #: src/plugins/network_streams/hub.rs:42
 #: src/tray.rs:82
 #: ui/chrome/bottom-bar.slint:64
@@ -5077,7 +5149,7 @@ msgstr "播放 / 暂停（默认，设置 → 控制 → 鼠标）"
 msgid "Play a local file first"
 msgstr "请先播放一个本地文件"
 
-#: ui/panel.slint:447
+#: ui/panel.slint:449
 msgid "Play backwards (mpv play-direction)"
 msgstr "倒放（mpv play-direction）"
 
@@ -5089,7 +5161,7 @@ msgstr "播放控制"
 msgid "Play from Here"
 msgstr "从此处播放"
 
-#: src/settings/rows.rs:1289
+#: src/settings/rows.rs:1298
 msgid "Play music tracks back to back without a gap. Video and streams are not affected."
 msgstr "连续无缝播放音乐曲目。视频和网络流不受影响。"
 
@@ -5097,14 +5169,14 @@ msgstr "连续无缝播放音乐曲目。视频和网络流不受影响。"
 msgid "Play now"
 msgstr "立即播放"
 
-#: ui/panel.slint:718
+#: ui/panel.slint:720
 #: ui/streams.slint:59
 msgid "Play {}"
 msgstr "播放 {}"
 
 #: src/menus.rs:176
 #: src/settings/mod.rs:66
-#: ui/panel.slint:395
+#: ui/panel.slint:397
 msgid "Playback"
 msgstr "播放"
 
@@ -5116,7 +5188,7 @@ msgstr "播放引擎：libmpv (mpv.io) · 界面框架：Slint (slint.dev)"
 msgid "Playback controls"
 msgstr "播放控制"
 
-#: ui/panel.slint:432
+#: ui/panel.slint:434
 #: ui/toolbar.slint:41
 msgid "Playback speed"
 msgstr "播放速度"
@@ -5133,7 +5205,7 @@ msgstr "已播放曲目由“听歌记录同步”扩展发送（Last.fm、Liste
 msgid "Played tracks are sent by the Scrobbler extension (Last.fm, ListenBrainz). It is not installed: Install opens it in Extensions, where it asks for its permissions first."
 msgstr "已播放曲目由“听歌记录同步”扩展发送（Last.fm、ListenBrainz）。该扩展未安装：点击“安装”将在扩展中打开，并先请求所需权限。"
 
-#: src/settings/rows.rs:850
+#: src/settings/rows.rs:859
 msgid "Player"
 msgstr "播放器"
 
@@ -5177,7 +5249,7 @@ msgstr "播放列表名称"
 
 #: ui/dialogs.slint:103
 #: ui/dialogs.slint:143
-#: ui/panel.slint:756
+#: ui/panel.slint:758
 msgid "Playlist name"
 msgstr "播放列表名称"
 
@@ -5193,8 +5265,8 @@ msgstr "播放列表缩略图"
 #: src/libview.rs:673
 #: src/libview.rs:687
 #: src/plugins/network_streams/plugin.rs:310
-#: ui/library.slint:736
-#: ui/panel.slint:759
+#: ui/library.slint:745
+#: ui/panel.slint:761
 msgid "Playlists"
 msgstr "播放列表"
 
@@ -5202,11 +5274,11 @@ msgstr "播放列表"
 msgid "Plugin"
 msgstr "插件"
 
-#: src/settings/extensions.rs:326
+#: src/settings/extensions.rs:328
 msgid "Plugin catalog"
 msgstr "插件目录"
 
-#: src/settings/extensions.rs:468
+#: src/settings/extensions.rs:470
 msgid "Plugin catalog on the web"
 msgstr "网页版插件目录"
 
@@ -5259,8 +5331,8 @@ msgstr "葡萄牙"
 msgid "Portuguese (BR)"
 msgstr "葡萄牙语（巴西）"
 
-#: src/settings/rows.rs:729
-#: ui/panel.slint:624
+#: src/settings/rows.rs:738
+#: ui/panel.slint:626
 msgid "Position"
 msgstr "位置"
 
@@ -5287,19 +5359,19 @@ msgstr "增强"
 msgid "Preamp"
 msgstr "前级增益"
 
-#: src/settings/rows.rs:1256
+#: src/settings/rows.rs:1265
 msgid "Preamp (dB)"
 msgstr "前级增益 (dB)"
 
-#: src/settings/rows.rs:1303
+#: src/settings/rows.rs:1312
 msgid "Preferred audio language"
 msgstr "首选音频语言"
 
-#: src/settings/rows.rs:1330
+#: src/settings/rows.rs:1339
 msgid "Preferred language"
 msgstr "首选语言"
 
-#: src/settings/rows.rs:1006
+#: src/settings/rows.rs:1015
 msgid "Preferred video quality"
 msgstr "首选视频画质"
 
@@ -5331,7 +5403,7 @@ msgstr "点击“前往”显示最近播放的网络流"
 msgid "Press once at the start of the intro (or credits) and again at its end."
 msgstr "在片头（或片尾）开始处按一次，结束处再按一次。"
 
-#: src/settings/rows.rs:1265
+#: src/settings/rows.rs:1274
 msgid "Prevent clipping"
 msgstr "防止削波"
 
@@ -5411,7 +5483,7 @@ msgstr "属性：{}"
 msgid "Proposed"
 msgstr "建议值"
 
-#: src/settings/rows.rs:1480
+#: src/settings/rows.rs:1489
 msgid "Proxy"
 msgstr "代理"
 
@@ -5431,19 +5503,19 @@ msgstr "将当前播放文件的标签恢复到首次自动标签之前的状态
 msgid "QR code"
 msgstr "二维码"
 
-#: src/settings/rows.rs:1007
+#: src/settings/rows.rs:1016
 msgid "Quality picked for online videos (links and streams played with yt-dlp)."
 msgstr "在线视频的画质选择（通过 yt-dlp 播放的链接和流）。"
 
 #: src/plugins/free_music/mod.rs:364
 #: ui/chrome/miniplayer.slint:91
 #: ui/chrome/miniplayer.slint:109
-#: ui/panel.slint:399
+#: ui/panel.slint:401
 #: ui/toolbar.slint:36
 msgid "Queue"
 msgstr "队列"
 
-#: ui/panel.slint:739
+#: ui/panel.slint:741
 msgid "Queue is empty"
 msgstr "播放队列为空"
 
@@ -5482,8 +5554,12 @@ msgstr "发行说明"
 msgid "RMS / Peak"
 msgstr "RMS / 峰值"
 
+#: src/viz/modes.rs:583
+msgid "Radial"
+msgstr "放射"
+
 #: src/plugins/network_streams/hub.rs:37
-#: src/streams/mod.rs:551
+#: src/streams/mod.rs:554
 #: src/streams/route.rs:31
 #: ui/streams.slint:266
 msgid "Radio"
@@ -5525,14 +5601,18 @@ msgstr "评分：{rating} / 10 ({votes})"
 msgid "Ratio"
 msgstr "比率"
 
-#: src/settings/rows.rs:1474
+#: src/viz/modes.rs:80
+msgid "Rays"
+msgstr "射线"
+
+#: src/settings/rows.rs:1483
 msgid "Read ahead (s)"
 msgstr "预读时长（秒）"
 
 #: src/libview.rs:565
 #: src/plugins/network_streams/mod.rs:48
 #: src/streams/route.rs:29
-#: ui/panel.slint:696
+#: ui/panel.slint:698
 #: ui/streams.slint:264
 msgid "Recent"
 msgstr "最近播放"
@@ -5553,11 +5633,11 @@ msgstr "最近添加"
 msgid "Recently Played"
 msgstr "最近播放"
 
-#: ui/library.slint:737
+#: ui/library.slint:746
 msgid "Recently played"
 msgstr "最近播放"
 
-#: src/settings/extensions.rs:457
+#: src/settings/extensions.rs:459
 msgid "Recommended"
 msgstr "推荐"
 
@@ -5567,7 +5647,7 @@ msgid "Record"
 msgstr "录制"
 
 #: src/settings/mod.rs:73
-#: src/settings/rows.rs:1549
+#: src/settings/rows.rs:1558
 msgid "Recording"
 msgstr "录制"
 
@@ -5600,7 +5680,7 @@ msgstr "正在刷新你的播放列表…"
 msgid "Refreshing…"
 msgstr "正在刷新…"
 
-#: src/settings/rows.rs:1492
+#: src/settings/rows.rs:1501
 msgid "Refuse HTTPS streams whose certificate the system does not trust."
 msgstr "拒绝系统不信任证书的 HTTPS 网络流。"
 
@@ -5620,7 +5700,7 @@ msgstr "释放时间"
 msgid "Release: {}"
 msgstr "发布：{}"
 
-#: src/settings/rows.rs:747
+#: src/settings/rows.rs:756
 msgid "Remember the playback position"
 msgstr "记住播放位置"
 
@@ -5632,7 +5712,7 @@ msgstr "记住窗口大小和位置"
 msgid "Remix allowed"
 msgstr "允许混音改编"
 
-#: src/settings/rows.rs:919
+#: src/settings/rows.rs:928
 msgid "Remote Control is on: pair a phone, change the port or the PIN in its settings."
 msgstr "远程控制已开启：可在其设置中配对手机、修改端口或 PIN 码。"
 
@@ -5675,8 +5755,8 @@ msgstr "取消收藏"
 msgid "Remove from Recent"
 msgstr "从最近播放中移除"
 
-#: ui/library.slint:140
-#: ui/library.slint:245
+#: ui/library.slint:149
+#: ui/library.slint:254
 msgid "Remove from Recent: {}"
 msgstr "从最近播放中移除：{}"
 
@@ -5705,7 +5785,7 @@ msgstr "从媒体库中移除"
 msgid "Remove selected"
 msgstr "移除所选"
 
-#: src/settings/rows.rs:1174
+#: src/settings/rows.rs:1183
 msgid "Remove the comb-like lines of interlaced video (TV recordings, DVDs). Automatic only does it for interlaced video."
 msgstr "消除隔行扫描视频（电视录制、DVD）的梳状条纹。“自动”仅对隔行视频启用。"
 
@@ -5735,7 +5815,7 @@ msgstr "重命名"
 msgid "Rename {}"
 msgstr "重命名 {}"
 
-#: ui/panel.slint:521
+#: ui/panel.slint:523
 msgid "Rendering"
 msgstr "渲染"
 
@@ -5743,7 +5823,7 @@ msgstr "渲染"
 msgid "Reorder {}"
 msgstr "重新排序 {}"
 
-#: src/settings/rows.rs:1022
+#: src/settings/rows.rs:1031
 #: ui/toolbar.slint:48
 msgid "Repeat"
 msgstr "循环"
@@ -5764,7 +5844,7 @@ msgstr "替换封面"
 msgid "Replay"
 msgstr "重播"
 
-#: src/settings/rows.rs:1248
+#: src/settings/rows.rs:1257
 msgid "ReplayGain"
 msgstr "ReplayGain"
 
@@ -5785,19 +5865,19 @@ msgid "Required. Create a free consumer key at opensubtitles.com/consumers."
 msgstr "必填。请在 opensubtitles.com/consumers 免费创建消费者密钥。"
 
 #: src/settings/extensions.rs:85
-#: src/settings/extensions.rs:281
+#: src/settings/extensions.rs:283
 #: src/settings/rows.rs:369
 msgid "Rescan"
 msgstr "重新扫描"
 
-#: src/settings/extensions.rs:279
+#: src/settings/extensions.rs:281
 msgid "Rescan scripts"
 msgstr "重新扫描脚本"
 
 #: src/menus.rs:958
 #: ui/filters.slint:105
 #: ui/filters.slint:106
-#: ui/panel.slint:487
+#: ui/panel.slint:489
 msgid "Reset"
 msgstr "重置"
 
@@ -5810,7 +5890,7 @@ msgstr "重置主页小组件"
 msgid "Reset Home widgets to the defaults?"
 msgstr "将主页小组件重置为默认设置？"
 
-#: ui/panel.slint:606
+#: ui/panel.slint:608
 msgid "Reset offset"
 msgstr "重置偏移"
 
@@ -5818,7 +5898,7 @@ msgstr "重置偏移"
 msgid "Reset pick"
 msgstr "重置选择"
 
-#: src/settings/rows.rs:1113
+#: src/settings/rows.rs:1122
 msgid "Reset picture"
 msgstr "重置画面"
 
@@ -5827,7 +5907,7 @@ msgid "Reset playback speed (1×)"
 msgstr "重置播放速度 (1×)"
 
 #: src/settings/rows.rs:703
-#: ui/library.slint:867
+#: ui/library.slint:876
 msgid "Reset to default"
 msgstr "恢复默认"
 
@@ -5839,7 +5919,7 @@ msgstr "将 {} 恢复为默认"
 msgid "Resize window to fit video"
 msgstr "调整窗口大小以适配视频"
 
-#: ui/panel.slint:456
+#: ui/panel.slint:458
 msgid "Restarts the timer"
 msgstr "重置计时器"
 
@@ -5873,11 +5953,11 @@ msgstr "继续"
 msgid "Resume positions cleared"
 msgstr "已清除续播位置"
 
-#: ui/library.slint:451
+#: ui/library.slint:460
 msgid "Resume {}"
 msgstr "续播 {}"
 
-#: ui/library.slint:445
+#: ui/library.slint:454
 msgid "Resume ▸"
 msgstr "续播 ▸"
 
@@ -5898,12 +5978,12 @@ msgstr "重试"
 msgid "Reverb"
 msgstr "混响"
 
-#: ui/panel.slint:447
-#: ui/panel.slint:448
+#: ui/panel.slint:449
+#: ui/panel.slint:450
 msgid "Reverse"
 msgstr "倒放"
 
-#: src/settings/rows.rs:894
+#: src/settings/rows.rs:903
 msgid "Reverse scroll direction"
 msgstr "反转滚轮方向"
 
@@ -5943,7 +6023,7 @@ msgstr "右键点击播放器"
 msgid "Rock"
 msgstr "摇滚"
 
-#: src/settings/extensions.rs:225
+#: src/settings/extensions.rs:226
 msgid "Roll back"
 msgstr "回滚"
 
@@ -5959,8 +6039,8 @@ msgstr "罗马尼亚"
 msgid "Romantic"
 msgstr "浪漫"
 
-#: ui/panel.slint:507
-#: ui/panel.slint:508
+#: ui/panel.slint:509
+#: ui/panel.slint:510
 msgid "Rotate"
 msgstr "旋转"
 
@@ -5968,7 +6048,7 @@ msgstr "旋转"
 msgid "Rotate 90°"
 msgstr "旋转 90°"
 
-#: src/plugins/packages.rs:610
+#: src/plugins/mod.rs:313
 msgid "Run"
 msgstr "运行"
 
@@ -5976,7 +6056,7 @@ msgstr "运行"
 msgid "Russian"
 msgstr "俄语"
 
-#: src/settings/rows.rs:720
+#: src/settings/rows.rs:729
 msgid "S is ⅓ of the row, M is ⅔, L is full width."
 msgstr "S 占一行的 ⅓，M 占 ⅔，L 占整行宽。"
 
@@ -5988,7 +6068,7 @@ msgstr "伤感"
 msgid "Same name as the video"
 msgstr "与视频同名"
 
-#: src/settings/rows.rs:1141
+#: src/settings/rows.rs:1150
 #: ui/filters.slint:429
 #: ui/filters.slint:468
 msgid "Saturation"
@@ -5997,7 +6077,7 @@ msgstr "饱和度"
 #: ui/dialogs.slint:111
 #: ui/dialogs.slint:206
 #: ui/panel.slint:279
-#: ui/panel.slint:757
+#: ui/panel.slint:759
 #: ui/plugins/subtitles.slint:327
 #: ui/plugins/subtitles.slint:328
 #: ui/toolbar.slint:384
@@ -6016,7 +6096,7 @@ msgstr "在歌曲旁保存 .lrc"
 msgid "Save a log"
 msgstr "保存日志"
 
-#: ui/panel.slint:490
+#: ui/panel.slint:492
 msgid "Save as .lrc"
 msgstr "另存为 .lrc"
 
@@ -6029,7 +6109,7 @@ msgstr "另存为播放列表"
 msgid "Save bookmarks as chapters"
 msgstr "将书签保存为章节"
 
-#: ui/panel.slint:663
+#: ui/panel.slint:665
 msgid "Save chapters…"
 msgstr "保存章节…"
 
@@ -6042,31 +6122,31 @@ msgstr "保存到视频旁"
 msgid "Save preset for this show"
 msgstr "为此剧保存预设"
 
-#: ui/panel.slint:753
+#: ui/panel.slint:755
 msgid "Save queue as playlist"
 msgstr "将播放队列另存为播放列表"
 
-#: src/settings/rows.rs:1551
+#: src/settings/rows.rs:1560
 msgid "Save recordings to"
 msgstr "录制保存至"
 
-#: src/settings/rows.rs:1182
+#: src/settings/rows.rs:1191
 msgid "Save snapshots to"
 msgstr "截图保存至"
 
-#: ui/panel.slint:762
+#: ui/panel.slint:764
 msgid "Save the current queue as a playlist to see it here."
 msgstr "将当前播放队列另存为播放列表后即可在此显示。"
 
-#: ui/library.slint:1014
+#: ui/library.slint:1023
 msgid "Save the queue from the side panel, or create a playlist to see it here."
 msgstr "可在侧边栏将播放队列保存为播放列表，或新建播放列表以在此显示。"
 
-#: ui/panel.slint:592
+#: ui/panel.slint:594
 msgid "Saved per file"
 msgstr "按文件保存"
 
-#: ui/panel.slint:473
+#: ui/panel.slint:475
 msgid "Saved per track · [ ] ±0.1 s, Shift ±0.5 s"
 msgstr "按曲目保存 · [ ] ±0.1 秒，Shift ±0.5 秒"
 
@@ -6082,7 +6162,7 @@ msgstr "已保存至 {}"
 msgid "Saved {start}–{end} for “{show}”"
 msgstr "已为“{show}”保存 {start}–{end}"
 
-#: src/plugins/lyrics/mod.rs:563
+#: src/plugins/lyrics/mod.rs:575
 msgid "Saved {}"
 msgstr "已保存 {}"
 
@@ -6106,29 +6186,34 @@ msgstr "扫描视频和音乐（包括子文件夹）。Vivi 启动时也会重�
 msgid "Scanning folder…"
 msgstr "正在扫描文件夹…"
 
-#: ui/library.slint:815
-#: ui/library.slint:998
+#: ui/library.slint:824
+#: ui/library.slint:1007
 msgid "Scanning…"
 msgstr "正在扫描…"
 
-#: src/settings/extensions.rs:273
+#: src/viz/modes.rs:383
+msgid "Scope"
+msgstr "示波器"
+
+#: src/settings/extensions.rs:275
 msgid "Scripts folder"
 msgstr "脚本文件夹"
 
-#: src/settings/rows.rs:781
+#: src/settings/rows.rs:790
 msgid "Scrobbling"
 msgstr "听歌记录同步"
 
-#: src/settings/rows.rs:883
-#: src/settings/rows.rs:886
+#: src/settings/rows.rs:892
+#: src/settings/rows.rs:895
 msgid "Scroll wheel"
 msgstr "鼠标滚轮"
 
-#: src/settings/rows.rs:895
+#: src/settings/rows.rs:904
 msgid "Scrolling down raises the volume or speed and seeks forward."
 msgstr "向下滚动时提高音量或倍速，以及向前跳转。"
 
 #: src/plugins/free_music/mod.rs:877
+#: src/plugins/host.rs:551
 #: src/plugins/network_streams/hub.rs:41
 #: ui/plugins/lyrics.slint:412
 #: ui/plugins/lyrics.slint:507
@@ -6139,8 +6224,8 @@ msgstr "向下滚动时提高音量或倍速，以及向前跳转。"
 msgid "Search"
 msgstr "搜索"
 
-#: ui/library.slint:793
-#: ui/library.slint:826
+#: ui/library.slint:802
+#: ui/library.slint:835
 msgid "Search (Ctrl+F)"
 msgstr "搜索 (Ctrl+F)"
 
@@ -6152,12 +6237,12 @@ msgstr "全部搜索（电视 + 电台）"
 msgid "Search and browse Creative Commons and public-domain music from Jamendo, the Internet Archive and the Free Music Archive: genres, moods, licence filters, album and artist pages, play similar, the licence on every track and on the now-playing card, and Internet Archive downloads with tags, cover and licence attribution that play from disk once saved (Jamendo tracks link to jamendo.com for downloading)."
 msgstr "搜索并浏览来自 Jamendo、Internet Archive 和 Free Music Archive 的知识共享及公共领域音乐：按流派、情绪和许可协议筛选，支持专辑与艺术家页面、播放相似曲目，每首曲目和正在播放卡片均显示许可信息，支持下载 Internet Archive 曲目（附带标签、封面与许可署名，保存后本地播放；Jamendo 曲目提供跳转 jamendo.com 下载的链接）。"
 
-#: src/plugins/lyrics/mod.rs:739
+#: src/plugins/lyrics/mod.rs:751
 msgid "Search failed: {}"
 msgstr "搜索失败：{}"
 
-#: ui/library.slint:831
-#: ui/panel.slint:695
+#: ui/library.slint:840
+#: ui/panel.slint:697
 msgid "Search library"
 msgstr "搜索媒体库"
 
@@ -6196,8 +6281,8 @@ msgstr "搜索媒体库"
 msgid "Searching"
 msgstr "正在搜索"
 
-#: src/plugins/lyrics/mod.rs:259
-#: src/plugins/lyrics/mod.rs:668
+#: src/plugins/lyrics/mod.rs:263
+#: src/plugins/lyrics/mod.rs:680
 msgid "Searching LRCLIB…"
 msgstr "正在搜索 LRCLIB…"
 
@@ -6235,15 +6320,15 @@ msgstr "正在搜索 {a} 和 {b}…"
 msgid "Searching {}…"
 msgstr "正在搜索 {}…"
 
-#: ui/panel.slint:488
+#: ui/panel.slint:490
 msgid "Search…"
 msgstr "搜索…"
 
-#: src/settings/rows.rs:1475
+#: src/settings/rows.rs:1484
 msgid "Seconds of a stream to load ahead."
 msgstr "网络流预读秒数。"
 
-#: src/settings/rows.rs:1488
+#: src/settings/rows.rs:1497
 msgid "Security"
 msgstr "安全"
 
@@ -6269,15 +6354,15 @@ msgstr "后退（Shift：长步进）"
 msgid "Seek forward (Shift: long skip)"
 msgstr "前进（Shift：长步进）"
 
-#: src/settings/rows.rs:830
+#: src/settings/rows.rs:839
 msgid "Seek precisely"
 msgstr "精确跳转"
 
-#: src/settings/rows.rs:823
+#: src/settings/rows.rs:832
 msgid "Seek step for Shift + ← and →."
 msgstr "Shift + ← / → 的跳转步长。"
 
-#: src/settings/rows.rs:815
+#: src/settings/rows.rs:824
 msgid "Seek step for ← and →."
 msgstr "← / → 的跳转步长。"
 
@@ -6285,7 +6370,7 @@ msgstr "← / → 的跳转步长。"
 msgid "Seekbar"
 msgstr "进度条"
 
-#: src/settings/rows.rs:811
+#: src/settings/rows.rs:820
 msgid "Seeking"
 msgstr "跳转"
 
@@ -6356,13 +6441,13 @@ msgstr "怀旧色调强度"
 msgid "Series"
 msgstr "剧集"
 
-#: ui/panel.slint:467
+#: ui/panel.slint:469
 msgid "Set A / B"
 msgstr "设置 A / B"
 
 #: src/keymap.rs:206
 #: src/menus.rs:337
-#: src/settings/rows.rs:741
+#: src/settings/rows.rs:750
 #: ui/extensions.slint:169
 #: ui/settings.slint:342
 #: ui/toolbar.slint:50
@@ -6377,11 +6462,11 @@ msgstr "设置 (Ctrl+,)"
 msgid "Settings category"
 msgstr "设置分类"
 
-#: src/settings/rows.rs:920
+#: src/settings/rows.rs:929
 msgid "Settings…"
 msgstr "设置…"
 
-#: src/settings/rows.rs:1410
+#: src/settings/rows.rs:1419
 msgid "Shadow"
 msgstr "阴影"
 
@@ -6389,15 +6474,15 @@ msgstr "阴影"
 msgid "Sharpen Sigma"
 msgstr "锐化强度 (Sigma)"
 
-#: src/settings/rows.rs:1312
+#: src/settings/rows.rs:1321
 msgid "Shift the sound of every file by this much; per-show presets can override it."
 msgstr "全局偏移所有文件的音频时间；剧集专属预设可覆盖此设置。"
 
-#: src/settings/rows.rs:1118
+#: src/settings/rows.rs:1127
 msgid "Shifts all colors around the color wheel."
 msgstr "沿色轮旋转所有颜色。"
 
-#: src/settings/rows.rs:814
+#: src/settings/rows.rs:823
 msgid "Short skip"
 msgstr "短步进"
 
@@ -6427,8 +6512,8 @@ msgstr "剧集预设"
 msgid "Show Queue"
 msgstr "显示播放队列"
 
-#: ui/panel.slint:437
-#: ui/panel.slint:438
+#: ui/panel.slint:439
+#: ui/panel.slint:440
 msgid "Show Statistics"
 msgstr "显示统计信息"
 
@@ -6445,7 +6530,7 @@ msgid "Show all {n} item"
 msgid_plural "Show all {n} items"
 msgstr[0] "显示全部 {n} 项"
 
-#: ui/library.slint:407
+#: ui/library.slint:416
 msgid "Show all: {}"
 msgstr "显示全部：{}"
 
@@ -6474,7 +6559,7 @@ msgstr "剧集预设"
 msgid "Show stations as a list or as a grid of logos. The buttons in the browser's header switch it too."
 msgstr "以列表或台标网格显示电台。浏览器顶部的按钮也可切换。"
 
-#: src/settings/rows.rs:1325
+#: src/settings/rows.rs:1334
 msgid "Show subtitles when a file has them."
 msgstr "当文件包含字幕时显示字幕。"
 
@@ -6482,7 +6567,7 @@ msgstr "当文件包含字幕时显示字幕。"
 msgid "Show the first-run introduction again."
 msgstr "重新显示首次启动介绍。"
 
-#: src/settings/rows.rs:1159
+#: src/settings/rows.rs:1168
 msgid "Show the picture in this shape. Automatic uses the video's own."
 msgstr "按此比例显示画面。“自动”使用视频原始比例。"
 
@@ -6502,7 +6587,7 @@ msgstr "通过键盘唤醒控制栏"
 msgid "Show with the mouse"
 msgstr "通过鼠标唤醒控制栏"
 
-#: ui/library.slint:622
+#: ui/library.slint:631
 msgid "Show {}"
 msgstr "显示 {}"
 
@@ -6550,6 +6635,7 @@ msgid "Similar to This Track"
 msgstr "与此曲目相似"
 
 #: src/plugins/free_music/mod.rs:1012
+#: src/smart.rs:477
 msgid "Similar to {}"
 msgstr "与 {} 相似"
 
@@ -6563,15 +6649,15 @@ msgid "Single-tone"
 msgstr "单色"
 
 #: src/libview.rs:1978
-#: src/settings/rows.rs:719
+#: src/settings/rows.rs:728
 #: ui/filters.slint:507
-#: ui/library.slint:616
-#: ui/panel.slint:622
+#: ui/library.slint:625
+#: ui/panel.slint:624
 msgid "Size"
 msgstr "大小"
 
-#: ui/library.slint:617
-#: ui/library.slint:619
+#: ui/library.slint:626
+#: ui/library.slint:628
 msgid "Size of {}"
 msgstr "{} 的大小"
 
@@ -6601,7 +6687,7 @@ msgstr "跳过片头、片尾或片段（跳过按钮）"
 msgid "Skip segment"
 msgstr "跳过片段"
 
-#: src/settings/rows.rs:1517
+#: src/settings/rows.rs:1526
 msgid "Skip the H.264 loop filter"
 msgstr "跳过 H.264 环路滤波"
 
@@ -6625,20 +6711,20 @@ msgstr "已跳过{}"
 msgid "Skipped {} · Undo"
 msgstr "已跳过{} · 撤销"
 
-#: ui/panel.slint:450
-#: ui/panel.slint:451
+#: ui/panel.slint:452
+#: ui/panel.slint:453
 msgid "Sleep Timer"
 msgstr "睡眠定时器"
 
-#: ui/panel.slint:460
+#: ui/panel.slint:462
 msgid "Sleep after items"
 msgstr "指定项数后休眠"
 
-#: ui/panel.slint:457
+#: ui/panel.slint:459
 msgid "Sleep minutes"
 msgstr "定时分钟数"
 
-#: src/settings/rows.rs:1032
+#: src/settings/rows.rs:1041
 msgid "Sleep timer"
 msgstr "睡眠定时器"
 
@@ -6674,11 +6760,11 @@ msgstr "小"
 msgid "Smart"
 msgstr "智能"
 
-#: ui/library.slint:1008
+#: ui/library.slint:1017
 msgid "Smart playlists fill themselves from what you play. Play a few songs and come back."
 msgstr "智能播放列表会根据你的播放记录自动生成。先播放几首歌曲再来看看。"
 
-#: src/settings/rows.rs:1531
+#: src/settings/rows.rs:1540
 msgid "Smooth playback"
 msgstr "流畅播放"
 
@@ -6690,7 +6776,7 @@ msgstr "截图"
 msgid "Snapshot saved"
 msgstr "截图已保存"
 
-#: src/settings/rows.rs:1179
+#: src/settings/rows.rs:1188
 msgid "Snapshots"
 msgstr "截图"
 
@@ -6716,7 +6802,7 @@ msgstr "歌曲标题"
 msgid "Songs"
 msgstr "歌曲"
 
-#: ui/library.slint:818
+#: ui/library.slint:827
 msgid "Sort"
 msgstr "排序"
 
@@ -6729,7 +6815,7 @@ msgid "Soundtrack"
 msgstr "原声"
 
 #: src/extwin.rs:400
-#: ui/panel.slint:485
+#: ui/panel.slint:487
 #: ui/plugins/tagger.slint:131
 msgid "Source"
 msgstr "来源"
@@ -6738,7 +6824,7 @@ msgstr "来源"
 msgid "Source code"
 msgstr "源代码"
 
-#: ui/library.slint:315
+#: ui/library.slint:324
 msgid "Source: {}"
 msgstr "来源：{}"
 
@@ -6764,13 +6850,21 @@ msgstr "西班牙"
 msgid "Spanish"
 msgstr "西班牙语"
 
+#: src/viz/modes.rs:333
+msgid "Spectrometer"
+msgstr "频谱仪"
+
+#: src/viz/modes.rs:435
+msgid "Spectrum"
+msgstr "频谱"
+
 #: src/viz/mod.rs:214
 msgid "Spectrum, Bars style: the falling peak caps as glowing LED blocks instead of thin lines."
 msgstr "频谱柱状条样式：下落的峰值帽显示为发光 LED 方块，而非细线。"
 
 #: src/mouse.rs:31
-#: ui/panel.slint:419
-#: ui/panel.slint:618
+#: ui/panel.slint:421
+#: ui/panel.slint:620
 msgid "Speed"
 msgstr "倍速"
 
@@ -6778,19 +6872,19 @@ msgstr "倍速"
 msgid "Speed & Chapters…"
 msgstr "倍速与章节…"
 
-#: src/settings/rows.rs:845
+#: src/settings/rows.rs:854
 msgid "Speed change for < and >, the side panel's speed slider, and the scroll wheel when it is set to Speed (Mouse)."
 msgstr "< 和 >、侧边栏倍速滑块，以及鼠标滚轮设为“倍速”时的每次调节步长。"
 
-#: src/settings/rows.rs:992
+#: src/settings/rows.rs:1001
 msgid "Speed of every file when it opens."
 msgstr "每个文件打开时的初始播放速度。"
 
-#: src/settings/rows.rs:844
+#: src/settings/rows.rs:853
 msgid "Speed step"
 msgstr "倍速步长"
 
-#: ui/panel.slint:425
+#: ui/panel.slint:427
 msgid "Speed {}×"
 msgstr "倍速 {}×"
 
@@ -6811,20 +6905,20 @@ msgstr "开始 / 停止录制"
 msgid "Start over"
 msgstr "重新开始"
 
-#: src/settings/rows.rs:999
+#: src/settings/rows.rs:1008
 msgid "Start playing as soon as a file opens"
 msgstr "打开文件后立即开始播放"
 
-#: src/settings/rows.rs:1112
+#: src/settings/rows.rs:1121
 msgid "Starting values for every video. 0 leaves the picture as it is."
 msgstr "每个视频的初始画面参数。0 表示保持原始画面不变。"
 
 #: src/settings/rows.rs:438
-#: src/settings/rows.rs:988
+#: src/settings/rows.rs:997
 msgid "Startup"
 msgstr "启动"
 
-#: src/settings/rows.rs:1239
+#: src/settings/rows.rs:1248
 msgid "Startup volume"
 msgstr "启动音量"
 
@@ -6844,12 +6938,12 @@ msgstr "电台：{}"
 msgid "Stay in front of other windows. The miniplayer always does."
 msgstr "保持在其他窗口前方。迷你播放器始终置顶。"
 
-#: ui/panel.slint:541
+#: ui/panel.slint:543
 msgid "Stereo"
 msgstr "立体声"
 
-#: ui/panel.slint:540
-#: ui/panel.slint:541
+#: ui/panel.slint:542
+#: ui/panel.slint:543
 msgid "Stereo Mode"
 msgstr "立体声模式"
 
@@ -6871,7 +6965,7 @@ msgstr "停止并关闭迷你播放器"
 msgid "Stop recording"
 msgstr "停止录制"
 
-#: src/settings/rows.rs:1106
+#: src/settings/rows.rs:1115
 msgid "Stop the screensaver during playback"
 msgstr "播放时阻止屏幕保护程序"
 
@@ -6891,7 +6985,7 @@ msgstr "流信息"
 #: src/home.rs:136
 #: src/libview.rs:559
 #: src/libview.rs:561
-#: ui/library.slint:735
+#: ui/library.slint:744
 #: ui/streams.slint:341
 #: ui/streams.slint:342
 msgid "Streams"
@@ -6922,11 +7016,11 @@ msgid "Strong (all but keyframes)"
 msgstr "强力（除关键帧外全部跳过）"
 
 #: ui/app.slint:407
-#: ui/panel.slint:443
+#: ui/panel.slint:445
 msgid "Style"
 msgstr "样式"
 
-#: src/settings/rows.rs:784
+#: src/settings/rows.rs:793
 msgid "Submit played tracks to Last.fm / ListenBrainz"
 msgstr "将已播放曲目提交至 Last.fm / ListenBrainz"
 
@@ -6942,28 +7036,28 @@ msgstr "字幕搜索"
 msgid "Subtitle Settings…"
 msgstr "字幕设置…"
 
-#: ui/panel.slint:439
-#: ui/panel.slint:440
+#: ui/panel.slint:441
+#: ui/panel.slint:442
 msgid "Subtitle Timeline on Seekbar"
 msgstr "在进度条上显示字幕时间线"
 
-#: src/settings/rows.rs:1043
+#: src/settings/rows.rs:1052
 msgid "Subtitle and audio adjustments saved for a show from the side panel → Subtitles."
 msgstr "在 侧边栏 → 字幕 中为某剧集保存的字幕和音频调整。"
 
-#: ui/panel.slint:602
+#: ui/panel.slint:604
 msgid "Subtitle delay +{} s"
 msgstr "字幕延迟 +{} 秒"
 
-#: src/settings/rows.rs:1073
+#: src/settings/rows.rs:1082
 msgid "Subtitle delay {sub_delay} s · audio delay {audio_delay} s · subtitle size {sub_scale} · subtitle position {sub_pos} · subtitle language {sub_lang} · audio language {audio_lang}"
 msgstr "字幕延迟 {sub_delay} 秒 · 音频延迟 {audio_delay} 秒 · 字幕大小 {sub_scale} · 字幕位置 {sub_pos} · 字幕语言 {sub_lang} · 音频语言 {audio_lang}"
 
-#: ui/panel.slint:599
+#: ui/panel.slint:601
 msgid "Subtitle delay {} (double-click to reset)"
 msgstr "字幕延迟 {}（双击重置）"
 
-#: ui/panel.slint:596
+#: ui/panel.slint:598
 msgid "Subtitle delay {} s"
 msgstr "字幕延迟 {} 秒"
 
@@ -6971,7 +7065,7 @@ msgstr "字幕延迟 {} 秒"
 msgid "Subtitle download failed (HTTP {})"
 msgstr "字幕下载失败 (HTTP {})"
 
-#: ui/panel.slint:629
+#: ui/panel.slint:631
 msgid "Subtitle font"
 msgstr "字幕字体"
 
@@ -7001,7 +7095,7 @@ msgstr "已清除此文件的字幕选择记录"
 
 #: src/app/panel.rs:221
 #: src/settings/mod.rs:69
-#: ui/panel.slint:398
+#: ui/panel.slint:400
 #: ui/toolbar.slint:37
 msgid "Subtitles"
 msgstr "字幕"
@@ -7027,7 +7121,7 @@ msgstr "建议文件名"
 msgid "Suggest seek-bar frame previews"
 msgstr "推荐进度条帧预览"
 
-#: ui/panel.slint:541
+#: ui/panel.slint:543
 msgid "Swap L/R"
 msgstr "交换左右声道"
 
@@ -7061,8 +7155,8 @@ msgstr "将同步歌词显示为卡拉 OK 浮层、带逐词高亮的全屏卡�
 msgid "Synced, {count}: {first}"
 msgstr "同步歌词，{count}：{first}"
 
-#: ui/panel.slint:552
-#: ui/panel.slint:610
+#: ui/panel.slint:554
+#: ui/panel.slint:612
 msgid "Synchronization"
 msgstr "同步"
 
@@ -7081,7 +7175,7 @@ msgstr "跟随系统"
 msgid "System default"
 msgstr "跟随系统"
 
-#: src/settings/rows.rs:1486
+#: src/settings/rows.rs:1495
 msgid "System proxy"
 msgstr "系统代理"
 
@@ -7090,7 +7184,7 @@ msgid "System, Light, Dark or OLED (pure black) interface colors. System follows
 msgstr "界面配色可选跟随系统、浅色、深色或 OLED（纯黑）。跟随系统会在支持检测时自动匹配桌面配色，否则回退为浅色（例如没有 portal 的精简会话）。"
 
 #: src/plugins/network_streams/hub.rs:35
-#: src/streams/mod.rs:552
+#: src/streams/mod.rs:555
 #: src/streams/route.rs:32
 #: ui/streams.slint:267
 msgid "TV"
@@ -7156,7 +7250,7 @@ msgstr "标签：{}"
 msgid "Take Snapshot"
 msgstr "截图"
 
-#: src/about.rs:249
+#: src/about.rs:252
 msgid "Target"
 msgstr "目标平台"
 
@@ -7165,24 +7259,24 @@ msgid "Techno"
 msgstr "电子舞曲 (Techno)"
 
 #: src/plugins/lyrics/plugin.rs:60
-#: ui/panel.slint:471
-#: ui/panel.slint:588
+#: ui/panel.slint:473
+#: ui/panel.slint:590
 msgid "Text"
 msgstr "文本"
 
-#: ui/panel.slint:630
+#: ui/panel.slint:632
 msgid "Text Color"
 msgstr "文字颜色"
 
-#: src/settings/rows.rs:1375
+#: src/settings/rows.rs:1384
 msgid "Text color"
 msgstr "文字颜色"
 
-#: src/settings/rows.rs:1337
+#: src/settings/rows.rs:1346
 msgid "Text encoding"
 msgstr "文本编码"
 
-#: src/settings/rows.rs:1382
+#: src/settings/rows.rs:1391
 msgid "Text opacity"
 msgstr "文字不透明度"
 
@@ -7190,7 +7284,7 @@ msgstr "文字不透明度"
 msgid "Text size"
 msgstr "文字大小"
 
-#: src/settings/rows.rs:1354
+#: src/settings/rows.rs:1363
 msgid "Text subtitles only; styled (ASS) subtitles keep their own look."
 msgstr "仅对文本字幕生效；ASS 等特效字幕保留原有样式。"
 
@@ -7215,7 +7309,7 @@ msgstr "包含标题、打开、媒体库和设置的顶栏。指针移至顶部
 msgid "The bars stay while you read the seek bar or a button's tooltip."
 msgstr "查看进度条或按钮提示时保持控制栏显示。"
 
-#: src/settings/extensions.rs:359
+#: src/settings/extensions.rs:361
 msgid "The catalog has not been downloaded yet. Press Check now."
 msgstr "尚未下载插件目录。请点击“立即检查”。"
 
@@ -7252,7 +7346,7 @@ msgstr "此播放列表将以该标题保存并显示。"
 msgid "The seek bar and the playback buttons."
 msgstr "进度条与播放控制按钮。"
 
-#: src/settings/rows.rs:870
+#: src/settings/rows.rs:879
 msgid "The side buttons of mice that have them."
 msgstr "带有侧键的鼠标上的前进/后退侧键。"
 
@@ -7260,7 +7354,7 @@ msgstr "带有侧键的鼠标上的前进/后退侧键。"
 msgid "The side panel, the library, a plugin drawer or a menu."
 msgstr "侧边栏、媒体库、插件抽屉或菜单。"
 
-#: src/settings/rows.rs:1036
+#: src/settings/rows.rs:1045
 msgid "The sleep timer (side panel → Playback) lowers the volume over this many seconds, then pauses and restores it. Off pauses at once."
 msgstr "睡眠定时器（侧边栏 → 播放）会在此秒数内逐渐降低音量，随后暂停并恢复音量。设为关闭则立即暂停。"
 
@@ -7292,15 +7386,15 @@ msgstr "主题强调色"
 msgid "These files will be added to the playlist."
 msgstr "以下文件将被添加到播放列表。"
 
-#: ui/panel.slint:648
+#: ui/panel.slint:650
 msgid "They are saved with the file and shown on the seek bar. Press + or Ctrl+B."
 msgstr "书签随文件保存并显示在进度条上。按 + 或 Ctrl+B 添加。"
 
-#: src/settings/rows.rs:1398
+#: src/settings/rows.rs:1407
 msgid "Thick"
 msgstr "粗"
 
-#: src/settings/rows.rs:1396
+#: src/settings/rows.rs:1405
 msgid "Thin"
 msgstr "细"
 
@@ -7309,7 +7403,7 @@ msgstr "细"
 msgid "This file has no bookmarks"
 msgstr "此文件没有书签"
 
-#: ui/panel.slint:671
+#: ui/panel.slint:673
 msgid "This file has no chapter markers."
 msgstr "此文件没有章节标记。"
 
@@ -7317,7 +7411,7 @@ msgstr "此文件没有章节标记。"
 msgid "This plugin has nothing to configure."
 msgstr "此插件没有可配置项。"
 
-#: src/plugins/mod.rs:1717
+#: src/plugins/mod.rs:1770
 msgid "This plugin is not running yet: restart Vivi"
 msgstr "此插件尚未运行：请重启 Vivi"
 
@@ -7325,7 +7419,7 @@ msgstr "此插件尚未运行：请重启 Vivi"
 msgid "Threshold"
 msgstr "阈值"
 
-#: src/settings/rows.rs:1430
+#: src/settings/rows.rs:1439
 msgid "Thumbnails"
 msgstr "缩略图"
 
@@ -7337,7 +7431,7 @@ msgstr "~/.cache/vivi 中的缩略图、封面和电台台标当前占用 {used}
 msgid "Time without mouse movement before the controls hide."
 msgstr "鼠标停止移动后自动隐藏控制栏前的等待时间。"
 
-#: ui/panel.slint:473
+#: ui/panel.slint:475
 msgid "Timing Offset"
 msgstr "时间偏移"
 
@@ -7366,11 +7460,11 @@ msgstr "仅此文件"
 msgid "To This Folder"
 msgstr "此文件夹"
 
-#: ui/panel.slint:522
+#: ui/panel.slint:524
 msgid "Tone mapping"
 msgstr "色调映射"
 
-#: ui/panel.slint:523
+#: ui/panel.slint:525
 msgid "Tone-map to SDR"
 msgstr "色调映射至 SDR"
 
@@ -7385,6 +7479,10 @@ msgstr "工具栏配置方案"
 #: ui/filters.slint:446
 msgid "Top"
 msgstr "顶部"
+
+#: src/smart.rs:246
+msgid "Top this week"
+msgstr "本周热门"
 
 #: src/settings/mod.rs:595
 msgid "Top this week, Most played and the other smart playlists start over. Your files and playlists are not touched."
@@ -7424,11 +7522,11 @@ msgstr "按曲目编号降序"
 msgid "Track downloads"
 msgstr "曲目下载方式"
 
-#: src/settings/rows.rs:1300
+#: src/settings/rows.rs:1309
 msgid "Tracks"
 msgstr "轨道"
 
-#: src/settings/rows.rs:1321
+#: src/settings/rows.rs:1330
 msgid "Tracks and languages"
 msgstr "轨道与语言"
 
@@ -7477,11 +7575,11 @@ msgstr "请先打开上方开关以启用此项。"
 msgid "Turn on Free Music or install YouTube Music in Extensions (Ctrl+E)."
 msgstr "请在扩展 (Ctrl+E) 中开启免费音乐或安装 YouTube Music。"
 
-#: ui/library.slint:875
+#: ui/library.slint:884
 msgid "Turn on some widgets, or play something so they can fill in."
 msgstr "请开启部分小组件，或先播放一些内容以便填充。"
 
-#: src/plugins/mod.rs:1195
+#: src/plugins/mod.rs:1246
 msgid "Turn on the Auto-tagger plugin to review AcoustID matches"
 msgstr "请开启自动标签插件以查看 AcoustID 匹配结果"
 
@@ -7568,9 +7666,9 @@ msgstr "Unicode（UTF-8）"
 
 #: src/extwin.rs:127
 #: src/extwin.rs:130
-#: src/settings/extensions.rs:228
-#: src/settings/extensions.rs:404
-#: src/settings/extensions.rs:409
+#: src/settings/extensions.rs:229
+#: src/settings/extensions.rs:406
+#: src/settings/extensions.rs:411
 msgid "Uninstall"
 msgstr "卸载"
 
@@ -7618,8 +7716,8 @@ msgstr "在预览中未勾选"
 msgid "Unwatched First"
 msgstr "未观看优先"
 
-#: src/settings/extensions.rs:219
-#: src/settings/extensions.rs:404
+#: src/settings/extensions.rs:220
+#: src/settings/extensions.rs:406
 msgid "Update"
 msgstr "更新"
 
@@ -7647,7 +7745,7 @@ msgstr "上传者：{}"
 msgid "Uploaded on {}"
 msgstr "上传于 {}"
 
-#: ui/panel.slint:662
+#: ui/panel.slint:664
 msgid "Use as chapters"
 msgstr "用作章节"
 
@@ -7660,7 +7758,7 @@ msgstr "使用歌词"
 msgid "Use plain text"
 msgstr "使用纯文本"
 
-#: src/settings/rows.rs:1498
+#: src/settings/rows.rs:1507
 msgid "User agent"
 msgstr "用户代理"
 
@@ -7672,11 +7770,15 @@ msgstr "用户名（可选）"
 msgid "VA-API (Linux)"
 msgstr "VA-API（Linux）"
 
-#: src/settings/rows.rs:1491
+#: src/viz/modes.rs:964
+msgid "VU Meter"
+msgstr "VU 表"
+
+#: src/settings/rows.rs:1500
 msgid "Verify certificates against the system trust store"
 msgstr "使用系统信任库验证证书"
 
-#: src/about.rs:245
+#: src/about.rs:248
 msgid "Version"
 msgstr "版本"
 
@@ -7688,11 +7790,11 @@ msgstr "版本 {}"
 msgid "Version {} available"
 msgstr "有可用新版本 {}"
 
-#: ui/panel.slint:500
+#: ui/panel.slint:502
 msgid "Vertical"
 msgstr "垂直"
 
-#: src/settings/rows.rs:1417
+#: src/settings/rows.rs:1426
 msgid "Vertical position"
 msgstr "垂直位置"
 
@@ -7700,7 +7802,7 @@ msgstr "垂直位置"
 #: src/menus.rs:178
 #: src/settings/mod.rs:67
 #: src/store.rs:109
-#: ui/panel.slint:396
+#: ui/panel.slint:398
 #: ui/toolbar.slint:40
 msgid "Video"
 msgstr "视频"
@@ -7722,11 +7824,11 @@ msgid "VideoToolbox (macOS)"
 msgstr "VideoToolbox（macOS）"
 
 #: src/libview.rs:477
-#: ui/library.slint:733
+#: ui/library.slint:742
 msgid "Videos"
 msgstr "视频"
 
-#: ui/library.slint:822
+#: ui/library.slint:831
 msgid "View"
 msgstr "视图"
 
@@ -7734,11 +7836,11 @@ msgstr "视图"
 msgid "Viridis"
 msgstr "Viridis"
 
-#: ui/viz.slint:31
+#: ui/viz.slint:32
 msgid "Visualizer"
 msgstr "可视化"
 
-#: ui/panel.slint:444
+#: ui/panel.slint:446
 msgid "Visualizer style"
 msgstr "可视化样式"
 
@@ -7753,7 +7855,7 @@ msgstr "人声"
 
 #: src/mouse.rs:30
 #: src/settings/onboarding.rs:36
-#: src/settings/rows.rs:1228
+#: src/settings/rows.rs:1237
 #: ui/chrome/volume.slint:69
 #: ui/chrome/volume.slint:99
 #: ui/toolbar.slint:39
@@ -7761,15 +7863,15 @@ msgstr "人声"
 msgid "Volume"
 msgstr "音量"
 
-#: ui/panel.slint:555
+#: ui/panel.slint:557
 msgid "Volume Boost"
 msgstr "音量增强"
 
-#: src/settings/rows.rs:834
+#: src/settings/rows.rs:843
 msgid "Volume and speed"
 msgstr "音量与倍速"
 
-#: src/settings/rows.rs:838
+#: src/settings/rows.rs:847
 msgid "Volume change for ↑ and ↓."
 msgstr "↑ 和 ↓ 的音量调节步长。"
 
@@ -7781,11 +7883,11 @@ msgstr "音量控制：{}"
 msgid "Volume down"
 msgstr "降低音量"
 
-#: src/settings/rows.rs:1245
+#: src/settings/rows.rs:1254
 msgid "Volume leveling"
 msgstr "音量均衡"
 
-#: src/settings/rows.rs:837
+#: src/settings/rows.rs:846
 msgid "Volume step"
 msgstr "音量步长"
 
@@ -7793,7 +7895,7 @@ msgstr "音量步长"
 msgid "Volume up"
 msgstr "提高音量"
 
-#: src/settings/rows.rs:1240
+#: src/settings/rows.rs:1249
 msgid "Volume when Vivi starts."
 msgstr "Vivi 启动时的音量。"
 
@@ -7829,7 +7931,7 @@ msgstr "波形图（音频）"
 msgid "Wayland does not let apps keep themselves on top: use your compositor's pin or always-on-top rule instead. Works on X11, Windows and macOS."
 msgstr "Wayland 不允许应用自行置顶：请改用合成器的固定或置顶窗口规则。在 X11、Windows 和 macOS 上可正常工作。"
 
-#: src/streams/mod.rs:554
+#: src/streams/mod.rs:557
 msgid "Web"
 msgstr "网络"
 
@@ -7869,11 +7971,11 @@ msgstr "湿声"
 msgid "What brings hidden controls back. Ignoring small bumps helps with a shaky desk or touchpad."
 msgstr "触发重新显示控制栏的方式。忽略轻微抖动可防止桌面或触控板误触。"
 
-#: src/settings/rows.rs:1542
+#: src/settings/rows.rs:1551
 msgid "What keeps the video in time: the sound, or the display's refresh rate."
 msgstr "保持画面同步的基准：音频时钟或显示器刷新率。"
 
-#: src/settings/rows.rs:887
+#: src/settings/rows.rs:896
 msgid "What turning the wheel over the video does: volume by the volume step, speed by the speed step, seeking by the short skip (Seeking & Steps)."
 msgstr "在视频上滚动滚轮时的操作：按音量步长调音量、按倍速步长调倍速、按短步进跳转（跳转与步长）。"
 
@@ -7881,7 +7983,7 @@ msgstr "在视频上滚动滚轮时的操作：按音量步长调音量、按倍
 msgid "What's new"
 msgstr "更新内容"
 
-#: src/settings/extensions.rs:430
+#: src/settings/extensions.rs:432
 msgid "What's new: {}"
 msgstr "更新内容：{}"
 
@@ -7913,7 +8015,7 @@ msgstr "下载保存位置（每位艺术家一个文件夹）。将其添加到
 msgid "Where it shows up"
 msgstr "显示位置"
 
-#: src/settings/rows.rs:1552
+#: src/settings/rows.rs:1561
 msgid "Where recordings of live streams (R) are saved. Empty: your Videos folder."
 msgstr "直播流录制 (R) 的保存位置。留空则保存到你的“视频”文件夹。"
 
@@ -7921,7 +8023,7 @@ msgstr "直播流录制 (R) 的保存位置。留空则保存到你的“视频�
 msgid "Where the log is written."
 msgstr "日志写入位置。"
 
-#: src/settings/rows.rs:1223
+#: src/settings/rows.rs:1232
 msgid "Where the sound plays. System default follows your desktop's choice."
 msgstr "音频输出位置。“跟随系统”沿用桌面环境的默认选择。"
 
@@ -7969,7 +8071,7 @@ msgstr "可输入多个链接加载。支持 http(s)、HLS/DASH、.m3u、rtsp、
 msgid "You can enter multiple links to load. http(s), HLS/DASH, .m3u, rtsp, rtmp, udp… YouTube and other sites play through yt-dlp."
 msgstr "可输入多个链接加载。支持 http(s)、HLS/DASH、.m3u、rtsp、rtmp、udp… YouTube 及其他网站通过 yt-dlp 播放。"
 
-#: src/about.rs:410
+#: src/about.rs:413
 msgid "You have v{}."
 msgstr "当前版本为 v{}。"
 
@@ -7981,7 +8083,7 @@ msgstr "为你混音"
 msgid "Your custom layout, sizes and widths go back to the defaults. This cannot be undone."
 msgstr "你的自定义布局、尺寸和宽度将恢复为默认值。此操作无法撤销。"
 
-#: ui/library.slint:853
+#: ui/library.slint:862
 msgid "Your library is empty"
 msgstr "你的媒体库是空的"
 
@@ -7995,16 +8097,16 @@ msgstr "你的格式"
 msgid "Your pick"
 msgstr "你的选择"
 
-#: ui/panel.slint:604
+#: ui/panel.slint:606
 msgid "Z / X or Alt+Z / X ±0.1 s, Shift ±1 s"
 msgstr "Z / X 或 Alt+Z / X ±0.1 秒，Shift ±1 秒"
 
-#: ui/panel.slint:510
-#: ui/panel.slint:511
+#: ui/panel.slint:512
+#: ui/panel.slint:513
 msgid "Zoom"
 msgstr "缩放"
 
-#: src/smart.rs:485
+#: src/smart.rs:505
 #: src/status.rs:145
 msgid "album"
 msgstr "专辑"
@@ -8013,15 +8115,16 @@ msgstr "专辑"
 msgid "ambient"
 msgstr "氛围"
 
-#: src/smart.rs:492
+#: src/smart.rs:512
 msgid "any length"
 msgstr "任意时长"
 
-#: src/smart.rs:486
+#: src/smart.rs:506
 msgid "artist"
 msgstr "艺术家"
 
 #: src/plugins/contrib.rs:374
+#: ui/library.slint:90
 msgid "audio"
 msgstr "音频"
 
@@ -8081,12 +8184,12 @@ msgstr "下载失败（{}）"
 msgid "dutch"
 msgstr "荷兰语"
 
-#: src/settings/rows.rs:1484
+#: src/settings/rows.rs:1493
 msgid "e.g. http://host:3128. Empty uses no proxy."
 msgstr "例如 http://host:3128。留空则不使用代理。"
 
-#: src/settings/rows.rs:1306
-#: src/settings/rows.rs:1333
+#: src/settings/rows.rs:1315
+#: src/settings/rows.rs:1342
 msgid "e.g. uk,en"
 msgstr "例如 uk,en"
 
@@ -8118,6 +8221,10 @@ msgstr "结尾"
 msgid "english"
 msgstr "英语"
 
+#: ui/library.slint:91
+msgid "folder"
+msgstr "文件夹"
+
 #: src/plugins/network_streams/sources.rs:746
 msgid "folk"
 msgstr "民谣"
@@ -8126,18 +8233,22 @@ msgstr "民谣"
 msgid "french"
 msgstr "法语"
 
-#: ui/library.slint:568
-#: ui/library.slint:574
+#: ui/library.slint:577
+#: ui/library.slint:583
 msgid "full"
 msgstr "全宽"
 
-#: src/smart.rs:487
+#: src/smart.rs:507
 msgid "genre"
 msgstr "流派"
 
 #: src/plugins/network_streams/sources.rs:752
 msgid "german"
 msgstr "德语"
+
+#: ui/library.slint:93
+msgid "group"
+msgstr "分组"
 
 #: src/plugins/subtitle_search/mod.rs:184
 msgid "hearing impaired (sound descriptions)"
@@ -8175,11 +8286,11 @@ msgid "jazz"
 msgstr "爵士"
 
 #: src/plugins/network_streams/library.rs:108
-#: src/settings/extensions.rs:301
+#: src/settings/extensions.rs:303
 msgid "just now"
 msgstr "刚刚"
 
-#: src/smart.rs:503
+#: src/smart.rs:523
 msgid "like {}"
 msgstr "类似于 {}"
 
@@ -8187,7 +8298,7 @@ msgstr "类似于 {}"
 msgid "local files"
 msgstr "本地文件"
 
-#: src/smart.rs:493
+#: src/smart.rs:513
 msgid "longer than {}"
 msgstr "长于 {}"
 
@@ -8207,12 +8318,16 @@ msgstr "与此文件完全匹配（哈希）"
 msgid "metal"
 msgstr "金属"
 
-#: src/settings/extensions.rs:246
+#: src/settings/extensions.rs:247
 msgid "mpv Scripts"
 msgstr "mpv 脚本"
 
+#: src/plugins/mod.rs:1945
+msgid "mpv cannot unload scripts: restart Vivi to stop it"
+msgstr "mpv 无法卸载脚本：请重启 Vivi 以停止它"
+
 #: src/extwin.rs:389
-#: src/settings/extensions.rs:258
+#: src/settings/extensions.rs:259
 msgid "mpv script"
 msgstr "mpv 脚本"
 
@@ -8220,16 +8335,16 @@ msgstr "mpv 脚本"
 msgid "mpv scripts"
 msgstr "mpv 脚本"
 
-#: ui/panel.slint:437
+#: ui/panel.slint:439
 msgid "mpv stats overlay"
 msgstr "mpv 统计浮层"
 
 #: src/plugins/network_streams/library.rs:104
-#: src/settings/extensions.rs:317
+#: src/settings/extensions.rs:319
 msgid "never"
 msgstr "从不"
 
-#: src/smart.rs:474
+#: src/smart.rs:494
 msgid "never played"
 msgstr "从未播放"
 
@@ -8245,7 +8360,7 @@ msgstr "禁止混音 / 改编"
 msgid "non-commercial use only"
 msgstr "仅限非商用"
 
-#: src/smart.rs:472
+#: src/smart.rs:492
 msgid "not played for {days} days"
 msgstr "{days} 天未播放"
 
@@ -8257,7 +8372,7 @@ msgstr "未重命名：{}"
 msgid "oldies"
 msgstr "经典老歌"
 
-#: src/about.rs:141
+#: src/about.rs:144
 msgid "pacman package"
 msgstr "pacman 包"
 
@@ -8265,21 +8380,25 @@ msgstr "pacman 包"
 msgid "plain"
 msgstr "纯文本"
 
-#: src/smart.rs:481
+#: src/smart.rs:501
 msgid "played in the last {days} days"
 msgstr "近 {days} 天播放过"
 
-#: src/smart.rs:479
+#: src/smart.rs:499
 msgid "played this month"
 msgstr "本月播放过"
 
-#: src/smart.rs:478
+#: src/smart.rs:498
 msgid "played this week"
 msgstr "本周播放过"
 
-#: src/smart.rs:476
+#: src/smart.rs:496
 msgid "played {times}+ times"
 msgstr "已播放 {times}+ 次"
+
+#: ui/library.slint:92
+msgid "playlist"
+msgstr "播放列表"
 
 #: src/plugins/network_streams/sources.rs:755
 msgid "polish"
@@ -8293,7 +8412,7 @@ msgstr "流行"
 msgid "portuguese"
 msgstr "葡萄牙语"
 
-#: src/settings/extensions.rs:223
+#: src/settings/extensions.rs:224
 msgid "previous {}"
 msgstr "上一版本 {}"
 
@@ -8329,7 +8448,7 @@ msgstr "运行其他程序"
 msgid "saved next to the video"
 msgstr "已保存至视频旁"
 
-#: src/smart.rs:494
+#: src/smart.rs:514
 msgid "shorter than {}"
 msgstr "短于 {}"
 
@@ -8337,7 +8456,7 @@ msgstr "短于 {}"
 msgid "skip, ask or off; overrides the rest. Categories: intro, credits and the ones extensions send (sponsor, selfpromo, outro, filler, …). Sources: chapters, show, or an extension id (sponsorblock). Both: sponsorblock:intro=off."
 msgstr "可设为 skip、ask 或 off；将覆盖其他规则。类别包括 intro、credits 及扩展发送的类别（sponsor、selfpromo、outro、filler…）。来源包括 chapters、show 或扩展 ID（sponsorblock）。组合写法：sponsorblock:intro=off。"
 
-#: src/smart.rs:501
+#: src/smart.rs:521
 msgid "songs"
 msgstr "歌曲"
 
@@ -8357,7 +8476,7 @@ msgstr "同步"
 msgid "talk"
 msgstr "脱口秀"
 
-#: src/about.rs:142
+#: src/about.rs:145
 msgid "tarball"
 msgstr "压缩包"
 
@@ -8382,15 +8501,16 @@ msgstr "土耳其语"
 msgid "ukrainian"
 msgstr "乌克兰语"
 
-#: src/about.rs:240
+#: src/about.rs:243
 msgid "unknown"
 msgstr "未知"
 
 #: src/plugins/contrib.rs:373
+#: ui/library.slint:89
 msgid "video"
 msgstr "视频"
 
-#: src/smart.rs:502
+#: src/smart.rs:522
 msgid "videos"
 msgstr "视频"
 
@@ -8402,11 +8522,11 @@ msgstr "Vivi 图标"
 msgid "vivi is up to date"
 msgstr "Vivi 已是最新版本"
 
-#: src/settings/rows.rs:954
+#: src/settings/rows.rs:963
 msgid "vivi-mcp is already in {path}."
 msgstr "vivi-mcp 已存在于 {path} 中。"
 
-#: src/about.rs:418
+#: src/about.rs:421
 msgid "v{current} is the latest release ({latest})."
 msgstr "v{current} 已是最新版本 ({latest})。"
 
@@ -8430,7 +8550,7 @@ msgstr "{done} / {total}"
 msgid "{favs} · {recents}"
 msgstr "{favs} · {recents}"
 
-#: src/smart.rs:489
+#: src/smart.rs:509
 msgid "{field}: {value}"
 msgstr "{field}：{value}"
 
@@ -8482,12 +8602,12 @@ msgstr "{name} 需要 Vivi {version}"
 msgid "{name}: {count}. Type to filter, Go to go back."
 msgstr "{name}：{count}。输入以筛选，点击“前往”返回。"
 
-#: ui/panel.slint:642
+#: ui/panel.slint:644
 msgid "{n} Bookmark"
 msgid_plural "{n} Bookmarks"
 msgstr[0] "{n} 个书签"
 
-#: ui/panel.slint:734
+#: ui/panel.slint:736
 msgid "{n} Item in Queue"
 msgid_plural "{n} Items in Queue"
 msgstr[0] "播放队列中有 {n} 项"
@@ -8527,13 +8647,13 @@ msgid "{n} country"
 msgid_plural "{n} countries"
 msgstr[0] "{n} 个国家/地区"
 
-#: src/settings/extensions.rs:312
+#: src/settings/extensions.rs:314
 msgid "{n} day ago"
 msgid_plural "{n} days ago"
 msgstr[0] "{n} 天前"
 
 #: src/plugins/subtitle_search/mod.rs:160
-#: ui/library.slint:815
+#: ui/library.slint:824
 msgid "{n} download"
 msgid_plural "{n} downloads"
 msgstr[0] "{n} 个下载"
@@ -8574,8 +8694,8 @@ msgstr[0] "{n} 个文件"
 #: src/libview.rs:710
 #: src/libview.rs:745
 #: src/mini.rs:169
-#: ui/library.slint:815
-#: ui/panel.slint:460
+#: ui/library.slint:824
+#: ui/panel.slint:462
 msgid "{n} item"
 msgid_plural "{n} items"
 msgstr[0] "{n} 项"
@@ -8616,7 +8736,7 @@ msgid "{n} recent stream"
 msgid_plural "{n} recent streams"
 msgstr[0] "{n} 个最近播放的网络流"
 
-#: src/plugins/lyrics/mod.rs:726
+#: src/plugins/lyrics/mod.rs:738
 msgid "{n} result"
 msgid_plural "{n} results · synced first, then closest duration"
 msgstr[0] "{n} 条结果 · 同步歌词优先，其次按时长最接近排序"
@@ -8691,7 +8811,7 @@ msgstr "已选 {selected}/{total} 个文件 · {changes} 处更改 · ⇄ 切换
 msgid "{shown} of {total}"
 msgstr "{shown} / {total}"
 
-#: src/plugins/lyrics/mod.rs:251
+#: src/plugins/lyrics/mod.rs:252
 msgid "{source} · {kind}"
 msgstr "{source} · {kind}"
 
@@ -8720,7 +8840,7 @@ msgstr "{}设置"
 msgid "{} asks for permissions: review and allow"
 msgstr "{} 请求权限：请审核并允许"
 
-#: src/settings/extensions.rs:217
+#: src/settings/extensions.rs:218
 msgid "{} available"
 msgstr "{} 可用"
 
@@ -8750,13 +8870,17 @@ msgid "{} fps"
 msgstr "{} fps"
 
 #: src/plugins/network_streams/library.rs:110
-#: src/settings/extensions.rs:308
+#: src/settings/extensions.rs:310
 msgid "{} h ago"
 msgstr "{} 小时前"
 
 #: ui/filters.slint:398
 msgid "{} hex"
 msgstr "{} 十六进制"
+
+#: src/plugins/mod.rs:1938
+msgid "{} is already running"
+msgstr "{} 已在运行"
 
 #: src/plugins/packages.rs:320
 msgid "{} is deprecated."
@@ -8766,12 +8890,16 @@ msgstr "{} 已弃用。"
 msgid "{} is not in the plugin catalog"
 msgstr "{} 不在插件目录中"
 
-#: ui/panel.slint:457
+#: src/plugins/mod.rs:1922
+msgid "{} is not running"
+msgstr "{} 未在运行"
+
+#: ui/panel.slint:459
 msgid "{} min"
 msgstr "{} 分钟"
 
 #: src/plugins/network_streams/library.rs:109
-#: src/settings/extensions.rs:304
+#: src/settings/extensions.rs:306
 msgid "{} min ago"
 msgstr "{} 分钟前"
 
@@ -8798,20 +8926,20 @@ msgstr "{} 已重命名"
 #: src/settings/rows.rs:519
 #: src/settings/rows.rs:520
 #: src/settings/rows.rs:521
-#: src/settings/rows.rs:796
-#: src/settings/rows.rs:797
-#: src/settings/rows.rs:798
-#: src/settings/rows.rs:799
-#: src/settings/rows.rs:800
-#: src/settings/rows.rs:804
 #: src/settings/rows.rs:805
 #: src/settings/rows.rs:806
 #: src/settings/rows.rs:807
-#: src/settings/rows.rs:983
-#: src/settings/rows.rs:984
-#: src/settings/rows.rs:1208
-#: src/settings/rows.rs:1209
-#: ui/panel.slint:464
+#: src/settings/rows.rs:808
+#: src/settings/rows.rs:809
+#: src/settings/rows.rs:813
+#: src/settings/rows.rs:814
+#: src/settings/rows.rs:815
+#: src/settings/rows.rs:816
+#: src/settings/rows.rs:992
+#: src/settings/rows.rs:993
+#: src/settings/rows.rs:1217
+#: src/settings/rows.rs:1218
+#: ui/panel.slint:466
 #: ui/state/status.slint:32
 msgid "{} s"
 msgstr "{} 秒"
@@ -8841,11 +8969,11 @@ msgstr "{} 已撤销"
 msgid "{} up"
 msgstr "增加 {}"
 
-#: ui/library.slint:404
+#: ui/library.slint:413
 msgid "{} {}"
 msgstr "{} {}"
 
-#: ui/library.slint:445
+#: ui/library.slint:454
 msgid "{} · Resume ▸"
 msgstr "{} · 续播 ▸"
 
@@ -8853,23 +8981,23 @@ msgstr "{} · 续播 ▸"
 msgid "{} — open Audio settings"
 msgstr "{} — 打开音频设置"
 
-#: ui/library.slint:123
+#: ui/library.slint:132
 msgid "{}, favorite"
 msgstr "{}，已收藏"
 
-#: ui/library.slint:517
+#: ui/library.slint:526
 msgid "{}, smart playlist, {}"
 msgstr "{}，智能播放列表，{}"
 
-#: ui/library.slint:120
+#: ui/library.slint:128
 msgid "{}, {}"
 msgstr "{}，{}"
 
-#: ui/library.slint:122
+#: ui/library.slint:131
 msgid "{}, {}% played"
 msgstr "{}，已播放 {}%"
 
-#: ui/library.slint:121
+#: ui/library.slint:130
 msgid "{}, {}% played, favorite"
 msgstr "{}，已播放 {}%，已收藏"
 
@@ -8890,7 +9018,7 @@ msgstr "{}。双击播放。"
 msgid "{}. Pick one, or use the filters."
 msgstr "{}。请选择一项，或使用筛选器。"
 
-#: src/settings/extensions.rs:380
+#: src/settings/extensions.rs:382
 msgid "{}. Plugins run as mpv scripts with your user's rights; install only ones you trust."
 msgstr "{}。插件以 mpv 脚本形式运行，拥有你的用户权限；请仅安装你信任的插件。"
 
@@ -8949,8 +9077,8 @@ msgstr "★ {} 已添加到收藏"
 msgid "✓ Exact match"
 msgstr "✓ 精确匹配"
 
-#: ui/panel.slint:538
-#: ui/panel.slint:570
+#: ui/panel.slint:540
+#: ui/panel.slint:572
 msgctxt "panel"
 msgid "Track"
 msgstr "轨道"

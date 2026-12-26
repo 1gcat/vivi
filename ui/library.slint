@@ -85,6 +85,14 @@ component Tile inherits Rectangle {
     callback open();
     callback menu(length, length);
     callback forget();
+    pure function kind-label(k: string) -> string {
+        if (k == "video") { return @tr("video"); }
+        if (k == "audio") { return @tr("audio"); }
+        if (k == "folder") { return @tr("folder"); }
+        if (k == "playlist") { return @tr("playlist"); }
+        if (k == "group") { return @tr("group"); }
+        return k;
+    }
     border-radius: Metrics.radius-md;
     background: ta.has-hover ? Theme.bg-a1 : transparent;
     property <length> tw: grid ? self.width - 12px : 96px;
@@ -118,10 +126,11 @@ component Tile inherits Rectangle {
     }
     ta := TouchArea {
         accessible-role: button; accessible-label: root.it.subtitle != "" ? @tr("{}, {}", root.it.title, root.it.subtitle) : root.it.title;
-        accessible-description: root.it.progress > 0 && root.it.pinned ? @tr("{}, {}% played, favorite", root.it.kind, round(root.it.progress * 100))
-            : root.it.progress > 0 ? @tr("{}, {}% played", root.it.kind, round(root.it.progress * 100))
-            : root.it.pinned ? @tr("{}, favorite", root.it.kind)
-            : root.it.kind;
+        property <string> kind-text: root.kind-label(root.it.kind);
+        accessible-description: root.it.progress > 0 && root.it.pinned ? @tr("{}, {}% played, favorite", self.kind-text, round(root.it.progress * 100))
+            : root.it.progress > 0 ? @tr("{}, {}% played", self.kind-text, round(root.it.progress * 100))
+            : root.it.pinned ? @tr("{}, favorite", self.kind-text)
+            : self.kind-text;
         mouse-cursor: pointer;
         clicked => { root.open(); }
         pointer-event(e) => {

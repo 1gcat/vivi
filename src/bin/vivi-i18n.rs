@@ -978,8 +978,8 @@ fn po_escape(text: &str) -> String {
             '\r' => out.push_str("\\r"),
             '\t' => out.push_str("\\t"),
             '\u{8}' => out.push_str("\\b"),
-            '\u{11}' => out.push_str("\\v"),
-            '\u{12}' => out.push_str("\\f"),
+            '\u{b}' => out.push_str("\\v"),
+            '\u{c}' => out.push_str("\\f"),
             '\\' => out.push_str("\\\\"),
             c => out.push(c),
         }
@@ -2049,5 +2049,15 @@ msgstr ""
         let d = TempDir::new("merged_check");
         write_po(d.path(), "zh_CN", &merged);
         assert!(check_locales(d.path(), &[]).is_ok());
+    }
+
+    #[test]
+    fn po_escape_uses_hex_vt_and_ff() {
+        assert_eq!(
+            po_escape("\u{8}\u{b}\u{c}\t\r\n\"\\"),
+            "\\b\\v\\f\\t\\r\\n\\\"\\\\"
+        );
+        // Decimal 11/12 (0x0b/0x0c) escape, while DC1/DC2 (0x11/0x12) stay literal.
+        assert_eq!(po_escape("\u{11}\u{12}"), "\u{11}\u{12}");
     }
 }

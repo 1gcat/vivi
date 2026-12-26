@@ -490,7 +490,7 @@ pub fn plugin_buttons() -> Vec<(String, crate::ToolMeta)> {
             (
                 format!("{}{}|{}", config::PLUGIN_ITEM, e.id, e.command),
                 crate::ToolMeta {
-                    label: e.label.into(),
+                    label: e.display_label().as_ref().into(),
                     icon: e.icon.into(),
                 },
             )

@@ -21,7 +21,7 @@ pub(crate) fn screenshot_mode() -> bool {
 /// Show plugin `id` in Settings → Extensions → Browse (search filtered to its name).
 pub(crate) fn open_plugin_link(app: &AppWindow, id: &str) {
     use plugins::packages;
-    packages::with_state(|s| s.tab = "Browse".into());
+    packages::with_state(|s| s.tab = "browse".into());
     let name = packages::with_state(|s| {
         s.catalog
             .iter()

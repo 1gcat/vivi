@@ -44,7 +44,7 @@ pub(super) fn lyrics(a: &AppWindow, _p: &Player, _args: &Value) -> Result<Value,
     Ok(
         json!({ "available": !lines.is_empty(), "synced": !lines.is_empty() && !a.global::<crate::Lyrics>().get_plain(),
         "current_line": a.global::<crate::Lyrics>().get_index(), "lines": lines,
-        "source": a.global::<crate::Lyrics>().get_source().as_str(), "offset_seconds": a.global::<crate::Lyrics>().get_offset(),
+        "source": a.global::<crate::Lyrics>().get_source_en().as_str(), "offset_seconds": a.global::<crate::Lyrics>().get_offset(),
         "karaoke": a.global::<crate::Overlays>().get_karaoke_open() }),
     )
 }

@@ -239,29 +239,41 @@ impl Lyrics {
             None => crate::LyricsState::Missing,
         };
         cx.app.global::<crate::Lyrics>().set_state(state);
-        let src = match &self.current {
+        let (src, src_en) = match &self.current {
             Some(c) => {
-                let kind = if !c.synced() {
-                    i18n::tr("plain")
+                let (kind, kind_en) = if !c.synced() {
+                    (i18n::tr("plain"), "plain")
                 } else if self.lrc.as_ref().is_some_and(|l| l.has_words()) {
-                    i18n::tr("word-synced")
+                    (i18n::tr("word-synced"), "word-synced")
                 } else {
-                    i18n::tr("synced")
+                    (i18n::tr("synced"), "synced")
                 };
-                i18n::tr_fmt(
-                    "{source} · {kind}",
-                    &[("source", &c.source.display_label()), ("kind", &kind)],
+                (
+                    i18n::tr_fmt(
+                        "{source} · {kind}",
+                        &[("source", &c.source.display_label()), ("kind", &kind)],
+                    ),
+                    format!("{} · {kind_en}", c.source.label()),
                 )
             }
             None if self.task.is_running()
                 || self.radio.as_ref().is_some_and(|r| r.task.is_running()) =>
             {
-                i18n::tr("Searching LRCLIB…").into()
+                (
+                    i18n::tr("Searching LRCLIB…").into(),
+                    "Searching LRCLIB…".into(),
+                )
             }
-            None if self.instrumental => i18n::tr("Instrumental · LRCLIB").into(),
-            None => i18n::tr("No lyrics found").into(),
+            None if self.instrumental => (
+                i18n::tr("Instrumental · LRCLIB").into(),
+                "Instrumental · LRCLIB".into(),
+            ),
+            None => (i18n::tr("No lyrics found").into(), "No lyrics found".into()),
         };
         cx.app.global::<crate::Lyrics>().set_source(src.into());
+        cx.app
+            .global::<crate::Lyrics>()
+            .set_source_en(src_en.into());
         cx.app.global::<crate::Lyrics>().set_manual(
             self.current
                 .as_ref()

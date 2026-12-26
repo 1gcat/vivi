@@ -181,7 +181,7 @@ fn match_locale_tag(raw: &str) -> Option<usize> {
             (Some("hant"), _) => find_exact_id("zh-TW"),
             (_, Some("cn" | "sg")) => find_exact_id("zh-CN"),
             (_, Some("tw" | "hk" | "mo")) => find_exact_id("zh-TW"),
-            (None, None) => find_exact_id("zh-CN"),
+            (None, None) if parts.len() == 1 => find_exact_id("zh-CN"),
             _ => None,
         };
     }
@@ -197,23 +197,19 @@ fn match_locale_tag(raw: &str) -> Option<usize> {
     find_exact_id(primary)
 }
 
-#[allow(dead_code)]
 pub fn current() -> &'static LangInfo {
     let idx = active_locale();
     LANGUAGES.get(idx).unwrap_or(&LANGUAGES[0])
 }
 
-#[allow(dead_code)]
 pub fn current_bcp47() -> &'static str {
     current().id
 }
 
-#[allow(dead_code)]
 pub fn tr(msgid: &'static str) -> &'static str {
     tr_ctx("", msgid)
 }
 
-#[allow(dead_code)]
 pub fn tr_ctx(ctx: &'static str, msgid: &'static str) -> &'static str {
     let locale = active_locale();
     if locale == 0 {
@@ -222,7 +218,6 @@ pub fn tr_ctx(ctx: &'static str, msgid: &'static str) -> &'static str {
     catalog::lookup(locale, ctx, msgid).unwrap_or(msgid)
 }
 
-#[allow(dead_code)]
 pub fn tr_n(singular: &'static str, plural: &'static str, n: u64) -> String {
     tr_n_ctx("", singular, plural, n)
 }
@@ -240,7 +235,6 @@ pub fn tr_n_ctx(ctx: &'static str, singular: &'static str, plural: &'static str,
     format_template(template, &[("n", &n_str)])
 }
 
-#[allow(dead_code)]
 pub fn tr_fmt(msgid: &'static str, args: &[(&str, &dyn Display)]) -> String {
     format_template(tr(msgid), args)
 }
@@ -250,12 +244,10 @@ pub fn tr_fmt_ctx(ctx: &'static str, msgid: &'static str, args: &[(&str, &dyn Di
     format_template(tr_ctx(ctx, msgid), args)
 }
 
-#[allow(dead_code)]
 pub fn tr1(msgid: &'static str, arg: impl Display) -> String {
     format_single(tr(msgid), &arg)
 }
 
-#[allow(dead_code)]
 pub fn tr_dyn(s: &str) -> Cow<'_, str> {
     let locale = active_locale();
     if locale == 0 {
@@ -269,7 +261,6 @@ pub fn tr_dyn(s: &str) -> Cow<'_, str> {
 
 /// Compile-time no-op marker for canonical English strings stored in static tables
 /// or manifests so `vivi-i18n extract` picks them up while UI projections call [`tr_dyn`].
-#[allow(dead_code)]
 pub const fn tr_mark(s: &'static str) -> &'static str {
     s
 }
@@ -379,6 +370,8 @@ mod tests {
             LANGUAGES[resolve_locale("system", Some("zh-Hant-SG"))].id,
             "en"
         );
+        assert_eq!(LANGUAGES[resolve_locale("system", Some("zh-yue"))].id, "en");
+        assert_eq!(LANGUAGES[resolve_locale("system", Some("zh"))].id, "zh-CN");
         assert_eq!(LANGUAGES[resolve_locale("system", Some("fr-FR"))].id, "en");
         assert_eq!(LANGUAGES[resolve_locale("unknown-XX", None)].id, "en");
         assert_eq!(

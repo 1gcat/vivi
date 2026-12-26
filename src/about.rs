@@ -14,6 +14,18 @@ thread_local! {
     static LOCALE_STATE: RefCell<Option<(slint::Weak<AppWindow>, Rc<Build>)>> = const { RefCell::new(None) };
 }
 
+fn installed_message_if_idle(state: &str) -> Option<String> {
+    (state.is_empty() || state == "idle").then(|| {
+        i18n::tr_fmt(
+            "Installed: v{version} ({install})",
+            &[
+                ("version", &VERSION),
+                ("install", &detect_install().display_name()),
+            ],
+        )
+    })
+}
+
 fn push_build_info(a: &AppWindow, build: &Build) {
     let g = a.global::<About>();
     let rows = display_build_rows(build);
@@ -26,17 +38,8 @@ fn push_build_info(a: &AppWindow, build: &Build) {
     g.set_build_values(s(rows.iter().map(|r| r.1.clone()).collect()));
     g.set_license(i18n::tr("MIT License").into());
     g.set_sysinfo(system_info(build).into());
-    if g.get_state().is_empty() {
-        g.set_message(
-            i18n::tr_fmt(
-                "Installed: v{version} ({install})",
-                &[
-                    ("version", &VERSION),
-                    ("install", &detect_install().display_name()),
-                ],
-            )
-            .into(),
-        );
+    if let Some(msg) = installed_message_if_idle(g.get_state().as_str()) {
+        g.set_message(msg.into());
     }
 }
 
@@ -522,5 +525,19 @@ mod tests {
         let e = excerpt("## Highlights\n\n**New** stuff\n");
         assert_eq!(e, "Highlights\nNew stuff");
         assert_eq!(enc("a b&c"), "a%20b%26c");
+    }
+
+    #[test]
+    fn installed_summary_populates_when_idle_or_empty() {
+        let empty = installed_message_if_idle("").expect("empty state");
+        let idle = installed_message_if_idle("idle").expect("idle state");
+        assert!(empty.contains(VERSION));
+        assert_eq!(idle, empty);
+        for active in ["checking", "current", "available", "error"] {
+            assert!(
+                installed_message_if_idle(active).is_none(),
+                "state {active:?} should keep its update message"
+            );
+        }
     }
 }

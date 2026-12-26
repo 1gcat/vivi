@@ -456,16 +456,53 @@ fn save_choice(mode: &str, spectrum: modes::SpectrumStyle, radial: modes::Radial
     );
 }
 
+fn mode_labels(names: &[SharedString]) -> ModelRc<SharedString> {
+    ModelRc::new(VecModel::from(
+        names
+            .iter()
+            .map(|n| SharedString::from(i18n::tr_dyn(n.as_str()).as_ref()))
+            .collect::<Vec<_>>(),
+    ))
+}
+
+fn style_labels(styles: &[&str]) -> ModelRc<SharedString> {
+    ModelRc::new(VecModel::from(
+        styles
+            .iter()
+            .map(|s| SharedString::from(i18n::tr_dyn(s).as_ref()))
+            .collect::<Vec<_>>(),
+    ))
+}
+
+pub fn refresh_locale() {
+    let Some((a, mode_name, spectrum, radial, names)) = CTX.with(|c| {
+        let borrow = c.borrow();
+        let (w, _, viz) = borrow.as_ref()?;
+        let a = w.upgrade()?;
+        let v = viz.borrow();
+        let names: Vec<SharedString> = a.global::<crate::Viz>().get_modes().iter().collect();
+        let mode_name = names
+            .get(v.mode)
+            .map(|s| s.to_string())
+            .unwrap_or_else(|| "Spectrum".into());
+        Some((a, mode_name, v.spectrum, v.radial, names))
+    }) else {
+        return;
+    };
+    a.global::<crate::Viz>()
+        .set_mode_labels(mode_labels(&names));
+    sync_style_ui(&a, &mode_name, spectrum, radial);
+}
+
 fn sync_style_ui(
     a: &AppWindow,
     mode: &str,
     spectrum: modes::SpectrumStyle,
     radial: modes::RadialStyle,
 ) {
-    let list: Vec<SharedString> = modes::styles_for(mode)
-        .iter()
-        .map(|s| SharedString::from(*s))
-        .collect();
+    let raw = modes::styles_for(mode);
+    let list: Vec<SharedString> = raw.iter().map(|s| SharedString::from(*s)).collect();
+    let labels = style_labels(raw);
     let i = match modes::norm(mode).as_str() {
         "spectrum" => spectrum as usize,
         "radial" => radial as usize,
@@ -473,6 +510,7 @@ fn sync_style_ui(
     };
     let v = a.global::<crate::Viz>();
     v.set_styles(ModelRc::new(VecModel::from(list)));
+    v.set_style_labels(labels);
     v.set_style(i as i32);
 }
 
@@ -499,13 +537,15 @@ fn mode_file() -> std::path::PathBuf {
 
 pub fn setup(app: &AppWindow, player: &Rc<Player>) {
     let modes = modes::all();
-    let mut names: Vec<SharedString> = vec!["Disabled".into()];
+    let mut names: Vec<SharedString> = vec![i18n::tr_mark("Disabled").into()];
     names.extend(modes.iter().map(|m| SharedString::from(m.name())));
     let saved = std::fs::read_to_string(mode_file()).unwrap_or_default();
     let choice = load_choice(&saved, &names);
     let mode = choice.mode;
+    let labels = mode_labels(&names);
     app.global::<crate::Viz>()
         .set_modes(ModelRc::new(VecModel::from(names.clone())));
+    app.global::<crate::Viz>().set_mode_labels(labels);
     app.global::<crate::Viz>().set_mode(mode as i32);
     let mode_name = names.get(mode).map(|s| s.as_str()).unwrap_or("Spectrum");
     sync_style_ui(app, mode_name, choice.spectrum, choice.radial);
@@ -598,6 +638,7 @@ pub fn setup(app: &AppWindow, player: &Rc<Player>) {
     });
 
     CTX.with(|c| *c.borrow_mut() = Some((app.as_weak(), player.clone(), viz)));
+    crate::i18n::register_refresh_hook(refresh_locale);
 }
 
 fn run() -> bool {

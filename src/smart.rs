@@ -242,6 +242,26 @@ fn default_limit() -> u32 {
     100
 }
 
+const DEFAULT_NAMES: &[(&str, &str)] = &[
+    ("top-week", i18n::tr_mark("Top this week")),
+    ("most-played", i18n::tr_mark("Most played")),
+    ("forgotten", i18n::tr_mark("Not played for a month")),
+    ("never-played", i18n::tr_mark("Never played")),
+];
+
+/// Localized display name for a smart playlist. Only built-in defaults whose id and
+/// stored name still match are translated, so user-renamed lists stay verbatim.
+pub fn display_name(l: &SmartList) -> std::borrow::Cow<'_, str> {
+    if DEFAULT_NAMES
+        .iter()
+        .any(|(id, name)| l.id == *id && l.name == *name)
+    {
+        i18n::tr_dyn(&l.name)
+    } else {
+        std::borrow::Cow::Borrowed(&l.name)
+    }
+}
+
 /// The lists a new install starts with (and that come back when smart.json is gone).
 pub fn defaults() -> Vec<SmartList> {
     let audio = || Rule::Kind {
@@ -249,32 +269,32 @@ pub fn defaults() -> Vec<SmartList> {
     };
     vec![
         SmartList {
-            id: "top-week".into(),
-            name: "Top this week".into(),
+            id: DEFAULT_NAMES[0].0.into(),
+            name: DEFAULT_NAMES[0].1.into(),
             rules: vec![audio(), Rule::PlayedWithin { days: 7 }],
             order: Order::TopRecent,
             limit: 50,
             home: true,
         },
         SmartList {
-            id: "most-played".into(),
-            name: "Most played".into(),
+            id: DEFAULT_NAMES[1].0.into(),
+            name: DEFAULT_NAMES[1].1.into(),
             rules: vec![audio(), Rule::PlayedAtLeast { times: 2 }],
             order: Order::MostPlayed,
             limit: 100,
             home: true,
         },
         SmartList {
-            id: "forgotten".into(),
-            name: "Not played for a month".into(),
+            id: DEFAULT_NAMES[2].0.into(),
+            name: DEFAULT_NAMES[2].1.into(),
             rules: vec![audio(), Rule::NotPlayedFor { days: 30 }],
             order: Order::LeastRecentlyPlayed,
             limit: 100,
             home: true,
         },
         SmartList {
-            id: "never-played".into(),
-            name: "Never played".into(),
+            id: DEFAULT_NAMES[3].0.into(),
+            name: DEFAULT_NAMES[3].1.into(),
             rules: vec![audio(), Rule::NeverPlayed],
             order: Order::Random,
             limit: 100,
@@ -454,7 +474,7 @@ pub fn evaluate(conn: &Connection, l: &SmartList, now: i64) -> Vec<Media> {
 pub fn similar(path: &str) -> SmartList {
     SmartList {
         id: format!("similar:{path}"),
-        name: format!("Similar to {}", crate::store::display_name(path)),
+        name: i18n::tr1("Similar to {}", crate::store::display_name(path)),
         rules: vec![Rule::SimilarTo { path: path.into() }],
         order: Order::Similarity,
         limit: 50,
@@ -678,5 +698,24 @@ mod tests {
         assert_eq!(l.limit, 100);
         assert_eq!(l.order, Order::MostPlayed);
         assert_eq!(describe(l), "Artist: X · shorter than 5:00");
+    }
+
+    #[test]
+    fn display_name_translates_defaults_and_preserves_renames() {
+        let _guard = crate::i18n::TestLocaleGuard::set("zh-CN");
+        let list = defaults();
+        for l in &list {
+            assert_eq!(display_name(l), i18n::tr_dyn(&l.name));
+        }
+        let mut renamed = list[0].clone();
+        renamed.name = "My Weekend Mix".into();
+        assert_eq!(display_name(&renamed), "My Weekend Mix");
+
+        let mut custom = list[0].clone();
+        custom.id = "custom-top".into();
+        assert_eq!(display_name(&custom), "Top this week");
+
+        let _en = crate::i18n::TestLocaleGuard::set("en");
+        assert_eq!(display_name(&list[0]), "Top this week");
     }
 }

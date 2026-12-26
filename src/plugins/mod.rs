@@ -39,6 +39,7 @@ pub mod web;
 
 use crate::app::state::{AppMsg, AppState};
 use crate::config::Config;
+use crate::i18n;
 use crate::player::Player;
 use crate::AppWindow;
 use slint::ComponentHandle;
@@ -302,12 +303,19 @@ impl Manifest {
         match self.origin {
             Origin::Builtin => st.display_action_label(),
             Origin::Package => match &st.kind {
-                SettingKind::Action(l) => Cow::Borrowed(
-                    packages::pick_l10n_str(&self.l10n, crate::i18n::current_bcp47(), |pkg| {
-                        pkg.settings.get(&st.key).map(|s| s.label.as_str())
-                    })
-                    .unwrap_or(l.as_str()),
-                ),
+                SettingKind::Action(l) => {
+                    if let Some(tr) =
+                        packages::pick_l10n_str(&self.l10n, crate::i18n::current_bcp47(), |pkg| {
+                            pkg.settings.get(&st.key).map(|s| s.label.as_str())
+                        })
+                    {
+                        Cow::Borrowed(tr)
+                    } else if l.is_empty() || l == "Run" {
+                        Cow::Borrowed(crate::i18n::tr("Run"))
+                    } else {
+                        Cow::Borrowed(l.as_str())
+                    }
+                }
                 _ => Cow::Borrowed(""),
             },
             Origin::Script => match &st.kind {
@@ -555,6 +563,8 @@ pub trait Plugin {
         false
     }
     fn setting_changed(&mut self, _cx: &Ctx, _key: &str) {}
+    /// Called when the active UI locale changes at runtime.
+    fn locale_changed(&mut self, _cx: &Ctx) {}
     /// A UI callback or an [`SettingKind::Action`] button addressed to this plugin.
     fn command(&mut self, _cx: &Ctx, _name: &str, _args: &[String]) {}
     /// A value the app asks for (e.g. the control socket), downcast by the caller.
@@ -582,6 +592,37 @@ struct Entry {
     active: bool,
 }
 
+#[derive(Debug, Clone, PartialEq, Eq)]
+enum ScriptStatus {
+    Loaded,
+    Disabled,
+    StartupOff,
+    LoadFailed(String),
+    RuntimeError(String),
+}
+
+impl ScriptStatus {
+    fn display_en(&self) -> String {
+        match self {
+            Self::Loaded => "Loaded".into(),
+            Self::Disabled => "Not loaded: disabled".into(),
+            Self::StartupOff => "Not loaded: \"Load add-ons on startup\" is off".into(),
+            Self::LoadFailed(e) => format!("Failed to load: {e}"),
+            Self::RuntimeError(text) => format!("Error: {text}"),
+        }
+    }
+
+    fn display(&self) -> String {
+        match self {
+            Self::Loaded => i18n::tr("Loaded").into(),
+            Self::Disabled => i18n::tr("Not loaded: disabled").into(),
+            Self::StartupOff => i18n::tr("Not loaded: \"Load add-ons on startup\" is off").into(),
+            Self::LoadFailed(e) => i18n::tr1("Failed to load: {}", e),
+            Self::RuntimeError(text) => i18n::tr1("Error: {}", text),
+        }
+    }
+}
+
 pub struct Registry {
     app: slint::Weak<AppWindow>,
     player: Rc<Player>,
@@ -590,8 +631,8 @@ pub struct Registry {
     scripts: Vec<scripts::Script>,
     /// Ids of scripts mpv has loaded (it cannot unload them).
     loaded: std::collections::HashSet<String>,
-    /// Load status per script id for the Extensions page ("Loaded", "Failed: …").
-    status: std::collections::HashMap<String, String>,
+    /// Load status per script id for the Extensions page.
+    status: std::collections::HashMap<String, ScriptStatus>,
 }
 
 thread_local! {
@@ -771,13 +812,13 @@ pub fn setup(app: &AppWindow, player: &Rc<Player>, cfg: AppState) {
             if startup && on {
                 r.load_script(s);
             } else {
-                let why = if on {
-                    "Not loaded: \"Load add-ons on startup\" is off"
+                let st = if on {
+                    ScriptStatus::StartupOff
                 } else {
-                    "Not loaded: disabled"
+                    ScriptStatus::Disabled
                 };
-                eprintln!("vivi: script {}: {why}", s.manifest.id);
-                r.status.insert(s.manifest.id.clone(), why.into());
+                eprintln!("vivi: script {}: {}", s.manifest.id, st.display_en());
+                r.status.insert(s.manifest.id.clone(), st);
             }
         }
     });
@@ -842,9 +883,15 @@ fn publish_host_properties(player: &Player) {
 }
 
 /// Push the active BCP-47 locale to `user-data/vivi/locale` so mpv scripts see it
-/// at startup and on live language switches.
+/// at startup and on live language switches, and notify active built-in plugins.
 pub fn refresh_locale(player: &crate::player::Player) {
     player.set(host::LOCALE_KEY, crate::i18n::current_bcp47());
+    with(|r| {
+        let Some(a) = r.app.upgrade() else { return };
+        for e in r.entries.iter_mut().filter(|e| e.active) {
+            e.plugin.locale_changed(&ctx!(r, a, e));
+        }
+    });
 }
 
 /// Rescan after installing package `id`; whether it is now loaded in mpv.
@@ -1009,11 +1056,11 @@ impl Registry {
         let st = match self.player.try_cmd("load-script", &[&path]) {
             Ok(()) => {
                 eprintln!("vivi: loaded script {} ({path})", s.manifest.id);
-                "Loaded".to_string()
+                ScriptStatus::Loaded
             }
             Err(e) => {
                 eprintln!("vivi: load-script {path} failed: {e}");
-                format!("Failed to load: {e}")
+                ScriptStatus::LoadFailed(e.to_string())
             }
         };
         self.status.insert(s.manifest.id.clone(), st);
@@ -1027,9 +1074,14 @@ fn client_name(path: &std::path::Path) -> String {
         .unwrap_or_default()
 }
 
-/// Load status of a script or package for the Extensions page.
+/// Load status of a script or package for the Extensions page (localized).
 pub fn script_status(id: &str) -> Option<String> {
-    with(|r| r.status.get(id).cloned()).flatten()
+    with(|r| r.status.get(id).map(ScriptStatus::display)).flatten()
+}
+
+/// Load status of a script or package in canonical English (for bilingual search).
+pub fn script_status_en(id: &str) -> Option<String> {
+    with(|r| r.status.get(id).map(ScriptStatus::display_en)).flatten()
 }
 
 /// Toast text of a `script-message vivi-toast <text> [seconds]` (tests).
@@ -1241,7 +1293,7 @@ fn pick_folder(id: &str, key: &str) {
     // Same as File → Open folder: the dialog runs on the UI thread (GTK needs it).
     let _ = slint::invoke_from_event_loop(move || {
         let Some(dir) = rfd::FileDialog::new()
-            .set_title("Choose folder")
+            .set_title(i18n::tr("Choose folder"))
             .pick_folder()
         else {
             return;
@@ -1267,8 +1319,10 @@ pub fn mpv_log(prefix: &str, text: &str) {
         };
         eprintln!("vivi: script {}: {text}", s.manifest.id);
         if text.to_ascii_lowercase().contains("error") {
-            r.status
-                .insert(s.manifest.id.clone(), format!("Error: {text}"));
+            r.status.insert(
+                s.manifest.id.clone(),
+                ScriptStatus::RuntimeError(text.to_string()),
+            );
         }
     });
 }
@@ -1866,7 +1920,7 @@ pub fn setting_changed(row_id: &str, value: &str) -> Option<String> {
                 let name = s.path.file_stem()?.to_string_lossy().replace('-', "_");
                 if matches!(spec.kind, SettingKind::Action(_)) {
                     if !r.loaded.contains(id) {
-                        return Some(format!("{} is not running", s.manifest.name));
+                        return Some(i18n::tr1("{} is not running", s.manifest.display_name()));
                     }
                     r.player.cmd("script-message-to", &[&name, key]);
                     return None;
@@ -1882,14 +1936,14 @@ pub fn setting_changed(row_id: &str, value: &str) -> Option<String> {
             edit_cfg(&r.cfg, AppMsg::SetPluginEnabled(id.into(), Some(on)));
             return Some(if on {
                 if r.loaded.contains(id) {
-                    format!("{} is already running", s.manifest.name)
+                    i18n::tr1("{} is already running", s.manifest.display_name())
                 } else {
                     eprintln!("vivi: script {id}: enabled, loading it now");
                     r.load_script(&s);
-                    format!("Loaded {}", s.manifest.name)
+                    i18n::tr1("Loaded {}", s.manifest.display_name())
                 }
             } else {
-                "mpv cannot unload scripts: restart Vivi to stop it".into()
+                i18n::tr("mpv cannot unload scripts: restart Vivi to stop it").into()
             });
         }
         let e = r.entries.iter_mut().find(|e| e.manifest.id == id)?;

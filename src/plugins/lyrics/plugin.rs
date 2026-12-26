@@ -100,6 +100,9 @@ impl Plugin for Lyrics {
             _ => {}
         }
     }
+    fn locale_changed(&mut self, cx: &Ctx) {
+        self.update_info(cx);
+    }
     fn command(&mut self, cx: &Ctx, name: &str, args: &[String]) {
         let arg = args.first().map(String::as_str).unwrap_or("");
         let idx = arg.parse::<usize>().ok();

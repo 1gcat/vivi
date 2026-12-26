@@ -207,7 +207,8 @@ pub(crate) fn installed(r: &mut Rows, updates: &[plugins::packages::Entry]) {
             let mut title_en = format!("Version {}", p.manifest.version);
             let mut title_loc = i18n::tr1("Version {}", &p.manifest.version);
             if let Some(st) = plugins::script_status(&m.id) {
-                title_en += &format!("  ·  {st}");
+                let st_en = plugins::script_status_en(&m.id).unwrap_or_else(|| st.clone());
+                title_en += &format!("  ·  {st_en}");
                 title_loc += &format!("  ·  {st}");
             }
             let mut actions = Vec::new();
@@ -257,7 +258,8 @@ pub(crate) fn installed(r: &mut Rows, updates: &[plugins::packages::Entry]) {
     for m in scripts {
         plugin_rows(r, m, i18n::tr("mpv script"), |r| {
             if let Some(st) = plugins::script_status(&m.id) {
-                r.push_localized("", &st, &st, "", "", "info", String::new());
+                let st_en = plugins::script_status_en(&m.id).unwrap_or_else(|| st.clone());
+                r.push_localized("", &st_en, &st, "", "", "info", String::new());
             }
         });
     }

@@ -215,8 +215,11 @@ pub fn service_name(id: &str) -> String {
             .chain(h.services.iter())
             .find(|c| c.id == id)
             .map(|c| {
-                let raw = if c.name.is_empty() { &c.label } else { &c.name };
-                i18n::tr_dyn(raw).into_owned()
+                if c.name.is_empty() {
+                    c.display_label().into_owned()
+                } else {
+                    c.display_name().into_owned()
+                }
             })
     })
     .unwrap_or_else(|| id.to_string())
@@ -642,9 +645,10 @@ fn refresh(a: &AppWindow) {
     let sv: Vec<crate::StreamService> = services()
         .into_iter()
         .map(|c| crate::StreamService {
-            name: {
-                let raw = if c.name.is_empty() { &c.label } else { &c.name };
-                i18n::tr_dyn(raw).as_ref().into()
+            name: if c.name.is_empty() {
+                c.display_label().as_ref().into()
+            } else {
+                c.display_name().as_ref().into()
             },
             icon: c.icon.into(),
             id: c.id.into(),

@@ -504,7 +504,8 @@ pub fn setting(rest: &str, v: &str) {
 /// One widget as Settings → Interface → Home lists it.
 pub struct SettingsRow {
     pub id: String,
-    pub title: String,
+    pub title_en: String,
+    pub title_loc: String,
     pub on: bool,
     /// "S" | "M" | "L"
     pub size: String,
@@ -516,19 +517,26 @@ pub fn rows() -> Vec<SettingsRow> {
     let Some((_, cfg, _, _)) = state() else {
         return Vec::new();
     };
-    let (slots, _) = slots(&cfg.config());
+    let (slots, plugins) = slots(&cfg.config());
     slots
         .into_iter()
-        .map(|s| SettingsRow {
-            size: s.size.to_ascii_uppercase(),
-            sizes: s
-                .sizes
-                .chars()
-                .map(|c| c.to_ascii_uppercase().to_string())
-                .collect(),
-            id: s.id,
-            title: s.title,
-            on: s.on,
+        .map(|s| {
+            let title_loc = match plugins.iter().find(|(d, _)| d.id == s.id) {
+                Some((_, e)) => e.display_label().into_owned(),
+                None => crate::i18n::tr_dyn(&s.title).into_owned(),
+            };
+            SettingsRow {
+                size: s.size.to_ascii_uppercase(),
+                sizes: s
+                    .sizes
+                    .chars()
+                    .map(|c| c.to_ascii_uppercase().to_string())
+                    .collect(),
+                id: s.id,
+                title_en: s.title,
+                title_loc,
+                on: s.on,
+            }
         })
         .collect()
 }

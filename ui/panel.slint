@@ -315,8 +315,10 @@ export component SidePanel inherits Rectangle {
     in property <string> hwdec: "auto-safe";
     in property <bool> viz-enabled: true;
     in property <[string]> viz-modes: ["Disabled"];
+    in property <[string]> viz-mode-labels: ["Disabled"];
     in property <int> viz-mode;
     in property <[string]> viz-styles;
+    in property <[string]> viz-style-labels;
     in property <int> viz-style;
     callback viz-select(int);
     callback viz-select-style(int);
@@ -439,9 +441,9 @@ export component SidePanel inherits Rectangle {
                         Line { label: @tr("Subtitle Timeline on Seekbar"); hint: @tr("Coming soon");
                             Toggle { on: root.sub-timeline; enabled: false; label: @tr("Subtitle Timeline on Seekbar"); toggled => { root.sub-timeline = !root.sub-timeline; } } }
                         if root.viz-enabled: Line { label: @tr("Audio Visualizer"); hint: @tr("Music and radio (no video)");
-                            Dropdown { width: 170px; options: root.viz-modes; value: root.viz-modes.length > root.viz-mode ? root.viz-modes[root.viz-mode] : ""; label: @tr("Audio Visualizer"); selected(i, o) => { root.viz-select(i); } } }
+                            Dropdown { width: 170px; options: root.viz-modes; labels: root.viz-mode-labels; value: root.viz-modes.length > root.viz-mode ? root.viz-modes[root.viz-mode] : ""; label: @tr("Audio Visualizer"); selected(i, o) => { root.viz-select(i); } } }
                         if root.viz-enabled && root.viz-styles.length > 0: Line { label: @tr("Style"); hint: @tr("Look of the current mode");
-                            Dropdown { width: 170px; options: root.viz-styles; value: root.viz-styles.length > root.viz-style ? root.viz-styles[root.viz-style] : ""; label: @tr("Visualizer style"); selected(i, o) => { root.viz-select-style(i); } } }
+                            Dropdown { width: 170px; options: root.viz-styles; labels: root.viz-style-labels; value: root.viz-styles.length > root.viz-style ? root.viz-styles[root.viz-style] : ""; label: @tr("Visualizer style"); selected(i, o) => { root.viz-select-style(i); } } }
                     }
                     Group { title: @tr("Control");
                         Line { label: @tr("Reverse"); hint: @tr("Play backwards (mpv play-direction)");

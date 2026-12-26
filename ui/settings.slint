@@ -83,7 +83,7 @@ component PluginCard inherits Rectangle {
                     overflow: elide;
                 }
             }
-            // Exactly 2 lines at 12px. Wrapped text reports its full height as the layout
+            // Up to 2–3 lines at 12px (44px clipping box). Wrapped text reports its full height as the layout
             // minimum, so a bare Text grew past the card and painted over the next row;
             // the fixed-height clipping box keeps long descriptions inside the card.
             Rectangle {

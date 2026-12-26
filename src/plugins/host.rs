@@ -545,10 +545,10 @@ pub fn dialog(a: &crate::AppWindow, id: &str, u: DialogUpdate) {
         st.set_status("".into());
         st.set_has_more(false);
         st.set_title("".into());
-        st.set_primary("Play".into());
+        st.set_primary(crate::i18n::tr("Play").into());
         st.set_secondary("".into());
         st.set_secondary_enabled(false);
-        st.set_search_label("Search".into());
+        st.set_search_label(crate::i18n::tr("Search").into());
         HOST.with(|h| h.borrow_mut().rows.clear());
     }
     HOST.with(|h| h.borrow_mut().owners.insert(id.to_string()));
@@ -702,7 +702,11 @@ pub fn ui_event(id: &str, name: &str, args: &[String]) {
 /// `vivi-confirm <id> <key> <json>`.
 pub fn confirm(a: &crate::AppWindow, id: &str, key: &str, c: Confirm) {
     HOST.with(|h| h.borrow_mut().owners.insert(id.to_string()));
-    let ok = if c.ok.is_empty() { "OK" } else { &c.ok };
+    let ok = if c.ok.is_empty() {
+        crate::i18n::tr("OK")
+    } else {
+        &c.ok
+    };
     crate::dialogs::confirm(a, id, key, &c.title, &c.heading, &c.text, ok);
 }
 

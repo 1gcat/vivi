@@ -706,12 +706,21 @@ fn all_rows_with_search(c: &Config, devices: &[String]) -> Vec<(SettingRow, bool
     for w in crate::homeview::rows() {
         let crate::homeview::SettingsRow {
             id,
-            title,
+            title_en,
+            title_loc,
             on,
             size,
             sizes,
         } = w;
-        r.toggle(&format!("home.{id}.on"), &title, "", on);
+        r.push_localized(
+            &format!("home.{id}.on"),
+            &title_en,
+            &title_loc,
+            "",
+            "",
+            "toggle",
+            on.to_string(),
+        );
         if sizes.len() > 1 {
             let o: Vec<&str> = sizes.iter().map(String::as_str).collect();
             r.seg(

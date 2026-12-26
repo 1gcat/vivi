@@ -607,7 +607,7 @@ fn to_spec(s: &IndexSetting) -> Option<SettingSpec> {
         "text" => SettingKind::Text(s.placeholder.clone()),
         "secret" => SettingKind::Secret,
         "action" => SettingKind::Action(if s.label.is_empty() {
-            i18n::tr("Run").into()
+            "Run".into()
         } else {
             s.label.clone()
         }),
@@ -2033,5 +2033,47 @@ mod deep_link_tests {
         action("i18n-action-test", "Cancel");
         assert_eq!(with_state(|s| s.confirm.clone()), None);
         assert_eq!(with_state(|s| s.enable_after.clone()), None);
+        with_state(|s| s.catalog.clear());
+    }
+
+    #[test]
+    fn action_default_label_stays_canonical_and_hot_switches() {
+        use super::PkgManifest;
+        use crate::plugins::SettingKind;
+        let _zh = crate::i18n::TestLocaleGuard::set("zh-CN");
+        let pkg: PkgManifest = toml::from_str(
+            r#"
+id = "demo"
+name = "Demo"
+version = "1.0.0"
+kind = "package"
+entry = "main.lua"
+
+[[settings]]
+key = "plain"
+title = "Plain action"
+type = "action"
+
+[[settings]]
+key = "custom"
+title = "Custom action"
+type = "action"
+
+[l10n.zh-CN.settings.custom]
+label = "立即执行"
+"#,
+        )
+        .unwrap();
+        let m = pkg.to_manifest();
+        let plain = m.settings.iter().find(|s| s.key == "plain").unwrap();
+        let custom = m.settings.iter().find(|s| s.key == "custom").unwrap();
+        assert!(matches!(&plain.kind, SettingKind::Action(l) if l == "Run"));
+        assert!(matches!(&custom.kind, SettingKind::Action(l) if l == "Run"));
+        assert_eq!(m.display_setting_action_label(plain), "运行");
+        assert_eq!(m.display_setting_action_label(custom), "立即执行");
+
+        let _en = crate::i18n::TestLocaleGuard::set("en");
+        assert_eq!(m.display_setting_action_label(plain), "Run");
+        assert_eq!(m.display_setting_action_label(custom), "Run");
     }
 }
