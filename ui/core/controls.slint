@@ -27,7 +27,7 @@ export component Toggle inherits Rectangle {
         width: parent.width / 2 - 3px; height: parent.height - 6px; border-radius: Metrics.radius-sm;
         background: on ? Theme.accent.mix(Theme.field, 30%) : Theme.field-raised;
         Text {
-            text: on ? "ON" : "OFF"; font-size: Metrics.font-xs;
+            text: on ? @tr("toggle" => "ON") : @tr("toggle" => "OFF"); font-size: Metrics.font-xs;
             color: on ? Theme.accent : Theme.fg-a3;
             horizontal-alignment: center; vertical-alignment: center;
         }
@@ -144,7 +144,7 @@ export component PathField inherits HorizontalLayout {
     callback browse();
     spacing: 8px;
     TextField { horizontal-stretch: 1; text <=> root.text; enabled: root.enabled; label: root.label; edited(t) => { root.edited(t); } }
-    FlatButton { text: "Browse"; enabled: root.enabled; clicked => { root.browse(); } }
+    FlatButton { text: @tr("Browse"); enabled: root.enabled; clicked => { root.browse(); } }
 }
 
 // Collapsible "Advanced Options ›" bar shown at the end of a section.
@@ -155,14 +155,14 @@ export component AdvancedBar inherits Rectangle {
     background: ata.has-hover ? Theme.bg-a3.mix(Theme.bg-a1, 50%) : Theme.bg-a3;
     HorizontalLayout {
         alignment: center; spacing: 8px;
-        Text { text: "Advanced Options"; color: Theme.fg-a1; font-size: Metrics.font-md; vertical-alignment: center; }
+        Text { text: @tr("Advanced Options"); color: Theme.fg-a1; font-size: Metrics.font-md; vertical-alignment: center; }
         Icon {
             y: (parent.height - 16px) / 2; width: 16px; height: 16px;
             source: root.expanded ? @image-url("../../assets/icons/chevron-down.svg") : @image-url("../../assets/icons/chevron-right.svg");
             tint: Theme.fg-a1;
         }
     }
-    ata := TouchArea { accessible-role: button; accessible-label: "Advanced Options"; accessible-checked: root.expanded; mouse-cursor: pointer; clicked => { root.expanded = !root.expanded; root.toggled(root.expanded); } }
+    ata := TouchArea { accessible-role: button; accessible-label: @tr("Advanced Options"); accessible-checked: root.expanded; mouse-cursor: pointer; clicked => { root.expanded = !root.expanded; root.toggled(root.expanded); } }
 }
 
 // Edge fades over a horizontally scrolling row: shown on the side that has more

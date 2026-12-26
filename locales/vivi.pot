@@ -6,3 +6,2536 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+
+#: ui/dialogs.slint:102
+msgid "(optional)"
+msgstr ""
+
+#: ui/state/status.slint:24
+msgid "15 min"
+msgstr ""
+
+#: ui/state/status.slint:32
+msgid "15 s"
+msgstr ""
+
+#: ui/panel.slint:511
+msgid "1:1 Original"
+msgstr ""
+
+#: ui/state/status.slint:24
+msgid "30 min"
+msgstr ""
+
+#: ui/state/status.slint:32
+msgid "30 s"
+msgstr ""
+
+#: ui/state/status.slint:32
+msgid "45 s"
+msgstr ""
+
+#: ui/state/status.slint:24
+msgid "60 min"
+msgstr ""
+
+#: ui/state/status.slint:32
+msgid "60 s"
+msgstr ""
+
+#: ui/onboarding.slint:126
+msgid "A fast, minimal media player built on mpv. Plays nearly anything, remembers your place, and stays out of your way."
+msgstr ""
+
+#: ui/onboarding.slint:158
+msgid "A few keys worth knowing"
+msgstr ""
+
+#: ui/panel.slint:466
+msgid "A-B Loop"
+msgstr ""
+
+#: ui/settings.slint:445
+msgid "About vivi"
+msgstr ""
+
+#: ui/onboarding.slint:149
+msgid "Accent colour {}"
+msgstr ""
+
+#: ui/drawer.slint:90
+#: ui/extensions.slint:158
+msgid "Actions"
+msgstr ""
+
+#: ui/downloads.slint:88
+#: ui/panel.slint:208
+msgid "Add"
+msgstr ""
+
+#: ui/panel.slint:649
+msgid "Add bookmark"
+msgstr ""
+
+#: ui/panel.slint:643
+msgid "Add bookmark (Ctrl+B)"
+msgstr ""
+
+#: ui/chrome/miniplayer.slint:116
+#: ui/dialogs.slint:171
+#: ui/dialogs.slint:178
+#: ui/panel.slint:735
+#: ui/panel.slint:741
+msgid "Add files"
+msgstr ""
+
+#: ui/panel.slint:740
+msgid "Add files or drop them on the window."
+msgstr ""
+
+#: ui/panel.slint:577
+msgid "Add file…"
+msgstr ""
+
+#: ui/library.slint:855
+#: ui/library.slint:1022
+msgid "Add folders"
+msgstr ""
+
+#: ui/library.slint:1021
+msgid "Add folders in Settings → Library, or open a file to start this collection."
+msgstr ""
+
+#: ui/dialogs.slint:96
+msgid "Add recent stream {}"
+msgstr ""
+
+#: ui/streams.slint:80
+#: ui/streams.slint:132
+msgid "Add to favorites"
+msgstr ""
+
+#: ui/panel.slint:723
+msgid "Add to queue"
+msgstr ""
+
+#: ui/panel.slint:725
+msgid "Add to queue: {}"
+msgstr ""
+
+#: ui/toolbar.slint:367
+#: ui/toolbar.slint:371
+msgid "Add {}"
+msgstr ""
+
+#: ui/filters.slint:421
+msgid "Adjustments"
+msgstr ""
+
+#: src/settings/rows.rs:1151
+#: ui/core/controls.slint:158
+#: ui/core/controls.slint:165
+msgid "Advanced Options"
+msgstr ""
+
+#: ui/state/status.slint:24
+msgid "After N items"
+msgstr ""
+
+#: src/settings/rows.rs:761
+msgid "All"
+msgstr ""
+
+#: ui/extensions.slint:87
+#: ui/extensions.slint:116
+msgid "All / Marketplace"
+msgstr ""
+
+#: ui/onboarding.slint:171
+msgid "All shortcuts: press ? at any time."
+msgstr ""
+
+#: src/settings/extensions.rs:312
+msgid "Allow & install"
+msgstr ""
+
+#: src/settings/rows.rs:543
+msgid "Always"
+msgstr ""
+
+#: ui/settings.slint:363
+msgid "App"
+msgstr ""
+
+#: ui/panel.slint:621
+msgid "Appearance"
+msgstr ""
+
+#: ui/panel.slint:514
+#: ui/panel.slint:515
+msgid "Aspect Ratio"
+msgstr ""
+
+#: ui/filters.slint:493
+msgid "Attack"
+msgstr ""
+
+#: ui/panel.slint:397
+#: ui/toolbar.slint:38
+msgid "Audio"
+msgstr ""
+
+#: ui/panel.slint:553
+msgid "Audio Delay"
+msgstr ""
+
+#: ui/panel.slint:441
+#: ui/panel.slint:442
+msgid "Audio Visualizer"
+msgstr ""
+
+#: src/settings/rows.rs:748
+msgid "Audio only"
+msgstr ""
+
+#: ui/viz.slint:80
+msgid "Audio visualizer"
+msgstr ""
+
+#: ui/viz.slint:80
+msgid "Audio visualizer, {}"
+msgstr ""
+
+#: ui/panel.slint:523
+#: ui/panel.slint:526
+#: ui/panel.slint:541
+msgid "Auto"
+msgstr ""
+
+#: ui/filters.slint:358
+#: ui/filters.slint:362
+msgid "Auto pre-amp / prevent clipping"
+msgstr ""
+
+#: ui/panel.slint:607
+msgid "Auto-sync (plugin)"
+msgstr ""
+
+#: ui/panel.slint:607
+msgid "Auto-sync to audio"
+msgstr ""
+
+#: src/settings/rows.rs:805
+msgid "Automatic"
+msgstr ""
+
+#: ui/toolbar.slint:346
+msgid "Available items"
+msgstr ""
+
+#: ui/toolbar.slint:339
+msgid "BOTTOM BAR  (left → right)"
+msgstr ""
+
+#: ui/about.slint:123
+msgid "BUILD"
+msgstr ""
+
+#: ui/library.slint:771
+#: ui/onboarding.slint:178
+msgid "Back"
+msgstr ""
+
+#: ui/chrome/bottom-bar.slint:66
+msgid "Back 10 s"
+msgstr ""
+
+#: ui/toolbar.slint:57
+msgid "Back 10s"
+msgstr ""
+
+#: ui/library.slint:809
+msgid "Back to the player"
+msgstr ""
+
+#: ui/extensions.slint:123
+msgid "Back to {}"
+msgstr ""
+
+#: ui/toolbar.slint:44
+msgid "Backward 10s"
+msgstr ""
+
+#: ui/filters.slint:432
+msgid "Banding Removal Radius"
+msgstr ""
+
+#: src/settings/rows.rs:743
+msgid "Best available"
+msgstr ""
+
+#: ui/toolbar.slint:43
+msgid "Bookmark"
+msgstr ""
+
+#: ui/panel.slint:271
+msgid "Bookmark name"
+msgstr ""
+
+#: ui/panel.slint:274
+msgid "Bookmark note"
+msgstr ""
+
+#: ui/panel.slint:400
+msgid "Bookmarks"
+msgstr ""
+
+#: ui/filters.slint:446
+msgid "Bottom"
+msgstr ""
+
+#: ui/filters.slint:427
+msgid "Brightness"
+msgstr ""
+
+#: src/settings/extensions.rs:28
+#: ui/core/controls.slint:147
+msgid "Browse"
+msgstr ""
+
+#: ui/overlays/notices.slint:11
+msgid "Buffering. {}"
+msgstr ""
+
+#: ui/overlays/notices.slint:23
+msgid "Buffering…"
+msgstr ""
+
+#: ui/about.slint:152
+msgid "CREDITS"
+msgstr ""
+
+#: src/settings/extensions.rs:312
+#: ui/dialogs.slint:108
+#: ui/dialogs.slint:203
+#: ui/dialogs.slint:298
+#: ui/downloads.slint:62
+#: ui/library.slint:868
+#: ui/panel.slint:278
+#: ui/toolbar.slint:383
+msgid "Cancel"
+msgstr ""
+
+#: ui/filters.slint:474
+msgid "Cartoon"
+msgstr ""
+
+#: ui/about.slint:114
+msgid "Changelog"
+msgstr ""
+
+#: ui/panel.slint:689
+msgid "Chapter {}: {}"
+msgstr ""
+
+#: ui/panel.slint:401
+#: ui/toolbar.slint:42
+msgid "Chapters"
+msgstr ""
+
+#: ui/about.slint:108
+#: ui/about.slint:111
+msgid "Check automatically on startup"
+msgstr ""
+
+#: ui/about.slint:96
+msgid "Check for updates"
+msgstr ""
+
+#: ui/about.slint:88
+msgid "Checking for updates…"
+msgstr ""
+
+#: ui/dialogs.slint:154
+msgid "Choose cover image"
+msgstr ""
+
+#: ui/filters.slint:27
+msgid "Cividis"
+msgstr ""
+
+#: ui/toolbar.slint:302
+msgid "Classic (full width on top)"
+msgstr ""
+
+#: ui/library.slint:957
+#: ui/streams.slint:271
+msgid "Clear"
+msgstr ""
+
+#: ui/chrome/bottom-bar.slint:91
+msgid "Clear A-B range"
+msgstr ""
+
+#: ui/streams.slint:246
+msgid "Clear URL history"
+msgstr ""
+
+#: ui/downloads.slint:96
+#: ui/downloads.slint:102
+msgid "Clear finished"
+msgstr ""
+
+#: ui/streams.slint:245
+msgid "Clear history"
+msgstr ""
+
+#: ui/panel.slint:735
+msgid "Clear queue"
+msgstr ""
+
+#: ui/streams.slint:272
+msgid "Clear recent streams"
+msgstr ""
+
+#: ui/library.slint:1003
+msgid "Clear search"
+msgstr ""
+
+#: ui/chrome/top-bar.slint:62
+#: ui/dialogs.slint:29
+#: ui/overlays/dialogs.slint:200
+msgid "Close"
+msgstr ""
+
+#: ui/filters.slint:334
+msgid "Close Equalizer"
+msgstr ""
+
+#: ui/palette.slint:37
+msgid "Close command palette"
+msgstr ""
+
+#: ui/drawer.slint:49
+msgid "Close drawer"
+msgstr ""
+
+#: ui/extensions.slint:133
+msgid "Close extensions"
+msgstr ""
+
+#: ui/panel.slint:406
+msgid "Close panel"
+msgstr ""
+
+#: ui/settings.slint:453
+msgid "Close settings"
+msgstr ""
+
+#: ui/filters.slint:137
+msgid "Collapse Settings"
+msgstr ""
+
+#: ui/panel.slint:168
+msgid "Color"
+msgstr ""
+
+#: ui/filters.slint:466
+msgid "Color Extraction"
+msgstr ""
+
+#: ui/filters.slint:467
+msgid "Color Threshold"
+msgstr ""
+
+#: ui/filters.slint:461
+msgid "Colors & effects"
+msgstr ""
+
+#: ui/panel.slint:439
+msgid "Coming soon"
+msgstr ""
+
+#: ui/palette.slint:68
+msgid "Command palette"
+msgstr ""
+
+#: ui/toolbar.slint:302
+msgid "Compact inline"
+msgstr ""
+
+#: ui/filters.slint:486
+msgid "Compressor"
+msgstr ""
+
+#: ui/toolbar.slint:325
+msgid "Cone"
+msgstr ""
+
+#: ui/about.slint:109
+msgid "Contacts api.github.com once per launch. Off by default."
+msgstr ""
+
+#: ui/library.slint:442
+msgid "Continue watching"
+msgstr ""
+
+#: ui/filters.slint:428
+msgid "Contrast"
+msgstr ""
+
+#: ui/panel.slint:446
+msgid "Control"
+msgstr ""
+
+#: ui/settings.slint:363
+msgid "Controls"
+msgstr ""
+
+#: ui/about.slint:124
+#: ui/dialogs.slint:242
+#: ui/overlays/notices.slint:50
+msgid "Copied ✓"
+msgstr ""
+
+#: ui/dialogs.slint:242
+#: ui/overlays/notices.slint:50
+msgid "Copy"
+msgstr ""
+
+#: ui/about.slint:124
+msgid "Copy system info"
+msgstr ""
+
+#: ui/about.slint:91
+msgid "Could not check for updates"
+msgstr ""
+
+#: ui/panel.slint:459
+msgid "Counting the current one"
+msgstr ""
+
+#: ui/filters.slint:436
+#: ui/panel.slint:517
+#: ui/panel.slint:518
+msgid "Crop"
+msgstr ""
+
+#: ui/filters.slint:522
+msgid "Crossfeed"
+msgstr ""
+
+#: src/settings/rows.rs:465
+#: ui/state/status.slint:24
+#: ui/toolbar.slint:70
+#: ui/toolbar.slint:283
+msgid "Custom"
+msgstr ""
+
+#: ui/library.slint:865
+#: ui/library.slint:876
+msgid "Customize Home"
+msgstr ""
+
+#: ui/toolbar.slint:264
+msgid "Customize Player"
+msgstr ""
+
+#: ui/toolbar.slint:237
+msgid "Customize player"
+msgstr ""
+
+#: ui/filters.slint:511
+msgid "Damp"
+msgstr ""
+
+#: src/settings/rows.rs:411
+#: ui/onboarding.slint:141
+msgid "Dark"
+msgstr ""
+
+#: ui/about.slint:154
+msgid "Data sources: LRCLIB, OpenSubtitles, Jamendo, Internet Archive, AcoustID / MusicBrainz, Discogs, Deezer, iTunes, Last.fm"
+msgstr ""
+
+#: src/settings/rows.rs:463
+#: ui/panel.slint:515
+#: ui/panel.slint:518
+#: ui/toolbar.slint:68
+msgid "Default"
+msgstr ""
+
+#: ui/panel.slint:611
+msgid "Delay"
+msgstr ""
+
+#: ui/filters.slint:514
+msgid "Delay / Echo"
+msgstr ""
+
+#: ui/filters.slint:520
+msgid "Delay Time"
+msgstr ""
+
+#: ui/panel.slint:262
+msgid "Delete"
+msgstr ""
+
+#: ui/panel.slint:773
+msgid "Delete playlist"
+msgstr ""
+
+#: ui/panel.slint:775
+msgid "Delete playlist {}"
+msgstr ""
+
+#: ui/filters.slint:73
+#: ui/panel.slint:265
+msgid "Delete {}"
+msgstr ""
+
+#: ui/extensions.slint:146
+msgid "Deprecated — {}"
+msgstr ""
+
+#: ui/about.slint:155
+msgid "Design inspired by Juxtopposed's VLC redesign."
+msgstr ""
+
+#: ui/core/modal.slint:28
+msgid "Dialog"
+msgstr ""
+
+#: ui/downloads.slint:61
+msgid "Discard (stop and delete what was saved)"
+msgstr ""
+
+#: ui/overlays/dialogs.slint:257
+msgid "Dismiss menu"
+msgstr ""
+
+#: ui/core/modal.slint:35
+msgid "Dismiss {}"
+msgstr ""
+
+#: ui/overlays/notices.slint:39
+msgid "Dismiss: {}"
+msgstr ""
+
+#: ui/panel.slint:436
+msgid "Display"
+msgstr ""
+
+#: ui/overlays/notices.slint:85
+msgid "Don't show again"
+msgstr ""
+
+#: ui/dialogs.slint:244
+#: ui/library.slint:869
+msgid "Done"
+msgstr ""
+
+#: ui/about.slint:19
+msgid "Download"
+msgstr ""
+
+#: ui/streams.slint:136
+msgid "Download for offline"
+msgstr ""
+
+#: ui/library.slint:742
+msgid "Downloads"
+msgstr ""
+
+#: ui/library.slint:742
+msgid "Downloads ({n} active)"
+msgid_plural "Downloads ({n} active)"
+msgstr[0] ""
+msgstr[1] ""
+
+#: ui/downloads.slint:107
+msgid "Downloads from Free Music, Offline Downloads and other extensions show up here."
+msgstr ""
+
+#: ui/dialogs.slint:166
+msgid "Drag files into the box or click here to select files."
+msgstr ""
+
+#: ui/toolbar.slint:117
+msgid "Drag sideways or use the move buttons"
+msgstr ""
+
+#: ui/library.slint:866
+msgid "Drag the handle or use the arrows. The switch hides a widget."
+msgstr ""
+
+#: ui/library.slint:598
+msgid "Drag to move {}"
+msgstr ""
+
+#: ui/chrome/miniplayer.slint:139
+msgid "Drag to re-order {}"
+msgstr ""
+
+#: ui/filters.slint:510
+msgid "Dry"
+msgstr ""
+
+#: ui/filters.slint:523
+msgid "Dry Mix"
+msgstr ""
+
+#: ui/panel.slint:561
+msgid "Effects"
+msgstr ""
+
+#: ui/toolbar.slint:32
+msgid "Elapsed time"
+msgstr ""
+
+#: ui/panel.slint:491
+msgid "Embed in tags"
+msgstr ""
+
+#: ui/toolbar.slint:159
+msgid "Empty"
+msgstr ""
+
+#: ui/extensions.slint:120
+msgid "Enable {}"
+msgstr ""
+
+#: ui/state/status.slint:24
+msgid "End of chapter"
+msgstr ""
+
+#: ui/state/status.slint:24
+msgid "End of file"
+msgstr ""
+
+#: ui/filters.slint:318
+#: ui/panel.slint:558
+msgid "Equalizer"
+msgstr ""
+
+#: ui/filters.slint:340
+msgid "Equalizer band {}"
+msgstr ""
+
+#: ui/filters.slint:264
+msgid "Equalizer preset"
+msgstr ""
+
+#: src/settings/rows.rs:392
+msgid "Errors only"
+msgstr ""
+
+#: ui/toolbar.slint:266
+msgid "Every element is movable: drag a tile (or use ‹ ›) to re-order the bottom bar (left → right) and × to remove an item. Click an item below to add it; buttons from your extensions come after the built-in items. The bar under this dialog is a live preview."
+msgstr ""
+
+#: ui/toolbar.slint:350
+msgid "Every item is already in the player."
+msgstr ""
+
+#: src/settings/rows.rs:394
+msgid "Everything"
+msgstr ""
+
+#: ui/chrome/top-bar.slint:60
+msgid "Exit fullscreen (F)"
+msgstr ""
+
+#: ui/filters.slint:136
+msgid "Expand Settings"
+msgstr ""
+
+#: ui/filters.slint:287
+msgid "Export presets (JSON)…"
+msgstr ""
+
+#: ui/extensions.slint:56
+#: ui/extensions.slint:86
+msgid "Extensions"
+msgstr ""
+
+#: ui/library.slint:760
+msgid "Extensions (Ctrl+E)"
+msgstr ""
+
+#: ui/panel.slint:462
+#: ui/panel.slint:463
+msgid "Fade Out"
+msgstr ""
+
+#: ui/about.slint:74
+msgid "Fast, lightweight media player built on libmpv and Slint."
+msgstr ""
+
+#: ui/streams.slint:265
+msgid "Favorites"
+msgstr ""
+
+#: ui/extensions.slint:92
+msgid "Features"
+msgstr ""
+
+#: ui/filters.slint:521
+msgid "Feedback Gain"
+msgstr ""
+
+#: ui/panel.slint:710
+msgid "Files"
+msgstr ""
+
+#: ui/panel.slint:518
+msgid "Fill"
+msgstr ""
+
+#: ui/panel.slint:518
+msgid "Fill 50%"
+msgstr ""
+
+#: ui/filters.slint:433
+msgid "Film Grain Variance"
+msgstr ""
+
+#: ui/panel.slint:529
+msgid "Filters"
+msgstr ""
+
+#: ui/panel.slint:581
+msgid "Find online…"
+msgstr ""
+
+#: src/settings/rows.rs:544
+msgid "First video only"
+msgstr ""
+
+#: ui/filters.slint:20
+msgid "Flat"
+msgstr ""
+
+#: ui/toolbar.slint:325
+msgid "Flat bar"
+msgstr ""
+
+#: ui/toolbar.slint:35
+msgid "Flexible space"
+msgstr ""
+
+#: ui/panel.slint:499
+#: ui/panel.slint:500
+msgid "Flip"
+msgstr ""
+
+#: ui/panel.slint:713
+msgid "Folders are set in Settings → Library."
+msgstr ""
+
+#: ui/panel.slint:628
+msgid "Font"
+msgstr ""
+
+#: ui/panel.slint:626
+msgid "Force these settings on ASS subs"
+msgstr ""
+
+#: ui/panel.slint:584
+msgid "Forget"
+msgstr ""
+
+#: ui/library.slint:772
+msgid "Forward"
+msgstr ""
+
+#: ui/chrome/bottom-bar.slint:67
+msgid "Forward 10 s"
+msgstr ""
+
+#: ui/toolbar.slint:45
+msgid "Forward 10s"
+msgstr ""
+
+#: ui/panel.slint:578
+msgid "From computer…"
+msgstr ""
+
+#: ui/chrome/miniplayer.slint:33
+#: ui/chrome/miniplayer.slint:51
+msgid "Full player (P)"
+msgstr ""
+
+#: ui/toolbar.slint:51
+msgid "Fullscreen"
+msgstr ""
+
+#: ui/chrome/top-bar.slint:60
+msgid "Fullscreen (F)"
+msgstr ""
+
+#: ui/toolbar.slint:58
+msgid "Fwd 10s"
+msgstr ""
+
+#: ui/filters.slint:430
+msgid "Gamma"
+msgstr ""
+
+#: ui/panel.slint:498
+msgid "Geometry"
+msgstr ""
+
+#: ui/onboarding.slint:181
+msgid "Get started"
+msgstr ""
+
+#: ui/filters.slint:118
+#: ui/filters.slint:472
+msgid "Gradient"
+msgstr ""
+
+#: ui/panel.slint:522
+#: ui/panel.slint:523
+msgid "HDR"
+msgstr ""
+
+#: ui/panel.slint:525
+#: ui/panel.slint:526
+msgid "Hardware Decoding"
+msgstr ""
+
+#: ui/filters.slint:27
+msgid "Heat"
+msgstr ""
+
+#: ui/library.slint:902
+msgid "Hidden. Turn it on to show it here."
+msgstr ""
+
+#: ui/downloads.slint:58
+msgid "Hide items"
+msgstr ""
+
+#: ui/panel.slint:185
+msgid "Hide preset"
+msgstr ""
+
+#: ui/library.slint:622
+msgid "Hide {}"
+msgstr ""
+
+#: src/settings/rows.rs:948
+msgid "High"
+msgstr ""
+
+#: ui/library.slint:732
+msgid "Home"
+msgstr ""
+
+#: ui/panel.slint:500
+msgid "Horizontal"
+msgstr ""
+
+#: ui/filters.slint:426
+msgid "Hue"
+msgstr ""
+
+#: ui/toolbar.slint:325
+msgid "Icon + percent"
+msgstr ""
+
+#: ui/filters.slint:283
+msgid "Import presets (JSON)…"
+msgstr ""
+
+#: ui/toolbar.slint:331
+msgid "In the player"
+msgstr ""
+
+#: src/settings/extensions.rs:341
+msgid "Install"
+msgstr ""
+
+#: ui/extensions.slint:117
+msgid "Install, update, enable and disable plugins"
+msgstr ""
+
+#: src/settings/extensions.rs:28
+msgid "Installed"
+msgstr ""
+
+#: ui/drawer.slint:59
+msgid "Instrumental track: LRCLIB lists no lyrics for it."
+msgstr ""
+
+#: ui/panel.slint:459
+msgid "Items"
+msgstr ""
+
+#: ui/drawer.slint:76
+msgid "Jump to this line: instrumental"
+msgstr ""
+
+#: ui/drawer.slint:76
+msgid "Jump to this line: {}"
+msgstr ""
+
+#: ui/panel.slint:248
+msgid "Jump to {}, {}"
+msgstr ""
+
+#: ui/panel.slint:471
+#: ui/panel.slint:588
+msgid "Karaoke"
+msgstr ""
+
+#: ui/dialogs.slint:329
+msgid "Keyboard Shortcuts"
+msgstr ""
+
+#: ui/filters.slint:497
+msgid "Knee Radius"
+msgstr ""
+
+#: ui/panel.slint:470
+#: ui/panel.slint:587
+msgid "L cycles Off, Text and Karaoke"
+msgstr ""
+
+#: ui/filters.slint:446
+msgid "Left"
+msgstr ""
+
+#: ui/chrome/top-bar.slint:37
+#: ui/panel.slint:402
+msgid "Library"
+msgstr ""
+
+#: ui/settings.slint:253
+msgid "Library folder: {}"
+msgstr ""
+
+#: ui/about.slint:145
+msgid "License"
+msgstr ""
+
+#: src/settings/rows.rs:410
+#: ui/onboarding.slint:140
+msgid "Light"
+msgstr ""
+
+#: ui/filters.slint:456
+msgid "Link crop sides"
+msgstr ""
+
+#: ui/downloads.slint:84
+msgid "Link to download"
+msgstr ""
+
+#: ui/panel.slint:767
+msgid "Load playlist {}"
+msgstr ""
+
+#: ui/streams.slint:327
+msgid "Loading {}…"
+msgstr ""
+
+#: ui/streams.slint:307
+msgid "Loading…"
+msgstr ""
+
+#: ui/panel.slint:443
+msgid "Look of the current mode"
+msgstr ""
+
+#: ui/chrome/seek-bar.slint:164
+msgid "Loop end"
+msgstr ""
+
+#: ui/chrome/bottom-bar.slint:84
+msgid "Loop end 0.5 s later"
+msgstr ""
+
+#: ui/chrome/seek-bar.slint:147
+msgid "Loop start"
+msgstr ""
+
+#: ui/chrome/bottom-bar.slint:77
+msgid "Loop start 0.5 s earlier"
+msgstr ""
+
+#: src/settings/rows.rs:946
+msgid "Low"
+msgstr ""
+
+#: ui/panel.slint:462
+msgid "Lowers the volume before pausing"
+msgstr ""
+
+#: ui/panel.slint:469
+#: ui/panel.slint:470
+#: ui/panel.slint:471
+#: ui/panel.slint:586
+#: ui/panel.slint:587
+#: ui/panel.slint:588
+#: ui/streams.slint:133
+msgid "Lyrics"
+msgstr ""
+
+#: ui/panel.slint:483
+msgid "Lyrics offset +{} s"
+msgstr ""
+
+#: ui/panel.slint:480
+msgid "Lyrics offset {} (double-click to reset)"
+msgstr ""
+
+#: ui/panel.slint:477
+msgid "Lyrics offset {} s"
+msgstr ""
+
+#: ui/filters.slint:27
+msgid "Magma"
+msgstr ""
+
+#: ui/filters.slint:498
+msgid "Makeup Gain"
+msgstr ""
+
+#: ui/library.slint:968
+msgid "Manage"
+msgstr ""
+
+#: ui/settings.slint:363
+msgid "Media"
+msgstr ""
+
+#: ui/menu.slint:72
+msgid "Menu"
+msgstr ""
+
+#: src/settings/rows.rs:462
+#: ui/toolbar.slint:67
+msgid "Minimal"
+msgstr ""
+
+#: src/settings/rows.rs:529
+msgid "Minimize to tray"
+msgstr ""
+
+#: ui/chrome/miniplayer.slint:26
+msgid "Miniplayer"
+msgstr ""
+
+#: ui/chrome/top-bar.slint:58
+msgid "Miniplayer (P)"
+msgstr ""
+
+#: ui/panel.slint:456
+msgid "Minutes"
+msgstr ""
+
+#: ui/panel.slint:541
+msgid "Mono"
+msgstr ""
+
+#: ui/chrome/bottom-bar.slint:120
+#: ui/library.slint:799
+msgid "More"
+msgstr ""
+
+#: ui/settings.slint:164
+msgid "More information"
+msgstr ""
+
+#: ui/streams.slint:220
+msgid "More options (several URLs, playlist name)"
+msgstr ""
+
+#: ui/library.slint:251
+msgid "More options: {}"
+msgstr ""
+
+#: ui/panel.slint:155
+msgid "Move down"
+msgstr ""
+
+#: ui/toolbar.slint:85
+msgid "Move left"
+msgstr ""
+
+#: ui/toolbar.slint:85
+msgid "Move right"
+msgstr ""
+
+#: ui/panel.slint:152
+msgid "Move up"
+msgstr ""
+
+#: ui/library.slint:621
+msgid "Move {} down"
+msgstr ""
+
+#: ui/library.slint:620
+msgid "Move {} up"
+msgstr ""
+
+#: ui/library.slint:734
+#: ui/streams.slint:268
+msgid "Music"
+msgstr ""
+
+#: ui/panel.slint:441
+msgid "Music and radio (no video)"
+msgstr ""
+
+#: ui/filters.slint:470
+msgid "Negate Colors"
+msgstr ""
+
+#: ui/dialogs.slint:66
+#: ui/dialogs.slint:83
+msgid "Network URL"
+msgstr ""
+
+#: src/settings/rows.rs:542
+msgid "Never"
+msgstr ""
+
+#: ui/dialogs.slint:134
+msgid "New Playlist"
+msgstr ""
+
+#: ui/filters.slint:279
+msgid "New Preset"
+msgstr ""
+
+#: ui/library.slint:1015
+msgid "New playlist"
+msgstr ""
+
+#: ui/chrome/bottom-bar.slint:65
+#: ui/chrome/miniplayer.slint:57
+#: ui/onboarding.slint:181
+#: ui/toolbar.slint:31
+msgid "Next"
+msgstr ""
+
+#: ui/panel.slint:539
+msgid "No audio tracks"
+msgstr ""
+
+#: ui/panel.slint:647
+msgid "No bookmarks yet"
+msgstr ""
+
+#: ui/panel.slint:670
+msgid "No chapters"
+msgstr ""
+
+#: ui/downloads.slint:106
+msgid "No downloads yet"
+msgstr ""
+
+#: ui/panel.slint:464
+#: ui/state/status.slint:32
+msgid "No fade"
+msgstr ""
+
+#: ui/streams.slint:286
+msgid "No favorites yet"
+msgstr ""
+
+#: ui/drawer.slint:58
+msgid "No lyrics"
+msgstr ""
+
+#: ui/drawer.slint:59
+msgid "No lyrics for this track yet."
+msgstr ""
+
+#: ui/palette.slint:76
+msgid "No matching commands."
+msgstr ""
+
+#: ui/library.slint:1001
+#: ui/panel.slint:712
+msgid "No matching files"
+msgstr ""
+
+#: ui/settings.slint:467
+msgid "No matching settings"
+msgstr ""
+
+#: ui/streams.slint:300
+msgid "No music services"
+msgstr ""
+
+#: ui/library.slint:1013
+msgid "No playlists yet"
+msgstr ""
+
+#: ui/streams.slint:281
+msgid "No recent streams"
+msgstr ""
+
+#: ui/panel.slint:761
+msgid "No saved playlists"
+msgstr ""
+
+#: ui/extensions.slint:179
+msgid "No settings"
+msgstr ""
+
+#: ui/panel.slint:575
+msgid "No subtitle tracks"
+msgstr ""
+
+#: src/settings/rows.rs:917
+#: ui/panel.slint:25
+#: ui/panel.slint:500
+msgid "None"
+msgstr ""
+
+#: src/settings/rows.rs:919
+#: src/settings/rows.rs:947
+msgid "Normal"
+msgstr ""
+
+#: ui/settings.slint:307
+msgid "Not set"
+msgstr ""
+
+#: ui/panel.slint:274
+msgid "Note (optional)"
+msgstr ""
+
+#: ui/library.slint:1020
+msgid "Nothing here yet"
+msgstr ""
+
+#: ui/library.slint:903
+msgid "Nothing here yet. It fills in as you use Vivi."
+msgstr ""
+
+#: ui/library.slint:1002
+msgid "Nothing in the library matches “{}”. Try another search, or add more folders."
+msgstr ""
+
+#: ui/library.slint:1007
+msgid "Nothing matches yet"
+msgstr ""
+
+#: ui/library.slint:874
+msgid "Nothing on Home"
+msgstr ""
+
+#: ui/dialogs.slint:269
+#: ui/overlays/dialogs.slint:240
+#: ui/overlays/dialogs.slint:241
+msgid "OK"
+msgstr ""
+
+#: src/settings/rows.rs:412
+#: ui/onboarding.slint:142
+msgid "OLED"
+msgstr ""
+
+#: src/settings/rows.rs:759
+#: ui/panel.slint:471
+#: ui/panel.slint:526
+#: ui/panel.slint:572
+#: ui/panel.slint:588
+#: ui/state/status.slint:24
+msgid "Off"
+msgstr ""
+
+#: ui/panel.slint:591
+#: ui/panel.slint:592
+msgid "Offset"
+msgstr ""
+
+#: src/settings/rows.rs:760
+msgid "One"
+msgstr ""
+
+#: ui/dialogs.slint:111
+#: ui/dialogs.slint:243
+#: ui/streams.slint:219
+msgid "Open"
+msgstr ""
+
+#: ui/panel.slint:125
+#: ui/panel.slint:127
+msgid "Open Advanced Settings"
+msgstr ""
+
+#: ui/filters.slint:334
+msgid "Open Equalizer"
+msgstr ""
+
+#: ui/streams.slint:302
+msgid "Open Extensions"
+msgstr ""
+
+#: ui/library.slint:1009
+msgid "Open Music"
+msgstr ""
+
+#: ui/dialogs.slint:61
+msgid "Open Network Stream"
+msgstr ""
+
+#: ui/library.slint:854
+msgid "Open a file, or add folders in Settings → Library (Ctrl+,). Drop files anywhere to play."
+msgstr ""
+
+#: ui/chrome/top-bar.slint:36
+#: ui/downloads.slint:65
+#: ui/library.slint:753
+#: ui/library.slint:809
+#: ui/library.slint:855
+#: ui/library.slint:1022
+msgid "Open file"
+msgstr ""
+
+#: ui/library.slint:855
+msgid "Open stream"
+msgstr ""
+
+#: ui/dialogs.slint:237
+#: ui/extensions.slint:154
+#: ui/library.slint:331
+msgid "Open {}"
+msgstr ""
+
+#: ui/panel.slint:702
+msgid "Open {} ({})"
+msgstr ""
+
+#: ui/panel.slint:583
+msgid "OpenSubtitles Pick"
+msgstr ""
+
+#: ui/overlays/notices.slint:11
+msgid "Opening. {}"
+msgstr ""
+
+#: ui/overlays/notices.slint:23
+msgid "Opening…"
+msgstr ""
+
+#: ui/about.slint:144
+msgid "Opens a prefilled GitHub issue"
+msgstr ""
+
+#: ui/menu.slint:33
+msgid "Opens submenu"
+msgstr ""
+
+#: ui/panel.slint:632
+msgid "Outline Color"
+msgstr ""
+
+#: ui/panel.slint:549
+msgid "Output Device"
+msgstr ""
+
+#: ui/panel.slint:626
+#: ui/panel.slint:627
+msgid "Override Embedded Style"
+msgstr ""
+
+#: ui/panel.slint:517
+msgid "Pan & scan to fill"
+msgstr ""
+
+#: ui/panel.slint:523
+msgid "Passthrough"
+msgstr ""
+
+#: ui/streams.slint:212
+msgid "Paste a URL or search"
+msgstr ""
+
+#: ui/downloads.slint:83
+msgid "Paste a link to download"
+msgstr ""
+
+#: ui/streams.slint:212
+msgid "Paste a stream or video URL, or type to search"
+msgstr ""
+
+#: ui/chrome/bottom-bar.slint:64
+#: ui/chrome/miniplayer.slint:36
+#: ui/chrome/miniplayer.slint:56
+#: ui/downloads.slint:59
+msgid "Pause"
+msgstr ""
+
+#: ui/toolbar.slint:302
+msgid "Plain thin"
+msgstr ""
+
+#: ui/chrome/bottom-bar.slint:64
+#: ui/chrome/miniplayer.slint:36
+#: ui/chrome/miniplayer.slint:56
+#: ui/toolbar.slint:63
+msgid "Play"
+msgstr ""
+
+#: ui/toolbar.slint:30
+msgid "Play / pause"
+msgstr ""
+
+#: ui/panel.slint:447
+msgid "Play backwards (mpv play-direction)"
+msgstr ""
+
+#: ui/toolbar.slint:52
+msgid "Play controls"
+msgstr ""
+
+#: ui/downloads.slint:64
+msgid "Play now"
+msgstr ""
+
+#: ui/panel.slint:718
+#: ui/streams.slint:59
+msgid "Play {}"
+msgstr ""
+
+#: ui/panel.slint:395
+msgid "Playback"
+msgstr ""
+
+#: ui/about.slint:153
+msgid "Playback by libmpv (mpv.io) · Interface by Slint (slint.dev)"
+msgstr ""
+
+#: ui/chrome/bottom-bar.slint:31
+msgid "Playback controls"
+msgstr ""
+
+#: ui/panel.slint:432
+#: ui/toolbar.slint:41
+msgid "Playback speed"
+msgstr ""
+
+#: ui/dialogs.slint:142
+msgid "Playlist Details"
+msgstr ""
+
+#: ui/dialogs.slint:102
+msgid "Playlist Name"
+msgstr ""
+
+#: ui/dialogs.slint:103
+#: ui/dialogs.slint:143
+#: ui/panel.slint:756
+msgid "Playlist name"
+msgstr ""
+
+#: ui/library.slint:736
+#: ui/panel.slint:759
+msgid "Playlists"
+msgstr ""
+
+#: ui/about.slint:142
+msgid "Plugins"
+msgstr ""
+
+#: ui/toolbar.slint:325
+msgid "Pop-up slider"
+msgstr ""
+
+#: ui/panel.slint:624
+msgid "Position"
+msgstr ""
+
+#: ui/filters.slint:471
+msgid "Posterize"
+msgstr ""
+
+#: src/settings/rows.rs:464
+#: ui/toolbar.slint:69
+msgid "Power"
+msgstr ""
+
+#: ui/filters.slint:312
+#: ui/filters.slint:340
+msgid "Preamp"
+msgstr ""
+
+#: ui/filters.slint:323
+msgid "Preset name"
+msgstr ""
+
+#: ui/dialogs.slint:346
+msgid "Press ? or Esc to close · also in Settings → Controls → Keyboard Shortcuts"
+msgstr ""
+
+#: ui/chrome/bottom-bar.slint:63
+#: ui/chrome/miniplayer.slint:55
+#: ui/toolbar.slint:29
+msgid "Previous"
+msgstr ""
+
+#: ui/toolbar.slint:271
+msgid "Profile"
+msgstr ""
+
+#: ui/toolbar.slint:273
+msgid "Profile: {}"
+msgstr ""
+
+#: ui/toolbar.slint:288
+msgid "Progress bar"
+msgstr ""
+
+#: ui/toolbar.slint:290
+msgid "Progress bar: {}"
+msgstr ""
+
+#: ui/overlays/dialogs.slint:186
+msgid "Properties: {}"
+msgstr ""
+
+#: ui/chrome/miniplayer.slint:91
+#: ui/chrome/miniplayer.slint:109
+#: ui/panel.slint:399
+#: ui/toolbar.slint:36
+msgid "Queue"
+msgstr ""
+
+#: ui/panel.slint:739
+msgid "Queue is empty"
+msgstr ""
+
+#: src/settings/rows.rs:530
+msgid "Quit"
+msgstr ""
+
+#: ui/about.slint:101
+msgid "RELEASE NOTES"
+msgstr ""
+
+#: ui/filters.slint:492
+msgid "RMS / Peak"
+msgstr ""
+
+#: ui/streams.slint:266
+msgid "Radio"
+msgstr ""
+
+#: ui/filters.slint:496
+msgid "Ratio"
+msgstr ""
+
+#: ui/panel.slint:696
+#: ui/streams.slint:264
+msgid "Recent"
+msgstr ""
+
+#: ui/dialogs.slint:90
+msgid "Recent streams"
+msgstr ""
+
+#: ui/library.slint:737
+msgid "Recently played"
+msgstr ""
+
+#: ui/streams.slint:135
+msgid "Record"
+msgstr ""
+
+#: ui/filters.slint:494
+msgid "Release"
+msgstr ""
+
+#: ui/panel.slint:204
+msgid "Remove"
+msgstr ""
+
+#: ui/streams.slint:85
+msgid "Remove from Recent"
+msgstr ""
+
+#: ui/library.slint:140
+#: ui/library.slint:245
+msgid "Remove from Recent: {}"
+msgstr ""
+
+#: ui/toolbar.slint:85
+msgid "Remove from bar"
+msgstr ""
+
+#: ui/streams.slint:80
+#: ui/streams.slint:132
+msgid "Remove from favorites"
+msgstr ""
+
+#: ui/downloads.slint:67
+msgid "Remove from list"
+msgstr ""
+
+#: ui/panel.slint:158
+msgid "Remove from queue"
+msgstr ""
+
+#: ui/settings.slint:265
+msgid "Remove from the library"
+msgstr ""
+
+#: ui/chrome/miniplayer.slint:115
+msgid "Remove selected"
+msgstr ""
+
+#: ui/dialogs.slint:193
+msgid "Remove {}"
+msgstr ""
+
+#: ui/filters.slint:328
+#: ui/panel.slint:262
+msgid "Rename"
+msgstr ""
+
+#: ui/filters.slint:68
+#: ui/panel.slint:265
+msgid "Rename {}"
+msgstr ""
+
+#: ui/panel.slint:521
+msgid "Rendering"
+msgstr ""
+
+#: ui/toolbar.slint:116
+msgid "Reorder {}"
+msgstr ""
+
+#: ui/toolbar.slint:48
+msgid "Repeat"
+msgstr ""
+
+#: ui/chrome/miniplayer.slint:56
+msgid "Replay"
+msgstr ""
+
+#: ui/about.slint:144
+msgid "Report a bug"
+msgstr ""
+
+#: ui/filters.slint:105
+#: ui/filters.slint:106
+#: ui/panel.slint:487
+msgid "Reset"
+msgstr ""
+
+#: ui/panel.slint:606
+msgid "Reset offset"
+msgstr ""
+
+#: ui/library.slint:867
+msgid "Reset to default"
+msgstr ""
+
+#: ui/panel.slint:68
+msgid "Reset {} to default"
+msgstr ""
+
+#: ui/panel.slint:456
+msgid "Restarts the timer"
+msgstr ""
+
+#: ui/settings.slint:445
+msgid "Results for “{}”"
+msgstr ""
+
+#: ui/downloads.slint:60
+msgid "Resume"
+msgstr ""
+
+#: ui/library.slint:451
+msgid "Resume {}"
+msgstr ""
+
+#: ui/library.slint:445
+msgid "Resume ▸"
+msgstr ""
+
+#: ui/downloads.slint:63
+#: ui/overlays/notices.slint:46
+msgid "Retry"
+msgstr ""
+
+#: ui/filters.slint:501
+msgid "Reverb"
+msgstr ""
+
+#: ui/panel.slint:447
+#: ui/panel.slint:448
+msgid "Reverse"
+msgstr ""
+
+#: ui/filters.slint:446
+msgid "Right"
+msgstr ""
+
+#: src/settings/extensions.rs:183
+msgid "Roll back"
+msgstr ""
+
+#: ui/panel.slint:507
+#: ui/panel.slint:508
+msgid "Rotate"
+msgstr ""
+
+#: ui/filters.slint:429
+#: ui/filters.slint:468
+msgid "Saturation"
+msgstr ""
+
+#: ui/dialogs.slint:111
+#: ui/dialogs.slint:206
+#: ui/panel.slint:279
+#: ui/panel.slint:757
+#: ui/toolbar.slint:384
+msgid "Save"
+msgstr ""
+
+#: ui/panel.slint:490
+msgid "Save as .lrc"
+msgstr ""
+
+#: ui/panel.slint:663
+msgid "Save chapters…"
+msgstr ""
+
+#: ui/panel.slint:188
+msgid "Save preset for this show"
+msgstr ""
+
+#: ui/panel.slint:753
+msgid "Save queue as playlist"
+msgstr ""
+
+#: ui/panel.slint:762
+msgid "Save the current queue as a playlist to see it here."
+msgstr ""
+
+#: ui/library.slint:1014
+msgid "Save the queue from the side panel, or create a playlist to see it here."
+msgstr ""
+
+#: ui/panel.slint:592
+msgid "Saved per file"
+msgstr ""
+
+#: ui/panel.slint:473
+msgid "Saved per track · [ ] ±0.1 s, Shift ±0.5 s"
+msgstr ""
+
+#: ui/panel.slint:187
+msgid "Saves delays, subtitle size/position and track languages for “{}”. Applied automatically to other episodes."
+msgstr ""
+
+#: ui/library.slint:815
+#: ui/library.slint:998
+msgid "Scanning…"
+msgstr ""
+
+#: ui/settings.slint:388
+#: ui/settings.slint:434
+msgid "Search"
+msgstr ""
+
+#: ui/library.slint:793
+#: ui/library.slint:826
+msgid "Search (Ctrl+F)"
+msgstr ""
+
+#: ui/library.slint:831
+#: ui/panel.slint:695
+msgid "Search library"
+msgstr ""
+
+#: ui/settings.slint:388
+#: ui/settings.slint:435
+msgid "Search settings"
+msgstr ""
+
+#: ui/panel.slint:488
+msgid "Search…"
+msgstr ""
+
+#: ui/chrome/miniplayer.slint:69
+#: ui/chrome/seek-bar.slint:130
+msgid "Seek"
+msgstr ""
+
+#: ui/toolbar.slint:34
+msgid "Seekbar"
+msgstr ""
+
+#: ui/dialogs.slint:157
+msgid "Select Files"
+msgstr ""
+
+#: ui/onboarding.slint:136
+msgid "Select your preferred theme and color."
+msgstr ""
+
+#: ui/filters.slint:475
+msgid "Sepia Intensity"
+msgstr ""
+
+#: ui/panel.slint:467
+msgid "Set A / B"
+msgstr ""
+
+#: ui/extensions.slint:169
+#: ui/settings.slint:342
+#: ui/toolbar.slint:50
+msgid "Settings"
+msgstr ""
+
+#: ui/chrome/top-bar.slint:59
+msgid "Settings (Ctrl+,)"
+msgstr ""
+
+#: ui/settings.slint:428
+msgid "Settings category"
+msgstr ""
+
+#: ui/filters.slint:431
+msgid "Sharpen Sigma"
+msgstr ""
+
+#: ui/panel.slint:182
+msgid "Show Preset"
+msgstr ""
+
+#: ui/panel.slint:437
+#: ui/panel.slint:438
+msgid "Show Statistics"
+msgstr ""
+
+#: ui/streams.slint:344
+msgid "Show all streams"
+msgstr ""
+
+#: ui/downloads.slint:58
+msgid "Show all {n} item"
+msgid_plural "Show all {n} items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: ui/library.slint:407
+msgid "Show all: {}"
+msgstr ""
+
+#: ui/downloads.slint:66
+msgid "Show in folder"
+msgstr ""
+
+#: ui/panel.slint:185
+msgid "Show preset"
+msgstr ""
+
+#: ui/library.slint:622
+msgid "Show {}"
+msgstr ""
+
+#: ui/toolbar.slint:49
+msgid "Shuffle"
+msgstr ""
+
+#: ui/filters.slint:469
+msgid "Similarity"
+msgstr ""
+
+#: src/settings/rows.rs:444
+msgid "Single-tone"
+msgstr ""
+
+#: ui/filters.slint:507
+#: ui/library.slint:616
+#: ui/panel.slint:622
+msgid "Size"
+msgstr ""
+
+#: ui/library.slint:617
+#: ui/library.slint:619
+msgid "Size of {}"
+msgstr ""
+
+#: ui/onboarding.slint:112
+#: ui/onboarding.slint:113
+msgid "Skip"
+msgstr ""
+
+#: ui/panel.slint:450
+#: ui/panel.slint:451
+msgid "Sleep Timer"
+msgstr ""
+
+#: ui/panel.slint:460
+msgid "Sleep after items"
+msgstr ""
+
+#: ui/panel.slint:457
+msgid "Sleep minutes"
+msgstr ""
+
+#: ui/library.slint:1008
+msgid "Smart playlists fill themselves from what you play. Play a few songs and come back."
+msgstr ""
+
+#: ui/toolbar.slint:47
+msgid "Snapshot"
+msgstr ""
+
+#: ui/library.slint:818
+msgid "Sort"
+msgstr ""
+
+#: ui/chrome/miniplayer.slint:114
+msgid "Sort by name"
+msgstr ""
+
+#: ui/panel.slint:485
+msgid "Source"
+msgstr ""
+
+#: ui/about.slint:143
+msgid "Source code"
+msgstr ""
+
+#: ui/library.slint:315
+msgid "Source: {}"
+msgstr ""
+
+#: ui/extensions.slint:88
+msgid "Sources"
+msgstr ""
+
+#: ui/panel.slint:419
+#: ui/panel.slint:618
+msgid "Speed"
+msgstr ""
+
+#: ui/panel.slint:425
+msgid "Speed {}×"
+msgstr ""
+
+#: ui/streams.slint:287
+msgid "Star a stream (★ on its card or in the now-playing card) to keep it here."
+msgstr ""
+
+#: ui/overlays/dialogs.slint:235
+#: ui/overlays/dialogs.slint:236
+msgid "Start over"
+msgstr ""
+
+#: ui/panel.slint:541
+msgid "Stereo"
+msgstr ""
+
+#: ui/panel.slint:540
+#: ui/panel.slint:541
+msgid "Stereo Mode"
+msgstr ""
+
+#: ui/toolbar.slint:46
+msgid "Stop"
+msgstr ""
+
+#: ui/chrome/miniplayer.slint:50
+msgid "Stop and close the miniplayer"
+msgstr ""
+
+#: ui/streams.slint:135
+msgid "Stop recording"
+msgstr ""
+
+#: ui/streams.slint:210
+msgid "Stream URL or search"
+msgstr ""
+
+#: ui/library.slint:735
+#: ui/streams.slint:341
+#: ui/streams.slint:342
+msgid "Streams"
+msgstr ""
+
+#: ui/streams.slint:282
+msgid "Streams you play show here: radio, TV, links you paste and music services."
+msgstr ""
+
+#: ui/app.slint:407
+#: ui/panel.slint:443
+msgid "Style"
+msgstr ""
+
+#: ui/panel.slint:439
+#: ui/panel.slint:440
+msgid "Subtitle Timeline on Seekbar"
+msgstr ""
+
+#: ui/panel.slint:602
+msgid "Subtitle delay +{} s"
+msgstr ""
+
+#: ui/panel.slint:599
+msgid "Subtitle delay {} (double-click to reset)"
+msgstr ""
+
+#: ui/panel.slint:596
+msgid "Subtitle delay {} s"
+msgstr ""
+
+#: ui/panel.slint:629
+msgid "Subtitle font"
+msgstr ""
+
+#: ui/panel.slint:398
+#: ui/toolbar.slint:37
+msgid "Subtitles"
+msgstr ""
+
+#: ui/panel.slint:541
+msgid "Swap L/R"
+msgstr ""
+
+#: ui/panel.slint:552
+#: ui/panel.slint:610
+msgid "Synchronization"
+msgstr ""
+
+#: src/settings/rows.rs:409
+#: ui/onboarding.slint:139
+#: ui/settings.slint:363
+msgid "System"
+msgstr ""
+
+#: src/settings/rows.rs:365
+msgid "System default"
+msgstr ""
+
+#: ui/streams.slint:267
+msgid "TV"
+msgstr ""
+
+#: ui/panel.slint:471
+#: ui/panel.slint:588
+msgid "Text"
+msgstr ""
+
+#: ui/panel.slint:630
+msgid "Text Color"
+msgstr ""
+
+#: ui/dialogs.slint:142
+msgid "The playlist will be saved and displayed with this title and thumbnail."
+msgstr ""
+
+#: ui/dialogs.slint:102
+msgid "The playlist will be saved and displayed with this title."
+msgstr ""
+
+#: ui/dialogs.slint:157
+msgid "These files will be added to the playlist."
+msgstr ""
+
+#: ui/panel.slint:648
+msgid "They are saved with the file and shown on the seek bar. Press + or Ctrl+B."
+msgstr ""
+
+#: src/settings/rows.rs:920
+msgid "Thick"
+msgstr ""
+
+#: src/settings/rows.rs:918
+msgid "Thin"
+msgstr ""
+
+#: ui/panel.slint:671
+msgid "This file has no chapter markers."
+msgstr ""
+
+#: ui/extensions.slint:180
+msgid "This plugin has nothing to configure."
+msgstr ""
+
+#: ui/filters.slint:495
+msgid "Threshold"
+msgstr ""
+
+#: ui/panel.slint:473
+msgid "Timing Offset"
+msgstr ""
+
+#: ui/panel.slint:522
+msgid "Tone mapping"
+msgstr ""
+
+#: ui/panel.slint:523
+msgid "Tone-map to SDR"
+msgstr ""
+
+#: ui/filters.slint:446
+msgid "Top"
+msgstr ""
+
+#: ui/toolbar.slint:33
+msgid "Total time"
+msgstr ""
+
+#: ui/panel.slint:538
+#: ui/panel.slint:570
+msgid "Track"
+msgstr ""
+
+#: ui/settings.slint:468
+msgid "Try a different search, or browse a category in the sidebar."
+msgstr ""
+
+#: ui/palette.slint:77
+msgid "Try a different search."
+msgstr ""
+
+#: ui/filters.slint:27
+msgid "Turbo"
+msgstr ""
+
+#: ui/extensions.slint:155
+msgid "Turn it on with the switch above to use it."
+msgstr ""
+
+#: ui/streams.slint:301
+msgid "Turn on Free Music or install YouTube Music in Extensions (Ctrl+E)."
+msgstr ""
+
+#: ui/library.slint:875
+msgid "Turn on some widgets, or play something so they can fill in."
+msgstr ""
+
+#: src/settings/rows.rs:444
+msgid "Two-tone"
+msgstr ""
+
+#: ui/palette.slint:68
+msgid "Type a command or plugin action"
+msgstr ""
+
+#: ui/streams.slint:218
+msgid "URL history"
+msgstr ""
+
+#: src/settings/extensions.rs:186
+#: src/settings/extensions.rs:331
+#: src/settings/extensions.rs:336
+msgid "Uninstall"
+msgstr ""
+
+#: ui/extensions.slint:170
+msgid "Uninstall…"
+msgstr ""
+
+#: src/settings/extensions.rs:178
+#: src/settings/extensions.rs:331
+msgid "Update"
+msgstr ""
+
+#: ui/about.slint:91
+msgid "Updates"
+msgstr ""
+
+#: ui/panel.slint:662
+msgid "Use as chapters"
+msgstr ""
+
+#: ui/about.slint:90
+msgid "Version {} available"
+msgstr ""
+
+#: ui/panel.slint:500
+msgid "Vertical"
+msgstr ""
+
+#: ui/panel.slint:396
+#: ui/toolbar.slint:40
+msgid "Video"
+msgstr ""
+
+#: ui/library.slint:733
+msgid "Videos"
+msgstr ""
+
+#: ui/library.slint:822
+msgid "View"
+msgstr ""
+
+#: ui/filters.slint:27
+msgid "Viridis"
+msgstr ""
+
+#: ui/viz.slint:31
+msgid "Visualizer"
+msgstr ""
+
+#: ui/panel.slint:444
+msgid "Visualizer style"
+msgstr ""
+
+#: ui/chrome/top-bar.slint:19
+#: ui/chrome/top-bar.slint:43
+msgid "Vivi Media Player"
+msgstr ""
+
+#: ui/chrome/volume.slint:69
+#: ui/chrome/volume.slint:99
+#: ui/toolbar.slint:39
+#: ui/toolbar.slint:310
+msgid "Volume"
+msgstr ""
+
+#: ui/panel.slint:555
+msgid "Volume Boost"
+msgstr ""
+
+#: ui/toolbar.slint:313
+msgid "Volume control: {}"
+msgstr ""
+
+#: src/settings/rows.rs:393
+msgid "Warnings"
+msgstr ""
+
+#: ui/toolbar.slint:302
+msgid "Waveform (audio)"
+msgstr ""
+
+#: ui/about.slint:141
+msgid "Website"
+msgstr ""
+
+#: ui/onboarding.slint:122
+msgid "Welcome to Vivi!"
+msgstr ""
+
+#: ui/onboarding.slint:62
+msgid "Welcome to vivi"
+msgstr ""
+
+#: ui/filters.slint:509
+msgid "Wet"
+msgstr ""
+
+#: ui/about.slint:114
+msgid "What's new"
+msgstr ""
+
+#: ui/extensions.slint:156
+msgid "Where it shows up"
+msgstr ""
+
+#: ui/filters.slint:508
+msgid "Width"
+msgstr ""
+
+#: ui/onboarding.slint:152
+msgid "You can change this later in Settings → Interface."
+msgstr ""
+
+#: ui/dialogs.slint:69
+msgid "You can enter multiple links to load. http(s), HLS/DASH, .m3u, rtsp, rtmp, udp… Install yt-dlp to play YouTube and other sites."
+msgstr ""
+
+#: ui/dialogs.slint:68
+msgid "You can enter multiple links to load. http(s), HLS/DASH, .m3u, rtsp, rtmp, udp… YouTube and other sites play through yt-dlp."
+msgstr ""
+
+#: ui/library.slint:853
+msgid "Your library is empty"
+msgstr ""
+
+#: ui/panel.slint:604
+msgid "Z / X or Alt+Z / X ±0.1 s, Shift ±1 s"
+msgstr ""
+
+#: ui/panel.slint:510
+#: ui/panel.slint:511
+msgid "Zoom"
+msgstr ""
+
+#: ui/filters.slint:371
+msgid "dB · preamp 12 dB = unity"
+msgstr ""
+
+#: ui/filters.slint:370
+msgid "dB · preamp 12 dB = unity · auto pre-amp {} dB"
+msgstr ""
+
+#: ui/dialogs.slint:103
+msgid "e.g., Favorite TV Channels"
+msgstr ""
+
+#: ui/dialogs.slint:143
+msgid "e.g., Favorite Videos"
+msgstr ""
+
+#: ui/dialogs.slint:76
+msgid "e.g., https://www.example.com/stream.avi"
+msgstr ""
+
+#: ui/library.slint:568
+#: ui/library.slint:574
+msgid "full"
+msgstr ""
+
+#: ui/panel.slint:437
+msgid "mpv stats overlay"
+msgstr ""
+
+#: ui/about.slint:64
+msgid "vivi icon"
+msgstr ""
+
+#: ui/about.slint:89
+msgid "vivi is up to date"
+msgstr ""
+
+#: ui/panel.slint:642
+msgid "{n} Bookmark"
+msgid_plural "{n} Bookmarks"
+msgstr[0] ""
+msgstr[1] ""
+
+#: ui/panel.slint:734
+msgid "{n} Item in Queue"
+msgid_plural "{n} Items in Queue"
+msgstr[0] ""
+msgstr[1] ""
+
+#: ui/library.slint:815
+msgid "{n} download"
+msgid_plural "{n} downloads"
+msgstr[0] ""
+msgstr[1] ""
+
+#: ui/dialogs.slint:175
+msgid "{n} file"
+msgid_plural "{n} files"
+msgstr[0] ""
+msgstr[1] ""
+
+#: ui/library.slint:815
+#: ui/panel.slint:460
+msgid "{n} item"
+msgid_plural "{n} items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: ui/extensions.slint:116
+#: ui/settings.slint:445
+msgid "{} Settings"
+msgstr ""
+
+#: ui/panel.slint:226
+msgid "{} down"
+msgstr ""
+
+#: ui/filters.slint:398
+msgid "{} hex"
+msgstr ""
+
+#: ui/panel.slint:457
+msgid "{} min"
+msgstr ""
+
+#: ui/chrome/seek-bar.slint:131
+msgid "{} of {}"
+msgstr ""
+
+#: ui/panel.slint:464
+msgid "{} s"
+msgstr ""
+
+#: ui/drawer.slint:42
+#: ui/extensions.slint:123
+msgid "{} settings"
+msgstr ""
+
+#: ui/panel.slint:226
+msgid "{} up"
+msgstr ""
+
+#: ui/library.slint:404
+msgid "{} {}"
+msgstr ""
+
+#: ui/library.slint:445
+msgid "{} · Resume ▸"
+msgstr ""
+
+#: ui/library.slint:123
+msgid "{}, favorite"
+msgstr ""
+
+#: ui/library.slint:517
+msgid "{}, smart playlist, {}"
+msgstr ""
+
+#: ui/library.slint:120
+msgid "{}, {}"
+msgstr ""
+
+#: ui/library.slint:122
+msgid "{}, {}% played"
+msgstr ""
+
+#: ui/library.slint:121
+msgid "{}, {}% played, favorite"
+msgstr ""
+
+#: ui/about.slint:45
+msgid "{}: {}"
+msgstr ""
+
+#: ui/palette.slint:86
+msgid "↑ ↓ select  ·  Enter run  ·  Esc close  ·  {n} command"
+msgid_plural "↑ ↓ select  ·  Enter run  ·  Esc close  ·  {n} commands"
+msgstr[0] ""
+msgstr[1] ""
+
+#: ui/core/controls.slint:30
+msgctxt "toggle"
+msgid "OFF"
+msgstr ""
+
+#: ui/core/controls.slint:30
+msgctxt "toggle"
+msgid "ON"
+msgstr ""
+
+#: ui/toolbar.slint:61
+msgctxt "toolbar"
+msgid "Elapsed"
+msgstr ""
+
+#: ui/toolbar.slint:59
+msgctxt "toolbar"
+msgid "Space"
+msgstr ""
+
+#: ui/toolbar.slint:60
+msgctxt "toolbar"
+msgid "Speed"
+msgstr ""
+
+#: ui/toolbar.slint:62
+msgctxt "toolbar"
+msgid "Total"
+msgstr ""

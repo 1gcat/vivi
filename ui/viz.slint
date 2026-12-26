@@ -28,7 +28,7 @@ export component VizDropdown inherits Rectangle {
     // Tallest the list may get (the window below the button); it scrolls beyond that.
     in property <length> max-popup: 600px;
     in property <length> box-width: 180px;
-    in property <string> accessible-name: "Visualizer";
+    in property <string> accessible-name: @tr("Visualizer");
     in property <bool> show-icons: true;
     callback select(int);
     width: box-width; height: 32px; border-radius: Metrics.radius-md;
@@ -77,7 +77,7 @@ export component VizView inherits Rectangle {
     changed accent => { root.wake(); }
     changed bg => { root.wake(); }
     accessible-role: AccessibleRole.image;
-    accessible-label: root.note != "" ? "Audio visualizer, " + root.note : "Audio visualizer";
+    accessible-label: root.note != "" ? @tr("Audio visualizer, {}", root.note) : @tr("Audio visualizer");
     background: Theme.bg-b1;
     Image { width: 100%; height: 100%; source: root.frame; image-fit: fill; }
     if root.has-cover && root.cover-size > 0: Rectangle {

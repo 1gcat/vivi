@@ -161,7 +161,7 @@ component Info inherits Rectangle {
     in property <string> text;
     width: 18px; height: 18px;
     Icon { source: @image-url("../assets/icons/info.svg"); width: 16px; height: 16px; tint: ta.has-hover ? Theme.accent : Theme.fg-a3; }
-    ta := TouchArea { accessible-role: button; accessible-label: "More information"; accessible-description: root.text; }
+    ta := TouchArea { accessible-role: button; accessible-label: @tr("More information"); accessible-description: root.text; }
     if ta.has-hover: Rectangle {
         x: 24px; y: -6px; z: 10;
         width: 280px; height: tip.preferred-height + 16px;
@@ -250,7 +250,7 @@ export component Row inherits Rectangle {
         fta := TouchArea {
             width: parent.width; height: parent.height;
             accessible-role: list-item;
-            accessible-label: "Library folder: " + setting.title;
+            accessible-label: @tr("Library folder: {}", setting.title);
             accessible-description: setting.value;
         }
         HorizontalLayout {
@@ -262,7 +262,7 @@ export component Row inherits Rectangle {
             }
             VerticalLayout { alignment: center;
                 IconButton {
-                    icon: @image-url("../assets/icons/close.svg"); tip: "Remove from the library";
+                    icon: @image-url("../assets/icons/close.svg"); tip: @tr("Remove from the library");
                     opacity: fta.has-hover ? 1 : 0.55;
                     clicked => { root.changed(setting.id, "run"); }
                 } }
@@ -304,7 +304,7 @@ export component Row inherits Rectangle {
         if setting.kind == "secret": VerticalLayout { alignment: center;
             TextField {
                 width: root.ctl-w; text: setting.value; enabled: setting.enabled; password: true; label: setting.title;
-                placeholder: "Not set";
+                placeholder: @tr("Not set");
                 accepted(t) => { root.changed(setting.id, t); }
                 edited(t) => { root.changed(setting.id, t); }
             } }
@@ -339,7 +339,7 @@ export component Row inherits Rectangle {
 }
 
 export component SettingsDialog inherits Modal {
-    label: "Settings";
+    label: @tr("Settings");
     in property <[string]> categories;
     in property <[string]> category-ids;
     property <bool> narrow: root.width < 760px;
@@ -360,7 +360,7 @@ export component SettingsDialog inherits Modal {
         "streaming", "speed", "record", "plugins", "info",
     ];
     function group(i: int) -> string {
-        i == 0 ? "App" : i == 3 ? "Controls" : i == 7 ? "Media" : i == 12 ? "System" : ""
+        i == 0 ? @tr("App") : i == 3 ? @tr("Controls") : i == 7 ? @tr("Media") : i == 12 ? @tr("System") : ""
     }
     function go(i: int) { root.search = ""; root.category = i; root.advanced = false; root.refresh(i, "", false); }
 
@@ -385,7 +385,7 @@ export component SettingsDialog inherits Modal {
                     TriIcon { x: 10px; width: 20px; height: 20px; name: "search"; tint: Theme.fg-a3; }
                     TextField {
                         x: 30px; width: parent.width - 34px; height: parent.height; background: transparent;
-                        text <=> root.search; placeholder: "Search"; label: "Search settings";
+                        text <=> root.search; placeholder: @tr("Search"); label: @tr("Search settings");
                         edited(t) => { root.refresh(root.category, t, root.advanced); }
                     }
                 }
@@ -425,14 +425,14 @@ export component SettingsDialog inherits Modal {
                     horizontal-stretch: 1;
                     options: root.categories;
                     value: root.categories[root.category];
-                    label: "Settings category";
+                    label: @tr("Settings category");
                     selected(i, c) => { root.go(i); }
                 }
                 TextField {
                     horizontal-stretch: 1;
                     text <=> root.search;
-                    placeholder: "Search";
-                    label: "Search settings";
+                    placeholder: @tr("Search");
+                    label: @tr("Search settings");
                     edited(t) => { root.refresh(root.category, t, root.advanced); }
                 }
             }
@@ -442,7 +442,7 @@ export component SettingsDialog inherits Modal {
                     padding-left: 24px; padding-right: 12px; spacing: 10px;
                     Text {
                         horizontal-stretch: 1;
-                        text: root.search != "" ? "Results for “" + root.search + "”" : root.category-ids[root.category] == "about" ? "About vivi" : root.categories[root.category] + " Settings";
+                        text: root.search != "" ? @tr("Results for “{}”", root.search) : root.category-ids[root.category] == "about" ? @tr("About vivi") : @tr("{} Settings", root.categories[root.category]);
                         color: Theme.fg-1; font-size: Metrics.font-lg; vertical-alignment: center;
                     }
                     VerticalLayout { alignment: center;
@@ -450,7 +450,7 @@ export component SettingsDialog inherits Modal {
                             width: 32px; height: 32px; border-radius: Metrics.radius-sm;
                             background: xta.has-hover ? Theme.bg-a1 : transparent;
                             Icon { source: @image-url("../assets/icons/close.svg"); width: 18px; height: 18px; }
-                            xta := TouchArea { accessible-role: button; accessible-label: "Close settings"; mouse-cursor: pointer; clicked => { root.close(); } }
+                            xta := TouchArea { accessible-role: button; accessible-label: @tr("Close settings"); mouse-cursor: pointer; clicked => { root.close(); } }
                         } }
                 }
             }
@@ -464,8 +464,8 @@ export component SettingsDialog inherits Modal {
                 VerticalLayout {
                     alignment: start; padding-left: 24px; padding-right: 24px; padding-bottom: 24px;
                     if root.rows.length == 0: EmptyState {
-                        icon: "search"; title: "No matching settings";
-                        sentence: "Try a different search, or browse a category in the sidebar.";
+                        icon: "search"; title: @tr("No matching settings");
+                        sentence: @tr("Try a different search, or browse a category in the sidebar.");
                     }
                     for r in root.rows: Row {
                         setting: r; advanced: root.advanced;
