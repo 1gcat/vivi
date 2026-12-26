@@ -39,6 +39,8 @@ pub const API_KEY: &str = "user-data/vivi/host-api";
 pub const API_VERSION: i64 = 1;
 /// `user-data/vivi/host-features`: [`FEATURES`] joined with spaces.
 pub const FEATURES_KEY: &str = "user-data/vivi/host-features";
+/// `user-data/vivi/locale`: active BCP-47 locale tag (e.g. `"en"`, `"zh-CN"`).
+pub const LOCALE_KEY: &str = "user-data/vivi/locale";
 /// Host features a package can rely on when listed:
 /// * `dialog`: `vivi-dialog` / `vivi-dialog-close` (the shared plugin dialog),
 /// * `confirm`: `vivi-confirm`,
@@ -51,8 +53,10 @@ pub const FEATURES_KEY: &str = "user-data/vivi/host-features";
 /// * `indicators`: `vivi-indicator` / `vivi-indicator-clear` (top-bar status chips),
 /// * `sleep`: `vivi-sleep <spec>` (the shared sleep timer, state in `user-data/vivi/sleep`),
 /// * `menu-when`: `when` / `when_source` / `hidden` on player-menu contributions and
-///   `vivi-menu <id> [command] show|hide` (#93).
-pub const FEATURES: [&str; 11] = [
+///   `vivi-menu <id> [command] show|hide` (#93),
+/// * `locale`: [`LOCALE_KEY`] (`user-data/vivi/locale`) reflects the active BCP-47 locale
+///   at startup and on live language switches.
+pub const FEATURES: [&str; 12] = [
     "dialog",
     "confirm",
     "media-meta",
@@ -64,6 +68,7 @@ pub const FEATURES: [&str; 11] = [
     "indicators",
     "sleep",
     "menu-when",
+    "locale",
 ];
 
 /// [`FEATURES`] as published in [`FEATURES_KEY`].
@@ -933,6 +938,13 @@ mod tests {
         }
         assert!(!f.contains("  "));
         assert_eq!(API_VERSION, 1);
+    }
+
+    #[test]
+    fn host_features_advertises_locale() {
+        assert_eq!(LOCALE_KEY, "user-data/vivi/locale");
+        assert!(FEATURES.contains(&"locale"));
+        assert!(features().split(' ').any(|w| w == "locale"));
     }
 
     #[test]

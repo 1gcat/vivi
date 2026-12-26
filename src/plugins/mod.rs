@@ -656,17 +656,9 @@ pub fn setup(app: &AppWindow, player: &Rc<Player>, cfg: AppState) {
         eprintln!("vivi: set user-data/vivi/equalizer: {e:?}");
     }
     // What the package host offers (dialog, confirm, contribution points, live content,
-    // drawer, bars, info dialogs): packages check these instead of guessing from other
-    // flags (host::FEATURES).
-    if let Err(e) = player.mpv.set_property(host::API_KEY, host::API_VERSION) {
-        eprintln!("vivi: set {}: {e:?}", host::API_KEY);
-    }
-    if let Err(e) = player
-        .mpv
-        .set_property(host::FEATURES_KEY, host::features().as_str())
-    {
-        eprintln!("vivi: set {}: {e:?}", host::FEATURES_KEY);
-    }
+    // drawer, bars, info dialogs, locale): packages check these instead of guessing from
+    // other flags (host::FEATURES).
+    publish_host_properties(player);
     // The per-file subtitle offset is built in (src/suboffset.rs): Subtitle Auto-Sync
     // checks `user-data/vivi/sub-offset` and leaves Alt+Z / Alt+X and storage to it.
     crate::suboffset::setup(player);
@@ -766,8 +758,24 @@ pub fn rescan() -> usize {
     n
 }
 
-/// Hook invoked on live locale changes (populated in Task 12 to push `user-data/vivi/locale`).
-pub fn refresh_locale(_player: &crate::player::Player) {}
+fn publish_host_properties(player: &Player) {
+    if let Err(e) = player.mpv.set_property(host::API_KEY, host::API_VERSION) {
+        eprintln!("vivi: set {}: {e:?}", host::API_KEY);
+    }
+    if let Err(e) = player
+        .mpv
+        .set_property(host::FEATURES_KEY, host::features().as_str())
+    {
+        eprintln!("vivi: set {}: {e:?}", host::FEATURES_KEY);
+    }
+    refresh_locale(player);
+}
+
+/// Push the active BCP-47 locale to `user-data/vivi/locale` so mpv scripts see it
+/// at startup and on live language switches.
+pub fn refresh_locale(player: &crate::player::Player) {
+    player.set(host::LOCALE_KEY, crate::i18n::current_bcp47());
+}
 
 /// Rescan after installing package `id`; whether it is now loaded in mpv.
 pub fn rescan_package(id: &str) -> bool {
@@ -2135,6 +2143,38 @@ mod tests {
         assert_eq!(toast_secs(Some(8.0)), 8.0);
         assert_eq!(toast_secs(Some(0.1)), TOAST_MIN_SECS);
         assert_eq!(toast_secs(Some(600.0)), TOAST_MAX_SECS);
+    }
+
+    #[test]
+    fn host_properties_publish_locale_and_features() {
+        let mpv = libmpv2::Mpv::with_initializer(|i| {
+            i.set_property("vo", "null")?;
+            i.set_property("ao", "null")?;
+            i.set_property("idle", "yes")?;
+            i.set_property("config", "no")?;
+            Ok(())
+        })
+        .expect("libmpv");
+        let player = Player {
+            mpv: std::sync::Arc::new(mpv),
+        };
+        publish_host_properties(&player);
+
+        assert_eq!(
+            player.mpv.get_property::<i64>(host::API_KEY).unwrap(),
+            host::API_VERSION
+        );
+        let raw_features = player.get(host::FEATURES_KEY).unwrap();
+        let features = serde_json::from_str::<String>(&raw_features).unwrap_or(raw_features);
+        assert_eq!(features, host::features());
+        assert!(features.split(' ').any(|w| w == "locale"));
+
+        let raw_locale = player.get(host::LOCALE_KEY).unwrap();
+        let locale = serde_json::from_str::<String>(&raw_locale).unwrap_or(raw_locale);
+        assert!(
+            crate::i18n::LANGUAGES.iter().any(|l| l.id == locale),
+            "unexpected locale {locale:?}"
+        );
     }
 
     /// End to end with real libmpv: load the packaged scripts the way Vivi does, send the
