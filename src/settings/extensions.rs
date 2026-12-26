@@ -21,24 +21,21 @@ pub(crate) fn extensions(r: &mut Rows) {
     let updates = packages::updates();
     r.seg_labeled(
         "ext.tab",
-        "Show",
-        "Installed plugins or the downloadable catalog.",
+        i18n::tr_mark("Show"),
+        i18n::tr_mark("Installed plugins or the downloadable catalog."),
         tab_key,
         &["installed", "browse"],
-        &[crate::i18n::tr("Installed"), crate::i18n::tr("Browse")],
+        &[i18n::tr("Installed"), i18n::tr("Browse")],
     );
     let status = packages::with_state(|s| s.status.clone());
     if !status.is_empty() {
-        r.push("", &status, "", "info", String::new());
+        r.push_localized("", &status, &status, "", "", "info", String::new());
     } else if !updates.is_empty() {
         let names: Vec<&str> = updates.iter().map(|e| e.name.as_str()).collect();
-        r.push(
-            "",
-            &format!("Updates available: {}", names.join(", ")),
-            "",
-            "info",
-            String::new(),
-        );
+        let joined = names.join(", ");
+        let en = format!("Updates available: {joined}");
+        let loc = i18n::tr1("Updates available: {}", joined);
+        r.push_localized("", &en, &loc, "", "", "info", String::new());
     }
     if tab_key == "browse" {
         browse(r);
@@ -51,9 +48,9 @@ pub(crate) fn extensions(r: &mut Rows) {
 /// to it and keeps the global options.
 pub(crate) fn extensions_page(r: &mut Rows) {
     r.cat("Extensions").section(
-        "Plugins",
-        "Each plugin has a tab in the Extensions window (Ctrl+E) with its actions and settings.",
-        &[("ext.window", "Open Extensions")],
+        i18n::tr_mark("Plugins"),
+        i18n::tr_mark("Each plugin has a tab in the Extensions window (Ctrl+E) with its actions and settings."),
+        &[("ext.window", i18n::tr("Open Extensions"))],
     );
     let auto =
         r.c.plugins
@@ -62,29 +59,29 @@ pub(crate) fn extensions_page(r: &mut Rows) {
             .is_none_or(|v| v == "true");
     r.toggle(
         "ext.autocheck",
-        "Check for plugin updates daily",
-        "Download the plugin catalog at most once a day when Vivi starts. Nothing else is sent.",
+        i18n::tr_mark("Check for plugin updates daily"),
+        i18n::tr_mark("Download the plugin catalog at most once a day when Vivi starts. Nothing else is sent."),
         auto,
     );
     r.toggle(
         &format!("ext.{}", crate::notify::KEY),
-        "Desktop notifications from extensions",
-        "Plugins that can notify (for example when a download finishes) show a system notification. Off: the message shows in the player instead.",
+        i18n::tr_mark("Desktop notifications from extensions"),
+        i18n::tr_mark("Plugins that can notify (for example when a download finishes) show a system notification. Off: the message shows in the player instead."),
         crate::notify::enabled(r.c),
     );
     let startup = plugins::scripts::load_on_startup(r.c);
     r.toggle(
         "scripts.startup",
-        "Load add-ons on startup",
-        "Load enabled mpv scripts and downloaded plugins when Vivi starts.",
+        i18n::tr_mark("Load add-ons on startup"),
+        i18n::tr_mark("Load enabled mpv scripts and downloaded plugins when Vivi starts."),
         startup,
     )
     .section(
-        "mpv scripts",
+        i18n::tr_mark("mpv scripts"),
         &config::scripts_dir().display().to_string(),
         &[
-            ("scripts.folder", "Open folder"),
-            ("scripts.rescan", "Rescan"),
+            ("scripts.folder", i18n::tr("Open folder")),
+            ("scripts.rescan", i18n::tr("Rescan")),
         ],
     );
 }
@@ -139,22 +136,22 @@ pub(crate) fn installed(r: &mut Rows, updates: &[plugins::packages::Entry]) {
     let all = plugins::manifests();
     let pk = packages::installed(&packages::root());
     let busy = packages::with_state(|s| s.busy.clone());
-    r.header("Built-in");
+    r.header(i18n::tr_mark("Built-in"));
     for m in all.iter().filter(|m| m.origin == Origin::Builtin) {
-        plugin_rows(r, m, "Built-in", |r| {
+        plugin_rows(r, m, i18n::tr("Built-in"), |r| {
             // Live state a plugin reports (e.g. YouTube Music: who is signed in).
             if let Some(s) = plugins::query::<String>(&m.id, "status") {
                 if plugins::is_enabled(r.c, m) {
-                    r.push("", &s, "", "info", String::new());
+                    r.push_localized("", &s, &s, "", "", "info", String::new());
                 }
             }
         });
     }
-    r.header("Downloaded");
+    r.header(i18n::tr_mark("Downloaded"));
     if pk.is_empty() {
         r.push(
             "",
-            "No downloaded plugins yet. Open Browse to install some.",
+            i18n::tr_mark("No downloaded plugins yet. Open Browse to install some."),
             "",
             "info",
             String::new(),
@@ -165,74 +162,82 @@ pub(crate) fn installed(r: &mut Rows, updates: &[plugins::packages::Entry]) {
             continue;
         };
         let up = updates.iter().find(|e| e.id == m.id);
-        plugin_rows(r, m, "Downloaded", |r| {
-            let mut title = format!("Version {}", p.manifest.version);
+        plugin_rows(r, m, i18n::tr("Downloaded"), |r| {
+            let mut title_en = format!("Version {}", p.manifest.version);
+            let mut title_loc = i18n::tr1("Version {}", &p.manifest.version);
             if let Some(st) = plugins::script_status(&m.id) {
-                title += &format!("  ·  {st}");
+                title_en += &format!("  ·  {st}");
+                title_loc += &format!("  ·  {st}");
             }
             let mut actions = Vec::new();
             let mut labels = Vec::new();
             if let Some(u) = up {
-                title += &format!("  ·  {} available", u.version);
+                title_en += &format!("  ·  {} available", u.version);
+                title_loc += &format!("  ·  {}", i18n::tr1("{} available", &u.version));
                 actions.push("update");
-                labels.push(crate::i18n::tr("Update"));
+                labels.push(i18n::tr("Update"));
             }
             if let Some(prev) = p.previous.first() {
-                title += &format!("  ·  previous {prev}");
+                title_en += &format!("  ·  previous {prev}");
+                title_loc += &format!("  ·  {}", i18n::tr1("previous {}", prev));
                 actions.push("rollback");
-                labels.push(crate::i18n::tr("Roll back"));
+                labels.push(i18n::tr("Roll back"));
             }
             actions.push("uninstall");
-            labels.push(crate::i18n::tr("Uninstall"));
-            r.buttons_with_actions(
+            labels.push(i18n::tr("Uninstall"));
+            let perms_en = packages::describe_permissions_en(&p.manifest.permissions);
+            let perms_loc = packages::describe_permissions(&p.manifest.permissions);
+            r.push_localized(
                 &format!("pkg.{}", m.id),
-                &title,
-                &packages::describe_permissions(&p.manifest.permissions),
-                &actions,
-                &labels,
+                &title_en,
+                &title_loc,
+                &perms_en,
+                &perms_loc,
+                "buttons",
+                String::new(),
             );
-            r.last().enabled = busy.is_none();
+            let row = r.last();
+            row.actions = strs(&actions);
+            row.labels = strs(&labels);
+            row.enabled = busy.is_none();
         });
     }
-    r.header("mpv Scripts");
+    r.header(i18n::tr_mark("mpv Scripts"));
     let scripts: Vec<_> = all.iter().filter(|m| m.origin == Origin::Script).collect();
     if scripts.is_empty() {
-        r.push(
-            "",
-            &format!(
-                "No scripts yet. Put mpv .lua or .js scripts in {} and press Rescan.",
-                config::scripts_dir().display()
-            ),
-            "",
-            "info",
-            String::new(),
+        let dir = config::scripts_dir().display().to_string();
+        let en = format!("No scripts yet. Put mpv .lua or .js scripts in {dir} and press Rescan.");
+        let loc = i18n::tr1(
+            "No scripts yet. Put mpv .lua or .js scripts in {} and press Rescan.",
+            dir,
         );
+        r.push_localized("", &en, &loc, "", "", "info", String::new());
     }
     for m in scripts {
-        plugin_rows(r, m, "mpv script", |r| {
+        plugin_rows(r, m, i18n::tr("mpv script"), |r| {
             if let Some(st) = plugins::script_status(&m.id) {
-                r.push("", &st, "", "info", String::new());
+                r.push_localized("", &st, &st, "", "", "info", String::new());
             }
         });
     }
     let startup = plugins::scripts::load_on_startup(r.c);
     r.toggle(
         "scripts.startup",
-        "Load add-ons on startup",
-        "Load enabled mpv scripts and downloaded plugins when Vivi starts.",
+        i18n::tr_mark("Load add-ons on startup"),
+        i18n::tr_mark("Load enabled mpv scripts and downloaded plugins when Vivi starts."),
         startup,
     )
     .action(
         "scripts.folder",
-        "Scripts folder",
+        i18n::tr_mark("Scripts folder"),
         &config::scripts_dir().display().to_string(),
-        "Open",
+        i18n::tr("Open"),
     )
     .action(
         "scripts.rescan",
-        "Rescan scripts",
-        "Pick up scripts added since Vivi started.",
-        "Rescan",
+        i18n::tr_mark("Rescan scripts"),
+        i18n::tr_mark("Pick up scripts added since Vivi started."),
+        i18n::tr("Rescan"),
     );
 }
 
@@ -252,21 +257,45 @@ pub(crate) fn browse(r: &mut Rows) {
     let when = fetched
         .and_then(|t| t.elapsed().ok())
         .map(|e| match e.as_secs() {
-            s if s < 120 => "just now".to_string(),
-            s if s < 7200 => format!("{} min ago", s / 60),
-            s if s < 172_800 => format!("{} h ago", s / 3600),
-            s => format!("{} days ago", s / 86400),
-        });
-    r.header("Plugin catalog")
-        .action(
-            "ext.check",
-            "Check for updates",
-            &format!(
-                "Catalog: {}. Last checked {}.",
-                packages::index_url(),
-                when.as_deref().unwrap_or("never")
+            s if s < 120 => ("just now".to_string(), i18n::tr("just now").to_string()),
+            s if s < 7200 => (
+                format!("{} min ago", s / 60),
+                i18n::tr1("{} min ago", s / 60),
             ),
-            if fetching { "Checking…" } else { "Check now" },
+            s if s < 172_800 => (
+                format!("{} h ago", s / 3600),
+                i18n::tr1("{} h ago", s / 3600),
+            ),
+            s => (
+                format!("{} days ago", s / 86400),
+                i18n::tr_n("{n} day ago", "{n} days ago", s / 86400),
+            ),
+        });
+    let (when_en, when_loc) = when
+        .as_ref()
+        .map_or(("never", i18n::tr("never")), |(en, loc)| {
+            (en.as_str(), loc.as_str())
+        });
+    let url = packages::index_url();
+    let check_info_en = format!("Catalog: {url}. Last checked {when_en}.");
+    let check_info_loc = i18n::tr_fmt(
+        "Catalog: {url}. Last checked {when}.",
+        &[("url", &url), ("when", &when_loc)],
+    );
+    r.header(i18n::tr_mark("Plugin catalog"))
+        .push_localized(
+            "ext.check",
+            i18n::tr_mark("Check for updates"),
+            i18n::tr("Check for updates"),
+            &check_info_en,
+            &check_info_loc,
+            "action",
+            if fetching {
+                i18n::tr("Checking…")
+            } else {
+                i18n::tr("Check now")
+            }
+            .into(),
         )
         .enabled(!fetching);
     let auto =
@@ -276,24 +305,24 @@ pub(crate) fn browse(r: &mut Rows) {
             .is_none_or(|v| v == "true");
     r.toggle(
         "ext.autocheck",
-        "Check for plugin updates daily",
-        "Download the plugin catalog at most once a day when Vivi starts. Nothing else is sent.",
+        i18n::tr_mark("Check for plugin updates daily"),
+        i18n::tr_mark("Download the plugin catalog at most once a day when Vivi starts. Nothing else is sent."),
         auto,
     );
     if catalog.is_empty() {
         r.push(
             "",
             if fetching {
-                "Loading the catalog…"
+                i18n::tr_mark("Loading the catalog…")
             } else {
-                "The catalog has not been downloaded yet. Press Check now."
+                i18n::tr_mark("The catalog has not been downloaded yet. Press Check now.")
             },
             "",
             "info",
             String::new(),
         );
     }
-    r.header("Available plugins");
+    r.header(i18n::tr_mark("Available plugins"));
     // Recommended plugins (catalog featured_rank, else packages::RECOMMENDED) on top, by rank.
     for e in packages::browse_order(&catalog) {
         let have = inst.iter().find(|i| i.manifest.id == e.id);
@@ -304,57 +333,67 @@ pub(crate) fn browse(r: &mut Rows) {
         let (state, actions, labels): (String, Vec<&str>, Vec<&str>) = if busy.as_deref()
             == Some(&e.id)
         {
-            ("Downloading…".into(), vec![], vec![])
+            (i18n::tr("Downloading…").into(), vec![], vec![])
         } else if confirm.as_deref() == Some(&e.id) {
             (
-                    format!("{}. Plugins run as mpv scripts with your user's rights; install only ones you trust.", describe_permissions(&e.permissions)),
-                    vec!["allow", "cancel"],
-                    vec![crate::i18n::tr("Allow & install"), crate::i18n::tr("Cancel")],
-                )
+                i18n::tr1(
+                    "{}. Plugins run as mpv scripts with your user's rights; install only ones you trust.",
+                    describe_permissions(&e.permissions),
+                ),
+                vec!["allow", "cancel"],
+                vec![i18n::tr("Allow & install"), i18n::tr("Cancel")],
+            )
         } else if !compatible(&e.min_vivi) {
             (
-                format!("Needs Vivi {} or newer", e.min_vivi),
+                i18n::tr1("Needs Vivi {} or newer", &e.min_vivi),
                 vec![],
                 vec![],
             )
         } else if !e.available() && have.is_none() {
             (
-                format!("Not available for {} yet", packages::platform()),
+                i18n::tr1("Not available for {} yet", packages::platform()),
                 vec![],
                 vec![],
             )
         } else {
             match have {
                 Some(h) if cmp_version(&e.version, &h.manifest.version).is_gt() => (
-                    format!("Installed {} · update available", h.manifest.version),
+                    i18n::tr1("Installed {} · update available", &h.manifest.version),
                     vec!["update", "uninstall"],
-                    vec![crate::i18n::tr("Update"), crate::i18n::tr("Uninstall")],
+                    vec![i18n::tr("Update"), i18n::tr("Uninstall")],
                 ),
                 Some(h) => (
-                    format!("Installed {}", h.manifest.version),
+                    i18n::tr1("Installed {}", &h.manifest.version),
                     vec!["uninstall"],
-                    vec![crate::i18n::tr("Uninstall")],
+                    vec![i18n::tr("Uninstall")],
                 ),
-                None => (
-                    String::new(),
-                    vec!["install"],
-                    vec![crate::i18n::tr("Install")],
-                ),
+                None => (String::new(), vec!["install"], vec![i18n::tr("Install")]),
             }
         };
         // Pending update: show "What's new" from the catalog changelog instead of the description.
         let news = have
             .filter(|h| cmp_version(&e.version, &h.manifest.version).is_gt())
             .map(|h| e.whats_new(&h.manifest.version))
-            .filter(|n| !n.is_empty())
-            .map(|n| format!("What's new: {n}"));
-        r.push(
+            .filter(|n| !n.is_empty());
+        let (info_en, info_loc) = match &e.deprecated {
+            Some(d) => {
+                let text = d.text(&e.name);
+                (
+                    format!("Deprecated: {text}"),
+                    i18n::tr1("Deprecated: {}", text),
+                )
+            }
+            None => match news {
+                Some(n) => (format!("What's new: {n}"), i18n::tr1("What's new: {}", n)),
+                None => (e.description.clone(), e.description.clone()),
+            },
+        };
+        r.push_localized(
             &format!("pkg.{}", e.id),
             &e.name,
-            &match &e.deprecated {
-                Some(d) => format!("Deprecated: {}", d.text(&e.name)),
-                None => news.unwrap_or_else(|| e.description.clone()),
-            },
+            &e.name,
+            &info_en,
+            &info_loc,
             "package",
             if confirm.as_deref() == Some(&e.id) {
                 "confirm".into()
@@ -368,7 +407,7 @@ pub(crate) fn browse(r: &mut Rows) {
         }
         let perms = describe_permissions(&e.permissions);
         let rec = if packages::recommended_rank(&catalog, e).is_some() {
-            "Recommended"
+            i18n::tr("Recommended")
         } else {
             ""
         };
@@ -379,9 +418,9 @@ pub(crate) fn browse(r: &mut Rows) {
     }
     r.action(
         "scripts.catalog",
-        "Plugin catalog on the web",
+        i18n::tr_mark("Plugin catalog on the web"),
         CATALOG_URL,
-        "Open catalog",
+        i18n::tr("Open catalog"),
     );
 }
 

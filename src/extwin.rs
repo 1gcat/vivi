@@ -8,6 +8,7 @@
 //! `Settings.setting-changed`, so the window and Settings share one handler.
 
 use crate::config::Config;
+use crate::i18n;
 use crate::plugins::{self, contrib, Manifest, Origin, SettingKind};
 use crate::settings::{self, Rows};
 use crate::{AppWindow, ExtAction, ExtTab, ExtWidget, SettingRow};
@@ -122,13 +123,13 @@ pub(crate) fn confirm_uninstall(a: &AppWindow, id: &str, back: bool) {
     crate::dialogs::confirm_core_check(
         a,
         "uninstall-plugin",
-        "Uninstall",
-        &format!("Uninstall {name}?"),
-        "Its settings and downloaded data are removed.",
-        "Uninstall",
+        i18n::tr("Uninstall"),
+        &i18n::tr1("Uninstall {}?", &name),
+        i18n::tr("Its settings and downloaded data are removed."),
+        i18n::tr("Uninstall"),
         (
-            "Keep its data",
-            "Its settings and downloaded data stay, ready if you install it again.",
+            i18n::tr("Keep its data"),
+            i18n::tr("Its settings and downloaded data stay, ready if you install it again."),
         ),
         move |keep| {
             let res = plugins::packages::remove(&id, keep);
@@ -140,10 +141,14 @@ pub(crate) fn confirm_uninstall(a: &AppWindow, id: &str, back: bool) {
             }
             settings::refresh_ui();
             plugins::packages::toast(&match res {
-                Ok(()) => {
-                    format!("Uninstalled {name}. If it is running, it stops when Vivi restarts")
-                }
-                Err(e) => format!("Could not uninstall {name}: {e}"),
+                Ok(()) => i18n::tr1(
+                    "Uninstalled {}. If it is running, it stops when Vivi restarts",
+                    &name,
+                ),
+                Err(e) => i18n::tr_fmt(
+                    "Could not uninstall {name}: {error}",
+                    &[("name", &name), ("error", &e)],
+                ),
             });
         },
     );
@@ -219,7 +224,7 @@ fn moved_away(id: &str, c: &contrib::Contribution) -> bool {
 }
 
 /// Rows of the gear view: the plugin's settings, then sidebar options for sources.
-fn gear_rows(r: &mut Rows, m: &Manifest) {
+pub(crate) fn gear_rows(r: &mut Rows, m: &Manifest) {
     r.cat("Extensions");
     for st in &m.settings {
         let id = plugins::setting_id(&m.id, &st.key);
@@ -245,48 +250,50 @@ fn gear_rows(r: &mut Rows, m: &Manifest) {
         }
     }
     if m.role == contrib::Role::Source {
-        r.header("Sidebar");
+        r.header(i18n::tr_mark("Sidebar"));
         r.toggle(
             &format!("src.{}.show", m.id),
-            "Show in Sources",
-            "List this plugin under Sources in the sidebar and on Home.",
+            i18n::tr_mark("Show in Sources"),
+            i18n::tr_mark("List this plugin under Sources in the sidebar and on Home."),
             !plugins::source_hidden(r.c, &m.id),
         );
-        r.push(
+        r.buttons_with_actions(
             &format!("src.{}", m.id),
-            "Position in Sources",
+            i18n::tr_mark("Position in Sources"),
             "",
-            "buttons",
-            String::new(),
+            &["up", "down"],
+            &[i18n::tr("Move up"), i18n::tr("Move down")],
         );
-        r.last().labels = settings::strs(&["Move up", "Move down"]);
     }
     if m.contributes
         .iter()
         .any(|c| c.point == contrib::HOME_WIDGET)
     {
-        r.header("Home");
+        r.header(i18n::tr_mark("Home"));
         r.toggle(
             &format!("src.{}.home-show", m.id),
-            "Show on Home",
-            "Show this plugin's widgets on the Home screen.",
+            i18n::tr_mark("Show on Home"),
+            i18n::tr_mark("Show this plugin's widgets on the Home screen."),
             crate::homeview::plugin_on(&m.id),
         );
-        r.push(
+        r.buttons_with_actions(
             &format!("src.{}.home", m.id),
-            "Position on Home",
+            i18n::tr_mark("Position on Home"),
             "",
-            "buttons",
-            String::new(),
+            &["up", "down"],
+            &[i18n::tr("Move up"), i18n::tr("Move down")],
         );
-        r.last().labels = settings::strs(&["Move up", "Move down"]);
     }
 }
 
 /// A `src.<id>[.show|.home|.home-show]` row changed (from `Settings.setting-changed`).
 pub fn source_setting(rest: &str, value: &str) {
     let show = if value == "true" { "show" } else { "hide" };
-    let mv = if value == "Move up" { "up" } else { "down" };
+    let mv = if value == "up" || value == "Move up" {
+        "up"
+    } else {
+        "down"
+    };
     if let Some(id) = rest.strip_suffix(".home-show") {
         crate::homeview::plugin_arrange(id, show);
     } else if let Some(id) = rest.strip_suffix(".home") {
@@ -397,9 +404,9 @@ pub fn refresh() {
         }
         Some(m) => {
             let src = match m.origin {
-                Origin::Builtin => "Built-in",
-                Origin::Package => "Downloaded",
-                Origin::Script => "mpv script",
+                Origin::Builtin => i18n::tr("Built-in"),
+                Origin::Package => i18n::tr("Downloaded"),
+                Origin::Script => i18n::tr("mpv script"),
             };
             let mut meta = Vec::new();
             if !m.version.is_empty() {
@@ -410,9 +417,9 @@ pub fn refresh() {
             }
             meta.push(src.to_string());
             meta.push(if m.role == contrib::Role::Source {
-                "Source".into()
+                i18n::tr("Source").into()
             } else {
-                "Feature".into()
+                i18n::tr("Feature").into()
             });
             g.set_title(m.name.as_str().into());
             g.set_info(m.description.as_str().into());
@@ -439,14 +446,14 @@ pub fn refresh() {
                     .into(),
             );
             let label = match &dep {
-                Some(d) if d.can_open() && d.action.is_empty() => "Open".to_string(),
+                Some(d) if d.can_open() && d.action.is_empty() => i18n::tr("Open").to_string(),
                 Some(d) if d.can_open() => d.action.clone(),
                 _ => String::new(),
             };
             g.set_replacement_label(label.into());
             g.set_replacement(dep.map(|d| d.replacement).unwrap_or_default().into());
             let mut p = places(m);
-            p.push("Extensions window".into());
+            p.push(i18n::tr("Extensions window").into());
             g.set_places(crate::util::strings(p.iter().map(String::as_str)));
             let actions: Vec<ExtAction> = m
                 .settings

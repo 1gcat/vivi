@@ -71,14 +71,56 @@ impl<'a> Rows<'a> {
             info: info.into(),
             category: self.cat.into(),
         });
-        let loc_title = crate::i18n::tr_dyn(title);
-        let loc_info = crate::i18n::tr_dyn(info);
+        let loc_title = i18n::tr_dyn(title);
+        let loc_info = i18n::tr_dyn(info);
         self.v.push((
             SettingRow {
                 id: id.into(),
                 category: self.cat.into(),
                 title: loc_title.as_ref().into(),
                 info: loc_info.as_ref().into(),
+                kind: kind.into(),
+                value: value.into(),
+                options: ModelRc::default(),
+                swatches: ModelRc::default(),
+                labels: ModelRc::default(),
+                actions: ModelRc::default(),
+                minimum: 0.0,
+                maximum: 1.0,
+                step: 1.0,
+                enabled: true,
+                card: "".into(),
+                card_end: false,
+                nested: false,
+            },
+            self.adv,
+        ));
+        self
+    }
+    /// Push a row whose title/info are already formatted for display, while recording
+    /// separate canonical English strings for bilingual search.
+    #[allow(clippy::too_many_arguments)]
+    pub(crate) fn push_localized(
+        &mut self,
+        id: &str,
+        title_en: &str,
+        title_loc: &str,
+        info_en: &str,
+        info_loc: &str,
+        kind: &str,
+        value: String,
+    ) -> &mut Self {
+        self.en.push(SearchText {
+            title: title_en.into(),
+            info: info_en.into(),
+            category: self.cat.into(),
+        });
+        self.v.push((
+            SettingRow {
+                id: id.into(),
+                category: self.cat.into(),
+                title: title_loc.into(),
+                info: info_loc.into(),
                 kind: kind.into(),
                 value: value.into(),
                 options: ModelRc::default(),
@@ -290,21 +332,27 @@ pub(crate) fn scrobbler_action(c: &Config) -> &'static str {
     }
 }
 
-fn scrobbler_info(c: &Config) -> String {
+fn scrobbler_info(c: &Config) -> &'static str {
     match scrobbler_state(c) {
-        (false, _) => "Played tracks are sent by the Scrobbler extension (Last.fm, ListenBrainz). It is not installed: Install opens it in Extensions, where it asks for its permissions first.".into(),
-        (true, false) => "Played tracks are sent by the Scrobbler extension (Last.fm, ListenBrainz). It is installed but off.".into(),
-        (true, true) => "The Scrobbler extension is on: accounts, filters and the offline queue are in its settings.".into(),
+        (false, _) => i18n::tr_mark("Played tracks are sent by the Scrobbler extension (Last.fm, ListenBrainz). It is not installed: Install opens it in Extensions, where it asks for its permissions first."),
+        (true, false) => i18n::tr_mark("Played tracks are sent by the Scrobbler extension (Last.fm, ListenBrainz). It is installed but off."),
+        (true, true) => i18n::tr_mark("The Scrobbler extension is on: accounts, filters and the offline queue are in its settings."),
     }
 }
 
-/// Settings → Library → Clear image cache: what the cache holds and its size on disk.
-fn image_cache_info() -> String {
+/// Settings → Library → Clear image cache: (canonical English, localized) description.
+fn image_cache_info() -> (String, String) {
     let mb = |b: u64| b as f64 / (1024.0 * 1024.0);
-    format!(
-        "Thumbnails, covers and station logos in ~/.cache/vivi use {:.1} MB (at most {:.0} MB; oldest go first). They are made again when needed.",
-        mb(crate::images::disk_usage()),
-        mb(crate::images::DISK_BUDGET)
+    let used = format!("{:.1}", mb(crate::images::disk_usage()));
+    let max = format!("{:.0}", mb(crate::images::DISK_BUDGET));
+    (
+        format!(
+            "Thumbnails, covers and station logos in ~/.cache/vivi use {used} MB (at most {max} MB; oldest go first). They are made again when needed."
+        ),
+        i18n::tr_fmt(
+            "Thumbnails, covers and station logos in ~/.cache/vivi use {used} MB (at most {max} MB; oldest go first). They are made again when needed.",
+            &[("used", &used), ("max", &max)],
+        ),
     )
 }
 
@@ -313,32 +361,44 @@ fn image_cache_info() -> String {
 fn library_folders(r: &mut Rows) {
     let empty = r.c.library.folders.is_empty();
     // The empty state has its own Add folder button.
-    let actions: &[(&str, &str)] = if empty {
-        &[]
+    let actions: Vec<(&str, &str)> = if empty {
+        Vec::new()
     } else {
-        &[("library.add", "Add folder…"), ("library.rescan", "Rescan")]
+        vec![
+            ("library.add", i18n::tr("Add folder…")),
+            ("library.rescan", i18n::tr("Rescan")),
+        ]
     };
     r.cat("Library").section(
-        "Library folders",
-        "Scanned for video and music, sub-folders included. Vivi also rescans on start.",
-        actions,
+        i18n::tr_mark("Library folders"),
+        i18n::tr_mark(
+            "Scanned for video and music, sub-folders included. Vivi also rescans on start.",
+        ),
+        &actions,
     );
     if empty {
         r.push(
             "library.add",
-            "No folders yet",
-            "Add the folders that hold your videos and music. Vivi scans them, including sub-folders.",
+            i18n::tr_mark("No folders yet"),
+            i18n::tr_mark("Add the folders that hold your videos and music. Vivi scans them, including sub-folders."),
             "empty",
-            "Add folder".into(),
+            i18n::tr("Add folder").into(),
         );
     }
     for f in &r.c.library.folders {
         let count = match crate::libview::folder_count(f) {
-            Some(1) => "1 file".to_string(),
-            Some(n) => format!("{n} files"),
+            Some(n) => i18n::tr_n("{n} file", "{n} files", n as u64),
             None => String::new(),
         };
-        r.push(&format!("library.remove:{f}"), f, "", "folder", count);
+        r.push_localized(
+            &format!("library.remove:{f}"),
+            f,
+            f,
+            "",
+            "",
+            "folder",
+            count,
+        );
     }
 }
 
@@ -360,62 +420,82 @@ fn all_rows_with_search(c: &Config, devices: &[String]) -> Vec<(SettingRow, bool
 
     // ---------- General ----------
     let lang_keys: Vec<&str> = std::iter::once("system")
-        .chain(crate::i18n::LANGUAGES.iter().map(|l| l.id))
+        .chain(i18n::LANGUAGES.iter().map(|l| l.id))
         .collect();
-    let lang_labels: Vec<&str> = std::iter::once(crate::i18n::tr("System default"))
-        .chain(crate::i18n::LANGUAGES.iter().map(|l| l.autonym))
+    let lang_labels: Vec<&str> = std::iter::once(i18n::tr("System default"))
+        .chain(i18n::LANGUAGES.iter().map(|l| l.autonym))
         .collect();
     r.cat("General")
-        .header("Language")
+        .header(i18n::tr_mark("Language"))
         .choice_labeled(
             "general.language",
-            "Interface language",
-            "Language of menus and dialogs. Only English is available for now.",
+            i18n::tr_mark("Interface language"),
+            i18n::tr_mark("Language of menus and dialogs. Only English is available for now."),
             &schema::get(c, "general.language"),
             &lang_keys,
             &lang_labels,
         )
-        .header("Startup")
-        .action("interface.onboarding", "Welcome tour", "Show the first-run introduction again.", "Show")
-        .toggle("general.check_updates", "Check for updates automatically", "Ask GitHub for a newer Vivi release when Vivi starts. Nothing else is sent. Settings → About can also check now.", c.general.check_updates)
-        .header("Diagnostics")
-        .toggle("general.save_log", "Save a log", "Write a log of the player to a file, for bug reports (mpv log-file).", c.general.save_log)
-        .path("general.log_file", "Log file", "Where the log is written.", &c.general.log_file)
+        .header(i18n::tr_mark("Startup"))
+        .action(
+            "interface.onboarding",
+            i18n::tr_mark("Welcome tour"),
+            i18n::tr_mark("Show the first-run introduction again."),
+            i18n::tr("Show"),
+        )
+        .toggle(
+            "general.check_updates",
+            i18n::tr_mark("Check for updates automatically"),
+            i18n::tr_mark("Ask GitHub for a newer Vivi release when Vivi starts. Nothing else is sent. Settings → About can also check now."),
+            c.general.check_updates,
+        )
+        .header(i18n::tr_mark("Diagnostics"))
+        .toggle(
+            "general.save_log",
+            i18n::tr_mark("Save a log"),
+            i18n::tr_mark("Write a log of the player to a file, for bug reports (mpv log-file)."),
+            c.general.save_log,
+        )
+        .path(
+            "general.log_file",
+            i18n::tr_mark("Log file"),
+            i18n::tr_mark("Where the log is written."),
+            &c.general.log_file,
+        )
         .depends(c.general.save_log)
         .choice_labeled(
             "general.log_level",
-            "Log details",
-            "How much the log records.",
+            i18n::tr_mark("Log details"),
+            i18n::tr_mark("How much the log records."),
             &schema::get(c, "general.log_level"),
             &["Errors only", "Warnings", "Everything"],
             &[
-                crate::i18n::tr("Errors only"),
-                crate::i18n::tr("Warnings"),
-                crate::i18n::tr("Everything"),
+                i18n::tr("Errors only"),
+                i18n::tr("Warnings"),
+                i18n::tr("Everything"),
             ],
         )
         .depends(c.general.save_log);
 
     // ---------- Interface ----------
     r.cat("Interface")
-        .header("Appearance")
+        .header(i18n::tr_mark("Appearance"))
         .seg_labeled(
             "interface.theme",
-            "Theme",
-            "System, Light, Dark or OLED (pure black) interface colors. System follows the desktop color scheme when it can be detected, and Light when it cannot (for example a bare session with no portal).",
+            i18n::tr_mark("Theme"),
+            i18n::tr_mark("System, Light, Dark or OLED (pure black) interface colors. System follows the desktop color scheme when it can be detected, and Light when it cannot (for example a bare session with no portal)."),
             &theme_label(&c.interface.theme),
             &["System", "Light", "Dark", "OLED"],
             &[
-                crate::i18n::tr("System"),
-                crate::i18n::tr("Light"),
-                crate::i18n::tr("Dark"),
-                crate::i18n::tr("OLED"),
+                i18n::tr("System"),
+                i18n::tr("Light"),
+                i18n::tr("Dark"),
+                i18n::tr("OLED"),
             ],
         );
     r.push(
         "interface.accent",
-        "Accent color",
-        "Highlight color for sliders, toggles and selection.",
+        i18n::tr_mark("Accent color"),
+        i18n::tr_mark("Highlight color for sliders, toggles and selection."),
         "color",
         c.interface.accent.clone(),
     );
@@ -425,76 +505,129 @@ fn all_rows_with_search(c: &Config, devices: &[String]) -> Vec<(SettingRow, bool
     ));
     let (pos, top) = if wayland {
         (
-            "Open Vivi at the size it had when it was closed. Wayland compositors choose where windows open.",
-            "Wayland does not let apps keep themselves on top: use your compositor's pin or always-on-top rule instead. Works on X11, Windows and macOS.",
+            i18n::tr_mark("Open Vivi at the size it had when it was closed. Wayland compositors choose where windows open."),
+            i18n::tr_mark("Wayland does not let apps keep themselves on top: use your compositor's pin or always-on-top rule instead. Works on X11, Windows and macOS."),
         )
     } else {
         (
-            "Open Vivi at the size and place it had when it was closed.",
-            "Stay in front of other windows. The miniplayer always does.",
+            i18n::tr_mark("Open Vivi at the size and place it had when it was closed."),
+            i18n::tr_mark("Stay in front of other windows. The miniplayer always does."),
         )
     };
     let hides = c.interface.autohide_mode != "never";
+    let delay_labels = [
+        i18n::tr1("{} s", 0.5),
+        i18n::tr1("{} s", 15),
+        i18n::tr1("{} s", 30),
+    ];
+    let delay_label_refs: Vec<&str> = delay_labels.iter().map(String::as_str).collect();
     r.seg_labeled(
         "interface.bar_icons",
-        "Player bar icons",
-        "Icons on the player's top and bottom bars: two-tone with an accent detail, or single-tone. Other icons stay two-tone; small icons are always single-tone.",
+        i18n::tr_mark("Player bar icons"),
+        i18n::tr_mark("Icons on the player's top and bottom bars: two-tone with an accent detail, or single-tone. Other icons stay two-tone; small icons are always single-tone."),
         &schema::get(c, "interface.bar_icons"),
         &crate::config::BAR_ICONS,
-        &[crate::i18n::tr("Two-tone"), crate::i18n::tr("Single-tone")],
+        &[i18n::tr("Two-tone"), i18n::tr("Single-tone")],
     )
         .choice_labeled(
             "interface.panel_glass",
-            "Panel transparency",
-            "How much of the video shows through the player's top and bottom bars, the library, the side panel and plugin drawers. Solid hides the video behind them.",
+            i18n::tr_mark("Panel transparency"),
+            i18n::tr_mark("How much of the video shows through the player's top and bottom bars, the library, the side panel and plugin drawers. Solid hides the video behind them."),
             &schema::get(c, "interface.panel_glass"),
             &schema::keys(schema::PANEL_GLASS),
             &schema::labels(schema::PANEL_GLASS),
         )
-        .header("Toolbar")
+        .header(i18n::tr_mark("Toolbar"))
         .choice_labeled(
             "interface.profile",
-            "Toolbar profile",
-            "Which buttons appear in the bottom bar. Minimal, Default and Power are built in; Custom is your own layout.",
+            i18n::tr_mark("Toolbar profile"),
+            i18n::tr_mark("Which buttons appear in the bottom bar. Minimal, Default and Power are built in; Custom is your own layout."),
             &c.interface.profile,
             &["Minimal", "Default", "Power", "Custom"],
             &[
-                crate::i18n::tr("Minimal"),
-                crate::i18n::tr("Default"),
-                crate::i18n::tr("Power"),
-                crate::i18n::tr("Custom"),
+                i18n::tr("Minimal"),
+                i18n::tr("Default"),
+                i18n::tr("Power"),
+                i18n::tr("Custom"),
             ],
         )
-        .action("interface.customize", "Customize player", "Choose, order and remove bottom-bar buttons.", "Customize…")
-        .header("Auto-hide")
+        .action(
+            "interface.customize",
+            i18n::tr_mark("Customize player"),
+            i18n::tr_mark("Choose, order and remove bottom-bar buttons."),
+            i18n::tr("Customize…"),
+        )
+        .header(i18n::tr_mark("Auto-hide"))
         .choice_labeled(
             "interface.autohide_mode",
-            "Hide controls",
-            "When the bars and the mouse pointer get out of the way of the video. Never keeps them on screen.",
+            i18n::tr_mark("Hide controls"),
+            i18n::tr_mark("When the bars and the mouse pointer get out of the way of the video. Never keeps them on screen."),
             &schema::get(c, "interface.autohide_mode"),
             &schema::keys(schema::AUTOHIDE_MODE),
             &schema::labels(schema::AUTOHIDE_MODE),
         )
-        .slider("interface.autohide", "Delay", "Time without mouse movement before the controls hide.", crate::app::wiring::autohide::delay_secs(c.interface.autohide_secs), (0.5, 30.0, 0.5), &["0.5 s", "15 s", "30 s"])
+        .slider(
+            "interface.autohide",
+            i18n::tr_mark("Delay"),
+            i18n::tr_mark("Time without mouse movement before the controls hide."),
+            crate::app::wiring::autohide::delay_secs(c.interface.autohide_secs),
+            (0.5, 30.0, 0.5),
+            &delay_label_refs,
+        )
         .depends(hides)
-        .toggle("interface.autohide_top", "Hide the top bar", "The bar with the title, Open, Library and Settings. Pointing at the top edge still shows it.", c.interface.autohide_top)
+        .toggle(
+            "interface.autohide_top",
+            i18n::tr_mark("Hide the top bar"),
+            i18n::tr_mark("The bar with the title, Open, Library and Settings. Pointing at the top edge still shows it."),
+            c.interface.autohide_top,
+        )
         .depends(hides)
-        .toggle("interface.autohide_bottom", "Hide the bottom bar", "The seek bar and the playback buttons.", c.interface.autohide_bottom)
+        .toggle(
+            "interface.autohide_bottom",
+            i18n::tr_mark("Hide the bottom bar"),
+            i18n::tr_mark("The seek bar and the playback buttons."),
+            c.interface.autohide_bottom,
+        )
         .depends(hides)
-        .toggle("interface.autohide_cursor", "Hide the mouse pointer", "Over the video, together with the bars.", c.interface.autohide_cursor)
+        .toggle(
+            "interface.autohide_cursor",
+            i18n::tr_mark("Hide the mouse pointer"),
+            i18n::tr_mark("Over the video, together with the bars."),
+            c.interface.autohide_cursor,
+        )
         .depends(hides)
-        .toggle("interface.autohide_keep_paused", "Keep shown while paused", "Off hides the controls of a paused video too.", c.interface.autohide_keep_paused)
+        .toggle(
+            "interface.autohide_keep_paused",
+            i18n::tr_mark("Keep shown while paused"),
+            i18n::tr_mark("Off hides the controls of a paused video too."),
+            c.interface.autohide_keep_paused,
+        )
         .depends(hides)
-        .toggle("interface.autohide_keep_panel", "Keep shown while a panel or menu is open", "The side panel, the library, a plugin drawer or a menu.", c.interface.autohide_keep_panel)
+        .toggle(
+            "interface.autohide_keep_panel",
+            i18n::tr_mark("Keep shown while a panel or menu is open"),
+            i18n::tr_mark("The side panel, the library, a plugin drawer or a menu."),
+            c.interface.autohide_keep_panel,
+        )
         .depends(hides)
-        .toggle("interface.autohide_keep_hover", "Keep shown while the pointer is over a bar", "The bars stay while you read the seek bar or a button's tooltip.", c.interface.autohide_keep_hover)
+        .toggle(
+            "interface.autohide_keep_hover",
+            i18n::tr_mark("Keep shown while the pointer is over a bar"),
+            i18n::tr_mark("The bars stay while you read the seek bar or a button's tooltip."),
+            c.interface.autohide_keep_hover,
+        )
         .depends(hides)
-        .toggle("interface.autohide_keep_audio", "Keep shown for audio only", "Music and radio without a video track.", c.interface.autohide_keep_audio)
+        .toggle(
+            "interface.autohide_keep_audio",
+            i18n::tr_mark("Keep shown for audio only"),
+            i18n::tr_mark("Music and radio without a video track."),
+            c.interface.autohide_keep_audio,
+        )
         .depends(hides)
         .choice_labeled(
             "interface.autohide_wake",
-            "Show with the mouse",
-            "What brings hidden controls back. Ignoring small bumps helps with a shaky desk or touchpad.",
+            i18n::tr_mark("Show with the mouse"),
+            i18n::tr_mark("What brings hidden controls back. Ignoring small bumps helps with a shaky desk or touchpad."),
             &schema::get(c, "interface.autohide_wake"),
             &schema::keys(schema::AUTOHIDE_WAKE),
             &schema::labels(schema::AUTOHIDE_WAKE),
@@ -502,8 +635,8 @@ fn all_rows_with_search(c: &Config, devices: &[String]) -> Vec<(SettingRow, bool
         .depends(hides)
         .choice_labeled(
             "interface.autohide_keys",
-            "Show with the keyboard",
-            "Any key shows the controls for the whole delay. Seek and volume keys can show them for about a second and a half instead, and other keys not at all.",
+            i18n::tr_mark("Show with the keyboard"),
+            i18n::tr_mark("Any key shows the controls for the whole delay. Seek and volume keys can show them for about a second and a half instead, and other keys not at all."),
             &schema::get(c, "interface.autohide_keys"),
             &schema::keys(schema::AUTOHIDE_KEYS),
             &schema::labels(schema::AUTOHIDE_KEYS),
@@ -511,46 +644,64 @@ fn all_rows_with_search(c: &Config, devices: &[String]) -> Vec<(SettingRow, bool
         .depends(hides)
         .seg_labeled(
             "interface.autohide_anim",
-            "Animation",
-            "How the bars hide and come back.",
+            i18n::tr_mark("Animation"),
+            i18n::tr_mark("How the bars hide and come back."),
             &schema::get(c, "interface.autohide_anim"),
             &schema::keys(schema::AUTOHIDE_ANIM),
             &schema::labels(schema::AUTOHIDE_ANIM),
         )
         .depends(hides)
-        .header("Window")
+        .header(i18n::tr_mark("Window"))
         .choice_labeled(
             "general.close_button",
-            "Close button",
-            "Minimize to tray keeps music and radio playing with an icon in the system tray (click it to bring Vivi back). Without a system tray, closing quits.",
+            i18n::tr_mark("Close button"),
+            i18n::tr_mark("Minimize to tray keeps music and radio playing with an icon in the system tray (click it to bring Vivi back). Without a system tray, closing quits."),
             &schema::get(c, "general.close_button"),
             &crate::config::CLOSE_BUTTON,
             &[
-                crate::i18n::tr("Minimize to tray"),
-                crate::i18n::tr("Quit"),
+                i18n::tr("Minimize to tray"),
+                i18n::tr("Quit"),
             ],
         )
-        .stub_toggle(config::REMEMBER_WINDOW.0, "Remember window size and position", pos, config::REMEMBER_WINDOW.1)
-        .stub_toggle(config::ON_TOP.0, "Keep window above other windows", top, config::ON_TOP.1)
+        .stub_toggle(
+            config::REMEMBER_WINDOW.0,
+            i18n::tr_mark("Remember window size and position"),
+            pos,
+            config::REMEMBER_WINDOW.1,
+        )
+        .stub_toggle(
+            config::ON_TOP.0,
+            i18n::tr_mark("Keep window above other windows"),
+            top,
+            config::ON_TOP.1,
+        )
         .choice_labeled(
             config::FIT,
-            "Resize window to fit video",
-            "When a video starts, size the window to the video (at most 90 % of the screen). Not while full screen or maximized, and not for windows your window manager tiles.",
+            i18n::tr_mark("Resize window to fit video"),
+            i18n::tr_mark("When a video starts, size the window to the video (at most 90 % of the screen). Not while full screen or maximized, and not for windows your window manager tiles."),
             c.fit(),
             &config::FIT_CHOICES,
             &[
-                crate::i18n::tr("Never"),
-                crate::i18n::tr("Always"),
-                crate::i18n::tr("First video only"),
+                i18n::tr("Never"),
+                i18n::tr("Always"),
+                i18n::tr("First video only"),
             ],
         )
-        .header("Hints")
-        .toggle("interface.hint_chapter_thumbnails", "Suggest seek-bar frame previews", "Frame previews on the seek bar come from the Chapter Thumbnails extension. Without it, the first hover over the seek bar of a video offers to install it (once per session).", c.interface.hint_chapter_thumbnails);
+        .header(i18n::tr_mark("Hints"))
+        .toggle(
+            "interface.hint_chapter_thumbnails",
+            i18n::tr_mark("Suggest seek-bar frame previews"),
+            i18n::tr_mark("Frame previews on the seek bar come from the Chapter Thumbnails extension. Without it, the first hover over the seek bar of a video offers to install it (once per session)."),
+            c.interface.hint_chapter_thumbnails,
+        );
     // Home widgets (src/homeview.rs): the same list as Customize Home on the Home screen.
     r.section(
-        "Home",
-        "Widgets on the Home screen, in order. Customize Home on the Home screen edits the same list.",
-        &[("home.customize", "Customize on Home"), ("home.reset", "Reset to default")],
+        i18n::tr_mark("Home"),
+        i18n::tr_mark("Widgets on the Home screen, in order. Customize Home on the Home screen edits the same list."),
+        &[
+            ("home.customize", i18n::tr("Customize on Home")),
+            ("home.reset", i18n::tr("Reset to default")),
+        ],
     );
     for w in crate::homeview::rows() {
         let crate::homeview::SettingsRow {
@@ -565,69 +716,74 @@ fn all_rows_with_search(c: &Config, devices: &[String]) -> Vec<(SettingRow, bool
             let o: Vec<&str> = sizes.iter().map(String::as_str).collect();
             r.seg(
                 &format!("home.{id}.size"),
-                "Size",
-                "S is ⅓ of the row, M is ⅔, L is full width.",
+                i18n::tr_mark("Size"),
+                i18n::tr_mark("S is ⅓ of the row, M is ⅔, L is full width."),
                 &size,
                 &o,
             )
             .depends(on);
         }
-        r.push(
+        // Keep actions as canonical English strings expected by homeview::setting.
+        r.buttons_with_actions(
             &format!("home.{id}.move"),
-            "Position",
+            i18n::tr_mark("Position"),
             "",
-            "buttons",
-            String::new(),
+            &["Move up", "Move down"],
+            &[i18n::tr("Move up"), i18n::tr("Move down")],
         );
-        r.last().labels = strs(&["Move up", "Move down"]);
         r.depends(true);
     }
 
     // ---------- Privacy ----------
+    let scrobbler_label = match scrobbler_action(c) {
+        "Install" => i18n::tr("Install"),
+        "Enable" => i18n::tr("Enable"),
+        _ => i18n::tr("Settings"),
+    };
     r.cat("Privacy")
-        .header("History")
+        .header(i18n::tr_mark("History"))
         .toggle(
             "playback.resume",
-            "Remember the playback position",
-            "Continue every file where you left off.",
+            i18n::tr_mark("Remember the playback position"),
+            i18n::tr_mark("Continue every file where you left off."),
             c.playback.resume,
         )
         .action(
             "privacy.recent",
-            "Clear recent files",
-            "Forget the list on the start screen.",
-            "Clear",
+            i18n::tr_mark("Clear recent files"),
+            i18n::tr_mark("Forget the list on the start screen."),
+            i18n::tr("Clear"),
         )
         .action(
             "privacy.watch_later",
-            "Clear resume positions",
-            "Forget where you left off in every file.",
-            "Clear",
+            i18n::tr_mark("Clear resume positions"),
+            i18n::tr_mark("Forget where you left off in every file."),
+            i18n::tr("Clear"),
         )
         .toggle(
             "library.history",
-            "Keep a play history",
-            "Count the songs and videos you play, on this computer only. Smart playlists such as Top this week and Most played are built from it.",
+            i18n::tr_mark("Keep a play history"),
+            i18n::tr_mark("Count the songs and videos you play, on this computer only. Smart playlists such as Top this week and Most played are built from it."),
             c.library.history,
         )
         .action(
             "privacy.plays",
-            "Clear play history",
-            "Forget which files you played and how often. Smart playlists start over (asks first).",
-            "Clear",
+            i18n::tr_mark("Clear play history"),
+            i18n::tr_mark("Forget which files you played and how often. Smart playlists start over (asks first)."),
+            i18n::tr("Clear"),
         )
         .action(
             "privacy.bookmarks",
-            "Clear bookmarks",
-            "Delete every saved bookmark and its saved frame (asks first).",
-            "Clear",
+            i18n::tr_mark("Clear bookmarks"),
+            i18n::tr_mark("Delete every saved bookmark and its saved frame (asks first)."),
+            i18n::tr("Clear"),
         )
-        .header("Scrobbling")
+        .header(i18n::tr_mark("Scrobbling"))
         .action(
             "privacy.scrobbler",
-            "Submit played tracks to Last.fm / ListenBrainz",
-            &scrobbler_info(c),
-            scrobbler_action(c),
+            i18n::tr_mark("Submit played tracks to Last.fm / ListenBrainz"),
+            scrobbler_info(c),
+            scrobbler_label,
         );
 
     // ---------- Controls (#92): Seeking & Steps, Keyboard Shortcuts, Mouse, Remotes ----------
@@ -636,16 +792,62 @@ fn all_rows_with_search(c: &Config, devices: &[String]) -> Vec<(SettingRow, bool
         .map(|s| schema::speed_step_label(*s))
         .collect();
     let speed_steps: Vec<&str> = speed_steps.iter().map(String::as_str).collect();
+    let short_skip_labels = [
+        i18n::tr1("{} s", 3),
+        i18n::tr1("{} s", 5),
+        i18n::tr1("{} s", 10),
+        i18n::tr1("{} s", 15),
+        i18n::tr1("{} s", 30),
+    ];
+    let short_skip_refs: Vec<&str> = short_skip_labels.iter().map(String::as_str).collect();
+    let long_skip_labels = [
+        i18n::tr1("{} s", 30),
+        i18n::tr1("{} s", 60),
+        i18n::tr1("{} s", 120),
+        i18n::tr1("{} s", 300),
+    ];
+    let long_skip_refs: Vec<&str> = long_skip_labels.iter().map(String::as_str).collect();
     r.cat("Seeking & Steps")
-        .header("Seeking")
-        .choice("controls.short_skip", "Short skip", "Seek step for ← and →.", &format!("{} s", c.controls.short_skip), &["3 s", "5 s", "10 s", "15 s", "30 s"])
-        .choice("controls.long_skip", "Long skip", "Seek step for Shift + ← and →.", &format!("{} s", c.controls.long_skip), &["30 s", "60 s", "120 s", "300 s"])
-        .toggle("playback.precise_seek", "Seek precisely", "Land on the exact frame instead of the nearest keyframe. Slower on some files.", c.playback.precise_seek)
-        .header("Volume and speed")
-        .choice("audio.volume_step", "Volume step", "Volume change for ↑ and ↓.", &format!("{} %", c.audio.volume_step), &["1 %", "2 %", "5 %", "10 %"])
-        .choice("controls.speed_step", "Speed step", "Speed change for < and >, the side panel's speed slider, and the scroll wheel when it is set to Speed (Mouse).", &schema::get(c, "controls.speed_step"), &speed_steps);
+        .header(i18n::tr_mark("Seeking"))
+        .choice_labeled(
+            "controls.short_skip",
+            i18n::tr_mark("Short skip"),
+            i18n::tr_mark("Seek step for ← and →."),
+            &format!("{} s", c.controls.short_skip),
+            &["3 s", "5 s", "10 s", "15 s", "30 s"],
+            &short_skip_refs,
+        )
+        .choice_labeled(
+            "controls.long_skip",
+            i18n::tr_mark("Long skip"),
+            i18n::tr_mark("Seek step for Shift + ← and →."),
+            &format!("{} s", c.controls.long_skip),
+            &["30 s", "60 s", "120 s", "300 s"],
+            &long_skip_refs,
+        )
+        .toggle(
+            "playback.precise_seek",
+            i18n::tr_mark("Seek precisely"),
+            i18n::tr_mark("Land on the exact frame instead of the nearest keyframe. Slower on some files."),
+            c.playback.precise_seek,
+        )
+        .header(i18n::tr_mark("Volume and speed"))
+        .choice(
+            "audio.volume_step",
+            i18n::tr_mark("Volume step"),
+            i18n::tr_mark("Volume change for ↑ and ↓."),
+            &format!("{} %", c.audio.volume_step),
+            &["1 %", "2 %", "5 %", "10 %"],
+        )
+        .choice(
+            "controls.speed_step",
+            i18n::tr_mark("Speed step"),
+            i18n::tr_mark("Speed change for < and >, the side panel's speed slider, and the scroll wheel when it is set to Speed (Mouse)."),
+            &schema::get(c, "controls.speed_step"),
+            &speed_steps,
+        );
 
-    r.cat("Keyboard Shortcuts").header("Player");
+    r.cat("Keyboard Shortcuts").header(i18n::tr_mark("Player"));
     for (t, k) in crate::keymap::rows() {
         r.push("", t, "", "key", k.into());
     }
@@ -653,19 +855,19 @@ fn all_rows_with_search(c: &Config, devices: &[String]) -> Vec<(SettingRow, bool
     let action_keys: Vec<&str> = crate::mouse::ACTIONS.iter().map(|(id, _)| *id).collect();
     let action_labels: Vec<&str> = crate::mouse::ACTIONS
         .iter()
-        .map(|(_, l)| crate::i18n::tr(l))
+        .map(|(_, l)| i18n::tr(l))
         .collect();
     let wheel_keys: Vec<&str> = crate::mouse::WHEEL.iter().map(|(id, _)| *id).collect();
     let wheel_labels: Vec<&str> = crate::mouse::WHEEL
         .iter()
-        .map(|(_, l)| crate::i18n::tr(l))
+        .map(|(_, l)| i18n::tr(l))
         .collect();
-    r.cat("Mouse").header("Buttons on the video");
+    r.cat("Mouse").header(i18n::tr_mark("Buttons on the video"));
     for (_, id, title) in crate::mouse::BUTTONS {
         let info = match id {
-            "controls.mouse_click" => "A double-click also counts as two clicks.",
+            "controls.mouse_click" => i18n::tr_mark("A double-click also counts as two clicks."),
             "controls.mouse_back" | "controls.mouse_forward" => {
-                "The side buttons of mice that have them."
+                i18n::tr_mark("The side buttons of mice that have them.")
             }
             _ => "",
         };
@@ -678,11 +880,23 @@ fn all_rows_with_search(c: &Config, devices: &[String]) -> Vec<(SettingRow, bool
             &action_labels,
         );
     }
-    r.header("Scroll wheel")
-        .choice_labeled("controls.wheel", "Scroll wheel", "What turning the wheel over the video does: volume by the volume step, speed by the speed step, seeking by the short skip (Seeking & Steps).", &schema::get(c, "controls.wheel"), &wheel_keys, &wheel_labels)
-        .toggle("controls.wheel_reverse", "Reverse scroll direction", "Scrolling down raises the volume or speed and seeks forward.", c.controls.wheel_reverse)
+    r.header(i18n::tr_mark("Scroll wheel"))
+        .choice_labeled(
+            "controls.wheel",
+            i18n::tr_mark("Scroll wheel"),
+            i18n::tr_mark("What turning the wheel over the video does: volume by the volume step, speed by the speed step, seeking by the short skip (Seeking & Steps)."),
+            &schema::get(c, "controls.wheel"),
+            &wheel_keys,
+            &wheel_labels,
+        )
+        .toggle(
+            "controls.wheel_reverse",
+            i18n::tr_mark("Reverse scroll direction"),
+            i18n::tr_mark("Scrolling down raises the volume or speed and seeks forward."),
+            c.controls.wheel_reverse,
+        )
         .depends(c.controls.wheel != "none")
-        .header("Fixed actions");
+        .header(i18n::tr_mark("Fixed actions"));
     for (t, k) in crate::keymap::MOUSE
         .iter()
         .filter(|(_, k)| !matches!(*k, "Click" | "Double-click"))
@@ -693,116 +907,260 @@ fn all_rows_with_search(c: &Config, devices: &[String]) -> Vec<(SettingRow, bool
     // The phone remote is the Remote Control extension: a pointer with Install / Enable /
     // Settings, like the seek-bar hint for Chapter Thumbnails.
     let (rc_info, rc_label) = match remote_control_action(c) {
-        Some(RemoteAction::Install) => ("Control Vivi from a phone or tablet browser on the same network (QR pairing, PIN). Installs the Remote Control extension.", "Install"),
-        Some(RemoteAction::Enable) => ("Control Vivi from a phone or tablet browser on the same network (QR pairing, PIN). The Remote Control extension is installed but off.", "Enable"),
-        None => ("Remote Control is on: pair a phone, change the port or the PIN in its settings.", "Settings…"),
+        Some(RemoteAction::Install) => (
+            i18n::tr_mark("Control Vivi from a phone or tablet browser on the same network (QR pairing, PIN). Installs the Remote Control extension."),
+            i18n::tr("Install"),
+        ),
+        Some(RemoteAction::Enable) => (
+            i18n::tr_mark("Control Vivi from a phone or tablet browser on the same network (QR pairing, PIN). The Remote Control extension is installed but off."),
+            i18n::tr("Enable"),
+        ),
+        None => (
+            i18n::tr_mark("Remote Control is on: pair a phone, change the port or the PIN in its settings."),
+            i18n::tr("Settings…"),
+        ),
     };
     r.cat("Remotes")
-        .header("Phone or tablet")
-        .action(REMOTE_CONTROL_ROW, "Phone remote control", rc_info, rc_label)
-        .header("AI agents and scripts")
-        .toggle("general.remote_control", "Allow AI agents and scripts", "Open a local control socket for vivi-mcp (MCP server for AI agents). Off: agents and scripts are refused at once.", schema::get(c, "general.remote_control") == "true");
+        .header(i18n::tr_mark("Phone or tablet"))
+        .action(
+            REMOTE_CONTROL_ROW,
+            i18n::tr_mark("Phone remote control"),
+            rc_info,
+            rc_label,
+        )
+        .header(i18n::tr_mark("AI agents and scripts"))
+        .toggle(
+            "general.remote_control",
+            i18n::tr_mark("Allow AI agents and scripts"),
+            i18n::tr_mark("Open a local control socket for vivi-mcp (MCP server for AI agents). Off: agents and scripts are refused at once."),
+            schema::get(c, "general.remote_control") == "true",
+        );
     let found = mcp_clients::detect_here();
     if found.is_empty() {
-        r.push("", "Connect to…", "Claude Desktop, Cursor and VS Code were not found. Add vivi-mcp by hand from viviplayer.app/ai-agents.html, or with the Add to Cursor / Add to VS Code buttons there.", "info", String::new());
+        r.push(
+            "",
+            i18n::tr_mark("Connect to…"),
+            i18n::tr_mark("Claude Desktop, Cursor and VS Code were not found. Add vivi-mcp by hand from viviplayer.app/ai-agents.html, or with the Add to Cursor / Add to VS Code buttons there."),
+            "info",
+            String::new(),
+        );
     } else {
-        r.header("Connect to…");
+        r.header(i18n::tr_mark("Connect to…"));
         for d in found {
             let path = d.config.display().to_string();
-            let (info, label) = if d.connected {
-                (format!("vivi-mcp is already in {}.", path), "Connected")
+            let (info_en, info_loc, label) = if d.connected {
+                (
+                    format!("vivi-mcp is already in {path}."),
+                    i18n::tr_fmt("vivi-mcp is already in {path}.", &[("path", &path)]),
+                    i18n::tr("Connected"),
+                )
             } else {
                 (
-                    format!("Add a vivi-mcp entry to {} (a .bak backup is kept).", path),
-                    "Connect",
+                    format!("Add a vivi-mcp entry to {path} (a .bak backup is kept)."),
+                    i18n::tr_fmt(
+                        "Add a vivi-mcp entry to {path} (a .bak backup is kept).",
+                        &[("path", &path)],
+                    ),
+                    i18n::tr("Connect"),
                 )
             };
-            r.action(
+            r.push_localized(
                 &format!("mcp.connect.{}", d.client.id()),
                 d.client.name(),
-                &info,
-                label,
+                d.client.name(),
+                &info_en,
+                &info_loc,
+                "action",
+                label.into(),
             );
         }
     }
 
     // ---------- Playback ----------
     let speed_labels = ["0.25", "0.5", "0.75", "1", "1.25", "1.5", "1.75", "2"];
+    let sleep_labels = [
+        i18n::tr("Off").to_string(),
+        i18n::tr1("{} s", 60),
+        i18n::tr1("{} s", 120),
+    ];
+    let sleep_label_refs: Vec<&str> = sleep_labels.iter().map(String::as_str).collect();
     r.cat("Playback")
-        .header("Startup")
-        .slider("playback.speed", "Default playback speed", "Speed of every file when it opens.", c.playback.speed, (0.25, 2.0, 0.05), &speed_labels)
-        .stub_toggle(config::AUTOPLAY.0, "Start playing as soon as a file opens", "Off: files open paused, ready to play.", config::AUTOPLAY.1)
-        .header("Online video")
+        .header(i18n::tr_mark("Startup"))
+        .slider(
+            "playback.speed",
+            i18n::tr_mark("Default playback speed"),
+            i18n::tr_mark("Speed of every file when it opens."),
+            c.playback.speed,
+            (0.25, 2.0, 0.05),
+            &speed_labels,
+        )
+        .stub_toggle(
+            config::AUTOPLAY.0,
+            i18n::tr_mark("Start playing as soon as a file opens"),
+            i18n::tr_mark("Off: files open paused, ready to play."),
+            config::AUTOPLAY.1,
+        )
+        .header(i18n::tr_mark("Online video"))
         .choice_labeled(
             "playback.quality",
-            "Preferred video quality",
-            "Quality picked for online videos (links and streams played with yt-dlp).",
+            i18n::tr_mark("Preferred video quality"),
+            i18n::tr_mark("Quality picked for online videos (links and streams played with yt-dlp)."),
             &c.playback.quality,
             &["Best available", "2160p", "1080p", "720p", "480p", "Audio only"],
             &[
-                crate::i18n::tr("Best available"),
+                i18n::tr("Best available"),
                 "2160p",
                 "1080p",
                 "720p",
                 "480p",
-                crate::i18n::tr("Audio only"),
+                i18n::tr("Audio only"),
             ],
         )
-        .header("Order")
+        .header(i18n::tr_mark("Order"))
         .seg_labeled(
             "playback.repeat",
-            "Repeat",
-            "Off, repeat the current file, or repeat the whole queue.",
+            i18n::tr_mark("Repeat"),
+            i18n::tr_mark("Off, repeat the current file, or repeat the whole queue."),
             &c.playback.repeat,
             &["Off", "One", "All"],
             &[
-                crate::i18n::tr("Off"),
-                crate::i18n::tr("One"),
-                crate::i18n::tr("All"),
+                i18n::tr("Off"),
+                i18n::tr("One"),
+                i18n::tr("All"),
             ],
         )
-        .header("Sleep timer")
-        .slider("playback.sleep_fade", "Fade out before pausing", "The sleep timer (side panel → Playback) lowers the volume over this many seconds, then pauses and restores it. Off pauses at once.", c.playback.sleep_fade as f64, (0.0, 120.0, 5.0), &["Off", "60 s", "120 s"])
-        .section("Per-show presets", "Subtitle and audio adjustments saved for a show from the side panel → Subtitles.", &[]);
+        .header(i18n::tr_mark("Sleep timer"))
+        .slider(
+            "playback.sleep_fade",
+            i18n::tr_mark("Fade out before pausing"),
+            i18n::tr_mark("The sleep timer (side panel → Playback) lowers the volume over this many seconds, then pauses and restores it. Off pauses at once."),
+            c.playback.sleep_fade as f64,
+            (0.0, 120.0, 5.0),
+            &sleep_label_refs,
+        )
+        .section(
+            i18n::tr_mark("Per-show presets"),
+            i18n::tr_mark("Subtitle and audio adjustments saved for a show from the side panel → Subtitles."),
+            &[],
+        );
     if c.presets.is_empty() {
         r.push(
             "",
-            "No presets yet. Save one from the side panel → Subtitles.",
+            i18n::tr_mark("No presets yet. Save one from the side panel → Subtitles."),
             "",
             "info",
             String::new(),
         );
     }
     for (k, p) in &c.presets {
-        let info = format!(
-            "Subtitle delay {:+.2} s · audio delay {:+.2} s · subtitle size {:.1} · subtitle position {} · subtitle language {} · audio language {}",
-            p.sub_delay, p.audio_delay, p.sub_scale, p.sub_pos,
-            if p.sub_lang.is_empty() { "-" } else { &p.sub_lang },
-            if p.audio_lang.is_empty() { "-" } else { &p.audio_lang },
+        let sub_delay = format!("{:+.2}", p.sub_delay);
+        let audio_delay = format!("{:+.2}", p.audio_delay);
+        let sub_scale = format!("{:.1}", p.sub_scale);
+        let sub_lang = if p.sub_lang.is_empty() {
+            "-"
+        } else {
+            &p.sub_lang
+        };
+        let audio_lang = if p.audio_lang.is_empty() {
+            "-"
+        } else {
+            &p.audio_lang
+        };
+        let info_en = format!(
+            "Subtitle delay {sub_delay} s · audio delay {audio_delay} s · subtitle size {sub_scale} · subtitle position {} · subtitle language {sub_lang} · audio language {audio_lang}",
+            p.sub_pos,
         );
-        r.action(&format!("preset.delete:{k}"), k, &info, "Delete");
+        let info_loc = i18n::tr_fmt(
+            "Subtitle delay {sub_delay} s · audio delay {audio_delay} s · subtitle size {sub_scale} · subtitle position {sub_pos} · subtitle language {sub_lang} · audio language {audio_lang}",
+            &[
+                ("sub_delay", &sub_delay),
+                ("audio_delay", &audio_delay),
+                ("sub_scale", &sub_scale),
+                ("sub_pos", &p.sub_pos),
+                ("sub_lang", &sub_lang),
+                ("audio_lang", &audio_lang),
+            ],
+        );
+        r.push_localized(
+            &format!("preset.delete:{k}"),
+            k,
+            k,
+            &info_en,
+            &info_loc,
+            "action",
+            i18n::tr("Delete").into(),
+        );
     }
 
     // ---------- Video ----------
     r.cat("Video")
-        .header("Output")
-        .toggle("video.enabled", "Enable video", "Off plays only the sound of video files.", c.video.enabled)
-        .toggle("video.stop_screensaver", "Stop the screensaver during playback", "Keep the screen on while a video plays.", c.video.stop_screensaver)
-        .section("Picture", "Starting values for every video. 0 leaves the picture as it is.", &[("video.reset_picture", "Reset picture")])
-        .slider("video.hue", "Hue", "Shifts all colors around the color wheel.", c.video.hue as f64, (-100.0, 100.0, 1.0), &pct)
-        .slider("video.brightness", "Brightness", "", c.video.brightness as f64, (-100.0, 100.0, 1.0), &pct)
-        .slider("video.contrast", "Contrast", "", c.video.contrast as f64, (-100.0, 100.0, 1.0), &pct)
-        .slider("video.saturation", "Saturation", "How strong the colors are; -100 is black and white.", c.video.saturation as f64, (-100.0, 100.0, 1.0), &pct)
-        .slider("video.gamma", "Gamma", "Brightens or darkens the mid-tones.", c.video.gamma as f64, (-100.0, 100.0, 1.0), &pct)
-        .header("Framing")
+        .header(i18n::tr_mark("Output"))
+        .toggle(
+            "video.enabled",
+            i18n::tr_mark("Enable video"),
+            i18n::tr_mark("Off plays only the sound of video files."),
+            c.video.enabled,
+        )
+        .toggle(
+            "video.stop_screensaver",
+            i18n::tr_mark("Stop the screensaver during playback"),
+            i18n::tr_mark("Keep the screen on while a video plays."),
+            c.video.stop_screensaver,
+        )
+        .section(
+            i18n::tr_mark("Picture"),
+            i18n::tr_mark("Starting values for every video. 0 leaves the picture as it is."),
+            &[("video.reset_picture", i18n::tr("Reset picture"))],
+        )
+        .slider(
+            "video.hue",
+            i18n::tr_mark("Hue"),
+            i18n::tr_mark("Shifts all colors around the color wheel."),
+            c.video.hue as f64,
+            (-100.0, 100.0, 1.0),
+            &pct,
+        )
+        .slider(
+            "video.brightness",
+            i18n::tr_mark("Brightness"),
+            "",
+            c.video.brightness as f64,
+            (-100.0, 100.0, 1.0),
+            &pct,
+        )
+        .slider(
+            "video.contrast",
+            i18n::tr_mark("Contrast"),
+            "",
+            c.video.contrast as f64,
+            (-100.0, 100.0, 1.0),
+            &pct,
+        )
+        .slider(
+            "video.saturation",
+            i18n::tr_mark("Saturation"),
+            i18n::tr_mark("How strong the colors are; -100 is black and white."),
+            c.video.saturation as f64,
+            (-100.0, 100.0, 1.0),
+            &pct,
+        )
+        .slider(
+            "video.gamma",
+            i18n::tr_mark("Gamma"),
+            i18n::tr_mark("Brightens or darkens the mid-tones."),
+            c.video.gamma as f64,
+            (-100.0, 100.0, 1.0),
+            &pct,
+        )
+        .header(i18n::tr_mark("Framing"))
         .choice_labeled(
             "video.aspect",
-            "Aspect ratio",
-            "Show the picture in this shape. Automatic uses the video's own.",
+            i18n::tr_mark("Aspect ratio"),
+            i18n::tr_mark("Show the picture in this shape. Automatic uses the video's own."),
             &aspect_label(&c.video.aspect),
             &["Automatic", "16:9", "4:3", "21:9", "2.35:1", "1:1"],
             &[
-                crate::i18n::tr("Automatic"),
+                i18n::tr("Automatic"),
                 "16:9",
                 "4:3",
                 "21:9",
@@ -812,18 +1170,23 @@ fn all_rows_with_search(c: &Config, devices: &[String]) -> Vec<(SettingRow, bool
         )
         .choice_labeled(
             "video.deinterlace",
-            "Deinterlacing",
-            "Remove the comb-like lines of interlaced video (TV recordings, DVDs). Automatic only does it for interlaced video.",
+            i18n::tr_mark("Deinterlacing"),
+            i18n::tr_mark("Remove the comb-like lines of interlaced video (TV recordings, DVDs). Automatic only does it for interlaced video."),
             &schema::get(c, "video.deinterlace"),
             &schema::keys(schema::AUTO_ALWAYS_OFF),
             &schema::labels(schema::AUTO_ALWAYS_OFF),
         )
-        .header("Snapshots")
-        .path("video.screenshot_dir", "Save snapshots to", "Folder for snapshots of the video.", &c.video.screenshot_dir)
+        .header(i18n::tr_mark("Snapshots"))
+        .path(
+            "video.screenshot_dir",
+            i18n::tr_mark("Save snapshots to"),
+            i18n::tr_mark("Folder for snapshots of the video."),
+            &c.video.screenshot_dir,
+        )
         .seg_labeled(
             "video.screenshot_format",
-            "Format",
-            "PNG keeps every pixel; JPG and WebP files are smaller.",
+            i18n::tr_mark("Format"),
+            i18n::tr_mark("PNG keeps every pixel; JPG and WebP files are smaller."),
             &schema::get(c, "video.screenshot_format"),
             &schema::keys(schema::SNAPSHOT_FORMAT),
             &schema::labels(schema::SNAPSHOT_FORMAT),
@@ -832,199 +1195,361 @@ fn all_rows_with_search(c: &Config, devices: &[String]) -> Vec<(SettingRow, bool
     // ---------- Audio ----------
     let mut dev_keys: Vec<&str> = vec!["auto"];
     dev_keys.extend(devices.iter().map(String::as_str).filter(|d| *d != "auto"));
-    let mut dev_labels: Vec<&str> = vec![crate::i18n::tr(schema::AUDIO_DEVICE[0].1)];
+    let mut dev_labels: Vec<&str> = vec![i18n::tr(schema::AUDIO_DEVICE[0].1)];
     dev_labels.extend(devices.iter().map(String::as_str).filter(|d| *d != "auto"));
     let rg_keys: Vec<&str> = config::REPLAYGAIN.iter().map(|(id, _)| *id).collect();
     let rg_labels: Vec<&str> = config::REPLAYGAIN
         .iter()
-        .map(|(_, l)| crate::i18n::tr(l))
+        .map(|(_, l)| i18n::tr(l))
         .collect();
     let rg_on = c.audio.replaygain != "off";
+    let crossfade_labels = [
+        i18n::tr("Off").to_string(),
+        i18n::tr1("{} s", 6),
+        i18n::tr1("{} s", 12),
+    ];
+    let crossfade_label_refs: Vec<&str> = crossfade_labels.iter().map(String::as_str).collect();
     r.cat("Audio")
-        .header("Output")
-        .toggle("audio.enabled", "Enable audio", "Off plays video without sound.", c.audio.enabled)
+        .header(i18n::tr_mark("Output"))
+        .toggle(
+            "audio.enabled",
+            i18n::tr_mark("Enable audio"),
+            i18n::tr_mark("Off plays video without sound."),
+            c.audio.enabled,
+        )
         .choice_labeled(
             "audio.device",
-            "Output device",
-            "Where the sound plays. System default follows your desktop's choice.",
+            i18n::tr_mark("Output device"),
+            i18n::tr_mark("Where the sound plays. System default follows your desktop's choice."),
             &schema::get(c, "audio.device"),
             &dev_keys,
             &dev_labels,
         )
-        .header("Volume")
-        .slider("audio.volume_max", "Maximum volume", "How far the volume goes. Above 100% makes quiet files louder but may distort.", c.audio.volume_max as f64, (100.0, 300.0, 10.0), &["100%", "200%", "300%"])
-        .slider("audio.startup_volume", "Startup volume", "Volume when Vivi starts.", c.audio.startup_volume as f64, (0.0, 100.0, 5.0), &["0%", "50%", "100%"])
-        .header("Volume leveling")
+        .header(i18n::tr_mark("Volume"))
+        .slider(
+            "audio.volume_max",
+            i18n::tr_mark("Maximum volume"),
+            i18n::tr_mark("How far the volume goes. Above 100% makes quiet files louder but may distort."),
+            c.audio.volume_max as f64,
+            (100.0, 300.0, 10.0),
+            &["100%", "200%", "300%"],
+        )
+        .slider(
+            "audio.startup_volume",
+            i18n::tr_mark("Startup volume"),
+            i18n::tr_mark("Volume when Vivi starts."),
+            c.audio.startup_volume as f64,
+            (0.0, 100.0, 5.0),
+            &["0%", "50%", "100%"],
+        )
+        .header(i18n::tr_mark("Volume leveling"))
         .choice_labeled(
             "audio.replaygain",
-            "ReplayGain",
-            "Even out the volume between tracks with the ReplayGain tags in the files: per track, or per album so an album keeps its own dynamics. Album uses the track value where a file has no album value.",
+            i18n::tr_mark("ReplayGain"),
+            i18n::tr_mark("Even out the volume between tracks with the ReplayGain tags in the files: per track, or per album so an album keeps its own dynamics. Album uses the track value where a file has no album value."),
             &schema::get(c, "audio.replaygain"),
             &rg_keys,
             &rg_labels,
         )
-        .slider("audio.preamp", "Preamp (dB)", "Added to the ReplayGain value.", c.audio.preamp, (-15.0, 15.0, 0.5), &["−15 dB", "0 dB", "+15 dB"])
+        .slider(
+            "audio.preamp",
+            i18n::tr_mark("Preamp (dB)"),
+            i18n::tr_mark("Added to the ReplayGain value."),
+            c.audio.preamp,
+            (-15.0, 15.0, 0.5),
+            &["−15 dB", "0 dB", "+15 dB"],
+        )
         .depends(rg_on)
-        .toggle("audio.prevent_clipping", "Prevent clipping", "Lower the gain where ReplayGain would push the peaks of a track past full scale.", c.audio.prevent_clipping)
+        .toggle(
+            "audio.prevent_clipping",
+            i18n::tr_mark("Prevent clipping"),
+            i18n::tr_mark("Lower the gain where ReplayGain would push the peaks of a track past full scale."),
+            c.audio.prevent_clipping,
+        )
         .depends(rg_on)
-        .slider("audio.untagged_gain", "Files without tags (dB)", "Gain for files that have no ReplayGain tags.", c.audio.untagged_gain, (-15.0, 15.0, 0.5), &["−15 dB", "0 dB", "+15 dB"])
+        .slider(
+            "audio.untagged_gain",
+            i18n::tr_mark("Files without tags (dB)"),
+            i18n::tr_mark("Gain for files that have no ReplayGain tags."),
+            c.audio.untagged_gain,
+            (-15.0, 15.0, 0.5),
+            &["−15 dB", "0 dB", "+15 dB"],
+        )
         .depends(rg_on)
-        .toggle("audio.normalize", "Normalize loudness", "Make quiet and loud passages more even while playing (dynamic range compression).", c.audio.normalize)
-        .header("Between tracks")
-        .toggle("audio.gapless", "Gapless playback", "Play music tracks back to back without a gap. Video and streams are not affected.", c.audio.gapless)
-        .slider("audio.crossfade_secs", "Crossfade (s)", "Fade the ending track out and the next one in, half of this time each (a short dip, not an overlap). Music only; skipped between tracks of the same album while gapless playback is on.", c.audio.crossfade_secs as f64, (0.0, config::CROSSFADE_MAX as f32, 1.0), &["Off", "6 s", "12 s"])
-        .header("Tracks")
-        .text("audio.language", "Preferred audio language", "Language codes in order of preference, separated by commas, e.g. uk,en.", &c.audio.language, "e.g. uk,en")
+        .toggle(
+            "audio.normalize",
+            i18n::tr_mark("Normalize loudness"),
+            i18n::tr_mark("Make quiet and loud passages more even while playing (dynamic range compression)."),
+            c.audio.normalize,
+        )
+        .header(i18n::tr_mark("Between tracks"))
+        .toggle(
+            "audio.gapless",
+            i18n::tr_mark("Gapless playback"),
+            i18n::tr_mark("Play music tracks back to back without a gap. Video and streams are not affected."),
+            c.audio.gapless,
+        )
+        .slider(
+            "audio.crossfade_secs",
+            i18n::tr_mark("Crossfade (s)"),
+            i18n::tr_mark("Fade the ending track out and the next one in, half of this time each (a short dip, not an overlap). Music only; skipped between tracks of the same album while gapless playback is on."),
+            c.audio.crossfade_secs as f64,
+            (0.0, config::CROSSFADE_MAX as f32, 1.0),
+            &crossfade_label_refs,
+        )
+        .header(i18n::tr_mark("Tracks"))
+        .text(
+            "audio.language",
+            i18n::tr_mark("Preferred audio language"),
+            i18n::tr_mark("Language codes in order of preference, separated by commas, e.g. uk,en."),
+            &c.audio.language,
+            i18n::tr("e.g. uk,en"),
+        )
         .advanced()
-        .slider("audio.delay", "Default audio delay (s)", "Shift the sound of every file by this much; per-show presets can override it.", c.audio.delay, (-2.0, 2.0, 0.05), &[]);
+        .slider(
+            "audio.delay",
+            i18n::tr_mark("Default audio delay (s)"),
+            i18n::tr_mark("Shift the sound of every file by this much; per-show presets can override it."),
+            c.audio.delay,
+            (-2.0, 2.0, 0.05),
+            &[],
+        );
 
     // ---------- Subtitles ----------
     let sub_on = c.subtitles.enabled;
     r.cat("Subtitles")
-        .header("Tracks and languages")
-        .toggle("subtitles.enabled", "Enable subtitles", "Show subtitles when a file has them.", sub_on)
-        .text("subtitles.language", "Preferred language", "Language codes in order of preference, separated by commas, e.g. uk,en.", &c.subtitles.language, "e.g. uk,en")
+        .header(i18n::tr_mark("Tracks and languages"))
+        .toggle(
+            "subtitles.enabled",
+            i18n::tr_mark("Enable subtitles"),
+            i18n::tr_mark("Show subtitles when a file has them."),
+            sub_on,
+        )
+        .text(
+            "subtitles.language",
+            i18n::tr_mark("Preferred language"),
+            i18n::tr_mark("Language codes in order of preference, separated by commas, e.g. uk,en."),
+            &c.subtitles.language,
+            i18n::tr("e.g. uk,en"),
+        )
         .choice_labeled(
             "subtitles.encoding",
-            "Text encoding",
-            "Character set of text subtitles; Detect automatically suits most files. Change it when letters show up garbled.",
+            i18n::tr_mark("Text encoding"),
+            i18n::tr_mark("Character set of text subtitles; Detect automatically suits most files. Change it when letters show up garbled."),
             &schema::get(c, "subtitles.encoding"),
             &schema::keys(schema::SUB_ENCODING),
             &schema::labels(schema::SUB_ENCODING),
         )
-        .header("Loading subtitles")
+        .header(i18n::tr_mark("Loading subtitles"))
         .choice_labeled(
             "subtitles.auto_load",
-            "Load subtitle files automatically",
-            "Load subtitle files (.srt, .ass, …) found next to the video.",
+            i18n::tr_mark("Load subtitle files automatically"),
+            i18n::tr_mark("Load subtitle files (.srt, .ass, …) found next to the video."),
             &schema::get(c, "subtitles.auto_load"),
             &schema::keys(schema::SUB_AUTO),
             &schema::labels(schema::SUB_AUTO),
         )
-        .section("Appearance", "Text subtitles only; styled (ASS) subtitles keep their own look.", &[])
-        .text("subtitles.font", "Font", "Font family name, e.g. Noto Sans.", &c.subtitles.font, "sans-serif")
-        .slider("subtitles.scale", "Font size", "1.0 is the normal size.", c.subtitles.scale, (0.5, 3.0, 0.1), &[])
-        .toggle("subtitles.bold", "Bold", "", c.subtitles.bold)
-        .color("subtitles.color", "Text color", "Other colors can be set as #RRGGBB in config.toml.", &c.subtitles.color, &SUB_TEXT_COLORS)
-        .slider("subtitles.opacity", "Text opacity", "Opacity of the text color.", c.subtitles.opacity as f64, (0.0, 100.0, 5.0), &["0%", "50%", "100%"])
+        .section(
+            i18n::tr_mark("Appearance"),
+            i18n::tr_mark("Text subtitles only; styled (ASS) subtitles keep their own look."),
+            &[],
+        )
+        .text(
+            "subtitles.font",
+            i18n::tr_mark("Font"),
+            i18n::tr_mark("Font family name, e.g. Noto Sans."),
+            &c.subtitles.font,
+            "sans-serif",
+        )
+        .slider(
+            "subtitles.scale",
+            i18n::tr_mark("Font size"),
+            i18n::tr_mark("1.0 is the normal size."),
+            c.subtitles.scale,
+            (0.5, 3.0, 0.1),
+            &[],
+        )
+        .toggle("subtitles.bold", i18n::tr_mark("Bold"), "", c.subtitles.bold)
+        .color(
+            "subtitles.color",
+            i18n::tr_mark("Text color"),
+            i18n::tr_mark("Other colors can be set as #RRGGBB in config.toml."),
+            &c.subtitles.color,
+            &SUB_TEXT_COLORS,
+        )
+        .slider(
+            "subtitles.opacity",
+            i18n::tr_mark("Text opacity"),
+            i18n::tr_mark("Opacity of the text color."),
+            c.subtitles.opacity as f64,
+            (0.0, 100.0, 5.0),
+            &["0%", "50%", "100%"],
+        )
         .choice_labeled(
             "subtitles.outline",
-            "Outline thickness",
-            "Border around the letters.",
+            i18n::tr_mark("Outline thickness"),
+            i18n::tr_mark("Border around the letters."),
             outline_label(c.subtitles.outline),
             &["None", "Thin", "Normal", "Thick"],
             &[
-                crate::i18n::tr("None"),
-                crate::i18n::tr("Thin"),
-                crate::i18n::tr("Normal"),
-                crate::i18n::tr("Thick"),
+                i18n::tr("None"),
+                i18n::tr("Thin"),
+                i18n::tr("Normal"),
+                i18n::tr("Thick"),
             ],
         )
-        .color("subtitles.outline_color", "Outline color", "Other colors can be set as #RRGGBB in config.toml.", &c.subtitles.outline_color, &SUB_OUTLINE_COLORS)
-        .toggle("subtitles.shadow", "Shadow", "Drop shadow under the text.", c.subtitles.shadow)
+        .color(
+            "subtitles.outline_color",
+            i18n::tr_mark("Outline color"),
+            i18n::tr_mark("Other colors can be set as #RRGGBB in config.toml."),
+            &c.subtitles.outline_color,
+            &SUB_OUTLINE_COLORS,
+        )
+        .toggle(
+            "subtitles.shadow",
+            i18n::tr_mark("Shadow"),
+            i18n::tr_mark("Drop shadow under the text."),
+            c.subtitles.shadow,
+        )
         .advanced()
-        .slider("subtitles.position", "Vertical position", "100 is the bottom edge of the picture; lower values move subtitles up.", c.subtitles.position as f64, (50.0, 150.0, 1.0), &[]);
+        .slider(
+            "subtitles.position",
+            i18n::tr_mark("Vertical position"),
+            i18n::tr_mark("100 is the bottom edge of the picture; lower values move subtitles up."),
+            c.subtitles.position as f64,
+            (50.0, 150.0, 1.0),
+            &[],
+        );
 
     // ---------- Library ----------
     library_folders(&mut r);
-    r.header("Metadata and artwork")
-        .toggle("library.thumbnails", "Thumbnails", "Make video thumbnails and album covers with ffmpeg (if installed), cached in ~/.cache/vivi/thumbs.", c.library.thumbnails)
+    let (cache_info_en, cache_info_loc) = image_cache_info();
+    r.header(i18n::tr_mark("Metadata and artwork"))
+        .toggle(
+            "library.thumbnails",
+            i18n::tr_mark("Thumbnails"),
+            i18n::tr_mark("Make video thumbnails and album covers with ffmpeg (if installed), cached in ~/.cache/vivi/thumbs."),
+            c.library.thumbnails,
+        )
         .advanced()
-        .action("library.clear_thumbs", "Clear image cache", &image_cache_info(), "Clear")
-        .stub_toggle(config::HIDDEN_FILES.0, "Include hidden files", "Also add files whose names start with a dot.", config::HIDDEN_FILES.1);
+        .push_localized(
+            "library.clear_thumbs",
+            i18n::tr_mark("Clear image cache"),
+            i18n::tr("Clear image cache"),
+            &cache_info_en,
+            &cache_info_loc,
+            "action",
+            i18n::tr("Clear").into(),
+        )
+        .stub_toggle(
+            config::HIDDEN_FILES.0,
+            i18n::tr_mark("Include hidden files"),
+            i18n::tr_mark("Also add files whose names start with a dot."),
+            config::HIDDEN_FILES.1,
+        );
 
     // ---------- Network ----------
     r.cat("Network")
-        .header("Buffering")
+        .header(i18n::tr_mark("Buffering"))
         .choice_labeled(
             "network.buffering",
-            "Buffering",
-            "How much of a stream is loaded ahead: Low 32 MiB, Normal 150 MiB, High 512 MiB.",
+            i18n::tr_mark("Buffering"),
+            i18n::tr_mark(
+                "How much of a stream is loaded ahead: Low 32 MiB, Normal 150 MiB, High 512 MiB.",
+            ),
             &c.network.buffering,
             &["Low", "Normal", "High"],
-            &[
-                crate::i18n::tr("Low"),
-                crate::i18n::tr("Normal"),
-                crate::i18n::tr("High"),
-            ],
+            &[i18n::tr("Low"), i18n::tr("Normal"), i18n::tr("High")],
         )
         .choice_labeled(
             "network.cache",
-            "Cache",
-            "Keep a read-ahead cache. Automatic uses it for network streams only.",
+            i18n::tr_mark("Cache"),
+            i18n::tr_mark("Keep a read-ahead cache. Automatic uses it for network streams only."),
             &schema::get(c, "network.cache"),
             &schema::keys(schema::AUTO_ALWAYS_OFF),
             &schema::labels(schema::AUTO_ALWAYS_OFF),
         )
         .slider(
             "network.cache_secs",
-            "Read ahead (s)",
-            "Seconds of a stream to load ahead.",
+            i18n::tr_mark("Read ahead (s)"),
+            i18n::tr_mark("Seconds of a stream to load ahead."),
             c.network.cache_secs as f64,
             (5.0, 600.0, 5.0),
             &[],
         )
-        .header("Proxy")
+        .header(i18n::tr_mark("Proxy"))
         .text(
             "network.http_proxy",
-            "HTTP proxy",
-            "e.g. http://host:3128. Empty uses no proxy.",
+            i18n::tr_mark("HTTP proxy"),
+            i18n::tr_mark("e.g. http://host:3128. Empty uses no proxy."),
             &c.network.http_proxy,
-            "System proxy",
+            i18n::tr("System proxy"),
         )
-        .header("Security")
+        .header(i18n::tr_mark("Security"))
         .toggle(
             "network.tls_verify",
-            "Verify certificates against the system trust store",
-            "Refuse HTTPS streams whose certificate the system does not trust.",
+            i18n::tr_mark("Verify certificates against the system trust store"),
+            i18n::tr_mark("Refuse HTTPS streams whose certificate the system does not trust."),
             c.network.tls_verify,
         )
         .advanced()
         .text(
             "network.user_agent",
-            "User agent",
-            "How Vivi introduces itself to web servers. Empty uses mpv's default.",
+            i18n::tr_mark("User agent"),
+            i18n::tr_mark("How Vivi introduces itself to web servers. Empty uses mpv's default."),
             &c.network.user_agent,
             "",
         );
 
     // ---------- Performance ----------
     r.cat("Performance")
-        .header("Decoding")
+        .header(i18n::tr_mark("Decoding"))
         .choice_labeled(
             "playback.hwdec",
-            "Hardware-accelerated decoding",
-            "Decode video on the graphics card. Automatic (safe) uses it where it is known to work; Off decodes on the processor.",
+            i18n::tr_mark("Hardware-accelerated decoding"),
+            i18n::tr_mark("Decode video on the graphics card. Automatic (safe) uses it where it is known to work; Off decodes on the processor."),
             &schema::get(c, "playback.hwdec"),
             &schema::keys(schema::HWDEC),
             &schema::labels(schema::HWDEC),
         )
         .choice_labeled(
             "performance.skip_loop_filter",
-            "Skip the H.264 loop filter",
-            "Faster decoding of H.264 video on slow systems, at some cost in picture quality.",
+            i18n::tr_mark("Skip the H.264 loop filter"),
+            i18n::tr_mark("Faster decoding of H.264 video on slow systems, at some cost in picture quality."),
             &schema::get(c, "performance.skip_loop_filter"),
             &schema::keys(schema::LOOP_FILTER),
             &schema::labels(schema::LOOP_FILTER),
         )
-        .slider("performance.threads", "Decoding threads", "0 picks the number automatically.", c.performance.threads as f64, (0.0, 16.0, 1.0), &[])
-        .header("Smooth playback")
-        .toggle("performance.framedrop", "Drop frames when the system can't keep up", "Keeps the picture in time with the sound on slow systems.", c.performance.framedrop)
+        .slider(
+            "performance.threads",
+            i18n::tr_mark("Decoding threads"),
+            i18n::tr_mark("0 picks the number automatically."),
+            c.performance.threads as f64,
+            (0.0, 16.0, 1.0),
+            &[],
+        )
+        .header(i18n::tr_mark("Smooth playback"))
+        .toggle(
+            "performance.framedrop",
+            i18n::tr_mark("Drop frames when the system can't keep up"),
+            i18n::tr_mark("Keeps the picture in time with the sound on slow systems."),
+            c.performance.framedrop,
+        )
         .advanced()
         .choice_labeled(
             "performance.video_sync",
-            "Clock synchronisation",
-            "What keeps the video in time: the sound, or the display's refresh rate.",
+            i18n::tr_mark("Clock synchronisation"),
+            i18n::tr_mark("What keeps the video in time: the sound, or the display's refresh rate."),
             &schema::get(c, "performance.video_sync"),
             &schema::keys(schema::VIDEO_SYNC),
             &schema::labels(schema::VIDEO_SYNC),
         );
 
     // ---------- Recording ----------
-    r.cat("Recording").header("Recording").path(
+    r.cat("Recording").header(i18n::tr_mark("Recording")).path(
         "recording.dir",
-        "Save recordings to",
-        "Where recordings of live streams (R) are saved. Empty: your Videos folder.",
+        i18n::tr_mark("Save recordings to"),
+        i18n::tr_mark("Where recordings of live streams (R) are saved. Empty: your Videos folder."),
         &c.recording.dir,
     );
 
@@ -1214,6 +1739,75 @@ mod tests {
         assert!(
             zh_hits.iter().any(|r| r.id.as_str() == "general.language"),
             "Localized query should find general.language under zh-CN"
+        );
+    }
+
+    #[test]
+    fn i18n_settings_rows() {
+        let _guard = crate::i18n::TestLocaleGuard::set("zh-CN");
+        let c = Config::default();
+
+        let rows = all_rows(&c, &[]);
+        let lang = rows
+            .iter()
+            .find(|(r, _)| r.id.as_str() == "general.language")
+            .map(|(r, _)| r)
+            .expect("general.language row");
+        assert_eq!(lang.id.as_str(), "general.language");
+        assert_eq!(lang.title.as_str(), "界面语言");
+        assert_eq!(
+            lang.options
+                .iter()
+                .map(|s| s.to_string())
+                .collect::<Vec<_>>(),
+            ["system", "en", "zh-CN"]
+        );
+        assert_eq!(lang.labels.row_data(0).unwrap().as_str(), "跟随系统");
+
+        let dev = rows
+            .iter()
+            .find(|(r, _)| r.id.as_str() == "audio.device")
+            .map(|(r, _)| r)
+            .expect("audio.device row");
+        assert_eq!(dev.options.row_data(0).unwrap().as_str(), "auto");
+        assert_eq!(dev.labels.row_data(0).unwrap().as_str(), "跟随系统");
+
+        let en_hits = filtered(&c, &[], 0, "Interface language", false);
+        assert!(en_hits.iter().any(|r| r.id.as_str() == "general.language"));
+        let zh_hits = filtered(&c, &[], 0, "界面语言", false);
+        assert!(zh_hits.iter().any(|r| r.id.as_str() == "general.language"));
+
+        // ExtWin gear rows keep canonical action IDs on move buttons while allowing localized labels.
+        let m = crate::plugins::Manifest::builtin("demo", "Demo", "Demo plugin", "plugins")
+            .source("open")
+            .contribute(crate::plugins::contrib::HOME_WIDGET, "Demo", "open");
+        let mut er = Rows::new(&c, "Extensions");
+        crate::extwin::gear_rows(&mut er, &m);
+        let src_move =
+            er.v.iter()
+                .find(|(r, _)| r.id.as_str() == "src.demo")
+                .map(|(r, _)| r)
+                .expect("src.demo row");
+        assert_eq!(
+            src_move
+                .actions
+                .iter()
+                .map(|s| s.to_string())
+                .collect::<Vec<_>>(),
+            ["up", "down"]
+        );
+        let home_move =
+            er.v.iter()
+                .find(|(r, _)| r.id.as_str() == "src.demo.home")
+                .map(|(r, _)| r)
+                .expect("src.demo.home row");
+        assert_eq!(
+            home_move
+                .actions
+                .iter()
+                .map(|s| s.to_string())
+                .collect::<Vec<_>>(),
+            ["up", "down"]
         );
     }
 }

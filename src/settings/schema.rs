@@ -4,6 +4,7 @@
 //! Ids that need more than an assignment (file pickers, rescans, presets) stay in `settings.rs`.
 
 use crate::config::{self, Config};
+use crate::i18n;
 use crate::mouse;
 
 pub(super) struct Field {
@@ -37,77 +38,92 @@ pub(super) fn speed_step_label(s: f64) -> String {
 
 /// Stored value ↔ label of choices whose mpv values are not words people use.
 pub(super) type Labels = [(&'static str, &'static str)];
-pub(super) const AUTO_ALWAYS_OFF: &Labels =
-    &[("auto", "Automatic"), ("yes", "Always"), ("no", "Off")];
+pub(super) const AUTO_ALWAYS_OFF: &Labels = &[
+    ("auto", i18n::tr_mark("Automatic")),
+    ("yes", i18n::tr_mark("Always")),
+    ("no", i18n::tr_mark("Off")),
+];
 pub(super) const SUB_AUTO: &Labels = &[
-    ("no", "Off"),
-    ("exact", "Same name as the video"),
-    ("fuzzy", "Names containing the video's name"),
-    ("all", "Every subtitle file in the folder"),
+    ("no", i18n::tr_mark("Off")),
+    ("exact", i18n::tr_mark("Same name as the video")),
+    ("fuzzy", i18n::tr_mark("Names containing the video's name")),
+    ("all", i18n::tr_mark("Every subtitle file in the folder")),
 ];
 
 /// Settings → Interface → Appearance → Panel transparency (#95).
 pub(super) const PANEL_GLASS: &Labels = &[
-    ("solid", "Solid"),
-    ("slight", "Slightly transparent"),
-    ("clear", "Transparent"),
+    ("solid", i18n::tr_mark("Solid")),
+    ("slight", i18n::tr_mark("Slightly transparent")),
+    ("clear", i18n::tr_mark("Transparent")),
 ];
 /// Settings → Interface → Auto-hide (#98).
 pub(super) const AUTOHIDE_MODE: &Labels = &[
-    ("delay", "After a delay"),
-    ("fullscreen", "Only in fullscreen"),
-    ("never", "Never"),
+    ("delay", i18n::tr_mark("After a delay")),
+    ("fullscreen", i18n::tr_mark("Only in fullscreen")),
+    ("never", i18n::tr_mark("Never")),
 ];
 pub(super) const AUTOHIDE_WAKE: &Labels = &[
-    ("move", "Any mouse movement"),
-    ("nudge", "Mouse movement, ignoring small bumps"),
-    ("edge", "Mouse near the top or bottom edge"),
+    ("move", i18n::tr_mark("Any mouse movement")),
+    (
+        "nudge",
+        i18n::tr_mark("Mouse movement, ignoring small bumps"),
+    ),
+    ("edge", i18n::tr_mark("Mouse near the top or bottom edge")),
 ];
 pub(super) const AUTOHIDE_KEYS: &Labels = &[
-    ("any", "Any key"),
-    ("seek", "Seek and volume keys, briefly"),
-    ("none", "No keys"),
+    ("any", i18n::tr_mark("Any key")),
+    ("seek", i18n::tr_mark("Seek and volume keys, briefly")),
+    ("none", i18n::tr_mark("No keys")),
 ];
-pub(super) const AUTOHIDE_ANIM: &Labels =
-    &[("instant", "Instant"), ("fade", "Fade"), ("slide", "Slide")];
+pub(super) const AUTOHIDE_ANIM: &Labels = &[
+    ("instant", i18n::tr_mark("Instant")),
+    ("fade", i18n::tr_mark("Fade")),
+    ("slide", i18n::tr_mark("Slide")),
+];
 
 pub(super) const HWDEC: &Labels = &[
-    ("auto-safe", "Automatic (safe)"),
-    ("auto", "Automatic (any method)"),
-    ("vaapi", "VA-API (Linux)"),
-    ("nvdec", "NVDEC (NVIDIA)"),
-    ("vulkan", "Vulkan"),
-    ("videotoolbox", "VideoToolbox (macOS)"),
-    ("d3d11va", "Direct3D 11 (Windows)"),
-    ("no", "Off (decode on the processor)"),
+    ("auto-safe", i18n::tr_mark("Automatic (safe)")),
+    ("auto", i18n::tr_mark("Automatic (any method)")),
+    ("vaapi", i18n::tr_mark("VA-API (Linux)")),
+    ("nvdec", i18n::tr_mark("NVDEC (NVIDIA)")),
+    ("vulkan", i18n::tr_mark("Vulkan")),
+    ("videotoolbox", i18n::tr_mark("VideoToolbox (macOS)")),
+    ("d3d11va", i18n::tr_mark("Direct3D 11 (Windows)")),
+    ("no", i18n::tr_mark("Off (decode on the processor)")),
 ];
 pub(super) const LOOP_FILTER: &Labels = &[
-    ("default", "Off"),
-    ("nonref", "Light (non-reference frames)"),
-    ("bidir", "Medium (B-frames)"),
-    ("nonkey", "Strong (all but keyframes)"),
-    ("all", "Always (fastest, lowest quality)"),
+    ("default", i18n::tr_mark("Off")),
+    ("nonref", i18n::tr_mark("Light (non-reference frames)")),
+    ("bidir", i18n::tr_mark("Medium (B-frames)")),
+    ("nonkey", i18n::tr_mark("Strong (all but keyframes)")),
+    ("all", i18n::tr_mark("Always (fastest, lowest quality)")),
 ];
 pub(super) const VIDEO_SYNC: &Labels = &[
-    ("audio", "Follow the audio"),
-    ("display-resample", "Follow the display, adjust the audio"),
-    ("display-vdrop", "Follow the display, drop frames"),
-    ("desync", "Don't synchronise"),
+    ("audio", i18n::tr_mark("Follow the audio")),
+    (
+        "display-resample",
+        i18n::tr_mark("Follow the display, adjust the audio"),
+    ),
+    (
+        "display-vdrop",
+        i18n::tr_mark("Follow the display, drop frames"),
+    ),
+    ("desync", i18n::tr_mark("Don't synchronise")),
 ];
 pub(super) const SUB_ENCODING: &Labels = &[
-    ("auto", "Detect automatically"),
-    ("utf8", "Unicode (UTF-8)"),
-    ("cp1251", "Cyrillic (Windows-1251)"),
-    ("cp1252", "Western (Windows-1252)"),
-    ("latin1", "Western (ISO-8859-1)"),
-    ("koi8-u", "Ukrainian (KOI8-U)"),
-    ("shift_jis", "Japanese (Shift JIS)"),
-    ("gb18030", "Chinese (GB18030)"),
+    ("auto", i18n::tr_mark("Detect automatically")),
+    ("utf8", i18n::tr_mark("Unicode (UTF-8)")),
+    ("cp1251", i18n::tr_mark("Cyrillic (Windows-1251)")),
+    ("cp1252", i18n::tr_mark("Western (Windows-1252)")),
+    ("latin1", i18n::tr_mark("Western (ISO-8859-1)")),
+    ("koi8-u", i18n::tr_mark("Ukrainian (KOI8-U)")),
+    ("shift_jis", i18n::tr_mark("Japanese (Shift JIS)")),
+    ("gb18030", i18n::tr_mark("Chinese (GB18030)")),
 ];
 pub(super) const SNAPSHOT_FORMAT: &Labels = &[("png", "PNG"), ("jpg", "JPG"), ("webp", "WebP")];
 
 /// mpv's `auto` audio device; the others are shown by their mpv names.
-pub(super) const AUDIO_DEVICE: &Labels = &[("auto", "System default")];
+pub(super) const AUDIO_DEVICE: &Labels = &[("auto", i18n::tr_mark("System default"))];
 
 /// The canonical keys of a choice, in order.
 pub(super) fn keys(t: &Labels) -> Vec<&'static str> {

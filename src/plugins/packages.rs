@@ -26,6 +26,7 @@
 //! results come back to the UI thread with `slint::invoke_from_event_loop`.
 
 use super::{Manifest, Origin, SettingKind, SettingSpec};
+use crate::i18n;
 use crate::AppWindow;
 use serde::Deserialize;
 use sha2::{Digest, Sha256};
@@ -49,9 +50,12 @@ const MAX_DOWNLOAD: u64 = 20 << 20;
 const MAX_UNPACKED: u64 = 50 << 20;
 /// Permissions a package may declare; shown before install.
 pub const PERMISSIONS: [(&str, &str); 3] = [
-    ("network", "connect to the internet"),
-    ("filesystem", "read and write files outside its own folder"),
-    ("subprocess", "run other programs"),
+    ("network", i18n::tr_mark("connect to the internet")),
+    (
+        "filesystem",
+        i18n::tr_mark("read and write files outside its own folder"),
+    ),
+    ("subprocess", i18n::tr_mark("run other programs")),
 ];
 
 /// Catalog URL; `VIVI_PLUGIN_INDEX` overrides it (testing, mirrors).
@@ -205,11 +209,11 @@ impl Deprecation {
             return self.message.clone();
         }
         if self.since.is_empty() {
-            format!("{name} is deprecated.")
+            i18n::tr1("{} is deprecated.", name)
         } else {
-            format!(
-                "{name} is deprecated: built into Vivi since {}.",
-                self.since
+            i18n::tr_fmt(
+                "{name} is deprecated: built into Vivi since {version}.",
+                &[("name", &name), ("version", &self.since)],
             )
         }
     }
@@ -217,12 +221,12 @@ impl Deprecation {
     /// One-line toast: "The Equalizer plugin is deprecated: built into Vivi 0.13.0".
     pub fn short(&self, name: &str) -> String {
         if self.replacement.starts_with("builtin:") && !self.since.is_empty() {
-            format!(
-                "The {name} plugin is deprecated: built into Vivi {}",
-                self.since
+            i18n::tr_fmt(
+                "The {name} plugin is deprecated: built into Vivi {version}",
+                &[("name", &name), ("version", &self.since)],
             )
         } else {
-            format!("The {name} plugin is deprecated")
+            i18n::tr1("The {} plugin is deprecated", name)
         }
     }
 
@@ -451,7 +455,7 @@ fn to_spec(s: &IndexSetting) -> Option<SettingSpec> {
         "text" => SettingKind::Text(String::new()),
         "secret" => SettingKind::Secret,
         "action" => SettingKind::Action(if s.label.is_empty() {
-            "Run".into()
+            i18n::tr("Run").into()
         } else {
             s.label.clone()
         }),
@@ -759,8 +763,25 @@ pub fn download(url: &str) -> Result<Vec<u8>, String> {
         .map_err(|e| e.to_string())
 }
 
-/// Permission keys → readable list.
+/// Permission keys → readable list (localized for UI).
 pub fn describe_permissions(p: &[String]) -> String {
+    if p.is_empty() {
+        return i18n::tr("No special permissions").into();
+    }
+    let v: Vec<String> = p
+        .iter()
+        .map(|k| {
+            PERMISSIONS
+                .iter()
+                .find(|(n, _)| n == k)
+                .map_or_else(|| k.clone(), |(_, d)| i18n::tr(d).to_string())
+        })
+        .collect();
+    i18n::tr1("Can {}", v.join(", "))
+}
+
+/// Permission keys → canonical English list (for bilingual search).
+pub fn describe_permissions_en(p: &[String]) -> String {
     if p.is_empty() {
         return "No special permissions".into();
     }
@@ -770,7 +791,7 @@ pub fn describe_permissions(p: &[String]) -> String {
             PERMISSIONS
                 .iter()
                 .find(|(n, _)| n == k)
-                .map_or_else(|| k.clone(), |(_, d)| d.to_string())
+                .map_or_else(|| k.clone(), |(_, d)| (*d).to_string())
         })
         .collect();
     format!("Can {}", v.join(", "))
@@ -885,7 +906,7 @@ fn show_deprecation_notice(tries: u32) {
     n.set_resume_text(msg.as_str().into());
     if d.can_open() {
         let label = if d.action.is_empty() {
-            "Open"
+            i18n::tr("Open")
         } else {
             d.action.as_str()
         };
@@ -977,7 +998,7 @@ pub fn check(manual: bool) {
         return;
     }
     if manual {
-        status("Checking for plugin updates…".into());
+        status(i18n::tr("Checking for plugin updates…").into());
     }
     let urls = index_urls();
     let url = urls[0].clone();
@@ -1014,21 +1035,29 @@ pub fn check(manual: bool) {
                     let up = updates();
                     if !up.is_empty() {
                         let names: Vec<&str> = up.iter().map(|e| e.name.as_str()).collect();
-                        toast(&format!(
+                        toast(&i18n::tr1(
                             "Plugin updates available: {} (Settings → Extensions)",
-                            names.join(", ")
+                            names.join(", "),
                         ));
                     }
                     status(match (manual, up.len()) {
-                        (_, 0) => format!("Catalog updated: {n} plugins, everything is up to date"),
-                        (_, u) => format!("{u} plugin update(s) available"),
+                        (_, 0) => i18n::tr_n(
+                            "Catalog updated: {n} plugin, everything is up to date",
+                            "Catalog updated: {n} plugins, everything is up to date",
+                            n as u64,
+                        ),
+                        (_, u) => i18n::tr_n(
+                            "{n} plugin update available",
+                            "{n} plugin updates available",
+                            u as u64,
+                        ),
                     });
                     if let Some(id) = with_state(|s| s.install_after_fetch.take()) {
                         if with_state(|s| s.catalog.iter().any(|e| e.id == id)) {
-                            action(&id, "Install");
+                            action(&id, "install");
                         } else {
                             with_state(|s| s.enable_after = None);
-                            status(format!("{id} is not in the plugin catalog"));
+                            status(i18n::tr1("{} is not in the plugin catalog", id));
                         }
                     }
                 }
@@ -1039,7 +1068,7 @@ pub fn check(manual: bool) {
                     });
                     eprintln!("vivi: plugin catalog {url}: {e}");
                     status(if manual {
-                        format!("Could not load the plugin catalog: {e}")
+                        i18n::tr1("Could not load the plugin catalog: {}", e)
                     } else {
                         String::new()
                     });
@@ -1055,11 +1084,14 @@ pub fn install(id: &str) {
         return;
     };
     if with_state(|s| s.busy.is_some()) {
-        status("Another plugin is being installed".into());
+        status(i18n::tr("Another plugin is being installed").into());
         return;
     }
     if !compatible(&entry.min_vivi) {
-        status(format!("{} needs Vivi {}", entry.name, entry.min_vivi));
+        status(i18n::tr_fmt(
+            "{name} needs Vivi {version}",
+            &[("name", &entry.name), ("version", &entry.min_vivi)],
+        ));
         return;
     }
     let bins = match entry.binaries_for(&platform()) {
@@ -1074,7 +1106,10 @@ pub fn install(id: &str) {
         s.busy = Some(id.into());
         s.confirm = None;
     });
-    status(format!("Downloading {} {}…", entry.name, entry.version));
+    status(i18n::tr_fmt(
+        "Downloading {name} {version}…",
+        &[("name", &entry.name), ("version", &entry.version)],
+    ));
     std::thread::spawn(move || {
         let res = download(&entry.url).and_then(|b| {
             let got = bins
@@ -1101,20 +1136,24 @@ pub fn install(id: &str) {
                         loaded = super::rescan_package(&i.manifest.id);
                     }
                     match (was, loaded) {
-                        (None, true) => {
-                            format!("Installed {} {}", i.manifest.name, i.manifest.version)
-                        }
-                        (None, false) => format!(
-                            "Installed {} {} (enable it to load)",
-                            i.manifest.name, i.manifest.version
+                        (None, true) => i18n::tr_fmt(
+                            "Installed {name} {version}",
+                            &[("name", &i.manifest.name), ("version", &i.manifest.version)],
                         ),
-                        (Some(_), _) => format!(
-                            "Updated {} to {}. Restart Vivi to use the new version",
-                            i.manifest.name, i.manifest.version
+                        (None, false) => i18n::tr_fmt(
+                            "Installed {name} {version} (enable it to load)",
+                            &[("name", &i.manifest.name), ("version", &i.manifest.version)],
+                        ),
+                        (Some(_), _) => i18n::tr_fmt(
+                            "Updated {name} to {version}. Restart Vivi to use the new version",
+                            &[("name", &i.manifest.name), ("version", &i.manifest.version)],
                         ),
                     }
                 }
-                Err(e) => format!("Could not install {}: {e}", entry.name),
+                Err(e) => i18n::tr_fmt(
+                    "Could not install {name}: {error}",
+                    &[("name", &entry.name), ("error", &e)],
+                ),
             };
             toast(&msg);
             status(msg);
@@ -1186,9 +1225,9 @@ pub fn action(id: &str, action_id: &str) {
             let new_perms = entry.permissions.iter().any(|p| !had.contains(p));
             if new_perms {
                 with_state(|s| s.confirm = Some(id.into()));
-                status(format!(
+                status(i18n::tr1(
                     "{} asks for permissions: review and allow",
-                    entry.name
+                    &entry.name,
                 ));
             } else {
                 install(id);
@@ -1208,15 +1247,15 @@ pub fn action(id: &str, action_id: &str) {
             let res = rollback(&r, id);
             super::rescan();
             status(match res {
-                Ok(v) => format!("Rolled back to {v}. Restart Vivi to use it"),
-                Err(e) => format!("Could not roll back: {e}"),
+                Ok(v) => i18n::tr1("Rolled back to {}. Restart Vivi to use it", v),
+                Err(e) => i18n::tr1("Could not roll back: {}", e),
             })
         }
         "uninstall" | "Uninstall" => {
             let res = remove(id, true);
             status(match res {
-                Ok(()) => "Uninstalled. A running script stops when Vivi restarts".into(),
-                Err(e) => format!("Could not uninstall: {e}"),
+                Ok(()) => i18n::tr("Uninstalled. A running script stops when Vivi restarts").into(),
+                Err(e) => i18n::tr1("Could not uninstall: {}", e),
             })
         }
         _ => {}
