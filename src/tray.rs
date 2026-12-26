@@ -16,6 +16,7 @@
 //!
 //! Windows / macOS: no tray yet; the close button quits.
 
+use crate::i18n;
 use crate::player::Player;
 use crate::AppWindow;
 use slint::ComponentHandle;
@@ -68,37 +69,42 @@ pub fn entries(s: &State) -> Vec<(i32, String, bool)> {
         if s.has_media {
             s.title.clone()
         } else {
-            "Nothing playing".into()
+            i18n::tr("Nothing playing").into()
         },
         false,
     )];
     v.push(sep(2));
     v.push((
         PLAY,
-        if s.playing { "Pause" } else { "Play" }.into(),
+        if s.playing {
+            i18n::tr("Pause")
+        } else {
+            i18n::tr("Play")
+        }
+        .into(),
         s.has_media,
     ));
-    v.push((PREV, "Previous".into(), s.has_media));
-    v.push((NEXT, "Next".into(), s.has_media));
+    v.push((PREV, i18n::tr("Previous").into(), s.has_media));
+    v.push((NEXT, i18n::tr("Next").into(), s.has_media));
     v.push(sep(6));
     v.push((
         SHOW,
         if s.visible {
-            "Hide window"
+            i18n::tr("Hide window")
         } else {
-            "Show window"
+            i18n::tr("Show window")
         }
         .into(),
         true,
     ));
     if !s.downloads.is_empty() {
-        v.push((DOWNLOADS, format!("Downloads: {}", s.downloads), true));
+        v.push((DOWNLOADS, i18n::tr1("Downloads: {}", &s.downloads), true));
     }
     for (i, (_, _, label)) in s.items.iter().enumerate() {
-        v.push((PLUGIN + i as i32, label.clone(), true));
+        v.push((PLUGIN + i as i32, i18n::tr_dyn(label).into_owned(), true));
     }
     v.push(sep(9));
-    v.push((QUIT, "Quit Vivi".into(), true));
+    v.push((QUIT, i18n::tr("Quit Vivi").into(), true));
     v
 }
 
@@ -124,10 +130,10 @@ pub fn tooltip(s: &State) -> String {
     let mut t = if s.has_media {
         format!("{} {}", if s.playing { "▶" } else { "⏸" }, s.title)
     } else {
-        "Nothing playing".into()
+        i18n::tr("Nothing playing").into()
     };
     if !s.downloads.is_empty() {
-        t.push_str(&format!("\nDownloads: {}", s.downloads));
+        t.push_str(&format!("\n{}", i18n::tr1("Downloads: {}", &s.downloads)));
     }
     t
 }
@@ -183,9 +189,9 @@ pub fn sync() {
     update();
 }
 
-/// Re-evaluate tray state after a locale switch.
+/// Re-evaluate and force-republish tray state after a locale switch.
 pub fn refresh_locale() {
-    update();
+    update_inner(true);
 }
 
 /// Hook the close button and start the tray shortly after startup.
@@ -259,6 +265,10 @@ fn attach(bus: linux::Bus) {
 
 /// Copy the player state to the tray and announce changes.
 fn update() {
+    update_inner(false);
+}
+
+fn update_inner(force: bool) {
     let state = UI.with(|u| {
         let u = u.borrow();
         let u = u.as_ref()?;
@@ -282,10 +292,10 @@ fn update() {
     UI.with(|u| {
         let mut u = u.borrow_mut();
         let Some(u) = u.as_mut() else { return };
-        if u.last == state {
+        if !force && u.last == state {
             return;
         }
-        let tip = tooltip(&state) != tooltip(&u.last);
+        let tip = force || tooltip(&state) != tooltip(&u.last);
         u.last = state.clone();
         #[cfg(target_os = "linux")]
         if let Some(b) = &u.bus {
@@ -884,6 +894,7 @@ mod tests {
 
     #[test]
     fn menu_follows_state() {
+        let _restore = crate::i18n::TestLocaleGuard::set("en");
         let mut s = State {
             title: "Low Tide".into(),
             playing: true,
@@ -921,5 +932,36 @@ mod tests {
         s.downloads.clear();
         assert_eq!(entries(&s)[0].1, "Nothing playing");
         assert!(!entries(&s).iter().any(|(i, _, _)| *i == DOWNLOADS));
+    }
+
+    #[test]
+    fn entries_localize_under_zh_cn() {
+        let _restore = crate::i18n::TestLocaleGuard::set("zh-CN");
+        let playing = State {
+            title: "Low Tide".into(),
+            playing: true,
+            has_media: true,
+            visible: true,
+            downloads: String::new(),
+            items: Vec::new(),
+        };
+        let e = entries(&playing);
+        assert_eq!(e.iter().find(|(id, _, _)| *id == PLAY).unwrap().1, "暂停");
+        assert_eq!(
+            e.iter().find(|(id, _, _)| *id == QUIT).unwrap().1,
+            "退出 Vivi"
+        );
+
+        let idle = State {
+            playing: false,
+            has_media: false,
+            ..playing
+        };
+        let e = entries(&idle);
+        assert_eq!(
+            e.iter().find(|(id, _, _)| *id == TITLE).unwrap().1,
+            "未在播放"
+        );
+        assert_eq!(e.iter().find(|(id, _, _)| *id == PLAY).unwrap().1, "播放");
     }
 }

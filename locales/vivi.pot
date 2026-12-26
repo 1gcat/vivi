@@ -39,6 +39,10 @@ msgstr ""
 msgid "60 min"
 msgstr ""
 
+#: src/abloop.rs:58
+msgid "A = {}, set B"
+msgstr ""
+
 #: src/settings/rows.rs:868
 msgid "A double-click also counts as two clicks."
 msgstr ""
@@ -51,8 +55,40 @@ msgstr ""
 msgid "A few keys worth knowing"
 msgstr ""
 
+#: src/dialogs.rs:252
+msgid "A playlist called “{}” already exists."
+msgstr ""
+
 #: ui/panel.slint:466
 msgid "A-B Loop"
+msgstr ""
+
+#: src/abloop.rs:178
+msgid "A-B loop cleared"
+msgstr ""
+
+#: src/keymap.rs:186
+msgid "A-B loop: clear"
+msgstr ""
+
+#: src/keymap.rs:188
+msgid "A-B loop: nudge the last set point by one frame"
+msgstr ""
+
+#: src/keymap.rs:183
+msgid "A-B loop: set A / set B / clear"
+msgstr ""
+
+#: src/keymap.rs:184
+msgid "A-B loop: set A here"
+msgstr ""
+
+#: src/keymap.rs:185
+msgid "A-B loop: set B here"
+msgstr ""
+
+#: src/status.rs:178
+msgid "A-B loop: {}"
 msgstr ""
 
 #: src/settings/rows.rs:931
@@ -80,15 +116,54 @@ msgstr ""
 msgid "Actions"
 msgstr ""
 
+#: src/libview.rs:498
+#: src/libview.rs:551
 #: ui/downloads.slint:88
 #: ui/panel.slint:208
 msgid "Add"
+msgstr ""
+
+#: src/menus.rs:613
+msgid "Add Audio Tracks"
+msgstr ""
+
+#: src/menus.rs:285
+msgid "Add Audio Track…"
+msgstr ""
+
+#: src/menus.rs:513
+msgid "Add File"
+msgstr ""
+
+#: src/menus.rs:514
+msgid "Add Folder"
+msgstr ""
+
+#: src/menus.rs:302
+msgid "Add Subtitle File…"
+msgstr ""
+
+#: src/menus.rs:607
+msgid "Add Subtitle Tracks"
+msgstr ""
+
+#: src/libview.rs:1798
+msgid "Add a folder to the library"
 msgstr ""
 
 #: src/settings/rows.rs:960
 msgid "Add a vivi-mcp entry to {path} (a .bak backup is kept)."
 msgstr ""
 
+#: src/menus.rs:941
+msgid "Add audio track"
+msgstr ""
+
+#: src/libview.rs:1574
+msgid "Add audio tracks"
+msgstr ""
+
+#: src/keymap.rs:208
 #: ui/panel.slint:649
 msgid "Add bookmark"
 msgstr ""
@@ -107,6 +182,14 @@ msgstr ""
 
 #: ui/panel.slint:740
 msgid "Add files or drop them on the window."
+msgstr ""
+
+#: src/dialogs.rs:188
+msgid "Add files to the playlist"
+msgstr ""
+
+#: src/libview.rs:1660
+msgid "Add files to the queue"
 msgstr ""
 
 #: ui/panel.slint:577
@@ -138,8 +221,30 @@ msgstr ""
 msgid "Add recent stream {}"
 msgstr ""
 
+#: src/menus.rs:939
+msgid "Add subtitle file"
+msgstr ""
+
+#: src/libview.rs:1572
+msgid "Add subtitle tracks"
+msgstr ""
+
+#: src/app/panel.rs:220
+msgid "Add subtitles"
+msgstr ""
+
 #: src/settings/rows.rs:383
 msgid "Add the folders that hold your videos and music. Vivi scans them, including sub-folders."
+msgstr ""
+
+#: src/menus.rs:597
+msgid "Add to Playlist"
+msgstr ""
+
+#: src/menus.rs:477
+#: src/menus.rs:552
+#: src/menus.rs:596
+msgid "Add to Queue"
 msgstr ""
 
 #: ui/streams.slint:80
@@ -147,6 +252,7 @@ msgstr ""
 msgid "Add to favorites"
 msgstr ""
 
+#: src/app/session.rs:211
 #: ui/panel.slint:723
 msgid "Add to queue"
 msgstr ""
@@ -162,6 +268,20 @@ msgstr ""
 
 #: src/settings/rows.rs:1257
 msgid "Added to the ReplayGain value."
+msgstr ""
+
+#: src/libview.rs:1652
+msgid "Added to “{}”"
+msgstr ""
+
+#: src/libview.rs:1047
+msgid "Added {n} item to the queue"
+msgid_plural "Added {n} items to the queue"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/libview.rs:1511
+msgid "Added “{}” to the queue"
 msgstr ""
 
 #: ui/filters.slint:421
@@ -182,6 +302,24 @@ msgstr ""
 msgid "After a delay"
 msgstr ""
 
+#: src/config.rs:806
+#: src/libview.rs:1979
+msgid "Album"
+msgstr ""
+
+#: src/menus.rs:51
+msgid "Album A-Z"
+msgstr ""
+
+#: src/menus.rs:52
+msgid "Album Z-A"
+msgstr ""
+
+#: src/libview.rs:553
+#: src/libview.rs:582
+msgid "Albums"
+msgstr ""
+
 #: src/settings/rows.rs:1029
 msgid "All"
 msgstr ""
@@ -189,6 +327,10 @@ msgstr ""
 #: ui/extensions.slint:87
 #: ui/extensions.slint:116
 msgid "All / Marketplace"
+msgstr ""
+
+#: src/dialogs.rs:196
+msgid "All files"
 msgstr ""
 
 #: ui/onboarding.slint:171
@@ -203,10 +345,15 @@ msgstr ""
 msgid "Allow AI agents and scripts"
 msgstr ""
 
+#: src/bookmarks.rs:431
+msgid "Already bookmarked at {}"
+msgstr ""
+
 #: src/settings/rows.rs:1447
 msgid "Also add files whose names start with a dot."
 msgstr ""
 
+#: src/config.rs:523
 #: src/settings/rows.rs:686
 #: src/settings/schema.rs:43
 msgid "Always"
@@ -250,6 +397,23 @@ msgstr ""
 msgid "Appearance"
 msgstr ""
 
+#: src/libview.rs:1978
+msgid "Artist"
+msgstr ""
+
+#: src/menus.rs:49
+msgid "Artist A-Z"
+msgstr ""
+
+#: src/menus.rs:50
+msgid "Artist Z-A"
+msgstr ""
+
+#: src/libview.rs:554
+#: src/libview.rs:583
+msgid "Artists"
+msgstr ""
+
 #: src/settings/rows.rs:448
 msgid "Ask GitHub for a newer Vivi release when Vivi starts. Nothing else is sent. Settings → About can also check now."
 msgstr ""
@@ -267,7 +431,10 @@ msgstr ""
 msgid "Attack"
 msgstr ""
 
+#: src/library.rs:59
+#: src/menus.rs:179
 #: src/settings/mod.rs:68
+#: src/store.rs:110
 #: ui/panel.slint:397
 #: ui/toolbar.slint:38
 msgid "Audio"
@@ -275,6 +442,10 @@ msgstr ""
 
 #: ui/panel.slint:553
 msgid "Audio Delay"
+msgstr ""
+
+#: src/menus.rs:290
+msgid "Audio Settings…"
 msgstr ""
 
 #: ui/panel.slint:441
@@ -338,6 +509,10 @@ msgstr ""
 msgid "Available plugins"
 msgstr ""
 
+#: src/abloop.rs:59
+msgid "B = {}, set A"
+msgstr ""
+
 #: ui/toolbar.slint:339
 msgid "BOTTOM BAR  (left → right)"
 msgstr ""
@@ -359,6 +534,10 @@ msgstr ""
 msgid "Back 10s"
 msgstr ""
 
+#: src/mouse.rs:45
+msgid "Back button (4)"
+msgstr ""
+
 #: ui/library.slint:809
 msgid "Back to the player"
 msgstr ""
@@ -373,6 +552,14 @@ msgstr ""
 
 #: ui/filters.slint:432
 msgid "Banding Removal Radius"
+msgstr ""
+
+#: src/config.rs:759
+msgid "Bar"
+msgstr ""
+
+#: src/fx.rs:23
+msgid "Bass"
 msgstr ""
 
 #: src/settings/rows.rs:1011
@@ -391,6 +578,10 @@ msgstr ""
 msgid "Bookmark"
 msgstr ""
 
+#: src/bookmarks.rs:94
+msgid "Bookmark at {}"
+msgstr ""
+
 #: ui/panel.slint:271
 msgid "Bookmark name"
 msgstr ""
@@ -399,6 +590,12 @@ msgstr ""
 msgid "Bookmark note"
 msgstr ""
 
+#: src/bookmarks.rs:450
+msgid "Bookmarked {}"
+msgstr ""
+
+#: src/libview.rs:639
+#: src/libview.rs:699
 #: ui/panel.slint:400
 msgid "Bookmarks"
 msgstr ""
@@ -475,6 +672,14 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
+#: src/downloads.rs:608
+msgid "Cancelled"
+msgstr ""
+
+#: src/downloads.rs:614
+msgid "Cancelled · {}"
+msgstr ""
+
 #: ui/filters.slint:474
 msgid "Cartoon"
 msgstr ""
@@ -500,6 +705,10 @@ msgstr ""
 #: ui/panel.slint:401
 #: ui/toolbar.slint:42
 msgid "Chapters"
+msgstr ""
+
+#: src/bookmarks.rs:654
+msgid "Chapters saved to {}"
 msgstr ""
 
 #: src/settings/rows.rs:1338
@@ -546,6 +755,10 @@ msgstr ""
 msgid "Chinese (GB18030)"
 msgstr ""
 
+#: src/sublocal.rs:174
+msgid "Choose a folder…"
+msgstr ""
+
 #: ui/dialogs.slint:154
 msgid "Choose cover image"
 msgstr ""
@@ -562,8 +775,16 @@ msgstr ""
 msgid "Cividis"
 msgstr ""
 
+#: src/config.rs:741
+msgid "Classic"
+msgstr ""
+
 #: ui/toolbar.slint:302
 msgid "Classic (full width on top)"
+msgstr ""
+
+#: src/fx.rs:27
+msgid "Classical"
 msgstr ""
 
 #: src/settings/rows.rs:943
@@ -584,6 +805,18 @@ msgstr ""
 
 #: ui/chrome/bottom-bar.slint:91
 msgid "Clear A-B range"
+msgstr ""
+
+#: src/menus.rs:639
+msgid "Clear Progress"
+msgstr ""
+
+#: src/menus.rs:357
+msgid "Clear Queue"
+msgstr ""
+
+#: src/menus.rs:420
+msgid "Clear Recent"
 msgstr ""
 
 #: ui/streams.slint:246
@@ -672,6 +905,14 @@ msgstr ""
 msgid "Close settings"
 msgstr ""
 
+#: src/keymap.rs:215
+msgid "Close the top dialog or panel, then leave miniplayer / fullscreen"
+msgstr ""
+
+#: src/fx.rs:31
+msgid "Club"
+msgstr ""
+
 #: ui/filters.slint:137
 msgid "Collapse Settings"
 msgstr ""
@@ -696,12 +937,17 @@ msgstr ""
 msgid "Coming soon"
 msgstr ""
 
+#: src/keymap.rs:168
 #: ui/palette.slint:68
 msgid "Command palette"
 msgstr ""
 
 #: src/about.rs:246
 msgid "Commit"
+msgstr ""
+
+#: src/config.rs:740
+msgid "Compact"
 msgstr ""
 
 #: ui/toolbar.slint:302
@@ -712,6 +958,7 @@ msgstr ""
 msgid "Compressor"
 msgstr ""
 
+#: src/config.rs:758
 #: ui/toolbar.slint:325
 msgid "Cone"
 msgstr ""
@@ -735,6 +982,14 @@ msgstr ""
 
 #: ui/about.slint:109
 msgid "Contacts api.github.com once per launch. Off by default."
+msgstr ""
+
+#: src/keymap.rs:229
+msgid "Context menu"
+msgstr ""
+
+#: src/home.rs:94
+msgid "Continue Watching"
 msgstr ""
 
 #: src/settings/rows.rs:748
@@ -797,10 +1052,20 @@ msgstr ""
 msgid "Could not load the plugin catalog: {}"
 msgstr ""
 
+#: src/app/debug.rs:109
+#: src/app/wiring/events.rs:215
+msgid "Could not open {name}: {why}"
+msgstr ""
+
 #: src/plugins/packages.rs:1251
 msgid "Could not roll back: {}"
 msgstr ""
 
+#: src/dialogs.rs:141
+msgid "Could not save the playlist: {}"
+msgstr ""
+
+#: src/dialogs.rs:277
 #: src/settings/mod.rs:246
 msgid "Could not save: {}"
 msgstr ""
@@ -819,6 +1084,10 @@ msgstr ""
 
 #: ui/panel.slint:459
 msgid "Counting the current one"
+msgstr ""
+
+#: src/libview.rs:694
+msgid "Create playlist"
 msgstr ""
 
 #: ui/filters.slint:436
@@ -842,11 +1111,17 @@ msgstr ""
 msgid "Custom"
 msgstr ""
 
+#: src/menus.rs:679
+msgid "Customize"
+msgstr ""
+
 #: ui/library.slint:865
 #: ui/library.slint:876
 msgid "Customize Home"
 msgstr ""
 
+#: src/menus.rs:328
+#: src/palette.rs:52
 #: ui/toolbar.slint:264
 msgid "Customize Player"
 msgstr ""
@@ -872,6 +1147,10 @@ msgstr ""
 msgid "Damp"
 msgstr ""
 
+#: src/fx.rs:35
+msgid "Dance"
+msgstr ""
+
 #: src/settings/rows.rs:491
 #: ui/onboarding.slint:141
 msgid "Dark"
@@ -893,11 +1172,16 @@ msgstr ""
 msgid "Decoding threads"
 msgstr ""
 
+#: src/config.rs:849
 #: src/settings/rows.rs:549
 #: ui/panel.slint:515
 #: ui/panel.slint:518
 #: ui/toolbar.slint:68
 msgid "Default"
+msgstr ""
+
+#: src/menus.rs:237
+msgid "Default aspect"
 msgstr ""
 
 #: src/settings/rows.rs:1311
@@ -930,6 +1214,18 @@ msgstr ""
 msgid "Delete"
 msgstr ""
 
+#: src/menus.rs:577
+msgid "Delete Bookmark"
+msgstr ""
+
+#: src/menus.rs:565
+msgid "Delete Playlist"
+msgstr ""
+
+#: src/menus.rs:488
+msgid "Delete Smart Playlist"
+msgstr ""
+
 #: src/settings/rows.rs:778
 msgid "Delete every saved bookmark and its saved frame (asks first)."
 msgstr ""
@@ -951,6 +1247,10 @@ msgstr[1] ""
 #: ui/filters.slint:73
 #: ui/panel.slint:265
 msgid "Delete {}"
+msgstr ""
+
+#: src/libview.rs:1013
+msgid "Deleted “{}”"
 msgstr ""
 
 #: ui/extensions.slint:146
@@ -989,6 +1289,15 @@ msgstr ""
 msgid "Discard (stop and delete what was saved)"
 msgstr ""
 
+#: src/downloads.rs:612
+msgid "Discarded"
+msgstr ""
+
+#: src/downloads.rs:418
+#: src/downloads.rs:833
+msgid "Discarded: {}"
+msgstr ""
+
 #: ui/overlays/dialogs.slint:257
 msgid "Dismiss menu"
 msgstr ""
@@ -1013,13 +1322,26 @@ msgstr ""
 msgid "Don't synchronise"
 msgstr ""
 
+#: src/downloads.rs:603
 #: ui/dialogs.slint:244
 #: ui/library.slint:869
 msgid "Done"
 msgstr ""
 
+#: src/downloads.rs:602
+msgid "Done · {}"
+msgstr ""
+
 #: ui/about.slint:19
 msgid "Download"
+msgstr ""
+
+#: src/downloads.rs:1012
+msgid "Download failed"
+msgstr ""
+
+#: src/downloads.rs:1025
+msgid "Download finished"
 msgstr ""
 
 #: ui/streams.slint:136
@@ -1045,10 +1367,12 @@ msgstr ""
 msgid "Downloading {name} {version}…"
 msgstr ""
 
+#: src/downloads.rs:634
 #: src/settings/extensions.rs:336
 msgid "Downloading…"
 msgstr ""
 
+#: src/libview.rs:634
 #: ui/library.slint:742
 msgid "Downloads"
 msgstr ""
@@ -1061,6 +1385,11 @@ msgstr[1] ""
 
 #: ui/downloads.slint:107
 msgid "Downloads from Free Music, Offline Downloads and other extensions show up here."
+msgstr ""
+
+#: src/tray.rs:101
+#: src/tray.rs:136
+msgid "Downloads: {}"
 msgstr ""
 
 #: ui/dialogs.slint:166
@@ -1103,6 +1432,14 @@ msgstr ""
 msgid "Each plugin has a tab in the Extensions window (Ctrl+E) with its actions and settings."
 msgstr ""
 
+#: src/menus.rs:523
+msgid "Edit Audio Tracks"
+msgstr ""
+
+#: src/menus.rs:517
+msgid "Edit Subtitle Tracks"
+msgstr ""
+
 #: ui/panel.slint:561
 msgid "Effects"
 msgstr ""
@@ -1119,6 +1456,7 @@ msgstr ""
 msgid "Empty"
 msgstr ""
 
+#: src/preview.rs:106
 #: src/settings/rows.rs:740
 #: src/settings/rows.rs:916
 msgid "Enable"
@@ -1140,6 +1478,10 @@ msgstr ""
 msgid "Enable {}"
 msgstr ""
 
+#: src/preview.rs:144
+msgid "Enabled Chapter Thumbnails"
+msgstr ""
+
 #: src/settings/mod.rs:397
 msgid "Enabled Remote Control"
 msgstr ""
@@ -1156,6 +1498,10 @@ msgstr ""
 msgid "End of file"
 msgstr ""
 
+#: src/dialogs.rs:39
+msgid "Enter at least one link."
+msgstr ""
+
 #: ui/filters.slint:318
 #: ui/panel.slint:558
 msgid "Equalizer"
@@ -1165,8 +1511,24 @@ msgstr ""
 msgid "Equalizer band {}"
 msgstr ""
 
+#: src/fx.rs:876
+msgid "Equalizer off"
+msgstr ""
+
+#: src/keymap.rs:211
+msgid "Equalizer on / off"
+msgstr ""
+
+#: src/fx.rs:874
+msgid "Equalizer on: {}"
+msgstr ""
+
 #: ui/filters.slint:264
 msgid "Equalizer preset"
+msgstr ""
+
+#: src/fx.rs:869
+msgid "Equalizer: {}"
 msgstr ""
 
 #: src/settings/rows.rs:472
@@ -1175,6 +1537,10 @@ msgstr ""
 
 #: src/settings/rows.rs:1249
 msgid "Even out the volume between tracks with the ReplayGain tags in the files: per track, or per album so an album keeps its own dynamics. Album uses the track value where a file has no album value."
+msgstr ""
+
+#: src/bookmarks.rs:667
+msgid "Every bookmark is already a chapter"
 msgstr ""
 
 #: ui/toolbar.slint:266
@@ -1205,10 +1571,27 @@ msgstr ""
 msgid "Expand Settings"
 msgstr ""
 
+#: src/menus.rs:545
+msgid "Export Playlist"
+msgstr ""
+
+#: src/fx.rs:899
+msgid "Export equalizer presets"
+msgstr ""
+
+#: src/libview.rs:1603
+msgid "Export playlist"
+msgstr ""
+
 #: ui/filters.slint:287
 msgid "Export presets (JSON)…"
 msgstr ""
 
+#: src/libview.rs:1610
+msgid "Exported to {}"
+msgstr ""
+
+#: src/keymap.rs:207
 #: src/settings/mod.rs:74
 #: ui/extensions.slint:56
 #: ui/extensions.slint:86
@@ -1221,6 +1604,18 @@ msgstr ""
 
 #: src/extwin.rs:456
 msgid "Extensions window"
+msgstr ""
+
+#: src/palette.rs:47
+msgid "Extensions: All / Marketplace"
+msgstr ""
+
+#: src/menus.rs:113
+msgid "Extensions…"
+msgstr ""
+
+#: src/bookmarks.rs:553
+msgid "FFmpeg metadata"
 msgstr ""
 
 #: src/settings/schema.rs:80
@@ -1240,6 +1635,14 @@ msgstr ""
 msgid "Fade the ending track out and the next one in, half of this time each (a short dip, not an overlap). Music only; skipped between tracks of the same album while gapless playback is on."
 msgstr ""
 
+#: src/downloads.rs:604
+msgid "Failed"
+msgstr ""
+
+#: src/downloads.rs:605
+msgid "Failed · {}"
+msgstr ""
+
 #: ui/about.slint:74
 msgid "Fast, lightweight media player built on libmpv and Slint."
 msgstr ""
@@ -1248,6 +1651,12 @@ msgstr ""
 msgid "Faster decoding of H.264 video on slow systems, at some cost in picture quality."
 msgstr ""
 
+#: src/menus.rs:505
+msgid "Favorite"
+msgstr ""
+
+#: src/home.rs:129
+#: src/streams/route.rs:30
 #: ui/streams.slint:265
 msgid "Favorites"
 msgstr ""
@@ -1262,6 +1671,10 @@ msgstr ""
 
 #: ui/filters.slint:521
 msgid "Feedback Gain"
+msgstr ""
+
+#: src/libview.rs:1942
+msgid "File"
 msgstr ""
 
 #: ui/panel.slint:710
@@ -1288,10 +1701,15 @@ msgstr ""
 msgid "Filters"
 msgstr ""
 
+#: src/keymap.rs:192
+msgid "Find lyrics"
+msgstr ""
+
 #: ui/panel.slint:581
 msgid "Find online…"
 msgstr ""
 
+#: src/config.rs:524
 #: src/settings/rows.rs:687
 msgid "First video only"
 msgstr ""
@@ -1300,6 +1718,7 @@ msgstr ""
 msgid "Fixed actions"
 msgstr ""
 
+#: src/fx.rs:19
 #: ui/filters.slint:20
 msgid "Flat"
 msgstr ""
@@ -1321,8 +1740,17 @@ msgstr ""
 msgid "Flip"
 msgstr ""
 
+#: src/libview.rs:854
+#: src/store.rs:111
+msgid "Folder"
+msgstr ""
+
 #: src/settings/rows.rs:1183
 msgid "Folder for snapshots of the video."
+msgstr ""
+
+#: src/sublocal.rs:87
+msgid "Folder with subtitles"
 msgstr ""
 
 #: ui/panel.slint:713
@@ -1396,16 +1824,56 @@ msgstr ""
 msgid "Forward 10s"
 msgstr ""
 
+#: src/mouse.rs:49
+msgid "Forward button (5)"
+msgstr ""
+
 #: src/settings/rows.rs:694
 msgid "Frame previews on the seek bar come from the Chapter Thumbnails extension. Without it, the first hover over the seek bar of a video offers to install it (once per session)."
+msgstr ""
+
+#: src/preview.rs:111
+msgid "Frame previews — enable Chapter Thumbnails"
+msgstr ""
+
+#: src/preview.rs:113
+msgid "Frame previews — install Chapter Thumbnails"
 msgstr ""
 
 #: src/settings/rows.rs:1155
 msgid "Framing"
 msgstr ""
 
+#: src/store.rs:115
+msgid "Free Music"
+msgstr ""
+
+#: src/home.rs:157
+msgid "Frequently Listened Artists"
+msgstr ""
+
+#: src/home.rs:150
+msgid "Frequently Visited Folders"
+msgstr ""
+
+#: src/home.rs:164
+msgid "Frequently Visited Playlists"
+msgstr ""
+
 #: ui/panel.slint:578
 msgid "From computer…"
+msgstr ""
+
+#: src/homeview.rs:119
+msgid "Full"
+msgstr ""
+
+#: src/fx.rs:39
+msgid "Full bass"
+msgstr ""
+
+#: src/fx.rs:45
+msgid "Full bass & treble"
 msgstr ""
 
 #: ui/chrome/miniplayer.slint:33
@@ -1413,12 +1881,23 @@ msgstr ""
 msgid "Full player (P)"
 msgstr ""
 
+#: src/fx.rs:49
+msgid "Full treble"
+msgstr ""
+
+#: src/keymap.rs:178
+#: src/menus.rs:268
+#: src/mouse.rs:18
 #: ui/toolbar.slint:51
 msgid "Fullscreen"
 msgstr ""
 
 #: ui/chrome/top-bar.slint:60
 msgid "Fullscreen (F)"
+msgstr ""
+
+#: src/keymap.rs:222
+msgid "Fullscreen (default, Settings → Controls → Mouse)"
 msgstr ""
 
 #: ui/toolbar.slint:58
@@ -1442,6 +1921,15 @@ msgstr ""
 msgid "General"
 msgstr ""
 
+#: src/libview.rs:1980
+msgid "Genre"
+msgstr ""
+
+#: src/libview.rs:555
+#: src/libview.rs:584
+msgid "Genres"
+msgstr ""
+
 #: ui/panel.slint:498
 msgid "Geometry"
 msgstr ""
@@ -1454,9 +1942,17 @@ msgstr ""
 msgid "GitHub answered HTTP {}."
 msgstr ""
 
+#: src/menus.rs:604
+msgid "Go to Source"
+msgstr ""
+
 #: ui/filters.slint:118
 #: ui/filters.slint:472
 msgid "Gradient"
+msgstr ""
+
+#: src/menus.rs:734
+msgid "Grid View"
 msgstr ""
 
 #: ui/panel.slint:522
@@ -1477,12 +1973,24 @@ msgstr ""
 msgid "Hardware-accelerated decoding"
 msgstr ""
 
+#: src/fx.rs:55
+msgid "Headphones"
+msgstr ""
+
 #: ui/filters.slint:27
 msgid "Heat"
 msgstr ""
 
 #: ui/library.slint:902
 msgid "Hidden. Turn it on to show it here."
+msgstr ""
+
+#: src/keymap.rs:203
+msgid "Hide / show the interface"
+msgstr ""
+
+#: src/menus.rs:171
+msgid "Hide UI"
 msgstr ""
 
 #: src/settings/rows.rs:563
@@ -1509,6 +2017,10 @@ msgstr ""
 msgid "Hide the top bar"
 msgstr ""
 
+#: src/tray.rs:93
+msgid "Hide window"
+msgstr ""
+
 #: ui/library.slint:622
 msgid "Hide {}"
 msgstr ""
@@ -1530,6 +2042,7 @@ msgid "History"
 msgstr ""
 
 #: src/extwin.rs:272
+#: src/libview.rs:762
 #: src/settings/rows.rs:699
 #: ui/library.slint:732
 msgid "Home"
@@ -1584,6 +2097,14 @@ msgstr ""
 msgid "Image cache cleared"
 msgstr ""
 
+#: src/dialogs.rs:172
+msgid "Images"
+msgstr ""
+
+#: src/fx.rs:911
+msgid "Import equalizer presets"
+msgstr ""
+
 #: ui/filters.slint:283
 msgid "Import presets (JSON)…"
 msgstr ""
@@ -1596,10 +2117,19 @@ msgstr ""
 msgid "Include hidden files"
 msgstr ""
 
+#: src/menus.rs:535
+msgid "Info"
+msgstr ""
+
+#: src/preview.rs:108
 #: src/settings/extensions.rs:370
 #: src/settings/rows.rs:739
 #: src/settings/rows.rs:912
 msgid "Install"
+msgstr ""
+
+#: src/suboffset.rs:238
+msgid "Install Subtitle Auto-Sync (Settings → Extensions → Browse) to align subtitles to the audio"
 msgstr ""
 
 #: src/about.rs:255
@@ -1650,10 +2180,19 @@ msgstr ""
 msgid "Interface"
 msgstr ""
 
+#: src/app/session.rs:56
+msgid "Interface hidden · press {} to show it again"
+msgstr ""
+
 #: src/settings/rows.rs:432
 msgid "Interface language"
 msgstr ""
 
+#: src/downloads.rs:369
+msgid "Interrupted when Vivi closed"
+msgstr ""
+
+#: src/libview.rs:1943
 #: ui/panel.slint:459
 msgid "Items"
 msgstr ""
@@ -1666,8 +2205,17 @@ msgstr ""
 msgid "Its settings and downloaded data stay, ready if you install it again."
 msgstr ""
 
+#: src/fx.rs:901
+#: src/fx.rs:912
+msgid "JSON"
+msgstr ""
+
 #: src/settings/schema.rs:120
 msgid "Japanese (Shift JIS)"
+msgstr ""
+
+#: src/home.rs:101
+msgid "Jump Back In"
 msgstr ""
 
 #: ui/drawer.slint:76
@@ -1727,9 +2275,14 @@ msgstr ""
 msgid "Keeps the picture in time with the sound on slow systems."
 msgstr ""
 
+#: src/menus.rs:331
 #: src/settings/mod.rs:63
 #: ui/dialogs.slint:329
 msgid "Keyboard Shortcuts"
+msgstr ""
+
+#: src/keymap.rs:209
+msgid "Keyboard shortcuts"
 msgstr ""
 
 #: ui/filters.slint:497
@@ -1758,10 +2311,31 @@ msgstr ""
 msgid "Language of menus and dialogs. Only English is available for now."
 msgstr ""
 
+#: src/fx.rs:59
+msgid "Large hall"
+msgstr ""
+
+#: src/menus.rs:57
+msgid "Largest First"
+msgstr ""
+
 #: ui/filters.slint:446
 msgid "Left"
 msgstr ""
 
+#: src/mouse.rs:38
+msgid "Left click"
+msgstr ""
+
+#: src/mouse.rs:42
+msgid "Left double-click"
+msgstr ""
+
+#: src/libview.rs:1972
+msgid "Length"
+msgstr ""
+
+#: src/menus.rs:373
 #: src/settings/mod.rs:70
 #: ui/chrome/top-bar.slint:37
 #: ui/panel.slint:402
@@ -1789,6 +2363,10 @@ msgstr ""
 msgid "Light (non-reference frames)"
 msgstr ""
 
+#: src/dialogs.rs:31
+msgid "Line {n}: “{url}” is not a stream URL (http, https, rtsp, rtmp, udp, srt…)."
+msgstr ""
+
 #: ui/filters.slint:456
 msgid "Link crop sides"
 msgstr ""
@@ -1797,8 +2375,20 @@ msgstr ""
 msgid "Link to download"
 msgstr ""
 
+#: src/menus.rs:738
+msgid "List View"
+msgstr ""
+
 #: src/extwin.rs:257
 msgid "List this plugin under Sources in the sidebar and on Home."
+msgstr ""
+
+#: src/home.rs:122
+msgid "Listen Again"
+msgstr ""
+
+#: src/fx.rs:63
+msgid "Live"
 msgstr ""
 
 #: src/settings/extensions.rs:75
@@ -1809,6 +2399,10 @@ msgstr ""
 #: src/settings/extensions.rs:76
 #: src/settings/extensions.rs:227
 msgid "Load enabled mpv scripts and downloaded plugins when Vivi starts."
+msgstr ""
+
+#: src/menus.rs:308
+msgid "Load from Computer…"
 msgstr ""
 
 #: ui/panel.slint:767
@@ -1839,6 +2433,11 @@ msgstr ""
 msgid "Loading…"
 msgstr ""
 
+#: src/libview.rs:1926
+#: src/libview.rs:1968
+msgid "Location"
+msgstr ""
+
 #: src/settings/rows.rs:467
 msgid "Log details"
 msgstr ""
@@ -1852,8 +2451,20 @@ msgstr ""
 msgid "Long skip"
 msgstr ""
 
+#: src/mouse.rs:24
+msgid "Long skip backward"
+msgstr ""
+
+#: src/mouse.rs:23
+msgid "Long skip forward"
+msgstr ""
+
 #: ui/panel.slint:443
 msgid "Look of the current mode"
+msgstr ""
+
+#: src/menus.rs:213
+msgid "Loop File"
 msgstr ""
 
 #: ui/chrome/seek-bar.slint:164
@@ -1864,12 +2475,32 @@ msgstr ""
 msgid "Loop end 0.5 s later"
 msgstr ""
 
+#: src/abloop.rs:203
+msgid "Loop point {point}: {time}"
+msgstr ""
+
+#: src/abloop.rs:155
+msgid "Loop point {point}: {time} (set {next} next)"
+msgstr ""
+
 #: ui/chrome/seek-bar.slint:147
 msgid "Loop start"
 msgstr ""
 
 #: ui/chrome/bottom-bar.slint:77
 msgid "Loop start 0.5 s earlier"
+msgstr ""
+
+#: src/abloop.rs:151
+msgid "Loop {a} → {b} ({point} set)"
+msgstr ""
+
+#: src/abloop.rs:57
+msgid "Looping {a} → {b}"
+msgstr ""
+
+#: src/status.rs:155
+msgid "Loudness normalization is on"
 msgstr ""
 
 #: src/settings/rows.rs:1462
@@ -1894,6 +2525,10 @@ msgstr ""
 msgid "Lyrics"
 msgstr ""
 
+#: src/keymap.rs:191
+msgid "Lyrics display: Off / Text / Karaoke"
+msgstr ""
+
 #: ui/panel.slint:483
 msgid "Lyrics offset +{} s"
 msgstr ""
@@ -1904,6 +2539,10 @@ msgstr ""
 
 #: ui/panel.slint:477
 msgid "Lyrics offset {} s"
+msgstr ""
+
+#: src/keymap.rs:194
+msgid "Lyrics timing offset ±0.1 s (Shift: 0.5 s)"
 msgstr ""
 
 #: src/about.rs:27
@@ -1930,12 +2569,25 @@ msgstr ""
 msgid "Manage"
 msgstr ""
 
+#: src/menus.rs:588
+msgid "Mark as Unwatched"
+msgstr ""
+
+#: src/menus.rs:590
+msgid "Mark as Watched"
+msgstr ""
+
 #: src/settings/rows.rs:1231
 msgid "Maximum volume"
 msgstr ""
 
+#: src/dialogs.rs:190
 #: ui/settings.slint:363
 msgid "Media"
+msgstr ""
+
+#: src/libview.rs:1927
+msgid "Media files"
 msgstr ""
 
 #: src/settings/schema.rs:97
@@ -1950,11 +2602,17 @@ msgstr ""
 msgid "Metadata and artwork"
 msgstr ""
 
+#: src/mouse.rs:44
+msgid "Middle click"
+msgstr ""
+
+#: src/config.rs:849
 #: src/settings/rows.rs:548
 #: ui/toolbar.slint:67
 msgid "Minimal"
 msgstr ""
 
+#: src/config.rs:202
 #: src/settings/rows.rs:662
 msgid "Minimize to tray"
 msgstr ""
@@ -1963,12 +2621,17 @@ msgstr ""
 msgid "Minimize to tray keeps music and radio playing with an icon in the system tray (click it to bring Vivi back). Without a system tray, closing quits."
 msgstr ""
 
+#: src/menus.rs:324
 #: ui/chrome/miniplayer.slint:26
 msgid "Miniplayer"
 msgstr ""
 
 #: ui/chrome/top-bar.slint:58
 msgid "Miniplayer (P)"
+msgstr ""
+
+#: src/keymap.rs:179
+msgid "Miniplayer on / off"
 msgstr ""
 
 #: ui/panel.slint:456
@@ -1982,6 +2645,10 @@ msgstr ""
 #: ui/chrome/bottom-bar.slint:120
 #: ui/library.slint:799
 msgid "More"
+msgstr ""
+
+#: src/menus.rs:181
+msgid "More Settings"
 msgstr ""
 
 #: ui/settings.slint:164
@@ -2038,6 +2705,10 @@ msgstr ""
 msgid "Move {} up"
 msgstr ""
 
+#: src/libview.rs:548
+#: src/libview.rs:571
+#: src/streams/mod.rs:553
+#: src/streams/route.rs:33
 #: ui/library.slint:734
 #: ui/streams.slint:268
 msgid "Music"
@@ -2049,6 +2720,12 @@ msgstr ""
 
 #: src/settings/rows.rs:623
 msgid "Music and radio without a video track."
+msgstr ""
+
+#: src/keymap.rs:180
+#: src/menus.rs:280
+#: src/mouse.rs:17
+msgid "Mute"
 msgstr ""
 
 #: src/settings/schema.rs:88
@@ -2076,6 +2753,7 @@ msgstr ""
 msgid "Network URL"
 msgstr ""
 
+#: src/config.rs:522
 #: src/settings/rows.rs:685
 #: src/settings/schema.rs:63
 msgid "Never"
@@ -2083,6 +2761,10 @@ msgstr ""
 
 #: ui/dialogs.slint:134
 msgid "New Playlist"
+msgstr ""
+
+#: src/menus.rs:388
+msgid "New Playlist…"
 msgstr ""
 
 #: ui/filters.slint:279
@@ -2093,11 +2775,44 @@ msgstr ""
 msgid "New playlist"
 msgstr ""
 
+#: src/menus.rs:45
+msgid "Newest First"
+msgstr ""
+
+#: src/tray.rs:88
 #: ui/chrome/bottom-bar.slint:65
 #: ui/chrome/miniplayer.slint:57
 #: ui/onboarding.slint:181
 #: ui/toolbar.slint:31
 msgid "Next"
+msgstr ""
+
+#: src/keymap.rs:182
+msgid "Next / previous in queue"
+msgstr ""
+
+#: src/keymap.rs:201
+msgid "Next / previous visualizer mode (music and radio)"
+msgstr ""
+
+#: src/menus.rs:152
+msgid "Next Item"
+msgstr ""
+
+#: src/keymap.rs:210
+msgid "Next equalizer preset (turns it on)"
+msgstr ""
+
+#: src/mouse.rs:19
+msgid "Next in queue"
+msgstr ""
+
+#: src/fx.rs:67
+msgid "Night"
+msgstr ""
+
+#: src/abloop.rs:191
+msgid "No A-B loop point to move (Alt+A sets A)"
 msgstr ""
 
 #: ui/panel.slint:539
@@ -2170,6 +2885,10 @@ msgstr ""
 msgid "No playlists yet"
 msgstr ""
 
+#: src/drawer.rs:105
+msgid "No plugin offers a drawer panel: turn one on in Extensions"
+msgstr ""
+
 #: src/settings/rows.rs:1049
 msgid "No presets yet. Save one from the side panel → Subtitles."
 msgstr ""
@@ -2198,8 +2917,16 @@ msgstr ""
 msgid "No special permissions"
 msgstr ""
 
+#: src/sublocal.rs:208
+msgid "No subtitle files in this folder."
+msgstr ""
+
 #: ui/panel.slint:575
 msgid "No subtitle tracks"
+msgstr ""
+
+#: src/sublocal.rs:209
+msgid "No videos in this folder."
 msgstr ""
 
 #: src/settings/rows.rs:1395
@@ -2211,6 +2938,10 @@ msgstr ""
 #: src/settings/rows.rs:1397
 #: src/settings/rows.rs:1462
 msgid "Normal"
+msgstr ""
+
+#: src/menus.rs:204
+msgid "Normal speed"
 msgstr ""
 
 #: src/settings/rows.rs:1281
@@ -2227,6 +2958,11 @@ msgstr ""
 
 #: ui/panel.slint:274
 msgid "Note (optional)"
+msgstr ""
+
+#: src/mouse.rs:25
+#: src/mouse.rs:33
+msgid "Nothing"
 msgstr ""
 
 #: ui/library.slint:1020
@@ -2249,6 +2985,15 @@ msgstr ""
 msgid "Nothing on Home"
 msgstr ""
 
+#: src/tray.rs:72
+#: src/tray.rs:133
+msgid "Nothing playing"
+msgstr ""
+
+#: src/menus.rs:416
+msgid "Nothing yet"
+msgstr ""
+
 #: ui/dialogs.slint:269
 #: ui/overlays/dialogs.slint:240
 #: ui/overlays/dialogs.slint:241
@@ -2260,6 +3005,10 @@ msgstr ""
 msgid "OLED"
 msgstr ""
 
+#: src/abloop.rs:60
+#: src/config.rs:804
+#: src/menus.rs:296
+#: src/mini.rs:164
 #: src/settings/rows.rs:982
 #: src/settings/rows.rs:1027
 #: src/settings/rows.rs:1207
@@ -2303,8 +3052,16 @@ msgstr ""
 msgid "Offset"
 msgstr ""
 
+#: src/menus.rs:46
+msgid "Oldest First"
+msgstr ""
+
 #: src/settings/rows.rs:1028
 msgid "One"
+msgstr ""
+
+#: src/keymap.rs:190
+msgid "One frame back / forward (paused; 1 s while playing)"
 msgstr ""
 
 #: src/settings/rows.rs:1003
@@ -2320,6 +3077,7 @@ msgid "Opacity of the text color."
 msgstr ""
 
 #: src/extwin.rs:449
+#: src/menus.rs:512
 #: src/plugins/packages.rs:909
 #: src/settings/extensions.rs:234
 #: ui/dialogs.slint:111
@@ -2342,12 +3100,36 @@ msgstr ""
 msgid "Open Extensions"
 msgstr ""
 
+#: src/menus.rs:362
+msgid "Open File(s)"
+msgstr ""
+
+#: src/menus.rs:366
+msgid "Open Folder"
+msgstr ""
+
+#: src/menus.rs:183
+msgid "Open Media"
+msgstr ""
+
 #: ui/library.slint:1009
 msgid "Open Music"
 msgstr ""
 
 #: ui/dialogs.slint:61
 msgid "Open Network Stream"
+msgstr ""
+
+#: src/menus.rs:184
+msgid "Open Recent"
+msgstr ""
+
+#: src/menus.rs:458
+msgid "Open Source"
+msgstr ""
+
+#: src/menus.rs:369
+msgid "Open Stream / URL…"
 msgstr ""
 
 #: src/settings/rows.rs:513
@@ -2366,10 +3148,15 @@ msgstr ""
 msgid "Open a local control socket for vivi-mcp (MCP server for AI agents). Off: agents and scripts are refused at once."
 msgstr ""
 
+#: src/sublocal.rs:178
+msgid "Open a local file or click the folder bar to choose a folder."
+msgstr ""
+
 #: src/settings/extensions.rs:423
 msgid "Open catalog"
 msgstr ""
 
+#: src/keymap.rs:205
 #: ui/chrome/top-bar.slint:36
 #: ui/downloads.slint:65
 #: ui/library.slint:753
@@ -2379,8 +3166,17 @@ msgstr ""
 msgid "Open file"
 msgstr ""
 
+#: src/keymap.rs:230
+msgid "Open files or add them to the queue"
+msgstr ""
+
+#: src/app/wiring/transport.rs:114
 #: src/settings/extensions.rs:83
 msgid "Open folder"
+msgstr ""
+
+#: src/app/wiring/transport.rs:53
+msgid "Open media"
 msgstr ""
 
 #: src/about.rs:402
@@ -2391,6 +3187,7 @@ msgstr ""
 msgid "Open stream"
 msgstr ""
 
+#: src/palette.rs:108
 #: ui/dialogs.slint:237
 #: ui/extensions.slint:154
 #: ui/library.slint:331
@@ -2476,6 +3273,10 @@ msgstr ""
 msgid "Panel transparency"
 msgstr ""
 
+#: src/fx.rs:71
+msgid "Party"
+msgstr ""
+
 #: ui/panel.slint:523
 msgid "Passthrough"
 msgstr ""
@@ -2492,6 +3293,8 @@ msgstr ""
 msgid "Paste a stream or video URL, or type to search"
 msgstr ""
 
+#: src/menus.rs:138
+#: src/tray.rs:80
 #: ui/chrome/bottom-bar.slint:64
 #: ui/chrome/miniplayer.slint:36
 #: ui/chrome/miniplayer.slint:56
@@ -2499,8 +3302,39 @@ msgstr ""
 msgid "Pause"
 msgstr ""
 
+#: src/downloads.rs:601
+msgid "Paused"
+msgstr ""
+
+#: src/downloads.rs:597
+msgid "Paused · {done} of {total}"
+msgstr ""
+
+#: src/sleep.rs:100
+msgid "Pausing after {n} file (this one included)"
+msgid_plural "Pausing after {n} files (this one included)"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/sleep.rs:98
+msgid "Pausing at the end of this chapter"
+msgstr ""
+
+#: src/sleep.rs:97
+#: src/sleep.rs:99
+msgid "Pausing at the end of this file"
+msgstr ""
+
+#: src/sleep.rs:96
+msgid "Pausing in {}"
+msgstr ""
+
 #: src/settings/rows.rs:1042
 msgid "Per-show presets"
+msgstr ""
+
+#: src/config.rs:761
+msgid "Percent"
 msgstr ""
 
 #: src/settings/mod.rs:72
@@ -2523,10 +3357,19 @@ msgstr ""
 msgid "Picture"
 msgstr ""
 
+#: src/config.rs:743
+msgid "Plain"
+msgstr ""
+
 #: ui/toolbar.slint:302
 msgid "Plain thin"
 msgstr ""
 
+#: src/menus.rs:136
+#: src/menus.rs:475
+#: src/menus.rs:539
+#: src/menus.rs:584
+#: src/tray.rs:82
 #: ui/chrome/bottom-bar.slint:64
 #: ui/chrome/miniplayer.slint:36
 #: ui/chrome/miniplayer.slint:56
@@ -2534,8 +3377,14 @@ msgstr ""
 msgid "Play"
 msgstr ""
 
+#: src/keymap.rs:171
+#: src/mouse.rs:16
 #: ui/toolbar.slint:30
 msgid "Play / pause"
+msgstr ""
+
+#: src/keymap.rs:226
+msgid "Play / pause (default, Settings → Controls → Mouse)"
 msgstr ""
 
 #: ui/panel.slint:447
@@ -2544,6 +3393,10 @@ msgstr ""
 
 #: ui/toolbar.slint:52
 msgid "Play controls"
+msgstr ""
+
+#: src/menus.rs:574
+msgid "Play from Here"
 msgstr ""
 
 #: src/settings/rows.rs:1289
@@ -2559,6 +3412,7 @@ msgstr ""
 msgid "Play {}"
 msgstr ""
 
+#: src/menus.rs:176
 #: src/settings/mod.rs:66
 #: ui/panel.slint:395
 msgid "Playback"
@@ -2577,6 +3431,10 @@ msgstr ""
 msgid "Playback speed"
 msgstr ""
 
+#: src/keymap.rs:176
+msgid "Playback speed down / up"
+msgstr ""
+
 #: src/settings/rows.rs:338
 msgid "Played tracks are sent by the Scrobbler extension (Last.fm, ListenBrainz). It is installed but off."
 msgstr ""
@@ -2593,6 +3451,15 @@ msgstr ""
 msgid "Player bar icons"
 msgstr ""
 
+#: src/status.rs:184
+msgid "Playing at {}"
+msgstr ""
+
+#: src/menus.rs:182
+#: src/store.rs:112
+msgid "Playlist"
+msgstr ""
+
 #: ui/dialogs.slint:142
 msgid "Playlist Details"
 msgstr ""
@@ -2607,6 +3474,13 @@ msgstr ""
 msgid "Playlist name"
 msgstr ""
 
+#: src/dialogs.rs:171
+msgid "Playlist thumbnail"
+msgstr ""
+
+#: src/libview.rs:638
+#: src/libview.rs:673
+#: src/libview.rs:687
 #: ui/library.slint:736
 #: ui/panel.slint:759
 msgid "Playlists"
@@ -2624,6 +3498,7 @@ msgstr ""
 msgid "Plugin updates available: {} (Settings → Extensions)"
 msgstr ""
 
+#: src/menus.rs:177
 #: src/settings/extensions.rs:51
 #: ui/about.slint:142
 msgid "Plugins"
@@ -2633,8 +3508,16 @@ msgstr ""
 msgid "Plugins that can notify (for example when a download finishes) show a system notification. Off: the message shows in the player instead."
 msgstr ""
 
+#: src/fx.rs:75
+msgid "Pop"
+msgstr ""
+
 #: ui/toolbar.slint:325
 msgid "Pop-up slider"
+msgstr ""
+
+#: src/config.rs:760
+msgid "Popup"
 msgstr ""
 
 #: src/settings/rows.rs:729
@@ -2654,6 +3537,7 @@ msgstr ""
 msgid "Posterize"
 msgstr ""
 
+#: src/config.rs:849
 #: src/settings/rows.rs:550
 #: ui/toolbar.slint:69
 msgid "Power"
@@ -2696,10 +3580,19 @@ msgstr ""
 msgid "Prevent clipping"
 msgstr ""
 
+#: src/tray.rs:87
 #: ui/chrome/bottom-bar.slint:63
 #: ui/chrome/miniplayer.slint:55
 #: ui/toolbar.slint:29
 msgid "Previous"
+msgstr ""
+
+#: src/menus.rs:146
+msgid "Previous Item"
+msgstr ""
+
+#: src/mouse.rs:20
+msgid "Previous in queue"
 msgstr ""
 
 #: src/settings/mod.rs:61
@@ -2722,12 +3615,21 @@ msgstr ""
 msgid "Progress bar: {}"
 msgstr ""
 
+#: src/menus.rs:558
+#: src/menus.rs:619
+msgid "Properties & Metadata"
+msgstr ""
+
 #: ui/overlays/dialogs.slint:186
 msgid "Properties: {}"
 msgstr ""
 
 #: src/settings/rows.rs:1480
 msgid "Proxy"
+msgstr ""
+
+#: src/dialogs.rs:323
+msgid "QR code"
 msgstr ""
 
 #: src/settings/rows.rs:1007
@@ -2745,8 +3647,23 @@ msgstr ""
 msgid "Queue is empty"
 msgstr ""
 
+#: src/menus.rs:994
+msgid "Queue {}"
+msgstr ""
+
+#: src/downloads.rs:596
+msgid "Queued"
+msgstr ""
+
+#: src/config.rs:202
+#: src/keymap.rs:204
+#: src/menus.rs:185
 #: src/settings/rows.rs:663
 msgid "Quit"
+msgstr ""
+
+#: src/tray.rs:107
+msgid "Quit Vivi"
 msgstr ""
 
 #: ui/about.slint:101
@@ -2757,8 +3674,14 @@ msgstr ""
 msgid "RMS / Peak"
 msgstr ""
 
+#: src/streams/mod.rs:551
+#: src/streams/route.rs:31
 #: ui/streams.slint:266
 msgid "Radio"
+msgstr ""
+
+#: src/streams/mod.rs:210
+msgid "Radio & TV"
 msgstr ""
 
 #: ui/filters.slint:496
@@ -2769,6 +3692,8 @@ msgstr ""
 msgid "Read ahead (s)"
 msgstr ""
 
+#: src/libview.rs:565
+#: src/streams/route.rs:29
 #: ui/panel.slint:696
 #: ui/streams.slint:264
 msgid "Recent"
@@ -2782,6 +3707,14 @@ msgstr ""
 msgid "Recent streams"
 msgstr ""
 
+#: src/home.rs:115
+msgid "Recently Added"
+msgstr ""
+
+#: src/home.rs:171
+msgid "Recently Played"
+msgstr ""
+
 #: ui/library.slint:737
 msgid "Recently played"
 msgstr ""
@@ -2790,6 +3723,7 @@ msgstr ""
 msgid "Recommended"
 msgstr ""
 
+#: src/menus.rs:161
 #: ui/streams.slint:135
 msgid "Record"
 msgstr ""
@@ -2799,8 +3733,24 @@ msgstr ""
 msgid "Recording"
 msgstr ""
 
+#: src/app/wiring/transport.rs:82
+msgid "Recording stopped · saved to {}"
+msgstr ""
+
+#: src/app/wiring/transport.rs:102
+msgid "Recording to {path} · press {key} to stop"
+msgstr ""
+
+#: src/menus.rs:678
+msgid "Refresh"
+msgstr ""
+
 #: src/settings/rows.rs:1492
 msgid "Refuse HTTPS streams whose certificate the system does not trust."
+msgstr ""
+
+#: src/fx.rs:79
+msgid "Reggae"
 msgstr ""
 
 #: ui/filters.slint:494
@@ -2819,6 +3769,26 @@ msgstr ""
 msgid "Remote Control is on: pair a phone, change the port or the PIN in its settings."
 msgstr ""
 
+#: src/status.rs:126
+msgid "Remote control: agent socket and phone remote are on"
+msgstr ""
+
+#: src/status.rs:130
+msgid "Remote control: the agent socket (vivi-mcp) is on"
+msgstr ""
+
+#: src/status.rs:127
+msgid "Remote control: the agent socket is on; the phone remote is turned off and stops after restart"
+msgstr ""
+
+#: src/status.rs:131
+msgid "Remote control: the phone remote is on"
+msgstr ""
+
+#: src/status.rs:132
+msgid "Remote control: the phone remote is turned off and stops after restart"
+msgstr ""
+
 #: src/settings/mod.rs:65
 msgid "Remotes"
 msgstr ""
@@ -2827,6 +3797,11 @@ msgstr ""
 msgid "Remove"
 msgstr ""
 
+#: src/menus.rs:500
+msgid "Remove from Favorites"
+msgstr ""
+
+#: src/menus.rs:440
 #: ui/streams.slint:85
 msgid "Remove from Recent"
 msgstr ""
@@ -2892,12 +3867,24 @@ msgstr ""
 msgid "Repeat"
 msgstr ""
 
+#: src/menus.rs:218
+msgid "Repeat Queue"
+msgstr ""
+
 #: ui/chrome/miniplayer.slint:56
 msgid "Replay"
 msgstr ""
 
 #: src/settings/rows.rs:1248
 msgid "ReplayGain"
+msgstr ""
+
+#: src/status.rs:150
+msgid "ReplayGain ({}) and loudness normalization are on"
+msgstr ""
+
+#: src/status.rs:154
+msgid "ReplayGain ({}) is on"
 msgstr ""
 
 #: ui/about.slint:144
@@ -2914,10 +3901,20 @@ msgstr ""
 msgid "Rescan scripts"
 msgstr ""
 
+#: src/menus.rs:958
 #: ui/filters.slint:105
 #: ui/filters.slint:106
 #: ui/panel.slint:487
 msgid "Reset"
+msgstr ""
+
+#: src/menus.rs:680
+#: src/menus.rs:955
+msgid "Reset Home Widgets"
+msgstr ""
+
+#: src/menus.rs:956
+msgid "Reset Home widgets to the defaults?"
 msgstr ""
 
 #: ui/panel.slint:606
@@ -2926,6 +3923,10 @@ msgstr ""
 
 #: src/settings/rows.rs:1113
 msgid "Reset picture"
+msgstr ""
+
+#: src/keymap.rs:177
+msgid "Reset playback speed (1×)"
 msgstr ""
 
 #: src/settings/rows.rs:703
@@ -2965,6 +3966,14 @@ msgstr ""
 msgid "Resume ▸"
 msgstr ""
 
+#: src/app/session.rs:161
+msgid "Resumed from {}"
+msgstr ""
+
+#: src/menus.rs:534
+msgid "Resync"
+msgstr ""
+
 #: ui/downloads.slint:63
 #: ui/overlays/notices.slint:46
 msgid "Retry"
@@ -2987,6 +3996,10 @@ msgstr ""
 msgid "Right"
 msgstr ""
 
+#: src/fx.rs:83
+msgid "Rock"
+msgstr ""
+
 #: src/settings/extensions.rs:184
 msgid "Roll back"
 msgstr ""
@@ -2998,6 +4011,10 @@ msgstr ""
 #: ui/panel.slint:507
 #: ui/panel.slint:508
 msgid "Rotate"
+msgstr ""
+
+#: src/menus.rs:264
+msgid "Rotate 90°"
 msgstr ""
 
 #: src/plugins/packages.rs:458
@@ -3032,6 +4049,15 @@ msgstr ""
 
 #: ui/panel.slint:490
 msgid "Save as .lrc"
+msgstr ""
+
+#: src/menus.rs:353
+#: src/menus.rs:480
+msgid "Save as Playlist"
+msgstr ""
+
+#: src/bookmarks.rs:552
+msgid "Save bookmarks as chapters"
 msgstr ""
 
 #: ui/panel.slint:663
@@ -3070,8 +4096,16 @@ msgstr ""
 msgid "Saved per track · [ ] ±0.1 s, Shift ±0.5 s"
 msgstr ""
 
+#: src/menus.rs:978
+msgid "Saved the queue as a playlist"
+msgstr ""
+
 #: src/settings/mod.rs:245
 msgid "Saved to {}"
+msgstr ""
+
+#: src/libview.rs:1035
+msgid "Saved “{}” to Playlists"
 msgstr ""
 
 #: ui/panel.slint:187
@@ -3124,6 +4158,10 @@ msgstr ""
 msgid "Search settings"
 msgstr ""
 
+#: src/keymap.rs:170
+msgid "Search the library"
+msgstr ""
+
 #: ui/panel.slint:488
 msgid "Search…"
 msgstr ""
@@ -3136,6 +4174,7 @@ msgstr ""
 msgid "Security"
 msgstr ""
 
+#: src/mouse.rs:32
 #: ui/chrome/miniplayer.slint:69
 #: ui/chrome/seek-bar.slint:130
 msgid "Seek"
@@ -3147,6 +4186,14 @@ msgstr ""
 
 #: src/settings/schema.rs:75
 msgid "Seek and volume keys, briefly"
+msgstr ""
+
+#: src/keymap.rs:173
+msgid "Seek back (Shift: long skip)"
+msgstr ""
+
+#: src/keymap.rs:172
+msgid "Seek forward (Shift: long skip)"
 msgstr ""
 
 #: src/settings/rows.rs:830
@@ -3177,6 +4224,10 @@ msgstr ""
 msgid "Select Files"
 msgstr ""
 
+#: src/sublocal.rs:236
+msgid "Select at least one subtitle file"
+msgstr ""
+
 #: ui/onboarding.slint:136
 msgid "Select your preferred theme and color."
 msgstr ""
@@ -3189,6 +4240,8 @@ msgstr ""
 msgid "Set A / B"
 msgstr ""
 
+#: src/keymap.rs:206
+#: src/menus.rs:337
 #: src/settings/rows.rs:741
 #: ui/extensions.slint:169
 #: ui/settings.slint:342
@@ -3228,6 +4281,14 @@ msgstr ""
 msgid "Short skip"
 msgstr ""
 
+#: src/mouse.rs:22
+msgid "Short skip backward"
+msgstr ""
+
+#: src/mouse.rs:21
+msgid "Short skip forward"
+msgstr ""
+
 #: src/settings/extensions.rs:24
 #: src/settings/rows.rs:443
 msgid "Show"
@@ -3237,9 +4298,17 @@ msgstr ""
 msgid "Show Preset"
 msgstr ""
 
+#: src/menus.rs:349
+msgid "Show Queue"
+msgstr ""
+
 #: ui/panel.slint:437
 #: ui/panel.slint:438
 msgid "Show Statistics"
+msgstr ""
+
+#: src/menus.rs:169
+msgid "Show UI"
 msgstr ""
 
 #: ui/streams.slint:344
@@ -3254,6 +4323,11 @@ msgstr[1] ""
 
 #: ui/library.slint:407
 msgid "Show all: {}"
+msgstr ""
+
+#: src/menus.rs:530
+#: src/menus.rs:600
+msgid "Show in File Explorer"
 msgstr ""
 
 #: src/extwin.rs:256
@@ -3288,6 +4362,10 @@ msgstr ""
 msgid "Show this plugin's widgets on the Home screen."
 msgstr ""
 
+#: src/tray.rs:95
+msgid "Show window"
+msgstr ""
+
 #: src/settings/rows.rs:638
 msgid "Show with the keyboard"
 msgstr ""
@@ -3300,22 +4378,43 @@ msgstr ""
 msgid "Show {}"
 msgstr ""
 
+#: src/menus.rs:223
+#: src/menus.rs:476
+#: src/menus.rs:540
 #: ui/toolbar.slint:49
 msgid "Shuffle"
+msgstr ""
+
+#: src/menus.rs:350
+msgid "Shuffle Queue"
+msgstr ""
+
+#: src/menus.rs:109
+msgid "Side drawer"
+msgstr ""
+
+#: src/palette.rs:80
+msgid "Side drawer: {}"
 msgstr ""
 
 #: src/extwin.rs:253
 msgid "Sidebar"
 msgstr ""
 
+#: src/menus.rs:630
+msgid "Similar to This Track"
+msgstr ""
+
 #: ui/filters.slint:469
 msgid "Similarity"
 msgstr ""
 
+#: src/config.rs:773
 #: src/settings/rows.rs:530
 msgid "Single-tone"
 msgstr ""
 
+#: src/libview.rs:1975
 #: src/settings/rows.rs:719
 #: ui/filters.slint:507
 #: ui/library.slint:616
@@ -3328,9 +4427,17 @@ msgstr ""
 msgid "Size of {}"
 msgstr ""
 
+#: src/fx.rs:87
+msgid "Ska"
+msgstr ""
+
 #: ui/onboarding.slint:112
 #: ui/onboarding.slint:113
 msgid "Skip"
+msgstr ""
+
+#: src/keymap.rs:212
+msgid "Skip intro, credits or segment (the Skip button)"
 msgstr ""
 
 #: src/settings/rows.rs:1517
@@ -3354,12 +4461,24 @@ msgstr ""
 msgid "Sleep timer"
 msgstr ""
 
+#: src/sleep.rs:288
+msgid "Sleep timer — {}"
+msgstr ""
+
+#: src/sleep.rs:344
+msgid "Sleep timer: paused"
+msgstr ""
+
 #: src/settings/schema.rs:81
 msgid "Slide"
 msgstr ""
 
 #: src/settings/schema.rs:56
 msgid "Slightly transparent"
+msgstr ""
+
+#: src/libview.rs:722
+msgid "Smart"
 msgstr ""
 
 #: ui/library.slint:1008
@@ -3382,8 +4501,22 @@ msgstr ""
 msgid "Snapshots"
 msgstr ""
 
+#: src/fx.rs:91
+msgid "Soft"
+msgstr ""
+
+#: src/fx.rs:95
+msgid "Soft rock"
+msgstr ""
+
 #: src/settings/schema.rs:55
 msgid "Solid"
+msgstr ""
+
+#: src/libview.rs:552
+#: src/libview.rs:585
+#: src/libview.rs:1963
+msgid "Songs"
 msgstr ""
 
 #: ui/library.slint:818
@@ -3407,13 +4540,20 @@ msgstr ""
 msgid "Source: {}"
 msgstr ""
 
+#: src/home.rs:143
+#: src/palette.rs:109
 #: ui/extensions.slint:88
 msgid "Sources"
 msgstr ""
 
+#: src/mouse.rs:31
 #: ui/panel.slint:419
 #: ui/panel.slint:618
 msgid "Speed"
+msgstr ""
+
+#: src/menus.rs:228
+msgid "Speed & Chapters…"
 msgstr ""
 
 #: src/settings/rows.rs:845
@@ -3434,6 +4574,10 @@ msgstr ""
 
 #: ui/streams.slint:287
 msgid "Star a stream (★ on its card or in the now-playing card) to keep it here."
+msgstr ""
+
+#: src/keymap.rs:202
+msgid "Start / stop recording"
 msgstr ""
 
 #: ui/overlays/dialogs.slint:235
@@ -3471,8 +4615,14 @@ msgstr ""
 msgid "Stereo Mode"
 msgstr ""
 
+#: src/keymap.rs:181
+#: src/menus.rs:143
 #: ui/toolbar.slint:46
 msgid "Stop"
+msgstr ""
+
+#: src/menus.rs:159
+msgid "Stop Recording"
 msgstr ""
 
 #: ui/chrome/miniplayer.slint:50
@@ -3487,10 +4637,17 @@ msgstr ""
 msgid "Stop the screensaver during playback"
 msgstr ""
 
+#: src/store.rs:113
+msgid "Stream"
+msgstr ""
+
 #: ui/streams.slint:210
 msgid "Stream URL or search"
 msgstr ""
 
+#: src/home.rs:136
+#: src/libview.rs:559
+#: src/libview.rs:561
 #: ui/library.slint:735
 #: ui/streams.slint:341
 #: ui/streams.slint:342
@@ -3499,6 +4656,18 @@ msgstr ""
 
 #: ui/streams.slint:282
 msgid "Streams you play show here: radio, TV, links you paste and music services."
+msgstr ""
+
+#: src/palette.rs:71
+msgid "Streams: Music → {}"
+msgstr ""
+
+#: src/palette.rs:58
+msgid "Streams: open a URL"
+msgstr ""
+
+#: src/palette.rs:64
+msgid "Streams: {}"
 msgstr ""
 
 #: src/settings/schema.rs:98
@@ -3512,6 +4681,14 @@ msgstr ""
 
 #: src/settings/rows.rs:784
 msgid "Submit played tracks to Last.fm / ListenBrainz"
+msgstr ""
+
+#: src/menus.rs:180
+msgid "Subtitle"
+msgstr ""
+
+#: src/menus.rs:315
+msgid "Subtitle Settings…"
 msgstr ""
 
 #: ui/panel.slint:439
@@ -3543,11 +4720,38 @@ msgstr ""
 msgid "Subtitle font"
 msgstr ""
 
+#: src/suboffset.rs:204
+msgid "Subtitle offset reset"
+msgstr ""
+
+#: src/suboffset.rs:208
+msgid "Subtitle offset {}"
+msgstr ""
+
+#: src/suboffset.rs:206
+msgid "Subtitle offset {} · saved for this file"
+msgstr ""
+
+#: src/keymap.rs:197
+msgid "Subtitle offset ±0.1 s (Alt+Shift: 1 s), per file"
+msgstr ""
+
+#: src/keymap.rs:199
+msgid "Subtitle offset ±0.1 s (Shift: 1 s), per file"
+msgstr ""
+
+#: src/app/panel.rs:221
 #: src/settings/mod.rs:69
 #: ui/panel.slint:398
 #: ui/toolbar.slint:37
 msgid "Subtitles"
 msgstr ""
+
+#: src/sublocal.rs:266
+msgid "Subtitles assigned to {n} video"
+msgid_plural "Subtitles assigned to {n} videos"
+msgstr[0] ""
+msgstr[1] ""
 
 #: src/settings/rows.rs:693
 msgid "Suggest seek-bar frame previews"
@@ -3557,9 +4761,17 @@ msgstr ""
 msgid "Swap L/R"
 msgstr ""
 
+#: src/menus.rs:453
+msgid "Sync"
+msgstr ""
+
 #: ui/panel.slint:552
 #: ui/panel.slint:610
 msgid "Synchronization"
+msgstr ""
+
+#: src/libview.rs:1635
+msgid "Syncing “{}”…"
 msgstr ""
 
 #: src/settings/rows.rs:489
@@ -3581,12 +4793,22 @@ msgstr ""
 msgid "System, Light, Dark or OLED (pure black) interface colors. System follows the desktop color scheme when it can be detected, and Light when it cannot (for example a bare session with no portal)."
 msgstr ""
 
+#: src/streams/mod.rs:552
+#: src/streams/route.rs:32
 #: ui/streams.slint:267
 msgid "TV"
 msgstr ""
 
+#: src/menus.rs:265
+msgid "Take Snapshot"
+msgstr ""
+
 #: src/about.rs:249
 msgid "Target"
+msgstr ""
+
+#: src/fx.rs:99
+msgid "Techno"
 msgstr ""
 
 #: ui/panel.slint:471
@@ -3628,6 +4850,19 @@ msgstr ""
 
 #: src/settings/extensions.rs:318
 msgid "The catalog has not been downloaded yet. Press Check now."
+msgstr ""
+
+#: src/downloads.rs:808
+#: src/downloads.rs:844
+msgid "The extension that made this download is off"
+msgstr ""
+
+#: src/libview.rs:1631
+msgid "The extension that made this playlist is off"
+msgstr ""
+
+#: src/downloads.rs:855
+msgid "The file is gone"
 msgstr ""
 
 #: src/settings/mod.rs:586
@@ -3686,6 +4921,11 @@ msgstr ""
 msgid "Thin"
 msgstr ""
 
+#: src/bookmarks.rs:662
+#: src/bookmarks.rs:674
+msgid "This file has no bookmarks"
+msgstr ""
+
 #: ui/panel.slint:671
 msgid "This file has no chapter markers."
 msgstr ""
@@ -3714,6 +4954,14 @@ msgstr ""
 msgid "Timing Offset"
 msgstr ""
 
+#: src/menus.rs:47
+msgid "Title A-Z"
+msgstr ""
+
+#: src/menus.rs:48
+msgid "Title Z-A"
+msgstr ""
+
 #: ui/panel.slint:522
 msgid "Tone mapping"
 msgstr ""
@@ -3738,13 +4986,31 @@ msgstr ""
 msgid "Top this week, Most played and the other smart playlists start over. Your files and playlists are not touched."
 msgstr ""
 
+#: src/libview.rs:1929
+msgid "Total length"
+msgstr ""
+
+#: src/libview.rs:1928
+msgid "Total size"
+msgstr ""
+
 #: ui/toolbar.slint:33
 msgid "Total time"
 msgstr ""
 
+#: src/config.rs:805
+#: src/libview.rs:1987
 #: ui/panel.slint:538
 #: ui/panel.slint:570
 msgid "Track"
+msgstr ""
+
+#: src/menus.rs:53
+msgid "Track Number Ascending"
+msgstr ""
+
+#: src/menus.rs:54
+msgid "Track Number Descending"
 msgstr ""
 
 #: src/settings/rows.rs:1300
@@ -3783,12 +5049,25 @@ msgstr ""
 msgid "Turn on some widgets, or play something so they can fill in."
 msgstr ""
 
+#: src/config.rs:773
 #: src/settings/rows.rs:530
 msgid "Two-tone"
 msgstr ""
 
+#: src/libview.rs:1969
+msgid "Type"
+msgstr ""
+
 #: ui/palette.slint:68
 msgid "Type a command or plugin action"
+msgstr ""
+
+#: src/menus.rs:55
+msgid "URI Ascending"
+msgstr ""
+
+#: src/menus.rs:56
+msgid "URI Descending"
 msgstr ""
 
 #: ui/streams.slint:218
@@ -3797,6 +5076,10 @@ msgstr ""
 
 #: src/settings/schema.rs:119
 msgid "Ukrainian (KOI8-U)"
+msgstr ""
+
+#: src/keymap.rs:213
+msgid "Undo the last skip or mute"
 msgstr ""
 
 #: src/settings/schema.rs:115
@@ -3825,6 +5108,10 @@ msgstr ""
 
 #: ui/extensions.slint:170
 msgid "Uninstall…"
+msgstr ""
+
+#: src/menus.rs:43
+msgid "Unwatched First"
 msgstr ""
 
 #: src/settings/extensions.rs:178
@@ -3880,16 +5167,24 @@ msgstr ""
 msgid "Vertical position"
 msgstr ""
 
+#: src/library.rs:58
+#: src/menus.rs:178
 #: src/settings/mod.rs:67
+#: src/store.rs:109
 #: ui/panel.slint:396
 #: ui/toolbar.slint:40
 msgid "Video"
+msgstr ""
+
+#: src/menus.rs:273
+msgid "Video Adjustments…"
 msgstr ""
 
 #: src/settings/schema.rs:90
 msgid "VideoToolbox (macOS)"
 msgstr ""
 
+#: src/libview.rs:477
 #: ui/library.slint:733
 msgid "Videos"
 msgstr ""
@@ -3915,6 +5210,11 @@ msgstr ""
 msgid "Vivi Media Player"
 msgstr ""
 
+#: src/fx.rs:103
+msgid "Vocal"
+msgstr ""
+
+#: src/mouse.rs:30
 #: src/settings/onboarding.rs:36
 #: src/settings/rows.rs:1228
 #: ui/chrome/volume.slint:69
@@ -3940,12 +5240,20 @@ msgstr ""
 msgid "Volume control: {}"
 msgstr ""
 
+#: src/keymap.rs:175
+msgid "Volume down"
+msgstr ""
+
 #: src/settings/rows.rs:1245
 msgid "Volume leveling"
 msgstr ""
 
 #: src/settings/rows.rs:837
 msgid "Volume step"
+msgstr ""
+
+#: src/keymap.rs:174
+msgid "Volume up"
 msgstr ""
 
 #: src/settings/rows.rs:1240
@@ -3960,12 +5268,32 @@ msgstr ""
 msgid "Warnings"
 msgstr ""
 
+#: src/libview.rs:1991
+msgid "Watched"
+msgstr ""
+
+#: src/menus.rs:44
+msgid "Watched First"
+msgstr ""
+
+#: src/config.rs:742
+msgid "Waveform"
+msgstr ""
+
 #: ui/toolbar.slint:302
 msgid "Waveform (audio)"
 msgstr ""
 
 #: src/settings/rows.rs:509
 msgid "Wayland does not let apps keep themselves on top: use your compositor's pin or always-on-top rule instead. Works on X11, Windows and macOS."
+msgstr ""
+
+#: src/streams/mod.rs:554
+msgid "Web"
+msgstr ""
+
+#: src/store.rs:114
+msgid "Web video"
 msgstr ""
 
 #: ui/about.slint:141
@@ -4076,6 +5404,14 @@ msgstr ""
 msgid "You have v{}."
 msgstr ""
 
+#: src/home.rs:108
+msgid "Your Mixes"
+msgstr ""
+
+#: src/menus.rs:957
+msgid "Your custom layout, sizes and widths go back to the defaults. This cannot be undone."
+msgstr ""
+
 #: ui/library.slint:853
 msgid "Your library is empty"
 msgstr ""
@@ -4087,6 +5423,10 @@ msgstr ""
 #: ui/panel.slint:510
 #: ui/panel.slint:511
 msgid "Zoom"
+msgstr ""
+
+#: src/status.rs:145
+msgid "album"
 msgstr ""
 
 #: src/plugins/packages.rs:53
@@ -4172,6 +5512,15 @@ msgstr ""
 msgid "tarball"
 msgstr ""
 
+#: src/app/debug.rs:113
+#: src/app/wiring/events.rs:209
+msgid "the stream did not respond"
+msgstr ""
+
+#: src/status.rs:144
+msgid "track"
+msgstr ""
+
 #: src/about.rs:240
 msgid "unknown"
 msgstr ""
@@ -4190,6 +5539,30 @@ msgstr ""
 
 #: src/about.rs:418
 msgid "v{current} is the latest release ({latest})."
+msgstr ""
+
+#: src/downloads.rs:618
+msgid "{done} of {total}"
+msgstr ""
+
+#: src/downloads.rs:579
+msgid "{h}h {m}m left"
+msgstr ""
+
+#: src/libview.rs:714
+msgid "{items} · {desc}"
+msgstr ""
+
+#: src/mini.rs:173
+msgid "{items} · {h}h {m}m"
+msgstr ""
+
+#: src/mini.rs:177
+msgid "{items} · {m}m"
+msgstr ""
+
+#: src/downloads.rs:584
+msgid "{m}m {s}s left"
 msgstr ""
 
 #: src/settings/mod.rs:373
@@ -4213,6 +5586,12 @@ msgstr[1] ""
 #: ui/panel.slint:734
 msgid "{n} Item in Queue"
 msgid_plural "{n} Items in Queue"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/bookmarks.rs:668
+msgid "{n} bookmark added as chapters"
+msgid_plural "{n} bookmarks added as chapters"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -4241,6 +5620,9 @@ msgid_plural "{n} files"
 msgstr[0] ""
 msgstr[1] ""
 
+#: src/libview.rs:710
+#: src/libview.rs:742
+#: src/mini.rs:169
 #: ui/library.slint:815
 #: ui/panel.slint:460
 msgid "{n} item"
@@ -4266,6 +5648,25 @@ msgid_plural "{n} plugin updates available"
 msgstr[0] ""
 msgstr[1] ""
 
+#: src/libview.rs:605
+msgid "{n} song"
+msgid_plural "{n} songs"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/sublocal.rs:244
+msgid "{n} subtitle file added"
+msgid_plural "{n} subtitle files added"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/libview.rs:504
+#: src/libview.rs:535
+msgid "{n} video"
+msgid_plural "{n} videos"
+msgstr[0] ""
+msgstr[1] ""
+
 #: ui/extensions.slint:116
 #: ui/settings.slint:445
 msgid "{} Settings"
@@ -4281,6 +5682,14 @@ msgstr ""
 
 #: ui/panel.slint:226
 msgid "{} down"
+msgstr ""
+
+#: src/downloads.rs:551
+msgid "{} downloading"
+msgstr ""
+
+#: src/downloads.rs:671
+msgid "{} failed"
 msgstr ""
 
 #: src/settings/extensions.rs:267
@@ -4311,6 +5720,14 @@ msgstr ""
 msgid "{} of {}"
 msgstr ""
 
+#: src/downloads.rs:553
+msgid "{} paused"
+msgstr ""
+
+#: src/downloads.rs:552
+msgid "{} queued"
+msgstr ""
+
 #: src/settings/rows.rs:519
 #: src/settings/rows.rs:520
 #: src/settings/rows.rs:521
@@ -4332,6 +5749,10 @@ msgstr ""
 msgid "{} s"
 msgstr ""
 
+#: src/libview.rs:700
+msgid "{} saved"
+msgstr ""
+
 #: ui/drawer.slint:42
 #: ui/extensions.slint:123
 msgid "{} settings"
@@ -4347,6 +5768,10 @@ msgstr ""
 
 #: ui/library.slint:445
 msgid "{} · Resume ▸"
+msgstr ""
+
+#: src/status.rs:158
+msgid "{} — open Audio settings"
 msgstr ""
 
 #: ui/library.slint:123
@@ -4373,8 +5798,21 @@ msgstr ""
 msgid "{}. Plugins run as mpv scripts with your user's rights; install only ones you trust."
 msgstr ""
 
+#: src/downloads.rs:626
+#: src/downloads.rs:679
+msgid "{}/s"
+msgstr ""
+
 #: ui/about.slint:45
 msgid "{}: {}"
+msgstr ""
+
+#: src/downloads.rs:586
+msgid "{}s left"
+msgstr ""
+
+#: src/libview.rs:1030
+msgid "“{}” is empty"
 msgstr ""
 
 #: ui/palette.slint:86

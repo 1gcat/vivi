@@ -102,7 +102,7 @@ pub fn open(a: &AppWindow, id: &str) -> bool {
     let Some(p) = populate(a, id) else {
         crate::plugins::toast(
             a,
-            "No plugin offers a drawer panel: turn one on in Extensions",
+            crate::i18n::tr("No plugin offers a drawer panel: turn one on in Extensions"),
         );
         return false;
     };

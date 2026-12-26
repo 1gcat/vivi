@@ -28,6 +28,7 @@ use std::time::{Duration, Instant};
 
 use slint::{ComponentHandle, ModelRc, SharedString, VecModel};
 
+use crate::i18n;
 use crate::player::Player;
 use crate::plugins::{self, contrib, network_streams as ns};
 use crate::AppWindow;
@@ -206,7 +207,7 @@ fn is_page_service(id: &str) -> bool {
 /// Title of a service page.
 pub fn service_name(id: &str) -> String {
     if id == DIRECTORY {
-        return "Radio & TV".into();
+        return i18n::tr("Radio & TV").into();
     }
     with(|h| {
         h.sources
@@ -214,11 +215,8 @@ pub fn service_name(id: &str) -> String {
             .chain(h.services.iter())
             .find(|c| c.id == id)
             .map(|c| {
-                if c.name.is_empty() {
-                    c.label.clone()
-                } else {
-                    c.name.clone()
-                }
+                let raw = if c.name.is_empty() { &c.label } else { &c.name };
+                i18n::tr_dyn(raw).into_owned()
             })
     })
     .unwrap_or_else(|| id.to_string())
@@ -550,10 +548,10 @@ fn logo_of(h: &mut Hub, logo: &str) -> Option<slint::Image> {
 fn card(h: &mut Hub, s: &Stream, favs: &HashSet<String>, playing: &str) -> crate::StreamCard {
     let kind = store::kind_of(s);
     let (badge, icon) = match kind {
-        "radio" => ("Radio", "streaming"),
-        "tv" => ("TV", "tv"),
-        "music" => ("Music", "music"),
-        "web" => ("Web", "youtube"),
+        "radio" => (i18n::tr("Radio"), "streaming"),
+        "tv" => (i18n::tr("TV"), "tv"),
+        "music" => (i18n::tr("Music"), "music"),
+        "web" => (i18n::tr("Web"), "youtube"),
         _ => ("", "link"),
     };
     let title = ns::display_name(&s.name);
@@ -644,10 +642,9 @@ fn refresh(a: &AppWindow) {
     let sv: Vec<crate::StreamService> = services()
         .into_iter()
         .map(|c| crate::StreamService {
-            name: if c.name.is_empty() {
-                c.label.into()
-            } else {
-                c.name.into()
+            name: {
+                let raw = if c.name.is_empty() { &c.label } else { &c.name };
+                i18n::tr_dyn(raw).as_ref().into()
             },
             icon: c.icon.into(),
             id: c.id.into(),

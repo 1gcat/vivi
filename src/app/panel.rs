@@ -217,8 +217,8 @@ pub(crate) fn side_panel(app: &AppWindow, player: &Rc<Player>, log: bool) {
     let p = player.clone();
     app.global::<crate::Panel>().on_load_sub(move || {
         if let Some(f) = rfd::FileDialog::new()
-            .set_title("Add subtitles")
-            .add_filter("Subtitles", &["srt", "ass", "ssa", "vtt", "sub"])
+            .set_title(i18n::tr("Add subtitles"))
+            .add_filter(i18n::tr("Subtitles"), &["srt", "ass", "ssa", "vtt", "sub"])
             .pick_file()
         {
             let path = f.to_string_lossy().replace('"', "\\\"");

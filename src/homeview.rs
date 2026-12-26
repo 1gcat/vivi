@@ -116,7 +116,7 @@ fn width_label(span: u8) -> &'static str {
     match span {
         1 => "⅓",
         2 => "⅔",
-        _ => "Full",
+        _ => crate::i18n::tr("Full"),
     }
 }
 
@@ -220,7 +220,7 @@ fn cell(s: &Slot, a: &AppWindow, plugin: Option<&plugins::Contributed>, edit: bo
         } else {
             s.id.as_str().into()
         },
-        title: s.title.as_str().into(),
+        title: crate::i18n::tr_dyn(&s.title).as_ref().into(),
         size: s.size.as_str().into(),
         width: width_label(s.span).into(),
         size_opts: strs(s.sizes.chars().map(|c| c.to_ascii_uppercase().to_string())),

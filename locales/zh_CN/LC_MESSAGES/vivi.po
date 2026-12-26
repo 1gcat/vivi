@@ -13,3 +13,18 @@ msgstr "跟随系统"
 
 msgid "Interface language"
 msgstr "界面语言"
+
+msgid "Pause"
+msgstr "暂停"
+
+msgid "Play"
+msgstr "播放"
+
+msgid "Nothing playing"
+msgstr "未在播放"
+
+msgid "Quit Vivi"
+msgstr "退出 Vivi"
+
+msgid "Command palette"
+msgstr "命令面板"

@@ -4,6 +4,7 @@
 //! groups (and other filters such as `@vivi-norm`) can change independently.
 //! Settings persist in `~/.config/vivi/fx.toml`.
 
+use crate::i18n::{self, tr_mark};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
@@ -15,91 +16,91 @@ pub const BANDS: [u32; 10] = [60, 170, 310, 600, 1000, 3000, 6000, 12000, 14000,
 /// auto pre-amp keeps their boosts from clipping).
 pub const PRESETS: &[(&str, [f32; 11])] = &[
     (
-        "Flat",
+        tr_mark("Flat"),
         [12.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
     ),
     (
-        "Bass",
+        tr_mark("Bass"),
         [12.0, 6.0, 4.0, 2.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
     ),
     (
-        "Classical",
+        tr_mark("Classical"),
         [12.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -7.2, -7.2, -7.2, -9.6],
     ),
     (
-        "Club",
+        tr_mark("Club"),
         [6.0, 0.0, 0.0, 8.0, 5.6, 5.6, 5.6, 3.2, 0.0, 0.0, 0.0],
     ),
     (
-        "Dance",
+        tr_mark("Dance"),
         [5.0, 9.6, 7.2, 2.4, 0.0, 0.0, -5.6, -7.2, -7.2, 0.0, 0.0],
     ),
     (
-        "Full bass",
+        tr_mark("Full bass"),
         [
             5.0, -8.0, 9.6, 9.6, 5.6, 1.6, -4.0, -8.0, -10.4, -11.2, -11.2,
         ],
     ),
     (
-        "Full bass & treble",
+        tr_mark("Full bass & treble"),
         [4.0, 7.2, 5.6, 0.0, -7.2, -4.8, 1.6, 8.0, 11.2, 12.0, 12.0],
     ),
     (
-        "Full treble",
+        tr_mark("Full treble"),
         [
             3.0, -9.6, -9.6, -9.6, -4.0, 2.4, 11.2, 16.0, 16.0, 16.0, 16.8,
         ],
     ),
     (
-        "Headphones",
+        tr_mark("Headphones"),
         [4.0, 4.8, 11.2, 5.6, -3.2, -2.4, 1.6, 4.8, 9.6, 12.8, 14.4],
     ),
     (
-        "Large hall",
+        tr_mark("Large hall"),
         [5.0, 10.4, 10.4, 5.6, 5.6, 0.0, -4.8, -4.8, -4.8, 0.0, 0.0],
     ),
     (
-        "Live",
+        tr_mark("Live"),
         [7.0, -4.8, 0.0, 4.0, 5.6, 5.6, 5.6, 4.0, 2.4, 2.4, 2.4],
     ),
     (
-        "Night",
+        tr_mark("Night"),
         [12.0, -5.0, -3.0, -1.0, 1.0, 2.0, 2.0, 1.0, 0.0, -1.0, -1.0],
     ),
     (
-        "Party",
+        tr_mark("Party"),
         [6.0, 7.2, 7.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 7.2, 7.2],
     ),
     (
-        "Pop",
+        tr_mark("Pop"),
         [6.0, -1.6, 4.8, 7.2, 8.0, 5.6, 0.0, -2.4, -2.4, -1.6, -1.6],
     ),
     (
-        "Reggae",
+        tr_mark("Reggae"),
         [8.0, 0.0, 0.0, 0.0, -5.6, 0.0, 6.4, 6.4, 0.0, 0.0, 0.0],
     ),
     (
-        "Rock",
+        tr_mark("Rock"),
         [5.0, 8.0, 4.8, -5.6, -8.0, -3.2, 4.0, 8.8, 11.2, 11.2, 11.2],
     ),
     (
-        "Ska",
+        tr_mark("Ska"),
         [6.0, -2.4, -4.8, -4.0, 0.0, 4.0, 5.6, 8.8, 9.6, 11.2, 9.6],
     ),
     (
-        "Soft",
+        tr_mark("Soft"),
         [5.0, 4.8, 1.6, 0.0, -2.4, 0.0, 4.0, 8.0, 9.6, 11.2, 12.0],
     ),
     (
-        "Soft rock",
+        tr_mark("Soft rock"),
         [7.0, 4.0, 4.0, 2.4, 0.0, -4.0, -5.6, -3.2, 0.0, 2.4, 8.8],
     ),
     (
-        "Techno",
+        tr_mark("Techno"),
         [5.0, 8.0, 5.6, 0.0, -5.6, -4.8, 0.0, 8.0, 9.6, 9.6, 8.8],
     ),
     (
-        "Vocal",
+        tr_mark("Vocal"),
         [12.0, -2.0, -1.0, 1.0, 3.0, 4.0, 3.0, 2.0, 0.0, -1.0, -1.0],
     ),
 ];
@@ -863,13 +864,16 @@ pub fn setup(app: &crate::AppWindow, player: &std::rc::Rc<crate::player::Player>
                 let fx = &mut st.borrow_mut().fx;
                 match action.as_str() {
                     // Alt+E / Alt+Shift+E (keymap EqPreset / EqToggle).
-                    "cycle" => toast = Some(format!("Equalizer: {}", fx.cycle_preset())),
+                    "cycle" => {
+                        fx.cycle_preset();
+                        toast = Some(i18n::tr1("Equalizer: {}", preset_display(fx)));
+                    }
                     "toggle" => {
                         let on = fx.toggle();
                         toast = Some(if on {
-                            format!("Equalizer on: {}", fx.preset)
+                            i18n::tr1("Equalizer on: {}", preset_display(fx))
                         } else {
-                            "Equalizer off".into()
+                            i18n::tr("Equalizer off").into()
                         });
                     }
                     "auto-preamp" => fx.auto_preamp = !fx.auto_preamp,
@@ -892,9 +896,9 @@ pub fn setup(app: &crate::AppWindow, player: &std::rc::Rc<crate::player::Player>
                     "delete" => fx.delete_preset(&name),
                     "export" => {
                         if let Some(f) = rfd::FileDialog::new()
-                            .set_title("Export equalizer presets")
+                            .set_title(i18n::tr("Export equalizer presets"))
                             .set_file_name("vivi-eq-presets.json")
-                            .add_filter("JSON", &["json"])
+                            .add_filter(i18n::tr("JSON"), &["json"])
                             .save_file()
                         {
                             if let Err(e) = std::fs::write(&f, fx.export_json()) {
@@ -904,8 +908,8 @@ pub fn setup(app: &crate::AppWindow, player: &std::rc::Rc<crate::player::Player>
                     }
                     "import" => {
                         if let Some(f) = rfd::FileDialog::new()
-                            .set_title("Import equalizer presets")
-                            .add_filter("JSON", &["json"])
+                            .set_title(i18n::tr("Import equalizer presets"))
+                            .add_filter(i18n::tr("JSON"), &["json"])
                             .pick_file()
                         {
                             let r = std::fs::read_to_string(&f)

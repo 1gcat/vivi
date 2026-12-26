@@ -106,7 +106,13 @@ pub(crate) fn debug_ui(app: &AppWindow) {
         let name = u.rsplit('/').next().unwrap_or(&u).to_string();
         super::session::show_stream_error(
             app,
-            &format!("Could not open {name}: the stream did not respond"),
+            &i18n::tr_fmt(
+                "Could not open {name}: {why}",
+                &[
+                    ("name", &name),
+                    ("why", &i18n::tr("the stream did not respond")),
+                ],
+            ),
             &u,
         );
     }

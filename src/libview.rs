@@ -1,6 +1,7 @@
 //! Library UI controller: navigation, search, sorting, home sections, context menu, thumbnails.
 
 use crate::config::Config;
+use crate::i18n;
 use crate::library::{self, Media, MediaKind};
 use crate::player::Player;
 use crate::{images, store, AppWindow, Item, LibItem};
@@ -299,7 +300,7 @@ impl Lib {
     /// streams and web videos get their title, a host / folder line and a type icon.
     /// The subtitle starts with the type label ("Stream · radio.example").
     fn recent_item(&mut self, e: &store::RecentEntry, cfg: &Config) -> LibItem {
-        let label = e.kind.label();
+        let label = e.kind.display_label();
         let mut it = self.recent_item_inner(e, cfg, label);
         it.badge = label.into();
         it.recent_key = e.target.clone().into();
@@ -473,7 +474,7 @@ impl Lib {
         let mut crumbs = Vec::new();
         match section {
             Nav::Video => {
-                crumbs.push(("video".into(), "Videos".into()));
+                crumbs.push(("video".into(), i18n::tr("Videos").into()));
                 let videos = base(Some(MediaKind::Video));
                 if !self.search.is_empty() {
                     self.page(videos, cfg, &mut out);
@@ -494,13 +495,13 @@ impl Lib {
                         .filter(|(_, n)| *n > 0)
                         .collect();
                     if !groups.is_empty() {
-                        out.push(Self::action("action:add-folder", "Add", "add"));
+                        out.push(Self::action("action:add-folder", i18n::tr("Add"), "add"));
                         for (r, n) in groups {
                             let pin = cfg.library.pinned.contains(r);
                             out.push(Self::group(
                                 format!("video:{r}"),
                                 &name_of(r),
-                                format!("{n} videos"),
+                                i18n::tr_n("{n} video", "{n} videos", n as u64),
                                 "folder",
                                 pin,
                             ));
@@ -531,7 +532,7 @@ impl Lib {
                         out.push(Self::group(
                             format!("video:{full}"),
                             &d,
-                            format!("{n} videos"),
+                            i18n::tr_n("{n} video", "{n} videos", n as u64),
                             "folder",
                             pin,
                         ));
@@ -544,30 +545,30 @@ impl Lib {
                 }
             }
             Nav::Music if arg.is_empty() && self.search.is_empty() => {
-                crumbs.push(("music".into(), "Music".into()));
+                crumbs.push(("music".into(), i18n::tr("Music").into()));
                 // Songs/Albums/… only once there is audio; otherwise EmptyState (#102).
                 if self.has_audio {
-                    out.push(Self::action("action:add-folder", "Add", "add"));
-                    out.push(Self::action("music:songs", "Songs", "songs"));
-                    out.push(Self::action("music:albums", "Albums", "album"));
-                    out.push(Self::action("music:artists", "Artists", "artist"));
-                    out.push(Self::action("music:genres", "Genres", "genre"));
+                    out.push(Self::action("action:add-folder", i18n::tr("Add"), "add"));
+                    out.push(Self::action("music:songs", i18n::tr("Songs"), "songs"));
+                    out.push(Self::action("music:albums", i18n::tr("Albums"), "album"));
+                    out.push(Self::action("music:artists", i18n::tr("Artists"), "artist"));
+                    out.push(Self::action("music:genres", i18n::tr("Genres"), "genre"));
                 }
             }
             // The Streams hub and service pages (src/streams): drawn by the hub, no items.
-            Nav::Streams => crumbs.push(("streams".into(), "Streams".into())),
+            Nav::Streams => crumbs.push(("streams".into(), i18n::tr("Streams").into())),
             Nav::Service => {
-                crumbs.push(("streams".into(), "Streams".into()));
+                crumbs.push(("streams".into(), i18n::tr("Streams").into()));
                 crumbs.push((nav.clone(), crate::streams::service_name(arg)));
             }
             Nav::Recent => {
-                crumbs.push(("recent".into(), "Recent".into()));
+                crumbs.push(("recent".into(), i18n::tr("Recent").into()));
                 for e in store::recent_entries() {
                     out.push(self.recent_item(&e, cfg));
                 }
             }
             Nav::Music => {
-                crumbs.push(("music".into(), "Music".into()));
+                crumbs.push(("music".into(), i18n::tr("Music").into()));
                 let songs = base(Some(MediaKind::Audio));
                 let (tab, val) = arg.split_once(':').unwrap_or((arg, ""));
                 let tab = if tab.is_empty() { "songs" } else { tab };
@@ -578,10 +579,10 @@ impl Lib {
                     _ => Some(library::Field::Genre),
                 };
                 let label = match tab {
-                    "albums" => "Albums",
-                    "artists" => "Artists",
-                    "genres" => "Genres",
-                    _ => "Songs",
+                    "albums" => i18n::tr("Albums"),
+                    "artists" => i18n::tr("Artists"),
+                    "genres" => i18n::tr("Genres"),
+                    _ => i18n::tr("Songs"),
                 };
                 crumbs.push((format!("music:{tab}"), label.into()));
                 match field {
@@ -601,7 +602,7 @@ impl Lib {
                             let mut it = Self::group(
                                 format!("music:{tab}:{g}"),
                                 &g,
-                                format!("{n} songs"),
+                                i18n::tr_n("{n} song", "{n} songs", n as u64),
                                 "group",
                                 false,
                             );
@@ -630,12 +631,12 @@ impl Lib {
             }
             // The shared Downloads panel (ui/downloads.slint) draws its own list.
             Nav::Downloads => {
-                crumbs.push(("downloads".into(), "Downloads".into()));
+                crumbs.push(("downloads".into(), i18n::tr("Downloads").into()));
             }
             // Every saved bookmark (src/bookmarks.rs), by file then time.
             Nav::Bookmarks => {
-                crumbs.push(("playlists".into(), "Playlists".into()));
-                crumbs.push(("bookmarks".into(), "Bookmarks".into()));
+                crumbs.push(("playlists".into(), i18n::tr("Playlists").into()));
+                crumbs.push(("bookmarks".into(), i18n::tr("Bookmarks").into()));
                 let dir = crate::bookmarks::thumbs_dir();
                 for (path, title, m) in crate::bookmarks::list_all() {
                     let file = if title.is_empty() {
@@ -669,7 +670,7 @@ impl Lib {
                 }
             }
             Nav::Smart => {
-                crumbs.push(("playlists".into(), "Playlists".into()));
+                crumbs.push(("playlists".into(), i18n::tr("Playlists").into()));
                 if let Some(l) = smart_list(&nav) {
                     crumbs.push((nav.clone(), l.name.clone()));
                     let rows = self
@@ -683,20 +684,20 @@ impl Lib {
                 }
             }
             Nav::Playlists => {
-                crumbs.push(("playlists".into(), "Playlists".into()));
+                crumbs.push(("playlists".into(), i18n::tr("Playlists").into()));
                 let marks = crate::bookmarks::list_all().len();
                 let lists = store::playlists();
                 let smart = crate::smart::load();
                 if !lists.is_empty() || marks > 0 || !smart.is_empty() {
                     out.push(Self::action(
                         "action:create-playlist",
-                        "Create playlist",
+                        i18n::tr("Create playlist"),
                         "add",
                     ));
                 }
                 if marks > 0 {
-                    let mut it = Self::action("bookmarks", "Bookmarks", "bookmark");
-                    it.subtitle = format!("{marks} saved").into();
+                    let mut it = Self::action("bookmarks", i18n::tr("Bookmarks"), "bookmark");
+                    it.subtitle = i18n::tr1("{} saved", marks).into();
                     out.push(it);
                 }
                 // Smart playlists (#87): rebuilt from the play history and tags.
@@ -706,15 +707,19 @@ impl Lib {
                         .db
                         .as_ref()
                         .map_or(0, |db| crate::smart::evaluate(db, l, now).len());
+                    let items = i18n::tr_n("{n} item", "{n} items", n as u64);
                     let mut it = Self::group(
                         format!("smart:{}", l.id),
                         &l.name,
-                        format!("{n} items · {}", crate::smart::describe(l)),
+                        i18n::tr_fmt(
+                            "{items} · {desc}",
+                            &[("items", &items), ("desc", &crate::smart::describe(l))],
+                        ),
                         "playlist",
                         false,
                     );
                     it.icon = "playlist".into();
-                    it.badge = "Smart".into();
+                    it.badge = i18n::tr("Smart").into();
                     out.push(it);
                 }
                 let names: Vec<(String, String)> = crate::plugins::manifests()
@@ -734,9 +739,10 @@ impl Lib {
                             .find(|(id, _)| *id == s.plugin)
                             .map_or(s.plugin.clone(), |(_, n)| n.clone())
                     });
+                    let items = i18n::tr_n("{n} item", "{n} items", n as u64);
                     let sub = match &owner {
-                        Some(o) => format!("{n} items · {o}"),
-                        None => format!("{n} items"),
+                        Some(o) => format!("{items} · {o}"),
+                        None => items,
                     };
                     let mut it = Self::group(
                         path.to_string_lossy().into_owned(),
@@ -753,7 +759,7 @@ impl Lib {
                 }
             }
             _ => {
-                crumbs.push(("home".into(), "Home".into()));
+                crumbs.push(("home".into(), i18n::tr("Home").into()));
                 if !self.search.is_empty() {
                     let mut q = base(None);
                     q.limit = 200;
@@ -845,7 +851,7 @@ impl Lib {
                     let mut g = Self::group(
                         format!("video:{p}"),
                         &name_of(p),
-                        "Folder".into(),
+                        i18n::tr("Folder").into(),
                         "folder",
                         true,
                     );
@@ -1004,7 +1010,7 @@ fn smart_action(a: &AppWindow, p: &Rc<Player>, lib: &Rc<RefCell<Lib>>, key: &str
         let mut all = crate::smart::load();
         all.retain(|l| l.id != list.id);
         match crate::smart::save(&all) {
-            Ok(()) => note(format!("Deleted “{}”", list.name)),
+            Ok(()) => note(i18n::tr1("Deleted “{}”", &list.name)),
             Err(e) => eprintln!("vivi: smart playlists: {e}"),
         }
         return;
@@ -1021,12 +1027,12 @@ fn smart_action(a: &AppWindow, p: &Rc<Player>, lib: &Rc<RefCell<Lib>>, key: &str
         Err(_) => return,
     };
     if files.is_empty() {
-        note(format!("“{}” is empty", list.name));
+        note(i18n::tr1("“{}” is empty", &list.name));
         return;
     }
     match action {
         "save-m3u" => match store::save_playlist(&list.name, &files) {
-            Ok(_) => note(format!("Saved “{}” to Playlists", list.name)),
+            Ok(_) => note(i18n::tr1("Saved “{}” to Playlists", &list.name)),
             Err(e) => eprintln!("vivi: save playlist: {e}"),
         },
         "enqueue" => {
@@ -1038,7 +1044,11 @@ fn smart_action(a: &AppWindow, p: &Rc<Player>, lib: &Rc<RefCell<Lib>>, key: &str
                     p.enqueue(f);
                 }
             }
-            note(format!("Added {} items to the queue", files.len()));
+            note(i18n::tr_n(
+                "Added {n} item to the queue",
+                "Added {n} items to the queue",
+                files.len() as u64,
+            ));
         }
         // Play / Shuffle: start the list and queue the rest of it.
         _ => {
@@ -1498,7 +1508,7 @@ pub fn setup(app: &AppWindow, player: &Rc<Player>, cfg: crate::app::state::AppSt
                             p.open(&path);
                         }
                         a.global::<crate::Notices>().set_resume_text(
-                            format!("Added “{}” to the queue", name_of(&path)).into(),
+                            i18n::tr1("Added “{}” to the queue", name_of(&path)).into(),
                         );
                     }
                     "pin" | "unpin" => {
@@ -1559,9 +1569,9 @@ pub fn setup(app: &AppWindow, player: &Rc<Player>, cfg: crate::app::state::AppSt
                     "sub" | "audio" => {
                         let sub = action == "sub";
                         let mut dlg = rfd::FileDialog::new().set_title(if sub {
-                            "Add subtitle tracks"
+                            i18n::tr("Add subtitle tracks")
                         } else {
-                            "Add audio tracks"
+                            i18n::tr("Add audio tracks")
                         });
                         if let Some(d) = Path::new(&path).parent() {
                             dlg = dlg.set_directory(d);
@@ -1590,14 +1600,14 @@ pub fn setup(app: &AppWindow, player: &Rc<Player>, cfg: crate::app::state::AppSt
                     }
                     "export" => {
                         let name = Path::new(&path).file_name().map(|n| n.to_owned());
-                        let mut dlg = rfd::FileDialog::new().set_title("Export playlist");
+                        let mut dlg = rfd::FileDialog::new().set_title(i18n::tr("Export playlist"));
                         if let Some(n) = name {
                             dlg = dlg.set_file_name(n.to_string_lossy());
                         }
                         if let Some(to) = dlg.save_file() {
                             match std::fs::copy(&path, &to) {
                                 Ok(_) => a.global::<crate::Notices>().set_resume_text(
-                                    format!("Exported to {}", to.display()).into(),
+                                    i18n::tr1("Exported to {}", to.display()).into(),
                                 ),
                                 Err(e) => eprintln!("vivi: export playlist: {e}"),
                             }
@@ -1618,11 +1628,11 @@ pub fn setup(app: &AppWindow, player: &Rc<Player>, cfg: crate::app::state::AppSt
                         } else if !ok {
                             crate::plugins::toast(
                                 &a,
-                                "The extension that made this playlist is off",
+                                i18n::tr("The extension that made this playlist is off"),
                             );
                         } else if action == "playlist-sync" {
                             a.global::<crate::Notices>()
-                                .set_resume_text(format!("Syncing “{}”…", name_of(&path)).into());
+                                .set_resume_text(i18n::tr1("Syncing “{}”…", name_of(&path)).into());
                         }
                     }
                     "delete" => {
@@ -1639,7 +1649,7 @@ pub fn setup(app: &AppWindow, player: &Rc<Player>, cfg: crate::app::state::AppSt
                             .and_then(|mut f| writeln!(f, "{path}"));
                         match res {
                             Ok(()) => a.global::<crate::Notices>().set_resume_text(
-                                format!("Added to “{}”", store::display_name(pl)).into(),
+                                i18n::tr1("Added to “{}”", store::display_name(pl)).into(),
                             ),
                             Err(e) => eprintln!("vivi: add to playlist: {e}"),
                         }
@@ -1647,7 +1657,7 @@ pub fn setup(app: &AppWindow, player: &Rc<Player>, cfg: crate::app::state::AppSt
                     }
                     "add-file" => {
                         let d = rfd::AsyncFileDialog::new()
-                            .set_title("Add files to the queue")
+                            .set_title(i18n::tr("Add files to the queue"))
                             .set_directory(&path);
                         let (p, w) = (p.clone(), a.as_weak());
                         crate::filepick::spawn(
@@ -1785,7 +1795,7 @@ pub fn setup(app: &AppWindow, player: &Rc<Player>, cfg: crate::app::state::AppSt
         let rescan = rescan.clone();
         app.global::<crate::Library>().on_add_folder(move || {
             let Some(d) = rfd::FileDialog::new()
-                .set_title("Add a folder to the library")
+                .set_title(i18n::tr("Add a folder to the library"))
                 .pick_folder()
             else {
                 return;
@@ -1913,10 +1923,10 @@ fn info(l: &Lib, key: &str, kind: &str) -> (String, Vec<(&'static str, String)>)
             (
                 name_of(path),
                 vec![
-                    ("Location", path.to_string()),
-                    ("Media files", n.to_string()),
-                    ("Total size", library::human_size(size)),
-                    ("Total length", library::human_time(dur)),
+                    (i18n::tr("Location"), path.to_string()),
+                    (i18n::tr("Media files"), n.to_string()),
+                    (i18n::tr("Total size"), library::human_size(size)),
+                    (i18n::tr("Total length"), library::human_time(dur)),
                 ],
             )
         }
@@ -1928,7 +1938,10 @@ fn info(l: &Lib, key: &str, kind: &str) -> (String, Vec<(&'static str, String)>)
             });
             (
                 store::display_name(path),
-                vec![("File", path.to_string()), ("Items", n.to_string())],
+                vec![
+                    (i18n::tr("File"), path.to_string()),
+                    (i18n::tr("Items"), n.to_string()),
+                ],
             )
         }
         "group" => {
@@ -1947,35 +1960,35 @@ fn info(l: &Lib, key: &str, kind: &str) -> (String, Vec<(&'static str, String)>)
                 field: Some((field, val.into())),
                 ..Default::default()
             });
-            (val.to_string(), vec![("Songs", n.to_string())])
+            (val.to_string(), vec![(i18n::tr("Songs"), n.to_string())])
         }
         _ => {
             let m = l.find(path);
             let mut v = vec![
-                ("Location", m.path.clone()),
-                ("Type", m.kind.as_str().to_string()),
+                (i18n::tr("Location"), m.path.clone()),
+                (i18n::tr("Type"), m.kind.display_label().to_string()),
             ];
             if m.duration > 0.0 {
-                v.push(("Length", library::human_time(m.duration)));
+                v.push((i18n::tr("Length"), library::human_time(m.duration)));
             }
             if m.size > 0 {
-                v.push(("Size", library::human_size(m.size)));
+                v.push((i18n::tr("Size"), library::human_size(m.size)));
             }
             for (k, val) in [
-                ("Artist", &m.artist),
-                ("Album", &m.album),
-                ("Genre", &m.genre),
+                (i18n::tr("Artist"), &m.artist),
+                (i18n::tr("Album"), &m.album),
+                (i18n::tr("Genre"), &m.genre),
             ] {
                 if !val.is_empty() {
                     v.push((k, val.clone()));
                 }
             }
             if m.track > 0 {
-                v.push(("Track", m.track.to_string()));
+                v.push((i18n::tr("Track"), m.track.to_string()));
             }
             let pr = library::progress(&m);
             if pr > 0.0 {
-                v.push(("Watched", format!("{:.0}%", pr * 100.0)));
+                v.push((i18n::tr("Watched"), format!("{:.0}%", pr * 100.0)));
             }
             (m.title, v)
         }
