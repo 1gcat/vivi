@@ -1184,7 +1184,7 @@ msgstr ""
 msgid "Could not open {name}: {why}"
 msgstr ""
 
-#: src/plugins/subtitle_search/api.rs:285
+#: src/plugins/subtitle_search/api.rs:326
 msgid "Could not reach OpenSubtitles; check the internet connection"
 msgstr ""
 
@@ -3754,11 +3754,11 @@ msgstr ""
 msgid "OpenSubtitles Pick"
 msgstr ""
 
-#: src/plugins/subtitle_search/api.rs:283
+#: src/plugins/subtitle_search/api.rs:323
 msgid "OpenSubtitles did not answer in time; try again"
 msgstr ""
 
-#: src/plugins/subtitle_search/api.rs:312
+#: src/plugins/subtitle_search/api.rs:309
 msgid "OpenSubtitles error {}"
 msgstr ""
 
@@ -3766,44 +3766,44 @@ msgstr ""
 msgid "OpenSubtitles needs an API key. Get a free one at opensubtitles.com/consumers and enter it in Settings → Extensions → Subtitle Search."
 msgstr ""
 
-#: src/plugins/subtitle_search/api.rs:307
+#: src/plugins/subtitle_search/api.rs:349
 msgid "OpenSubtitles rejected the API key or login"
 msgstr ""
 
-#: src/plugins/subtitle_search/api.rs:699
+#: src/plugins/subtitle_search/api.rs:778
 msgid "OpenSubtitles sent an empty subtitle file"
 msgstr ""
 
-#: src/plugins/subtitle_search/api.rs:290
+#: src/plugins/subtitle_search/api.rs:332
 msgid "OpenSubtitles: answer too large"
 msgstr ""
 
-#: src/plugins/subtitle_search/api.rs:310
+#: src/plugins/subtitle_search/api.rs:353
 msgid "OpenSubtitles: daily download limit reached"
 msgstr ""
 
-#: src/plugins/subtitle_search/api.rs:601
+#: src/plugins/subtitle_search/api.rs:663
 msgid "OpenSubtitles: login failed"
 msgstr ""
 
-#: src/plugins/subtitle_search/api.rs:291
+#: src/plugins/subtitle_search/api.rs:333
 msgid "OpenSubtitles: network error"
 msgstr ""
 
-#: src/plugins/subtitle_search/api.rs:311
+#: src/plugins/subtitle_search/api.rs:355
 msgid "OpenSubtitles: too many requests, try again later"
 msgstr ""
 
-#: src/plugins/subtitle_search/api.rs:288
+#: src/plugins/subtitle_search/api.rs:330
 msgid "OpenSubtitles: unexpected redirect"
 msgstr ""
 
-#: src/plugins/subtitle_search/api.rs:447
-#: src/plugins/subtitle_search/api.rs:577
+#: src/plugins/subtitle_search/api.rs:493
+#: src/plugins/subtitle_search/api.rs:637
 msgid "OpenSubtitles: unreadable answer"
 msgstr ""
 
-#: src/plugins/subtitle_search/api.rs:309
+#: src/plugins/subtitle_search/api.rs:307
 msgid "OpenSubtitles: {} (check the API key and login)"
 msgstr ""
 
@@ -5559,7 +5559,7 @@ msgstr ""
 msgid "Subtitle delay {} s"
 msgstr ""
 
-#: src/plugins/subtitle_search/api.rs:687
+#: src/plugins/subtitle_search/api.rs:311
 msgid "Subtitle download failed (HTTP {})"
 msgstr ""
 

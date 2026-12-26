@@ -74,11 +74,11 @@ pub const LANGS: &[(&str, &str)] = &[
 enum Msg {
     /// Hash matches, sent before the name search finishes.
     Partial(Vec<Hit>),
-    Results(Result<Vec<Hit>, String>),
+    Results(Result<Vec<Hit>, ApiError>),
     Got {
         file_id: i64,
         preview: bool,
-        r: Result<(PathBuf, Option<i64>), String>,
+        r: Result<(PathBuf, Option<i64>), ApiError>,
     },
 }
 
@@ -485,7 +485,7 @@ impl SubtitleSearch {
         );
         let dir = crate::store::cache_dir().join("subtitles");
         std::thread::spawn(move || {
-            let r = download(&c, h.file_id, &dir);
+            let r = download_err(&c, h.file_id, &dir);
             let _ = tx.send(Msg::Got {
                 file_id: h.file_id,
                 preview,
@@ -516,7 +516,7 @@ impl SubtitleSearch {
         );
         std::thread::spawn(move || {
             let t: Sender<Msg> = tx.clone();
-            let r = search_all(&c, local.as_deref(), &query, &langs, |h| {
+            let r = search_all_err(&c, local.as_deref(), &query, &langs, |h| {
                 let _ = t.send(Msg::Partial(h.to_vec()));
             });
             let _ = tx.send(Msg::Results(r));
@@ -846,7 +846,7 @@ impl Plugin for SubtitleSearch {
                             self.select(cx, sel);
                             Self::status(cx, &s, false);
                         }
-                        Err(e) => Self::status(cx, &e, false),
+                        Err(e) => Self::status(cx, &e.localized(), false),
                     }
                 }
                 Msg::Got {
@@ -884,7 +884,7 @@ impl Plugin for SubtitleSearch {
                                 self.use_file(cx, &p, file_id, &lang, false);
                             }
                         }
-                        Err(e) => Self::status(cx, &e, false),
+                        Err(e) => Self::status(cx, &e.localized(), false),
                     }
                 }
             }
@@ -1394,6 +1394,28 @@ mod mock {
         assert!(e.contains("allowed 20 subtitles"), "{e}");
         let e = download_from("http://127.0.0.1:9/api/v1", &creds(""), 11, &d).unwrap_err();
         assert!(!e.contains("127.0.0.1") && !e.contains("KEY123"), "{e}");
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn mcp_and_canonical_api_errors_stay_english_under_zh_cn() {
+        let _guard = crate::i18n::TestLocaleGuard::set("zh-CN");
+        let err = api_err(406, "{}");
+        assert_eq!(err.english(), "OpenSubtitles: daily download limit reached");
+        assert_eq!(err.localized(), "OpenSubtitles：已达每日下载上限");
+
+        let (base, _) = serve(2, |_, _, _, _| (406, "{}".into()));
+        let d = tmp("locale-err");
+        let canonical = download_from(&base, &creds(""), 12, &d).unwrap_err();
+        assert_eq!(canonical, "OpenSubtitles: daily download limit reached");
+
+        let ui_err = download_from_err(&base, &creds(""), 13, &d).unwrap_err();
+        assert_eq!(
+            ui_err.english(),
+            "OpenSubtitles: daily download limit reached"
+        );
+        assert_eq!(ui_err.localized(), "OpenSubtitles：已达每日下载上限");
+
         let _ = std::fs::remove_dir_all(&d);
     }
 }

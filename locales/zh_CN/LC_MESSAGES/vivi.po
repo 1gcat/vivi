@@ -34,3 +34,6 @@ msgstr "跳过片头与片尾"
 
 msgid "Album art"
 msgstr "专辑封面"
+
+msgid "OpenSubtitles: daily download limit reached"
+msgstr "OpenSubtitles：已达每日下载上限"
