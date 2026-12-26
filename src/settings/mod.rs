@@ -28,77 +28,82 @@ use std::sync::atomic::{AtomicU32, Ordering};
 pub(crate) const REMOTE_CONTROL: &str = "remote-control";
 pub(crate) const REMOTE_CONTROL_ROW: &str = "controls.remote_control";
 
-/// What the Remotes row offers: "Install", "Enable", or `None` (on: open its settings).
-pub(crate) fn remote_control_action(c: &Config) -> Option<&'static str> {
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum RemoteAction {
+    Install,
+    Enable,
+}
+
+/// What the Remotes row offers: install, enable, or `None` (on: open its settings).
+pub(crate) fn remote_control_action(c: &Config) -> Option<RemoteAction> {
     let m = plugins::manifests()
         .into_iter()
         .find(|m| m.id == REMOTE_CONTROL);
     remote_action(m.is_some(), m.is_some_and(|m| plugins::is_enabled(c, &m)))
 }
 
-fn remote_action(installed: bool, enabled: bool) -> Option<&'static str> {
+fn remote_action(installed: bool, enabled: bool) -> Option<RemoteAction> {
     match (installed, enabled) {
-        (false, _) => Some("Install"),
-        (true, false) => Some("Enable"),
+        (false, _) => Some(RemoteAction::Install),
+        (true, false) => Some(RemoteAction::Enable),
         (true, true) => None,
     }
 }
 
-/// Sidebar order. The groups start at General (App), Seeking & Steps (Controls), Playback
-/// (Media) and Network (System); `ui/settings.slint` (`group`, `icons`) and the fixed
-/// indices in `ui/app.slint` / `ui/panel.slint` follow this list.
-const CATEGORIES: [&str; 17] = [
-    "General",
-    "Interface",
-    "Privacy",
-    "Seeking & Steps",
-    "Keyboard Shortcuts",
-    "Mouse",
-    "Remotes",
-    "Playback",
-    "Video",
-    "Audio",
-    "Subtitles",
-    "Library",
-    "Network",
-    "Performance",
-    "Recording",
-    "Extensions",
-    "About",
+/// Sidebar order as `(stable_id, english_label)`. The groups start at General (App),
+/// Seeking & Steps (Controls), Playback (Media) and Network (System);
+/// `ui/settings.slint` (`group`, `icons`) and the fixed indices in `ui/app.slint` /
+/// `ui/panel.slint` follow this list.
+pub(crate) const CATEGORIES: &[(&str, &str)] = &[
+    ("general", "General"),
+    ("interface", "Interface"),
+    ("privacy", "Privacy"),
+    ("seeking-steps", "Seeking & Steps"),
+    ("keyboard-shortcuts", "Keyboard Shortcuts"),
+    ("mouse", "Mouse"),
+    ("remotes", "Remotes"),
+    ("playback", "Playback"),
+    ("video", "Video"),
+    ("audio", "Audio"),
+    ("subtitles", "Subtitles"),
+    ("library", "Library"),
+    ("network", "Network"),
+    ("performance", "Performance"),
+    ("recording", "Recording"),
+    ("extensions", "Extensions"),
+    ("about", "About"),
 ];
-const CATEGORY_IDS: [&str; 17] = [
-    "general",
-    "interface",
-    "privacy",
-    "seeking-steps",
-    "keyboard-shortcuts",
-    "mouse",
-    "remotes",
-    "playback",
-    "video",
-    "audio",
-    "subtitles",
-    "library",
-    "network",
-    "performance",
-    "recording",
-    "extensions",
-    "about",
-];
+
+pub fn category_names() -> Vec<SharedString> {
+    CATEGORIES
+        .iter()
+        .map(|(_, label)| SharedString::from(crate::i18n::tr(label)))
+        .collect()
+}
+
+pub fn category_ids() -> Vec<SharedString> {
+    CATEGORIES
+        .iter()
+        .map(|(id, _)| SharedString::from(*id))
+        .collect()
+}
 const ACCENTS: [&str; 9] = [
     "#D37918", "#C8452E", "#A68A1C", "#2E9A44", "#1E9AAE", "#2155C4", "#7C3FD1", "#C23B98",
     "#8C8C8C",
 ];
 
-/// Index of a Settings category by name (0 = General when unknown). Old names still
-/// work: "Controls" (the single page before 0.15) and "Skip Amounts" (0.15) open
+/// Index of a Settings category by name or id (0 = General when unknown). Old names
+/// still work: "Controls" (the single page before 0.15) and "Skip Amounts" (0.15) open
 /// Seeking & Steps.
 pub fn category(name: &str) -> i32 {
     let name = match name {
         "Controls" | "Skip Amounts" => "Seeking & Steps",
         n => n,
     };
-    CATEGORIES.iter().position(|c| *c == name).unwrap_or(0) as i32
+    CATEGORIES
+        .iter()
+        .position(|(id, label)| *id == name || *label == name)
+        .unwrap_or(0) as i32
 }
 
 thread_local! {
@@ -149,14 +154,9 @@ fn bar_action(a: &AppWindow, p: &Player, id: &str) {
 
 pub fn setup(app: &AppWindow, player: &Rc<Player>, cfg: AppState, log: bool) {
     app.global::<crate::Settings>()
-        .set_categories(ModelRc::new(VecModel::from(
-            CATEGORIES
-                .iter()
-                .map(|s| SharedString::from(*s))
-                .collect::<Vec<_>>(),
-        )));
+        .set_categories(ModelRc::new(VecModel::from(category_names())));
     app.global::<crate::Settings>()
-        .set_category_ids(strings(CATEGORY_IDS));
+        .set_category_ids(ModelRc::new(VecModel::from(category_ids())));
     app.global::<crate::Settings>()
         .set_accent_names(strings(ACCENTS));
     app.global::<crate::Settings>()
@@ -278,7 +278,7 @@ pub fn setup(app: &AppWindow, player: &Rc<Player>, cfg: AppState, log: bool) {
                     return;
                 }
                 if let Some(pid) = id.strip_prefix("pkg.") {
-                    if v == "Uninstall" {
+                    if v == "uninstall" || v == "Uninstall" {
                         crate::extwin::confirm_uninstall(&a, pid, false);
                         return;
                     }
@@ -289,7 +289,11 @@ pub fn setup(app: &AppWindow, player: &Rc<Player>, cfg: AppState, log: bool) {
                 if let Some(what) = id.strip_prefix("ext.") {
                     match what {
                         "tab" => plugins::packages::with_state(|s| {
-                            s.tab = v.into();
+                            s.tab = match v {
+                                "browse" | "Browse" => "browse",
+                                _ => "installed",
+                            }
+                            .into();
                             s.status.clear();
                         }),
                         "check" => plugins::packages::check(true),
@@ -349,10 +353,10 @@ pub fn setup(app: &AppWindow, player: &Rc<Player>, cfg: AppState, log: bool) {
                 if id.as_str() == REMOTE_CONTROL_ROW {
                     let action = remote_control_action(&cfg.config());
                     match action {
-                        Some("Install") => {
+                        Some(RemoteAction::Install) => {
                             plugins::packages::install_and_enable(&a, REMOTE_CONTROL)
                         }
-                        Some(_) => {
+                        Some(RemoteAction::Enable) => {
                             let msg = plugins::setting_changed(
                                 &plugins::toggle_id(REMOTE_CONTROL),
                                 "true",
@@ -676,8 +680,14 @@ fn bar_style(s: &str) -> crate::BarStyle {
 mod tests {
     #[test]
     fn remote_control_row_offers_install_enable_or_settings() {
-        assert_eq!(super::remote_action(false, false), Some("Install"));
-        assert_eq!(super::remote_action(true, false), Some("Enable"));
+        assert_eq!(
+            super::remote_action(false, false),
+            Some(RemoteAction::Install)
+        );
+        assert_eq!(
+            super::remote_action(true, false),
+            Some(RemoteAction::Enable)
+        );
         assert_eq!(super::remote_action(true, true), None);
     }
 
@@ -781,9 +791,14 @@ mod tests {
     #[test]
     fn every_category_has_rows() {
         let c = Config::default();
-        assert_eq!(CATEGORY_IDS.len(), CATEGORIES.len());
-        assert_eq!(CATEGORY_IDS[16], "about");
-        assert_eq!(CATEGORIES[16], "About");
+        let ids = category_ids();
+        let names = category_names();
+        assert_eq!(ids.len(), CATEGORIES.len());
+        assert_eq!(names.len(), CATEGORIES.len());
+        assert_eq!(ids[16].as_str(), "about");
+        assert_eq!(CATEGORIES[16], ("about", "About"));
+        assert_eq!(category("about"), 16);
+        assert_eq!(category("seeking-steps"), 3);
         // About is a custom page (ui/about.slint), not setting rows.
         for i in 0..CATEGORIES.len() - 1 {
             assert!(!filtered(&c, &[], i as i32, "", false).is_empty(), "{i}");

@@ -20,16 +20,35 @@ pub(crate) fn strs(o: &[&str]) -> ModelRc<SharedString> {
     crate::util::strings(o.iter().copied())
 }
 
+/// Canonical English text kept alongside each row so bilingual settings search
+/// matches both localized and English terms without leaking into `SettingRow`.
+#[derive(Clone, Debug, Default)]
+pub(crate) struct SearchText {
+    pub(crate) title: String,
+    pub(crate) info: String,
+    pub(crate) category: String,
+}
+
 /// Builds the row list category by category; rows added after
 /// [`Rows::advanced`] are hidden behind the "Advanced Options" bar.
 pub(crate) struct Rows<'a> {
     pub(crate) c: &'a Config,
     pub(crate) v: Vec<(SettingRow, bool)>,
+    pub(crate) en: Vec<SearchText>,
     pub(crate) cat: &'static str,
     pub(crate) adv: bool,
 }
 
 impl<'a> Rows<'a> {
+    pub(crate) fn new(c: &'a Config, cat: &'static str) -> Self {
+        Self {
+            c,
+            v: Vec::new(),
+            en: Vec::new(),
+            cat,
+            adv: false,
+        }
+    }
     pub(crate) fn cat(&mut self, cat: &'static str) -> &mut Self {
         self.cat = cat;
         self.adv = false;
@@ -47,12 +66,19 @@ impl<'a> Rows<'a> {
         kind: &str,
         value: String,
     ) -> &mut Self {
+        self.en.push(SearchText {
+            title: title.into(),
+            info: info.into(),
+            category: self.cat.into(),
+        });
+        let loc_title = crate::i18n::tr_dyn(title);
+        let loc_info = crate::i18n::tr_dyn(info);
         self.v.push((
             SettingRow {
                 id: id.into(),
                 category: self.cat.into(),
-                title: title.into(),
-                info: info.into(),
+                title: loc_title.as_ref().into(),
+                info: loc_info.as_ref().into(),
                 kind: kind.into(),
                 value: value.into(),
                 options: ModelRc::default(),
@@ -111,6 +137,20 @@ impl<'a> Rows<'a> {
         self.last().options = strs(o);
         self
     }
+    pub(crate) fn choice_labeled(
+        &mut self,
+        id: &str,
+        t: &str,
+        info: &str,
+        val: &str,
+        keys: &[&str],
+        labels: &[&str],
+    ) -> &mut Self {
+        debug_assert_eq!(keys.len(), labels.len());
+        self.choice(id, t, info, val, keys);
+        self.last().labels = strs(labels);
+        self
+    }
     /// A row of color swatches; `palette` holds #RRGGBB values. A stored color
     /// outside the palette still applies; no swatch is selected then.
     pub(crate) fn color(
@@ -138,6 +178,35 @@ impl<'a> Rows<'a> {
     ) -> &mut Self {
         self.choice(id, t, info, val, o);
         self.last().kind = "segmented".into();
+        self
+    }
+    pub(crate) fn seg_labeled(
+        &mut self,
+        id: &str,
+        t: &str,
+        info: &str,
+        val: &str,
+        keys: &[&str],
+        labels: &[&str],
+    ) -> &mut Self {
+        debug_assert_eq!(keys.len(), labels.len());
+        self.seg(id, t, info, val, keys);
+        self.last().labels = strs(labels);
+        self
+    }
+    pub(crate) fn buttons_with_actions(
+        &mut self,
+        id: &str,
+        t: &str,
+        info: &str,
+        actions: &[&str],
+        labels: &[&str],
+    ) -> &mut Self {
+        debug_assert_eq!(actions.len(), labels.len());
+        self.push(id, t, info, "buttons", String::new());
+        let r = self.last();
+        r.actions = strs(actions);
+        r.labels = strs(labels);
         self
     }
     #[allow(clippy::too_many_arguments)]
@@ -276,20 +345,36 @@ fn library_folders(r: &mut Rows) {
 /// All rows; the bool marks "advanced" rows hidden behind "Advanced Options".
 /// Every page is a list of sections (cards, see [`cards`]); placeholders that do
 /// nothing yet are not shown (their `[stubs]` values are kept).
+#[cfg(test)]
 pub(crate) fn all_rows(c: &Config, devices: &[String]) -> Vec<(SettingRow, bool)> {
-    let mut r = Rows {
-        c,
-        v: Vec::new(),
-        cat: "General",
-        adv: false,
-    };
+    all_rows_with_search(c, devices)
+        .into_iter()
+        .map(|(r, adv, _)| (r, adv))
+        .collect()
+}
+
+fn all_rows_with_search(c: &Config, devices: &[String]) -> Vec<(SettingRow, bool, SearchText)> {
+    let mut r = Rows::new(c, "General");
     let pct = ["-100", "0", "100"];
     let wayland = crate::winstate::wayland();
 
     // ---------- General ----------
+    let lang_keys: Vec<&str> = std::iter::once("system")
+        .chain(crate::i18n::LANGUAGES.iter().map(|l| l.id))
+        .collect();
+    let lang_labels: Vec<&str> = std::iter::once(crate::i18n::tr("System default"))
+        .chain(crate::i18n::LANGUAGES.iter().map(|l| l.autonym))
+        .collect();
     r.cat("General")
         .header("Language")
-        .choice("general.language", "Interface language", "Language of menus and dialogs. Only English is available for now.", &schema::get(c, "general.language"), &["English"])
+        .choice_labeled(
+            "general.language",
+            "Interface language",
+            "Language of menus and dialogs. Only English is available for now.",
+            &schema::get(c, "general.language"),
+            &lang_keys,
+            &lang_labels,
+        )
         .header("Startup")
         .action("interface.onboarding", "Welcome tour", "Show the first-run introduction again.", "Show")
         .toggle("general.check_updates", "Check for updates automatically", "Ask GitHub for a newer Vivi release when Vivi starts. Nothing else is sent. Settings → About can also check now.", c.general.check_updates)
@@ -297,13 +382,36 @@ pub(crate) fn all_rows(c: &Config, devices: &[String]) -> Vec<(SettingRow, bool)
         .toggle("general.save_log", "Save a log", "Write a log of the player to a file, for bug reports (mpv log-file).", c.general.save_log)
         .path("general.log_file", "Log file", "Where the log is written.", &c.general.log_file)
         .depends(c.general.save_log)
-        .choice("general.log_level", "Log details", "How much the log records.", &schema::get(c, "general.log_level"), &["Errors only", "Warnings", "Everything"])
+        .choice_labeled(
+            "general.log_level",
+            "Log details",
+            "How much the log records.",
+            &schema::get(c, "general.log_level"),
+            &["Errors only", "Warnings", "Everything"],
+            &[
+                crate::i18n::tr("Errors only"),
+                crate::i18n::tr("Warnings"),
+                crate::i18n::tr("Everything"),
+            ],
+        )
         .depends(c.general.save_log);
 
     // ---------- Interface ----------
     r.cat("Interface")
         .header("Appearance")
-        .seg("interface.theme", "Theme", "System, Light, Dark or OLED (pure black) interface colors. System follows the desktop color scheme when it can be detected, and Light when it cannot (for example a bare session with no portal).", &theme_label(&c.interface.theme), &["System", "Light", "Dark", "OLED"]);
+        .seg_labeled(
+            "interface.theme",
+            "Theme",
+            "System, Light, Dark or OLED (pure black) interface colors. System follows the desktop color scheme when it can be detected, and Light when it cannot (for example a bare session with no portal).",
+            &theme_label(&c.interface.theme),
+            &["System", "Light", "Dark", "OLED"],
+            &[
+                crate::i18n::tr("System"),
+                crate::i18n::tr("Light"),
+                crate::i18n::tr("Dark"),
+                crate::i18n::tr("OLED"),
+            ],
+        );
     r.push(
         "interface.accent",
         "Accent color",
@@ -327,13 +435,46 @@ pub(crate) fn all_rows(c: &Config, devices: &[String]) -> Vec<(SettingRow, bool)
         )
     };
     let hides = c.interface.autohide_mode != "never";
-    r.seg("interface.bar_icons", "Player bar icons", "Icons on the player's top and bottom bars: two-tone with an accent detail, or single-tone. Other icons stay two-tone; small icons are always single-tone.", &schema::get(c, "interface.bar_icons"), &crate::config::BAR_ICONS)
-        .choice("interface.panel_glass", "Panel transparency", "How much of the video shows through the player's top and bottom bars, the library, the side panel and plugin drawers. Solid hides the video behind them.", &schema::get(c, "interface.panel_glass"), &schema::labels(schema::PANEL_GLASS))
+    r.seg_labeled(
+        "interface.bar_icons",
+        "Player bar icons",
+        "Icons on the player's top and bottom bars: two-tone with an accent detail, or single-tone. Other icons stay two-tone; small icons are always single-tone.",
+        &schema::get(c, "interface.bar_icons"),
+        &crate::config::BAR_ICONS,
+        &[crate::i18n::tr("Two-tone"), crate::i18n::tr("Single-tone")],
+    )
+        .choice_labeled(
+            "interface.panel_glass",
+            "Panel transparency",
+            "How much of the video shows through the player's top and bottom bars, the library, the side panel and plugin drawers. Solid hides the video behind them.",
+            &schema::get(c, "interface.panel_glass"),
+            &schema::keys(schema::PANEL_GLASS),
+            &schema::labels(schema::PANEL_GLASS),
+        )
         .header("Toolbar")
-        .choice("interface.profile", "Toolbar profile", "Which buttons appear in the bottom bar. Minimal, Default and Power are built in; Custom is your own layout.", &c.interface.profile, &["Minimal", "Default", "Power", "Custom"])
+        .choice_labeled(
+            "interface.profile",
+            "Toolbar profile",
+            "Which buttons appear in the bottom bar. Minimal, Default and Power are built in; Custom is your own layout.",
+            &c.interface.profile,
+            &["Minimal", "Default", "Power", "Custom"],
+            &[
+                crate::i18n::tr("Minimal"),
+                crate::i18n::tr("Default"),
+                crate::i18n::tr("Power"),
+                crate::i18n::tr("Custom"),
+            ],
+        )
         .action("interface.customize", "Customize player", "Choose, order and remove bottom-bar buttons.", "Customize…")
         .header("Auto-hide")
-        .choice("interface.autohide_mode", "Hide controls", "When the bars and the mouse pointer get out of the way of the video. Never keeps them on screen.", &schema::get(c, "interface.autohide_mode"), &schema::labels(schema::AUTOHIDE_MODE))
+        .choice_labeled(
+            "interface.autohide_mode",
+            "Hide controls",
+            "When the bars and the mouse pointer get out of the way of the video. Never keeps them on screen.",
+            &schema::get(c, "interface.autohide_mode"),
+            &schema::keys(schema::AUTOHIDE_MODE),
+            &schema::labels(schema::AUTOHIDE_MODE),
+        )
         .slider("interface.autohide", "Delay", "Time without mouse movement before the controls hide.", crate::app::wiring::autohide::delay_secs(c.interface.autohide_secs), (0.5, 30.0, 0.5), &["0.5 s", "15 s", "30 s"])
         .depends(hides)
         .toggle("interface.autohide_top", "Hide the top bar", "The bar with the title, Open, Library and Settings. Pointing at the top edge still shows it.", c.interface.autohide_top)
@@ -350,17 +491,59 @@ pub(crate) fn all_rows(c: &Config, devices: &[String]) -> Vec<(SettingRow, bool)
         .depends(hides)
         .toggle("interface.autohide_keep_audio", "Keep shown for audio only", "Music and radio without a video track.", c.interface.autohide_keep_audio)
         .depends(hides)
-        .choice("interface.autohide_wake", "Show with the mouse", "What brings hidden controls back. Ignoring small bumps helps with a shaky desk or touchpad.", &schema::get(c, "interface.autohide_wake"), &schema::labels(schema::AUTOHIDE_WAKE))
+        .choice_labeled(
+            "interface.autohide_wake",
+            "Show with the mouse",
+            "What brings hidden controls back. Ignoring small bumps helps with a shaky desk or touchpad.",
+            &schema::get(c, "interface.autohide_wake"),
+            &schema::keys(schema::AUTOHIDE_WAKE),
+            &schema::labels(schema::AUTOHIDE_WAKE),
+        )
         .depends(hides)
-        .choice("interface.autohide_keys", "Show with the keyboard", "Any key shows the controls for the whole delay. Seek and volume keys can show them for about a second and a half instead, and other keys not at all.", &schema::get(c, "interface.autohide_keys"), &schema::labels(schema::AUTOHIDE_KEYS))
+        .choice_labeled(
+            "interface.autohide_keys",
+            "Show with the keyboard",
+            "Any key shows the controls for the whole delay. Seek and volume keys can show them for about a second and a half instead, and other keys not at all.",
+            &schema::get(c, "interface.autohide_keys"),
+            &schema::keys(schema::AUTOHIDE_KEYS),
+            &schema::labels(schema::AUTOHIDE_KEYS),
+        )
         .depends(hides)
-        .seg("interface.autohide_anim", "Animation", "How the bars hide and come back.", &schema::get(c, "interface.autohide_anim"), &schema::labels(schema::AUTOHIDE_ANIM))
+        .seg_labeled(
+            "interface.autohide_anim",
+            "Animation",
+            "How the bars hide and come back.",
+            &schema::get(c, "interface.autohide_anim"),
+            &schema::keys(schema::AUTOHIDE_ANIM),
+            &schema::labels(schema::AUTOHIDE_ANIM),
+        )
         .depends(hides)
         .header("Window")
-        .choice("general.close_button", "Close button", "Minimize to tray keeps music and radio playing with an icon in the system tray (click it to bring Vivi back). Without a system tray, closing quits.", &schema::get(c, "general.close_button"), &crate::config::CLOSE_BUTTON)
+        .choice_labeled(
+            "general.close_button",
+            "Close button",
+            "Minimize to tray keeps music and radio playing with an icon in the system tray (click it to bring Vivi back). Without a system tray, closing quits.",
+            &schema::get(c, "general.close_button"),
+            &crate::config::CLOSE_BUTTON,
+            &[
+                crate::i18n::tr("Minimize to tray"),
+                crate::i18n::tr("Quit"),
+            ],
+        )
         .stub_toggle(config::REMEMBER_WINDOW.0, "Remember window size and position", pos, config::REMEMBER_WINDOW.1)
         .stub_toggle(config::ON_TOP.0, "Keep window above other windows", top, config::ON_TOP.1)
-        .choice(config::FIT, "Resize window to fit video", "When a video starts, size the window to the video (at most 90 % of the screen). Not while full screen or maximized, and not for windows your window manager tiles.", c.fit(), &config::FIT_CHOICES)
+        .choice_labeled(
+            config::FIT,
+            "Resize window to fit video",
+            "When a video starts, size the window to the video (at most 90 % of the screen). Not while full screen or maximized, and not for windows your window manager tiles.",
+            c.fit(),
+            &config::FIT_CHOICES,
+            &[
+                crate::i18n::tr("Never"),
+                crate::i18n::tr("Always"),
+                crate::i18n::tr("First video only"),
+            ],
+        )
         .header("Hints")
         .toggle("interface.hint_chapter_thumbnails", "Suggest seek-bar frame previews", "Frame previews on the seek bar come from the Chapter Thumbnails extension. Without it, the first hover over the seek bar of a video offers to install it (once per session).", c.interface.hint_chapter_thumbnails);
     // Home widgets (src/homeview.rs): the same list as Customize Home on the Home screen.
@@ -467,8 +650,16 @@ pub(crate) fn all_rows(c: &Config, devices: &[String]) -> Vec<(SettingRow, bool)
         r.push("", t, "", "key", k.into());
     }
 
-    let actions: Vec<&str> = crate::mouse::ACTIONS.iter().map(|(_, l)| *l).collect();
-    let wheel: Vec<&str> = crate::mouse::WHEEL.iter().map(|(_, l)| *l).collect();
+    let action_keys: Vec<&str> = crate::mouse::ACTIONS.iter().map(|(id, _)| *id).collect();
+    let action_labels: Vec<&str> = crate::mouse::ACTIONS
+        .iter()
+        .map(|(_, l)| crate::i18n::tr(l))
+        .collect();
+    let wheel_keys: Vec<&str> = crate::mouse::WHEEL.iter().map(|(id, _)| *id).collect();
+    let wheel_labels: Vec<&str> = crate::mouse::WHEEL
+        .iter()
+        .map(|(_, l)| crate::i18n::tr(l))
+        .collect();
     r.cat("Mouse").header("Buttons on the video");
     for (_, id, title) in crate::mouse::BUTTONS {
         let info = match id {
@@ -478,10 +669,17 @@ pub(crate) fn all_rows(c: &Config, devices: &[String]) -> Vec<(SettingRow, bool)
             }
             _ => "",
         };
-        r.choice(id, title, info, &schema::get(c, id), &actions);
+        r.choice_labeled(
+            id,
+            title,
+            info,
+            &schema::get(c, id),
+            &action_keys,
+            &action_labels,
+        );
     }
     r.header("Scroll wheel")
-        .choice("controls.wheel", "Scroll wheel", "What turning the wheel over the video does: volume by the volume step, speed by the speed step, seeking by the short skip (Seeking & Steps).", &schema::get(c, "controls.wheel"), &wheel)
+        .choice_labeled("controls.wheel", "Scroll wheel", "What turning the wheel over the video does: volume by the volume step, speed by the speed step, seeking by the short skip (Seeking & Steps).", &schema::get(c, "controls.wheel"), &wheel_keys, &wheel_labels)
         .toggle("controls.wheel_reverse", "Reverse scroll direction", "Scrolling down raises the volume or speed and seeks forward.", c.controls.wheel_reverse)
         .depends(c.controls.wheel != "none")
         .header("Fixed actions");
@@ -495,8 +693,8 @@ pub(crate) fn all_rows(c: &Config, devices: &[String]) -> Vec<(SettingRow, bool)
     // The phone remote is the Remote Control extension: a pointer with Install / Enable /
     // Settings, like the seek-bar hint for Chapter Thumbnails.
     let (rc_info, rc_label) = match remote_control_action(c) {
-        Some("Install") => ("Control Vivi from a phone or tablet browser on the same network (QR pairing, PIN). Installs the Remote Control extension.", "Install"),
-        Some(_) => ("Control Vivi from a phone or tablet browser on the same network (QR pairing, PIN). The Remote Control extension is installed but off.", "Enable"),
+        Some(RemoteAction::Install) => ("Control Vivi from a phone or tablet browser on the same network (QR pairing, PIN). Installs the Remote Control extension.", "Install"),
+        Some(RemoteAction::Enable) => ("Control Vivi from a phone or tablet browser on the same network (QR pairing, PIN). The Remote Control extension is installed but off.", "Enable"),
         None => ("Remote Control is on: pair a phone, change the port or the PIN in its settings.", "Settings…"),
     };
     r.cat("Remotes")
@@ -535,9 +733,34 @@ pub(crate) fn all_rows(c: &Config, devices: &[String]) -> Vec<(SettingRow, bool)
         .slider("playback.speed", "Default playback speed", "Speed of every file when it opens.", c.playback.speed, (0.25, 2.0, 0.05), &speed_labels)
         .stub_toggle(config::AUTOPLAY.0, "Start playing as soon as a file opens", "Off: files open paused, ready to play.", config::AUTOPLAY.1)
         .header("Online video")
-        .choice("playback.quality", "Preferred video quality", "Quality picked for online videos (links and streams played with yt-dlp).", &c.playback.quality, &["Best available", "2160p", "1080p", "720p", "480p", "Audio only"])
+        .choice_labeled(
+            "playback.quality",
+            "Preferred video quality",
+            "Quality picked for online videos (links and streams played with yt-dlp).",
+            &c.playback.quality,
+            &["Best available", "2160p", "1080p", "720p", "480p", "Audio only"],
+            &[
+                crate::i18n::tr("Best available"),
+                "2160p",
+                "1080p",
+                "720p",
+                "480p",
+                crate::i18n::tr("Audio only"),
+            ],
+        )
         .header("Order")
-        .seg("playback.repeat", "Repeat", "Off, repeat the current file, or repeat the whole queue.", &c.playback.repeat, &["Off", "One", "All"])
+        .seg_labeled(
+            "playback.repeat",
+            "Repeat",
+            "Off, repeat the current file, or repeat the whole queue.",
+            &c.playback.repeat,
+            &["Off", "One", "All"],
+            &[
+                crate::i18n::tr("Off"),
+                crate::i18n::tr("One"),
+                crate::i18n::tr("All"),
+            ],
+        )
         .header("Sleep timer")
         .slider("playback.sleep_fade", "Fade out before pausing", "The sleep timer (side panel → Playback) lowers the volume over this many seconds, then pauses and restores it. Off pauses at once.", c.playback.sleep_fade as f64, (0.0, 120.0, 5.0), &["Off", "60 s", "120 s"])
         .section("Per-show presets", "Subtitle and audio adjustments saved for a show from the side panel → Subtitles.", &[]);
@@ -572,25 +795,74 @@ pub(crate) fn all_rows(c: &Config, devices: &[String]) -> Vec<(SettingRow, bool)
         .slider("video.saturation", "Saturation", "How strong the colors are; -100 is black and white.", c.video.saturation as f64, (-100.0, 100.0, 1.0), &pct)
         .slider("video.gamma", "Gamma", "Brightens or darkens the mid-tones.", c.video.gamma as f64, (-100.0, 100.0, 1.0), &pct)
         .header("Framing")
-        .choice("video.aspect", "Aspect ratio", "Show the picture in this shape. Automatic uses the video's own.", &aspect_label(&c.video.aspect), &["Automatic", "16:9", "4:3", "21:9", "2.35:1", "1:1"])
-        .choice("video.deinterlace", "Deinterlacing", "Remove the comb-like lines of interlaced video (TV recordings, DVDs). Automatic only does it for interlaced video.", &schema::get(c, "video.deinterlace"), &schema::labels(schema::AUTO_ALWAYS_OFF))
+        .choice_labeled(
+            "video.aspect",
+            "Aspect ratio",
+            "Show the picture in this shape. Automatic uses the video's own.",
+            &aspect_label(&c.video.aspect),
+            &["Automatic", "16:9", "4:3", "21:9", "2.35:1", "1:1"],
+            &[
+                crate::i18n::tr("Automatic"),
+                "16:9",
+                "4:3",
+                "21:9",
+                "2.35:1",
+                "1:1",
+            ],
+        )
+        .choice_labeled(
+            "video.deinterlace",
+            "Deinterlacing",
+            "Remove the comb-like lines of interlaced video (TV recordings, DVDs). Automatic only does it for interlaced video.",
+            &schema::get(c, "video.deinterlace"),
+            &schema::keys(schema::AUTO_ALWAYS_OFF),
+            &schema::labels(schema::AUTO_ALWAYS_OFF),
+        )
         .header("Snapshots")
         .path("video.screenshot_dir", "Save snapshots to", "Folder for snapshots of the video.", &c.video.screenshot_dir)
-        .seg("video.screenshot_format", "Format", "PNG keeps every pixel; JPG and WebP files are smaller.", &schema::get(c, "video.screenshot_format"), &schema::labels(schema::SNAPSHOT_FORMAT));
+        .seg_labeled(
+            "video.screenshot_format",
+            "Format",
+            "PNG keeps every pixel; JPG and WebP files are smaller.",
+            &schema::get(c, "video.screenshot_format"),
+            &schema::keys(schema::SNAPSHOT_FORMAT),
+            &schema::labels(schema::SNAPSHOT_FORMAT),
+        );
 
     // ---------- Audio ----------
-    let mut devs: Vec<&str> = vec![schema::AUDIO_DEVICE[0].1];
-    devs.extend(devices.iter().map(String::as_str).filter(|d| *d != "auto"));
+    let mut dev_keys: Vec<&str> = vec!["auto"];
+    dev_keys.extend(devices.iter().map(String::as_str).filter(|d| *d != "auto"));
+    let mut dev_labels: Vec<&str> = vec![crate::i18n::tr(schema::AUDIO_DEVICE[0].1)];
+    dev_labels.extend(devices.iter().map(String::as_str).filter(|d| *d != "auto"));
+    let rg_keys: Vec<&str> = config::REPLAYGAIN.iter().map(|(id, _)| *id).collect();
+    let rg_labels: Vec<&str> = config::REPLAYGAIN
+        .iter()
+        .map(|(_, l)| crate::i18n::tr(l))
+        .collect();
     let rg_on = c.audio.replaygain != "off";
     r.cat("Audio")
         .header("Output")
         .toggle("audio.enabled", "Enable audio", "Off plays video without sound.", c.audio.enabled)
-        .choice("audio.device", "Output device", "Where the sound plays. System default follows your desktop's choice.", &schema::get(c, "audio.device"), &devs)
+        .choice_labeled(
+            "audio.device",
+            "Output device",
+            "Where the sound plays. System default follows your desktop's choice.",
+            &schema::get(c, "audio.device"),
+            &dev_keys,
+            &dev_labels,
+        )
         .header("Volume")
         .slider("audio.volume_max", "Maximum volume", "How far the volume goes. Above 100% makes quiet files louder but may distort.", c.audio.volume_max as f64, (100.0, 300.0, 10.0), &["100%", "200%", "300%"])
         .slider("audio.startup_volume", "Startup volume", "Volume when Vivi starts.", c.audio.startup_volume as f64, (0.0, 100.0, 5.0), &["0%", "50%", "100%"])
         .header("Volume leveling")
-        .choice("audio.replaygain", "ReplayGain", "Even out the volume between tracks with the ReplayGain tags in the files: per track, or per album so an album keeps its own dynamics. Album uses the track value where a file has no album value.", &schema::get(c, "audio.replaygain"), &config::REPLAYGAIN.map(|(_, l)| l))
+        .choice_labeled(
+            "audio.replaygain",
+            "ReplayGain",
+            "Even out the volume between tracks with the ReplayGain tags in the files: per track, or per album so an album keeps its own dynamics. Album uses the track value where a file has no album value.",
+            &schema::get(c, "audio.replaygain"),
+            &rg_keys,
+            &rg_labels,
+        )
         .slider("audio.preamp", "Preamp (dB)", "Added to the ReplayGain value.", c.audio.preamp, (-15.0, 15.0, 0.5), &["−15 dB", "0 dB", "+15 dB"])
         .depends(rg_on)
         .toggle("audio.prevent_clipping", "Prevent clipping", "Lower the gain where ReplayGain would push the peaks of a track past full scale.", c.audio.prevent_clipping)
@@ -612,16 +884,42 @@ pub(crate) fn all_rows(c: &Config, devices: &[String]) -> Vec<(SettingRow, bool)
         .header("Tracks and languages")
         .toggle("subtitles.enabled", "Enable subtitles", "Show subtitles when a file has them.", sub_on)
         .text("subtitles.language", "Preferred language", "Language codes in order of preference, separated by commas, e.g. uk,en.", &c.subtitles.language, "e.g. uk,en")
-        .choice("subtitles.encoding", "Text encoding", "Character set of text subtitles; Detect automatically suits most files. Change it when letters show up garbled.", &schema::get(c, "subtitles.encoding"), &schema::labels(schema::SUB_ENCODING))
+        .choice_labeled(
+            "subtitles.encoding",
+            "Text encoding",
+            "Character set of text subtitles; Detect automatically suits most files. Change it when letters show up garbled.",
+            &schema::get(c, "subtitles.encoding"),
+            &schema::keys(schema::SUB_ENCODING),
+            &schema::labels(schema::SUB_ENCODING),
+        )
         .header("Loading subtitles")
-        .choice("subtitles.auto_load", "Load subtitle files automatically", "Load subtitle files (.srt, .ass, …) found next to the video.", &schema::get(c, "subtitles.auto_load"), &schema::labels(schema::SUB_AUTO))
+        .choice_labeled(
+            "subtitles.auto_load",
+            "Load subtitle files automatically",
+            "Load subtitle files (.srt, .ass, …) found next to the video.",
+            &schema::get(c, "subtitles.auto_load"),
+            &schema::keys(schema::SUB_AUTO),
+            &schema::labels(schema::SUB_AUTO),
+        )
         .section("Appearance", "Text subtitles only; styled (ASS) subtitles keep their own look.", &[])
         .text("subtitles.font", "Font", "Font family name, e.g. Noto Sans.", &c.subtitles.font, "sans-serif")
         .slider("subtitles.scale", "Font size", "1.0 is the normal size.", c.subtitles.scale, (0.5, 3.0, 0.1), &[])
         .toggle("subtitles.bold", "Bold", "", c.subtitles.bold)
         .color("subtitles.color", "Text color", "Other colors can be set as #RRGGBB in config.toml.", &c.subtitles.color, &SUB_TEXT_COLORS)
         .slider("subtitles.opacity", "Text opacity", "Opacity of the text color.", c.subtitles.opacity as f64, (0.0, 100.0, 5.0), &["0%", "50%", "100%"])
-        .choice("subtitles.outline", "Outline thickness", "Border around the letters.", outline_label(c.subtitles.outline), &["None", "Thin", "Normal", "Thick"])
+        .choice_labeled(
+            "subtitles.outline",
+            "Outline thickness",
+            "Border around the letters.",
+            outline_label(c.subtitles.outline),
+            &["None", "Thin", "Normal", "Thick"],
+            &[
+                crate::i18n::tr("None"),
+                crate::i18n::tr("Thin"),
+                crate::i18n::tr("Normal"),
+                crate::i18n::tr("Thick"),
+            ],
+        )
         .color("subtitles.outline_color", "Outline color", "Other colors can be set as #RRGGBB in config.toml.", &c.subtitles.outline_color, &SUB_OUTLINE_COLORS)
         .toggle("subtitles.shadow", "Shadow", "Drop shadow under the text.", c.subtitles.shadow)
         .advanced()
@@ -638,18 +936,24 @@ pub(crate) fn all_rows(c: &Config, devices: &[String]) -> Vec<(SettingRow, bool)
     // ---------- Network ----------
     r.cat("Network")
         .header("Buffering")
-        .choice(
+        .choice_labeled(
             "network.buffering",
             "Buffering",
             "How much of a stream is loaded ahead: Low 32 MiB, Normal 150 MiB, High 512 MiB.",
             &c.network.buffering,
             &["Low", "Normal", "High"],
+            &[
+                crate::i18n::tr("Low"),
+                crate::i18n::tr("Normal"),
+                crate::i18n::tr("High"),
+            ],
         )
-        .choice(
+        .choice_labeled(
             "network.cache",
             "Cache",
             "Keep a read-ahead cache. Automatic uses it for network streams only.",
             &schema::get(c, "network.cache"),
+            &schema::keys(schema::AUTO_ALWAYS_OFF),
             &schema::labels(schema::AUTO_ALWAYS_OFF),
         )
         .slider(
@@ -687,13 +991,34 @@ pub(crate) fn all_rows(c: &Config, devices: &[String]) -> Vec<(SettingRow, bool)
     // ---------- Performance ----------
     r.cat("Performance")
         .header("Decoding")
-        .choice("playback.hwdec", "Hardware-accelerated decoding", "Decode video on the graphics card. Automatic (safe) uses it where it is known to work; Off decodes on the processor.", &schema::get(c, "playback.hwdec"), &schema::labels(schema::HWDEC))
-        .choice("performance.skip_loop_filter", "Skip the H.264 loop filter", "Faster decoding of H.264 video on slow systems, at some cost in picture quality.", &schema::get(c, "performance.skip_loop_filter"), &schema::labels(schema::LOOP_FILTER))
+        .choice_labeled(
+            "playback.hwdec",
+            "Hardware-accelerated decoding",
+            "Decode video on the graphics card. Automatic (safe) uses it where it is known to work; Off decodes on the processor.",
+            &schema::get(c, "playback.hwdec"),
+            &schema::keys(schema::HWDEC),
+            &schema::labels(schema::HWDEC),
+        )
+        .choice_labeled(
+            "performance.skip_loop_filter",
+            "Skip the H.264 loop filter",
+            "Faster decoding of H.264 video on slow systems, at some cost in picture quality.",
+            &schema::get(c, "performance.skip_loop_filter"),
+            &schema::keys(schema::LOOP_FILTER),
+            &schema::labels(schema::LOOP_FILTER),
+        )
         .slider("performance.threads", "Decoding threads", "0 picks the number automatically.", c.performance.threads as f64, (0.0, 16.0, 1.0), &[])
         .header("Smooth playback")
         .toggle("performance.framedrop", "Drop frames when the system can't keep up", "Keeps the picture in time with the sound on slow systems.", c.performance.framedrop)
         .advanced()
-        .choice("performance.video_sync", "Clock synchronisation", "What keeps the video in time: the sound, or the display's refresh rate.", &schema::get(c, "performance.video_sync"), &schema::labels(schema::VIDEO_SYNC));
+        .choice_labeled(
+            "performance.video_sync",
+            "Clock synchronisation",
+            "What keeps the video in time: the sound, or the display's refresh rate.",
+            &schema::get(c, "performance.video_sync"),
+            &schema::keys(schema::VIDEO_SYNC),
+            &schema::labels(schema::VIDEO_SYNC),
+        );
 
     // ---------- Recording ----------
     r.cat("Recording").header("Recording").path(
@@ -706,7 +1031,10 @@ pub(crate) fn all_rows(c: &Config, devices: &[String]) -> Vec<(SettingRow, bool)
     // ---------- Extensions ----------
     extensions_page(&mut r);
 
-    r.v
+    r.v.into_iter()
+        .zip(r.en)
+        .map(|((row, adv), en)| (row, adv, en))
+        .collect()
 }
 
 /// "10 s" / "5 %" → 10 / 5.
@@ -760,24 +1088,43 @@ pub(crate) fn filtered(
     search: &str,
     advanced: bool,
 ) -> Vec<SettingRow> {
+    filter_rows(all_rows_with_search(c, devices), cat, search, advanced)
+}
+
+fn filter_rows(
+    all: Vec<(SettingRow, bool, SearchText)>,
+    cat: i32,
+    search: &str,
+    advanced: bool,
+) -> Vec<SettingRow> {
     let q = search.trim().to_lowercase();
-    let catname = CATEGORIES.get(cat as usize).copied().unwrap_or("General");
-    let all = all_rows(c, devices);
+    let (_, catname) = CATEGORIES
+        .get(cat as usize)
+        .copied()
+        .unwrap_or(CATEGORIES[0]);
     if !q.is_empty() {
         // Matches grouped by page, one card each (the page name is the card's title).
         let mut out: Vec<SettingRow> = Vec::new();
-        for (r, _) in all {
+        for (r, _, en) in all {
+            let loc_cat = crate::i18n::tr_dyn(&r.category);
             let hit = !matches!(r.kind.as_str(), "header" | "info" | "empty")
                 && (r.title.to_lowercase().contains(&q)
                     || r.info.to_lowercase().contains(&q)
-                    || r.category.to_lowercase().contains(&q));
+                    || loc_cat.to_lowercase().contains(&q)
+                    || en.title.to_lowercase().contains(&q)
+                    || en.info.to_lowercase().contains(&q)
+                    || en.category.to_lowercase().contains(&q));
             if !hit {
                 continue;
             }
             if out.last().is_none_or(|l| l.category != r.category) {
                 let mut h = r.clone();
-                (h.id, h.title, h.info, h.kind) =
-                    ("".into(), r.category.clone(), "".into(), "header".into());
+                (h.id, h.title, h.info, h.kind) = (
+                    "".into(),
+                    loc_cat.as_ref().into(),
+                    "".into(),
+                    "header".into(),
+                );
                 h.options = ModelRc::default();
                 h.labels = ModelRc::default();
                 h.actions = ModelRc::default();
@@ -791,17 +1138,17 @@ pub(crate) fn filtered(
     }
     let rows: Vec<_> = all
         .into_iter()
-        .filter(|(r, _)| r.category == catname && !(r.nested && !r.enabled))
+        .filter(|(r, _, _)| r.category == catname && !(r.nested && !r.enabled))
         .collect();
     let mut out: Vec<SettingRow> = rows
         .iter()
-        .filter(|(_, a)| !a)
-        .map(|(r, _)| r.clone())
+        .filter(|(_, a, _)| !a)
+        .map(|(r, _, _)| r.clone())
         .collect();
-    if rows.iter().any(|(_, a)| *a) {
+    if rows.iter().any(|(_, a, _)| *a) {
         let mut bar = rows[0].0.clone();
         bar.id = "".into();
-        bar.title = "Advanced Options".into();
+        bar.title = crate::i18n::tr("Advanced Options").into();
         bar.info = "".into();
         bar.kind = "advanced".into();
         bar.options = ModelRc::default();
@@ -809,7 +1156,11 @@ pub(crate) fn filtered(
         bar.actions = ModelRc::default();
         out.push(bar);
         if advanced {
-            out.extend(rows.iter().filter(|(_, a)| *a).map(|(r, _)| r.clone()));
+            out.extend(
+                rows.iter()
+                    .filter(|(_, a, _)| *a)
+                    .map(|(r, _, _)| r.clone()),
+            );
         }
     }
     cards(out)
@@ -842,4 +1193,27 @@ pub(crate) fn cards(mut rows: Vec<SettingRow>) -> Vec<SettingRow> {
         }
     }
     rows
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn settings_search_matches_both_english_and_localized_terms() {
+        let _guard = crate::i18n::TestLocaleGuard::set("zh-CN");
+        let c = Config::default();
+
+        let en_hits = filtered(&c, &[], 0, "Language", false);
+        assert!(
+            en_hits.iter().any(|r| r.id.as_str() == "general.language"),
+            "English query should find general.language under zh-CN"
+        );
+
+        let zh_hits = filtered(&c, &[], 0, "界面语言", false);
+        assert!(
+            zh_hits.iter().any(|r| r.id.as_str() == "general.language"),
+            "Localized query should find general.language under zh-CN"
+        );
+    }
 }

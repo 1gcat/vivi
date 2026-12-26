@@ -388,12 +388,7 @@ pub fn refresh() {
             .position(|m| m.id == tab)
             .map_or(-1, |i| i as i32),
     );
-    let mut r = Rows {
-        c: &c,
-        v: Vec::new(),
-        cat: "Extensions",
-        adv: false,
-    };
+    let mut r = Rows::new(&c, "Extensions");
     match all.iter().find(|m| m.id == tab) {
         None => {
             g.set_tab("".into());

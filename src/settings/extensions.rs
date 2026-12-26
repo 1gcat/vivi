@@ -14,13 +14,18 @@ pub(crate) fn extensions(r: &mut Rows) {
     use plugins::packages;
     r.cat("Extensions");
     let tab = packages::with_state(|s| s.tab.clone());
+    let tab_key = match tab.as_str() {
+        "browse" | "Browse" => "browse",
+        _ => "installed",
+    };
     let updates = packages::updates();
-    r.seg(
+    r.seg_labeled(
         "ext.tab",
         "Show",
         "Installed plugins or the downloadable catalog.",
-        &tab,
-        &["Installed", "Browse"],
+        tab_key,
+        &["installed", "browse"],
+        &[crate::i18n::tr("Installed"), crate::i18n::tr("Browse")],
     );
     let status = packages::with_state(|s| s.status.clone());
     if !status.is_empty() {
@@ -35,7 +40,7 @@ pub(crate) fn extensions(r: &mut Rows) {
             String::new(),
         );
     }
-    if tab == "Browse" {
+    if tab_key == "browse" {
         browse(r);
     } else {
         installed(r, &updates);
@@ -165,24 +170,27 @@ pub(crate) fn installed(r: &mut Rows, updates: &[plugins::packages::Entry]) {
             if let Some(st) = plugins::script_status(&m.id) {
                 title += &format!("  ·  {st}");
             }
+            let mut actions = Vec::new();
             let mut labels = Vec::new();
             if let Some(u) = up {
                 title += &format!("  ·  {} available", u.version);
-                labels.push("Update");
+                actions.push("update");
+                labels.push(crate::i18n::tr("Update"));
             }
             if let Some(prev) = p.previous.first() {
                 title += &format!("  ·  previous {prev}");
-                labels.push("Roll back");
+                actions.push("rollback");
+                labels.push(crate::i18n::tr("Roll back"));
             }
-            labels.push("Uninstall");
-            r.push(
+            actions.push("uninstall");
+            labels.push(crate::i18n::tr("Uninstall"));
+            r.buttons_with_actions(
                 &format!("pkg.{}", m.id),
                 &title,
                 &packages::describe_permissions(&p.manifest.permissions),
-                "buttons",
-                String::new(),
+                &actions,
+                &labels,
             );
-            r.last().labels = strs(&labels);
             r.last().enabled = busy.is_none();
         });
     }
@@ -293,31 +301,45 @@ pub(crate) fn browse(r: &mut Rows) {
         if e.deprecated.is_some() && have.is_none() {
             continue;
         }
-        let (state, labels): (String, Vec<&str>) = if busy.as_deref() == Some(&e.id) {
-            ("Downloading…".into(), vec![])
+        let (state, actions, labels): (String, Vec<&str>, Vec<&str>) = if busy.as_deref()
+            == Some(&e.id)
+        {
+            ("Downloading…".into(), vec![], vec![])
         } else if confirm.as_deref() == Some(&e.id) {
             (
-                format!("{}. Plugins run as mpv scripts with your user's rights; install only ones you trust.", describe_permissions(&e.permissions)),
-                vec!["Allow & install", "Cancel"],
-            )
+                    format!("{}. Plugins run as mpv scripts with your user's rights; install only ones you trust.", describe_permissions(&e.permissions)),
+                    vec!["allow", "cancel"],
+                    vec![crate::i18n::tr("Allow & install"), crate::i18n::tr("Cancel")],
+                )
         } else if !compatible(&e.min_vivi) {
-            (format!("Needs Vivi {} or newer", e.min_vivi), vec![])
+            (
+                format!("Needs Vivi {} or newer", e.min_vivi),
+                vec![],
+                vec![],
+            )
         } else if !e.available() && have.is_none() {
             (
                 format!("Not available for {} yet", packages::platform()),
+                vec![],
                 vec![],
             )
         } else {
             match have {
                 Some(h) if cmp_version(&e.version, &h.manifest.version).is_gt() => (
                     format!("Installed {} · update available", h.manifest.version),
-                    vec!["Update", "Uninstall"],
+                    vec!["update", "uninstall"],
+                    vec![crate::i18n::tr("Update"), crate::i18n::tr("Uninstall")],
                 ),
                 Some(h) => (
                     format!("Installed {}", h.manifest.version),
-                    vec!["Uninstall"],
+                    vec!["uninstall"],
+                    vec![crate::i18n::tr("Uninstall")],
                 ),
-                None => (String::new(), vec!["Install"]),
+                None => (
+                    String::new(),
+                    vec!["install"],
+                    vec![crate::i18n::tr("Install")],
+                ),
             }
         };
         // Pending update: show "What's new" from the catalog changelog instead of the description.
@@ -352,6 +374,7 @@ pub(crate) fn browse(r: &mut Rows) {
         };
         r.last().options = strs(&[&e.version, &e.author, &e.icon, &perms, &state, &size, rec]);
         r.last().labels = strs(&labels);
+        r.last().actions = strs(&actions);
         r.last().enabled = busy.is_none();
     }
     r.action(

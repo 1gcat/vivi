@@ -259,11 +259,33 @@ fn format_single(template: &str, arg: &dyn Display) -> String {
 }
 
 #[cfg(test)]
+pub(crate) struct TestLocaleGuard {
+    _lock: std::sync::MutexGuard<'static, ()>,
+    prev: usize,
+}
+
+#[cfg(test)]
+impl TestLocaleGuard {
+    pub(crate) fn set(spec: &str) -> Self {
+        static LOCALE_TEST_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+        let lock = LOCALE_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let prev = ACTIVE_LOCALE.load(Ordering::Relaxed);
+        set_active_spec(spec);
+        Self { _lock: lock, prev }
+    }
+}
+
+#[cfg(test)]
+impl Drop for TestLocaleGuard {
+    fn drop(&mut self) {
+        ACTIVE_LOCALE.store(self.prev, Ordering::Relaxed);
+        let _ = slint::select_bundled_translation(LANGUAGES[self.prev].po_dir);
+    }
+}
+
+#[cfg(test)]
 mod tests {
     use super::*;
-    use std::sync::Mutex;
-
-    static LOCALE_TEST_LOCK: Mutex<()> = Mutex::new(());
 
     #[test]
     fn resolve_locale_handles_system_variants_and_fallbacks() {
@@ -346,18 +368,7 @@ mod tests {
 
     #[test]
     fn runtime_lookup_uses_compiled_catalog_and_falls_back_to_english() {
-        let _guard = LOCALE_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
-        let prev = ACTIVE_LOCALE.load(Ordering::Relaxed);
-        struct Restore(usize);
-        impl Drop for Restore {
-            fn drop(&mut self) {
-                ACTIVE_LOCALE.store(self.0, Ordering::Relaxed);
-                let _ = slint::select_bundled_translation(LANGUAGES[self.0].po_dir);
-            }
-        }
-        let _restore = Restore(prev);
-
-        assert_eq!(set_active_spec("zh-CN").id, "zh-CN");
+        let _restore = TestLocaleGuard::set("zh-CN");
         assert_eq!(current_bcp47(), "zh-CN");
         assert_eq!(tr("System default"), "跟随系统");
         assert_eq!(tr_dyn("System default"), "跟随系统");

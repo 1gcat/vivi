@@ -10,3 +10,6 @@ msgstr ""
 
 msgid "System default"
 msgstr "跟随系统"
+
+msgid "Interface language"
+msgstr "界面语言"

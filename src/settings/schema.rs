@@ -109,17 +109,14 @@ pub(super) const SNAPSHOT_FORMAT: &Labels = &[("png", "PNG"), ("jpg", "JPG"), ("
 /// mpv's `auto` audio device; the others are shown by their mpv names.
 pub(super) const AUDIO_DEVICE: &Labels = &[("auto", "System default")];
 
-/// The labels of a choice, in order.
-pub(super) fn labels(t: &Labels) -> Vec<&'static str> {
-    t.iter().map(|(_, l)| *l).collect()
+/// The canonical keys of a choice, in order.
+pub(super) fn keys(t: &Labels) -> Vec<&'static str> {
+    t.iter().map(|(id, _)| *id).collect()
 }
 
-/// Label of a stored value (unknown values are shown as they are).
-fn label(t: &Labels, v: &str) -> String {
-    t.iter()
-        .find(|(id, _)| *id == v)
-        .map_or(v, |(_, l)| *l)
-        .into()
+/// The localized labels of a choice, in order.
+pub(super) fn labels(t: &Labels) -> Vec<&'static str> {
+    t.iter().map(|(_, l)| crate::i18n::tr(l)).collect()
 }
 
 /// Store a label or a stored value; anything else leaves the setting unchanged.
@@ -127,10 +124,6 @@ fn set_labeled(t: &Labels, slot: &mut String, v: &str) {
     if let Some((id, _)) = t.iter().find(|(id, l)| *l == v || *id == v) {
         *slot = (*id).into();
     }
-}
-
-fn action_label(id: &str) -> String {
-    mouse::label_of(&mouse::ACTIONS, id).into()
 }
 
 /// Store a mouse action given by label or id; unknown values leave it unchanged.
@@ -145,7 +138,7 @@ pub(super) const GENERAL: &[Field] = &[
     Field {
         id: "general.language",
         get: Some(|c| c.general.language.clone()),
-        set: |c, v| c.general.language = v.into(),
+        set: |c, v| c.general.language = crate::i18n::normalize_config_lang(v),
     },
     Field {
         id: "general.remote_control",
@@ -188,7 +181,7 @@ pub(super) const OTHER: &[Field] = &[
     },
     Field {
         id: "interface.panel_glass",
-        get: Some(|c| label(PANEL_GLASS, &c.interface.panel_glass)),
+        get: Some(|c| c.interface.panel_glass.clone()),
         set: |c, v| set_labeled(PANEL_GLASS, &mut c.interface.panel_glass, v),
     },
     Field {
@@ -204,7 +197,7 @@ pub(super) const OTHER: &[Field] = &[
     },
     Field {
         id: "interface.autohide_mode",
-        get: Some(|c| label(AUTOHIDE_MODE, &c.interface.autohide_mode)),
+        get: Some(|c| c.interface.autohide_mode.clone()),
         set: |c, v| set_labeled(AUTOHIDE_MODE, &mut c.interface.autohide_mode, v),
     },
     Field {
@@ -244,17 +237,17 @@ pub(super) const OTHER: &[Field] = &[
     },
     Field {
         id: "interface.autohide_wake",
-        get: Some(|c| label(AUTOHIDE_WAKE, &c.interface.autohide_wake)),
+        get: Some(|c| c.interface.autohide_wake.clone()),
         set: |c, v| set_labeled(AUTOHIDE_WAKE, &mut c.interface.autohide_wake, v),
     },
     Field {
         id: "interface.autohide_keys",
-        get: Some(|c| label(AUTOHIDE_KEYS, &c.interface.autohide_keys)),
+        get: Some(|c| c.interface.autohide_keys.clone()),
         set: |c, v| set_labeled(AUTOHIDE_KEYS, &mut c.interface.autohide_keys, v),
     },
     Field {
         id: "interface.autohide_anim",
-        get: Some(|c| label(AUTOHIDE_ANIM, &c.interface.autohide_anim)),
+        get: Some(|c| c.interface.autohide_anim.clone()),
         set: |c, v| set_labeled(AUTOHIDE_ANIM, &mut c.interface.autohide_anim, v),
     },
     Field {
@@ -272,7 +265,7 @@ pub(super) const OTHER: &[Field] = &[
     },
     Field {
         id: "playback.hwdec",
-        get: Some(|c| label(HWDEC, &c.playback.hwdec)),
+        get: Some(|c| c.playback.hwdec.clone()),
         set: |c, v| set_labeled(HWDEC, &mut c.playback.hwdec, v),
     },
     Field {
@@ -303,7 +296,7 @@ pub(super) const OTHER: &[Field] = &[
     },
     Field {
         id: "subtitles.auto_load",
-        get: Some(|c| label(SUB_AUTO, &c.subtitles.auto_load)),
+        get: Some(|c| c.subtitles.auto_load.clone()),
         set: |c, v| set_labeled(SUB_AUTO, &mut c.subtitles.auto_load, v),
     },
     Field {
@@ -313,7 +306,7 @@ pub(super) const OTHER: &[Field] = &[
     },
     Field {
         id: "subtitles.encoding",
-        get: Some(|c| label(SUB_ENCODING, &c.subtitles.encoding)),
+        get: Some(|c| c.subtitles.encoding.clone()),
         set: |c, v| set_labeled(SUB_ENCODING, &mut c.subtitles.encoding, v),
     },
     Field {
@@ -410,32 +403,32 @@ pub(super) const OTHER: &[Field] = &[
     },
     Field {
         id: "controls.mouse_click",
-        get: Some(|c| action_label(&c.controls.mouse_click)),
+        get: Some(|c| c.controls.mouse_click.clone()),
         set: |c, v| set_action(&mut c.controls.mouse_click, v),
     },
     Field {
         id: "controls.mouse_double_click",
-        get: Some(|c| action_label(&c.controls.mouse_double_click)),
+        get: Some(|c| c.controls.mouse_double_click.clone()),
         set: |c, v| set_action(&mut c.controls.mouse_double_click, v),
     },
     Field {
         id: "controls.mouse_middle",
-        get: Some(|c| action_label(&c.controls.mouse_middle)),
+        get: Some(|c| c.controls.mouse_middle.clone()),
         set: |c, v| set_action(&mut c.controls.mouse_middle, v),
     },
     Field {
         id: "controls.mouse_back",
-        get: Some(|c| action_label(&c.controls.mouse_back)),
+        get: Some(|c| c.controls.mouse_back.clone()),
         set: |c, v| set_action(&mut c.controls.mouse_back, v),
     },
     Field {
         id: "controls.mouse_forward",
-        get: Some(|c| action_label(&c.controls.mouse_forward)),
+        get: Some(|c| c.controls.mouse_forward.clone()),
         set: |c, v| set_action(&mut c.controls.mouse_forward, v),
     },
     Field {
         id: "controls.wheel",
-        get: Some(|c| mouse::label_of(&mouse::WHEEL, &c.controls.wheel).into()),
+        get: Some(|c| c.controls.wheel.clone()),
         set: |c, v| {
             if let Some(id) = mouse::id_of(&mouse::WHEEL, v) {
                 c.controls.wheel = id.into();
@@ -459,7 +452,7 @@ pub(super) const OTHER: &[Field] = &[
     },
     Field {
         id: "audio.device",
-        get: Some(|c| label(AUDIO_DEVICE, &c.audio.device)),
+        get: Some(|c| c.audio.device.clone()),
         set: |c, v| c.audio.device = if v == AUDIO_DEVICE[0].1 { "auto" } else { v }.into(),
     },
     Field {
@@ -477,13 +470,7 @@ pub(super) const OTHER: &[Field] = &[
     },
     Field {
         id: "audio.replaygain",
-        get: Some(|c| {
-            config::REPLAYGAIN
-                .iter()
-                .find(|(id, _)| *id == c.audio.replaygain)
-                .map_or("Off", |(_, l)| *l)
-                .into()
-        }),
+        get: Some(|c| c.audio.replaygain.clone()),
         set: |c, v| {
             if let Some(id) = config::replaygain_id(v) {
                 c.audio.replaygain = id.into();
@@ -578,12 +565,12 @@ pub(super) const OTHER: &[Field] = &[
     },
     Field {
         id: "video.deinterlace",
-        get: Some(|c| label(AUTO_ALWAYS_OFF, &c.video.deinterlace)),
+        get: Some(|c| c.video.deinterlace.clone()),
         set: |c, v| set_labeled(AUTO_ALWAYS_OFF, &mut c.video.deinterlace, v),
     },
     Field {
         id: "video.screenshot_format",
-        get: Some(|c| label(SNAPSHOT_FORMAT, &c.video.screenshot_format)),
+        get: Some(|c| c.video.screenshot_format.clone()),
         set: |c, v| set_labeled(SNAPSHOT_FORMAT, &mut c.video.screenshot_format, v),
     },
     Field {
@@ -593,7 +580,7 @@ pub(super) const OTHER: &[Field] = &[
     },
     Field {
         id: "network.cache",
-        get: Some(|c| label(AUTO_ALWAYS_OFF, &c.network.cache)),
+        get: Some(|c| c.network.cache.clone()),
         set: |c, v| set_labeled(AUTO_ALWAYS_OFF, &mut c.network.cache, v),
     },
     Field {
@@ -621,7 +608,7 @@ pub(super) const OTHER: &[Field] = &[
     },
     Field {
         id: "performance.skip_loop_filter",
-        get: Some(|c| label(LOOP_FILTER, &c.performance.skip_loop_filter)),
+        get: Some(|c| c.performance.skip_loop_filter.clone()),
         set: |c, v| set_labeled(LOOP_FILTER, &mut c.performance.skip_loop_filter, v),
     },
     Field {
@@ -639,7 +626,7 @@ pub(super) const OTHER: &[Field] = &[
     },
     Field {
         id: "performance.video_sync",
-        get: Some(|c| label(VIDEO_SYNC, &c.performance.video_sync)),
+        get: Some(|c| c.performance.video_sync.clone()),
         set: |c, v| set_labeled(VIDEO_SYNC, &mut c.performance.video_sync, v),
     },
     Field {
@@ -688,15 +675,17 @@ mod tests {
     #[test]
     fn values_round_trip() {
         let mut c = Config::default();
-        for (id, v) in [
-            ("general.language", "English"),
-            ("general.remote_control", "true"),
-            ("general.save_log", "true"),
-            ("general.log_level", "Everything"),
-            ("general.check_updates", "true"),
+        for (id, v, expected) in [
+            ("general.language", "English", "system"),
+            ("general.language", "en", "en"),
+            ("general.language", "zh-CN", "zh-CN"),
+            ("general.remote_control", "true", "true"),
+            ("general.save_log", "true", "true"),
+            ("general.log_level", "Everything", "Everything"),
+            ("general.check_updates", "true", "true"),
         ] {
             assert!(set(&mut c, id, v), "{id}");
-            assert_eq!(get(&c, id), v, "{id}");
+            assert_eq!(get(&c, id), expected, "{id}");
         }
         assert!(c.general.remote_control && c.general.save_log && c.general.check_updates);
         assert!(!set(&mut c, "general.nope", "x"));
@@ -718,36 +707,45 @@ mod tests {
         set(&mut c, "playback.speed", "1.234");
         assert_eq!(c.playback.speed, 1.23);
         let mut c = Config::default();
-        for (id, v) in [
-            ("controls.speed_step", "0.25×"),
-            ("controls.mouse_click", "Mute"),
-            ("controls.mouse_double_click", "Nothing"),
-            ("controls.mouse_middle", "Play / pause"),
-            ("controls.mouse_back", "Short skip backward"),
-            ("controls.mouse_forward", "Next in queue"),
-            ("controls.wheel", "Speed"),
-            ("controls.wheel_reverse", "true"),
-            ("audio.replaygain", "Album"),
-            ("audio.preamp", "-3.5"),
-            ("audio.prevent_clipping", "false"),
-            ("audio.untagged_gain", "-6"),
-            ("audio.gapless", "false"),
-            ("audio.crossfade_secs", "6"),
-            ("interface.panel_glass", "Solid"),
-            ("interface.autohide", "0.5"),
-            ("interface.autohide_mode", "Only in fullscreen"),
-            ("interface.autohide_top", "false"),
-            ("interface.autohide_keep_paused", "false"),
-            ("interface.autohide_keep_hover", "false"),
+        for (id, v, expected) in [
+            ("controls.speed_step", "0.25×", "0.25×"),
+            ("controls.mouse_click", "Mute", "mute"),
+            ("controls.mouse_double_click", "Nothing", "none"),
+            ("controls.mouse_middle", "Play / pause", "play-pause"),
+            ("controls.mouse_back", "Short skip backward", "skip-back"),
+            ("controls.mouse_forward", "Next in queue", "next"),
+            ("controls.wheel", "Speed", "speed"),
+            ("controls.wheel_reverse", "true", "true"),
+            ("audio.replaygain", "Album", "album"),
+            ("audio.preamp", "-3.5", "-3.5"),
+            ("audio.prevent_clipping", "false", "false"),
+            ("audio.untagged_gain", "-6", "-6"),
+            ("audio.gapless", "false", "false"),
+            ("audio.crossfade_secs", "6", "6"),
+            ("interface.panel_glass", "Solid", "solid"),
+            ("interface.autohide", "0.5", "0.5"),
+            (
+                "interface.autohide_mode",
+                "Only in fullscreen",
+                "fullscreen",
+            ),
+            ("interface.autohide_top", "false", "false"),
+            ("interface.autohide_keep_paused", "false", "false"),
+            ("interface.autohide_keep_hover", "false", "false"),
             (
                 "interface.autohide_wake",
                 "Mouse near the top or bottom edge",
+                "edge",
             ),
-            ("interface.autohide_keys", "Seek and volume keys, briefly"),
-            ("interface.autohide_anim", "Fade"),
+            (
+                "interface.autohide_keys",
+                "Seek and volume keys, briefly",
+                "seek",
+            ),
+            ("interface.autohide_anim", "Fade", "fade"),
         ] {
             assert!(set(&mut c, id, v), "{id}");
-            assert_eq!(get(&c, id), v, "{id}");
+            assert_eq!(get(&c, id), expected, "{id}");
         }
         let k = &c.controls;
         assert_eq!(k.speed_step, 0.25);
@@ -787,7 +785,7 @@ mod tests {
         assert_eq!(c.audio.crossfade_secs, config::CROSSFADE_MAX);
         set(&mut c, "subtitles.language", " en ");
         assert_eq!(c.subtitles.language, "en");
-        // Choices shown with words store mpv's values; old stored values still work.
+        // Choices accept both legacy English labels and canonical keys, and `get` returns the canonical key.
         for (id, label, stored) in [
             ("video.deinterlace", "Always", "yes"),
             ("network.cache", "Off", "no"),
@@ -807,11 +805,11 @@ mod tests {
             ("video.screenshot_format", "WebP", "webp"),
         ] {
             assert!(set(&mut c, id, label), "{id}");
-            assert_eq!(get(&c, id), label, "{id}");
+            assert_eq!(get(&c, id), stored, "{id}");
             set(&mut c, id, "bogus");
-            assert_eq!(get(&c, id), label, "{id}");
+            assert_eq!(get(&c, id), stored, "{id}");
             set(&mut c, id, stored);
-            assert_eq!(get(&c, id), label, "{id}");
+            assert_eq!(get(&c, id), stored, "{id}");
         }
         assert_eq!(
             (c.video.deinterlace.as_str(), c.network.cache.as_str()),
@@ -832,7 +830,76 @@ mod tests {
         set(&mut c, "audio.device", "System default");
         assert_eq!(
             (c.audio.device.as_str(), get(&c, "audio.device").as_str()),
-            ("auto", "System default")
+            ("auto", "auto")
         );
+        set(&mut c, "audio.device", "pulse/hdmi");
+        set(&mut c, "audio.device", "auto");
+        assert_eq!(
+            (c.audio.device.as_str(), get(&c, "audio.device").as_str()),
+            ("auto", "auto")
+        );
+    }
+
+    #[test]
+    fn setting_choices_persist_canonical_keys_under_non_english_locale() {
+        use slint::Model;
+        let _guard = crate::i18n::TestLocaleGuard::set("zh-CN");
+        let mut c = Config::default();
+        let rows = crate::settings::all_rows(&c, &[]);
+        let row = |id: &str| {
+            rows.iter()
+                .find(|(r, _)| r.id.as_str() == id)
+                .map(|(r, _)| r)
+                .unwrap_or_else(|| panic!("missing row {id}"))
+        };
+
+        let lang = row("general.language");
+        let lang_opts: Vec<String> = lang.options.iter().map(|s| s.to_string()).collect();
+        let lang_labels: Vec<String> = lang.labels.iter().map(|s| s.to_string()).collect();
+        assert_eq!(lang_opts, ["system", "en", "zh-CN"]);
+        assert_eq!(
+            lang_labels,
+            [crate::i18n::tr("System default"), "English", "简体中文"]
+        );
+
+        let log_opts: Vec<String> = row("general.log_level")
+            .options
+            .iter()
+            .map(|s| s.to_string())
+            .collect();
+        assert_eq!(log_opts, ["Errors only", "Warnings", "Everything"]);
+
+        let hwdec_opts: Vec<String> = row("playback.hwdec")
+            .options
+            .iter()
+            .map(|s| s.to_string())
+            .collect();
+        assert_eq!(hwdec_opts, keys_expected());
+
+        assert!(set(&mut c, "playback.hwdec", "vaapi"));
+        assert_eq!(c.playback.hwdec, "vaapi");
+        assert_eq!(get(&c, "playback.hwdec"), "vaapi");
+
+        assert!(set(&mut c, "general.log_level", "Warnings"));
+        assert_eq!(c.general.log_level, "Warnings");
+        assert_eq!(get(&c, "general.log_level"), "Warnings");
+
+        assert!(set(&mut c, "general.language", "English"));
+        assert_eq!(c.general.language, "system");
+        assert!(set(&mut c, "general.language", "en"));
+        assert_eq!(c.general.language, "en");
+    }
+
+    fn keys_expected() -> [&'static str; 8] {
+        [
+            "auto-safe",
+            "auto",
+            "vaapi",
+            "nvdec",
+            "vulkan",
+            "videotoolbox",
+            "d3d11va",
+            "no",
+        ]
     }
 }

@@ -781,7 +781,7 @@ pub fn describe_permissions(p: &[String]) -> String {
 /// What the Extensions page shows about the catalog.
 #[derive(Default)]
 pub struct State {
-    /// "Installed" or "Browse".
+    /// "installed" or "browse".
     pub tab: String,
     pub catalog: Vec<Entry>,
     pub fetched: Option<SystemTime>,
@@ -798,7 +798,7 @@ pub struct State {
 }
 
 thread_local! {
-    static STATE: RefCell<State> = RefCell::new(State { tab: "Installed".into(), ..Default::default() });
+    static STATE: RefCell<State> = RefCell::new(State { tab: "installed".into(), ..Default::default() });
     static APP: RefCell<Option<slint::Weak<AppWindow>>> = const { RefCell::new(None) };
 }
 
@@ -1161,23 +1161,23 @@ pub fn browse_order(catalog: &[Entry]) -> Vec<&Entry> {
 /// catalog first when it does not list `id` yet.
 pub fn install_and_enable(a: &AppWindow, id: &str) {
     with_state(|s| {
-        s.tab = "Browse".into();
+        s.tab = "browse".into();
         s.enable_after = Some(id.into());
     });
     crate::extwin::open(a, "", false);
     if with_state(|s| s.catalog.iter().any(|e| e.id == id)) {
-        action(id, "Install");
+        action(id, "install");
     } else {
         with_state(|s| s.install_after_fetch = Some(id.into()));
         check(true);
     }
 }
 
-/// Extensions page button for package `id` (labels from `settings.rs`).
-pub fn action(id: &str, label: &str) {
+/// Extensions page button for package `id` (stable action IDs, with legacy English label fallback).
+pub fn action(id: &str, action_id: &str) {
     let r = root();
-    match label {
-        "Install" | "Update" => {
+    match action_id {
+        "install" | "update" | "Install" | "Update" => {
             let entry = with_state(|s| s.catalog.iter().find(|e| e.id == id).cloned());
             let Some(entry) = entry else { return };
             let had: Vec<String> = installed_one(&r, id)
@@ -1194,8 +1194,8 @@ pub fn action(id: &str, label: &str) {
                 install(id);
             }
         }
-        "Allow & install" => install(id),
-        "Cancel" => {
+        "allow" | "Allow & install" => install(id),
+        "cancel" | "Cancel" => {
             with_state(|s| {
                 s.confirm = None;
                 if s.enable_after.as_deref() == Some(id) {
@@ -1204,7 +1204,7 @@ pub fn action(id: &str, label: &str) {
             });
             status(String::new());
         }
-        "Roll back" => {
+        "rollback" | "Roll back" => {
             let res = rollback(&r, id);
             super::rescan();
             status(match res {
@@ -1212,7 +1212,7 @@ pub fn action(id: &str, label: &str) {
                 Err(e) => format!("Could not roll back: {e}"),
             })
         }
-        "Uninstall" => {
+        "uninstall" | "Uninstall" => {
             let res = remove(id, true);
             status(match res {
                 Ok(()) => "Uninstalled. A running script stops when Vivi restarts".into(),
@@ -1556,5 +1556,45 @@ mod deep_link_tests {
         .unwrap();
         assert_eq!(e.whats_new("1.0.0"), "1.2.0: B · 1.1.0: A");
         assert_eq!(e.whats_new("1.2.0"), "");
+    }
+
+    #[test]
+    fn action_ids_and_default_tab() {
+        use super::{action, with_state, Entry};
+        assert_eq!(with_state(|s| s.tab.clone()), "installed");
+
+        let e = Entry {
+            id: "i18n-action-test".into(),
+            name: "Action Test".into(),
+            version: "1.0.0".into(),
+            permissions: vec!["network".into()],
+            ..Default::default()
+        };
+        with_state(|s| {
+            s.catalog = vec![e];
+            s.confirm = None;
+            s.enable_after = Some("i18n-action-test".into());
+        });
+
+        action("i18n-action-test", "install");
+        assert_eq!(
+            with_state(|s| s.confirm.clone()),
+            Some("i18n-action-test".into())
+        );
+
+        action("i18n-action-test", "cancel");
+        assert_eq!(with_state(|s| s.confirm.clone()), None);
+        assert_eq!(with_state(|s| s.enable_after.clone()), None);
+
+        // Legacy English label fallback remains supported.
+        with_state(|s| s.enable_after = Some("i18n-action-test".into()));
+        action("i18n-action-test", "update");
+        assert_eq!(
+            with_state(|s| s.confirm.clone()),
+            Some("i18n-action-test".into())
+        );
+        action("i18n-action-test", "Cancel");
+        assert_eq!(with_state(|s| s.confirm.clone()), None);
+        assert_eq!(with_state(|s| s.enable_after.clone()), None);
     }
 }
