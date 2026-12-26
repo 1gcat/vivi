@@ -55,6 +55,7 @@ pub fn id_of(table: &[(&'static str, &'static str)], v: &str) -> Option<&'static
 }
 
 /// The label of an id (the last entry, "Nothing", when unknown).
+#[cfg(test)]
 pub fn label_of(table: &[(&'static str, &'static str)], id: &str) -> &'static str {
     let found = id_of(table, id).unwrap_or("none");
     table
