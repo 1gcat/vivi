@@ -29,7 +29,7 @@ export global Status {
     in-out property <int> sleep-items: 3;
     // Fade-out before pausing, seconds (playback.sleep_fade; 0 = none).
     in-out property <int> sleep-fade: 30;
-    out property <[string]> fade-options: [@tr("No fade"), @tr("15 s"), @tr("30 s"), @tr("45 s"), @tr("60 s")];
+    out property <[string]> fade-options: [@tr("No fade"), @tr("{} s", 15), @tr("{} s", 30), @tr("{} s", 45), @tr("{} s", 60)];
     // Start a timer: "off", "min:<n>", "eof", "chapter", "items:<n>".
     callback sleep-set(string);
     callback sleep-fade-set(int);

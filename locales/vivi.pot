@@ -15,10 +15,6 @@ msgstr ""
 msgid "15 min"
 msgstr ""
 
-#: ui/state/status.slint:32
-msgid "15 s"
-msgstr ""
-
 #: ui/panel.slint:511
 msgid "1:1 Original"
 msgstr ""
@@ -27,20 +23,8 @@ msgstr ""
 msgid "30 min"
 msgstr ""
 
-#: ui/state/status.slint:32
-msgid "30 s"
-msgstr ""
-
-#: ui/state/status.slint:32
-msgid "45 s"
-msgstr ""
-
 #: ui/state/status.slint:24
 msgid "60 min"
-msgstr ""
-
-#: ui/state/status.slint:32
-msgid "60 s"
 msgstr ""
 
 #: ui/onboarding.slint:126
@@ -2460,6 +2444,7 @@ msgid "{} of {}"
 msgstr ""
 
 #: ui/panel.slint:464
+#: ui/state/status.slint:32
 msgid "{} s"
 msgstr ""
 
