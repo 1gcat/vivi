@@ -61,6 +61,7 @@ if Overlays.new-playlist-open: NewPlaylistDialog {
 if Overlays.settings-open: SettingsDialog {
     width: root.width; height: root.height;
     categories: Settings.categories;
+    category-ids: Settings.category-ids;
     rows: Settings.rows;
     category <=> Settings.category;
     status: Settings.status;

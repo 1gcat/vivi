@@ -20,7 +20,7 @@ export struct SettingRow {
     // | "color" | "header" | "info" | "advanced" (the collapsible bar)
     // | "plugin" (Extensions card: title = name, info = description, value = enabled,
     //   options = [version, author, icon key, source]) | "secret" (hidden text)
-    // | "buttons" (title/info + one button per label; clicked label is the value)
+    // | "buttons" (title/info + one button per label; emits actions[i] or label when actions is empty)
     // | "folder" (Library folder: title = path, value = file count text; × sends (id, "run"))
     // | "empty" (empty state of a card: title, info = sentence, value = button label sending (id, "run"))
     // A "header" with labels shows them as buttons on the right of its title; button i
@@ -33,6 +33,7 @@ export struct SettingRow {
     options: [string],
     swatches: [color],
     labels: [string],
+    actions: [string],
     minimum: float,
     maximum: float,
     step: float,
@@ -151,7 +152,7 @@ component PackageCard inherits Rectangle {
             }
         }
         VerticalLayout { alignment: center; spacing: 4px;
-            for l in setting.labels: FlatButton { text: l; enabled: setting.enabled; clicked => { root.changed(setting.id, l); } }
+            for l[i] in setting.labels: FlatButton { text: l; enabled: setting.enabled; clicked => { root.changed(setting.id, i < setting.actions.length ? setting.actions[i] : l); } }
         }
     }
 }
@@ -286,9 +287,9 @@ export component Row inherits Rectangle {
         if setting.kind == "toggle": VerticalLayout { alignment: center;
             Toggle { on: setting.value == "true"; enabled: setting.enabled; label: setting.title; toggled => { root.changed(setting.id, setting.value == "true" ? "false" : "true"); } } }
         if setting.kind == "choice": VerticalLayout { alignment: center;
-            Dropdown { width: root.ctl-w; options: setting.options; value: setting.value; label: setting.title; selected(i, o) => { root.changed(setting.id, o); } } }
+            Dropdown { width: root.ctl-w; options: setting.options; labels: setting.labels; value: setting.value; label: setting.title; selected(i, o) => { root.changed(setting.id, o); } } }
         if setting.kind == "segmented": VerticalLayout { alignment: center;
-            Segmented { width: root.ctl-w; options: setting.options; value: setting.value; enabled: setting.enabled; label: setting.title; selected(o) => { root.changed(setting.id, o); } } }
+            Segmented { width: root.ctl-w; options: setting.options; labels: setting.labels; value: setting.value; enabled: setting.enabled; label: setting.title; selected(o) => { root.changed(setting.id, o); } } }
         if setting.kind == "color": VerticalLayout { alignment: center;
             Rectangle { width: root.ctl-w; height: 34px; border-radius: Metrics.radius-md; background: Theme.field;
                 HorizontalLayout { padding: 2px; alignment: space-between;
@@ -324,8 +325,8 @@ export component Row inherits Rectangle {
             if setting.labels.length == 0: Text { width: 44px; text: round(setting.value.to-float() * 100) / 100; color: Theme.fg-a2; font-family: "DM Mono"; font-size: Metrics.font-sm; vertical-alignment: center; horizontal-alignment: right; }
         }
         if setting.kind == "buttons": HorizontalLayout { alignment: end; spacing: 4px;
-            for l in setting.labels: VerticalLayout { alignment: center;
-                ButtonBase { kind: root.in-card ? ButtonKind.secondary : ButtonKind.flat; text: l; enabled: setting.enabled; clicked => { root.changed(setting.id, l); } } } }
+            for l[i] in setting.labels: VerticalLayout { alignment: center;
+                ButtonBase { kind: root.in-card ? ButtonKind.secondary : ButtonKind.flat; text: l; enabled: setting.enabled; clicked => { root.changed(setting.id, i < setting.actions.length ? setting.actions[i] : l); } } } }
         if setting.kind == "action": VerticalLayout { alignment: center;
             ButtonBase { kind: root.in-card ? ButtonKind.secondary : ButtonKind.flat; text: setting.value; enabled: setting.enabled; clicked => { root.changed(setting.id, "run"); } } }
         if setting.kind == "key": HorizontalLayout { spacing: 4px; alignment: end; padding-top: 4px; padding-bottom: 4px;
@@ -340,6 +341,7 @@ export component Row inherits Rectangle {
 export component SettingsDialog inherits Modal {
     label: "Settings";
     in property <[string]> categories;
+    in property <[string]> category-ids;
     property <bool> narrow: root.width < 760px;
     in property <[SettingRow]> rows;
     in-out property <int> category: 0;
@@ -440,7 +442,7 @@ export component SettingsDialog inherits Modal {
                     padding-left: 24px; padding-right: 12px; spacing: 10px;
                     Text {
                         horizontal-stretch: 1;
-                        text: root.search != "" ? "Results for “" + root.search + "”" : root.categories[root.category] == "About" ? "About vivi" : root.categories[root.category] + " Settings";
+                        text: root.search != "" ? "Results for “" + root.search + "”" : root.category-ids[root.category] == "about" ? "About vivi" : root.categories[root.category] + " Settings";
                         color: Theme.fg-1; font-size: Metrics.font-lg; vertical-alignment: center;
                     }
                     VerticalLayout { alignment: center;
@@ -452,7 +454,7 @@ export component SettingsDialog inherits Modal {
                         } }
                 }
             }
-            property <bool> about: root.search == "" && root.categories[root.category] == "About";
+            property <bool> about: root.search == "" && root.category-ids[root.category] == "about";
             if about: ScrollView {
                 vertical-stretch: 1;
                 VerticalLayout { padding-left: 24px; padding-right: 24px; padding-bottom: 24px; AboutPage { } }

@@ -58,6 +58,7 @@ impl<'a> Rows<'a> {
                 options: ModelRc::default(),
                 swatches: ModelRc::default(),
                 labels: ModelRc::default(),
+                actions: ModelRc::default(),
                 minimum: 0.0,
                 maximum: 1.0,
                 step: 1.0,
@@ -779,6 +780,7 @@ pub(crate) fn filtered(
                     ("".into(), r.category.clone(), "".into(), "header".into());
                 h.options = ModelRc::default();
                 h.labels = ModelRc::default();
+                h.actions = ModelRc::default();
                 out.push(h);
             }
             let mut r = r;
@@ -804,6 +806,7 @@ pub(crate) fn filtered(
         bar.kind = "advanced".into();
         bar.options = ModelRc::default();
         bar.labels = ModelRc::default();
+        bar.actions = ModelRc::default();
         out.push(bar);
         if advanced {
             out.extend(rows.iter().filter(|(_, a)| *a).map(|(r, _)| r.clone()));

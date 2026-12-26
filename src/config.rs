@@ -181,7 +181,7 @@ pub struct Subtitles {
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(default)]
 pub struct General {
-    /// Interface language (only English is available for now).
+    /// Interface language ("system" follows the desktop locale, or a BCP-47 id such as "en", "zh-CN").
     pub language: String,
     /// Write an mpv log file.
     pub save_log: bool,
@@ -282,7 +282,7 @@ pub struct Recording {
 impl Default for General {
     fn default() -> Self {
         Self {
-            language: "English".into(),
+            language: "system".into(),
             save_log: false,
             log_file: crate::store::cache_dir()
                 .join("vivi.log")
@@ -555,6 +555,7 @@ impl Config {
         migrate_toolbar(i);
         migrate_controls(&mut self.controls, &mut self.stubs);
         migrate_audio(&mut self.audio);
+        self.general.language = crate::i18n::normalize_config_lang(&self.general.language);
         self
     }
 
@@ -687,6 +688,16 @@ mod tests {
         );
         let s = toml::to_string_pretty(&c).unwrap();
         assert_eq!(toml::from_str::<Config>(&s).unwrap(), c);
+    }
+    #[test]
+    fn language_defaults_to_system_and_migrates_legacy_english() {
+        assert_eq!(Config::default().general.language, "system");
+        let legacy: Config = toml::from_str("[general]\nlanguage = \"English\"\n").unwrap();
+        assert_eq!(legacy.migrated().general.language, "system");
+        let explicit: Config = toml::from_str("[general]\nlanguage = \"en\"\n").unwrap();
+        assert_eq!(explicit.migrated().general.language, "en");
+        let zh: Config = toml::from_str("[general]\nlanguage = \"zh-CN\"\n").unwrap();
+        assert_eq!(zh.migrated().general.language, "zh-CN");
     }
 }
 

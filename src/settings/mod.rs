@@ -66,6 +66,25 @@ const CATEGORIES: [&str; 17] = [
     "Extensions",
     "About",
 ];
+const CATEGORY_IDS: [&str; 17] = [
+    "general",
+    "interface",
+    "privacy",
+    "seeking-steps",
+    "keyboard-shortcuts",
+    "mouse",
+    "remotes",
+    "playback",
+    "video",
+    "audio",
+    "subtitles",
+    "library",
+    "network",
+    "performance",
+    "recording",
+    "extensions",
+    "about",
+];
 const ACCENTS: [&str; 9] = [
     "#D37918", "#C8452E", "#A68A1C", "#2E9A44", "#1E9AAE", "#2155C4", "#7C3FD1", "#C23B98",
     "#8C8C8C",
@@ -136,6 +155,8 @@ pub fn setup(app: &AppWindow, player: &Rc<Player>, cfg: AppState, log: bool) {
                 .map(|s| SharedString::from(*s))
                 .collect::<Vec<_>>(),
         )));
+    app.global::<crate::Settings>()
+        .set_category_ids(strings(CATEGORY_IDS));
     app.global::<crate::Settings>()
         .set_accent_names(strings(ACCENTS));
     app.global::<crate::Settings>()
@@ -760,6 +781,9 @@ mod tests {
     #[test]
     fn every_category_has_rows() {
         let c = Config::default();
+        assert_eq!(CATEGORY_IDS.len(), CATEGORIES.len());
+        assert_eq!(CATEGORY_IDS[16], "about");
+        assert_eq!(CATEGORIES[16], "About");
         // About is a custom page (ui/about.slint), not setting rows.
         for i in 0..CATEGORIES.len() - 1 {
             assert!(!filtered(&c, &[], i as i32, "", false).is_empty(), "{i}");
