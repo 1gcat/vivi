@@ -14,6 +14,8 @@ mod filepick;
 mod fx;
 mod home;
 mod homeview;
+#[cfg(test)]
+mod i18n_po;
 mod images;
 mod ipc;
 mod keymap;
