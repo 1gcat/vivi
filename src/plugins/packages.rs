@@ -33,6 +33,7 @@ use sha2::{Digest, Sha256};
 use slint::ComponentHandle;
 use std::cell::RefCell;
 use std::cmp::Ordering;
+use std::collections::HashMap;
 use std::fs;
 use std::io::Read;
 use std::path::{Path, PathBuf};
@@ -111,6 +112,95 @@ pub struct IndexSetting {
     /// Button label of an `action` setting.
     #[serde(default)]
     pub label: String,
+    /// Optional explanatory text shown below the setting.
+    #[serde(default)]
+    pub info: String,
+    /// Optional placeholder text for a `text` setting.
+    #[serde(default)]
+    pub placeholder: String,
+}
+
+/// Localized text overlays for a package (`[l10n.<locale>]` in `manifest.toml`).
+#[derive(Debug, Clone, Default, Deserialize, PartialEq, Eq)]
+#[serde(default)]
+pub struct PkgL10n {
+    pub name: String,
+    pub description: String,
+    pub settings: HashMap<String, SettingL10n>,
+    /// Keyed by `"<point>:<widget_or_command>"` (`widget` if non-empty, else `command`).
+    pub contributes: HashMap<String, String>,
+}
+
+/// Localized text overlays for one package setting (`[l10n.<locale>.settings.<key>]`).
+#[derive(Debug, Clone, Default, Deserialize, PartialEq, Eq)]
+#[serde(default)]
+pub struct SettingL10n {
+    pub title: String,
+    pub info: String,
+    pub label: String,
+    pub placeholder: String,
+    pub options: HashMap<String, String>,
+}
+
+/// Localized text overlays for one catalog entry (`l10n.<locale>` in `plugins/index.json`).
+#[derive(Debug, Clone, Default, Deserialize, PartialEq, Eq)]
+#[serde(default)]
+pub struct EntryL10n {
+    pub name: String,
+    pub description: String,
+    pub size_note: String,
+    pub deprecated: Option<DeprecationL10n>,
+}
+
+/// Localized deprecation strings (`l10n.<locale>.deprecated` in `plugins/index.json`).
+#[derive(Debug, Clone, Default, Deserialize, PartialEq, Eq)]
+#[serde(default)]
+pub struct DeprecationL10n {
+    pub message: String,
+    pub action: String,
+}
+
+fn l10n_candidates<'a, T>(map: &'a HashMap<String, T>, bcp47: &str) -> impl Iterator<Item = &'a T> {
+    let bcp47 = bcp47.trim();
+    let exact = (!bcp47.is_empty()).then(|| map.get(bcp47)).flatten();
+    let underscore = bcp47.replace('-', "_");
+    let under = (underscore != bcp47)
+        .then(|| map.get(underscore.as_str()))
+        .flatten();
+    let primary_key = bcp47.split(['-', '_']).next().unwrap_or("");
+    let primary = (!primary_key.is_empty() && primary_key != bcp47 && primary_key != underscore)
+        .then(|| map.get(primary_key))
+        .flatten();
+    [exact, under, primary].into_iter().flatten()
+}
+
+/// Resolve a locale overlay from `map`: exact BCP-47 (`zh-CN`), underscore (`zh_CN`),
+/// primary language subtag (`zh`), else `None` (English fallback).
+#[allow(dead_code)]
+pub fn pick_l10n<'a, T>(map: &'a HashMap<String, T>, bcp47: &str) -> Option<&'a T> {
+    l10n_candidates(map, bcp47).next()
+}
+
+/// Walk `map` in [`pick_l10n`] fallback order and return the first non-empty string field.
+pub(super) fn pick_l10n_str<'a, T>(
+    map: &'a HashMap<String, T>,
+    bcp47: &str,
+    get: impl Fn(&'a T) -> Option<&'a str>,
+) -> Option<&'a str> {
+    l10n_candidates(map, bcp47)
+        .filter_map(get)
+        .find(|s| !s.is_empty())
+}
+
+/// Key for `[l10n.<locale>.contributes]`: `"<point>:<widget_or_command>"` (`widget` if
+/// non-empty, else `command`; empty `command` retains the trailing colon).
+pub fn contribution_l10n_key(c: &super::contrib::Contribution) -> String {
+    let suffix = if c.widget.is_empty() {
+        &c.command
+    } else {
+        &c.widget
+    };
+    format!("{}:{suffix}", c.point)
 }
 
 fn yes() -> bool {
@@ -183,6 +273,9 @@ pub struct Entry {
     /// Browse, where it is marked *Recommended* (`featured_rank` in `store.toml`).
     #[serde(default)]
     pub featured_rank: Option<u32>,
+    /// Optional per-locale overlays (`l10n.<locale>` in `plugins/index.json`).
+    #[serde(default)]
+    pub l10n: HashMap<String, EntryL10n>,
 }
 
 /// `deprecated` of a catalog entry (from the plugin's manifest).
@@ -203,6 +296,21 @@ pub struct Deprecation {
 }
 
 impl Deprecation {
+    /// Canonical English notice text for plugin `name` (for bilingual search).
+    pub fn text_en(&self, name: &str) -> String {
+        if !self.message.is_empty() {
+            return self.message.clone();
+        }
+        if self.since.is_empty() {
+            format!("{name} is deprecated.")
+        } else {
+            format!(
+                "{name} is deprecated: built into Vivi since {}.",
+                self.since
+            )
+        }
+    }
+
     /// Notice text for plugin `name`.
     pub fn text(&self, name: &str) -> String {
         if !self.message.is_empty() {
@@ -269,6 +377,46 @@ pub struct Change {
 }
 
 impl Entry {
+    /// Localized display name for `locale`, falling back to canonical English.
+    pub fn display_name<'a>(&'a self, locale: &str) -> &'a str {
+        pick_l10n_str(&self.l10n, locale, |l| Some(l.name.as_str())).unwrap_or(&self.name)
+    }
+
+    /// Localized description for `locale`, falling back to canonical English.
+    pub fn display_description<'a>(&'a self, locale: &str) -> &'a str {
+        pick_l10n_str(&self.l10n, locale, |l| Some(l.description.as_str()))
+            .unwrap_or(&self.description)
+    }
+
+    /// Localized size note for `locale`, falling back to canonical English.
+    pub fn display_size_note<'a>(&'a self, locale: &str) -> &'a str {
+        pick_l10n_str(&self.l10n, locale, |l| Some(l.size_note.as_str())).unwrap_or(&self.size_note)
+    }
+
+    /// Localized deprecation notice text for `locale` (empty if not deprecated).
+    pub fn display_deprecated_text(&self, locale: &str) -> String {
+        let Some(d) = &self.deprecated else {
+            return String::new();
+        };
+        if let Some(msg) = pick_l10n_str(&self.l10n, locale, |l| {
+            l.deprecated.as_ref().map(|dep| dep.message.as_str())
+        }) {
+            return msg.to_string();
+        }
+        d.text(self.display_name(locale))
+    }
+
+    /// Localized replacement button label for `locale` (empty if unset or not deprecated).
+    pub fn display_deprecated_action<'a>(&'a self, locale: &str) -> &'a str {
+        let Some(d) = &self.deprecated else {
+            return "";
+        };
+        pick_l10n_str(&self.l10n, locale, |l| {
+            l.deprecated.as_ref().map(|dep| dep.action.as_str())
+        })
+        .unwrap_or(&d.action)
+    }
+
     /// "What's new" since `installed`: notes of every newer version, newest first.
     pub fn whats_new(&self, installed: &str) -> String {
         self.changelog
@@ -366,6 +514,9 @@ pub struct PkgManifest {
     /// docs/plugins-architecture.md, "Secret settings").
     #[serde(default)]
     pub secrets_file: bool,
+    /// Optional per-locale UI text overlays (`[l10n.<locale>]`).
+    #[serde(default)]
+    pub l10n: HashMap<String, PkgL10n>,
 }
 
 /// Setting keys Vivi passes to every package itself (`<id>-pkgdir`, `<id>-secrets`).
@@ -444,6 +595,7 @@ impl PkgManifest {
             origin: Origin::Package,
             role,
             contributes,
+            l10n: self.l10n.clone(),
         }
     }
 }
@@ -452,7 +604,7 @@ fn to_spec(s: &IndexSetting) -> Option<SettingSpec> {
     let kind = match s.kind.as_str() {
         "toggle" => SettingKind::Toggle,
         "choice" if !s.options.is_empty() => SettingKind::Choice(s.options.clone()),
-        "text" => SettingKind::Text(String::new()),
+        "text" => SettingKind::Text(s.placeholder.clone()),
         "secret" => SettingKind::Secret,
         "action" => SettingKind::Action(if s.label.is_empty() {
             i18n::tr("Run").into()
@@ -469,7 +621,7 @@ fn to_spec(s: &IndexSetting) -> Option<SettingSpec> {
     Some(SettingSpec {
         key: s.key.clone(),
         title: s.title.clone(),
-        info: String::new(),
+        info: s.info.clone(),
         kind,
         default,
     })
@@ -827,24 +979,31 @@ pub fn with_state<R>(f: impl FnOnce(&mut State) -> R) -> R {
     STATE.with(|s| f(&mut s.borrow_mut()))
 }
 
-/// Catalog deprecation of plugin `id`, if any.
-pub fn deprecation(id: &str) -> Option<Deprecation> {
+/// Catalog entry of deprecated plugin `id`, if any.
+pub fn deprecated_entry(id: &str) -> Option<Entry> {
     with_state(|s| {
         s.catalog
             .iter()
-            .find(|e| e.id == id)
-            .and_then(|e| e.deprecated.clone())
+            .find(|e| e.id == id && e.deprecated.is_some())
+            .cloned()
     })
 }
 
 /// Installed packages the catalog marks deprecated: (id, name, deprecation).
 pub fn deprecated_installed() -> Vec<(String, String, Deprecation)> {
     let inst = installed(&root());
+    let locale = i18n::current_bcp47();
     with_state(|s| {
         s.catalog
             .iter()
             .filter(|e| inst.iter().any(|i| i.manifest.id == e.id))
-            .filter_map(|e| Some((e.id.clone(), e.name.clone(), e.deprecated.clone()?)))
+            .filter_map(|e| {
+                Some((
+                    e.id.clone(),
+                    e.display_name(locale).to_string(),
+                    e.deprecated.clone()?,
+                ))
+            })
             .collect()
     })
 }
@@ -905,10 +1064,16 @@ fn show_deprecation_notice(tries: u32) {
     let n = a.global::<crate::Notices>();
     n.set_resume_text(msg.as_str().into());
     if d.can_open() {
-        let label = if d.action.is_empty() {
+        let locale = i18n::current_bcp47();
+        let entry = deprecated_entry(&id);
+        let localized_action = entry
+            .as_ref()
+            .map(|e| e.display_deprecated_action(locale))
+            .unwrap_or(d.action.as_str());
+        let label = if localized_action.is_empty() {
             i18n::tr("Open")
         } else {
-            d.action.as_str()
+            localized_action
         };
         n.set_toast_action(label.into());
         n.set_toast_action_id(d.replacement.as_str().into());
@@ -1034,7 +1199,8 @@ pub fn check(manual: bool) {
                     });
                     let up = updates();
                     if !up.is_empty() {
-                        let names: Vec<&str> = up.iter().map(|e| e.name.as_str()).collect();
+                        let locale = i18n::current_bcp47();
+                        let names: Vec<&str> = up.iter().map(|e| e.display_name(locale)).collect();
                         toast(&i18n::tr1(
                             "Plugin updates available: {} (Settings → Extensions)",
                             names.join(", "),
@@ -1087,17 +1253,19 @@ pub fn install(id: &str) {
         status(i18n::tr("Another plugin is being installed").into());
         return;
     }
+    let locale = i18n::current_bcp47();
+    let entry_name = entry.display_name(locale).to_string();
     if !compatible(&entry.min_vivi) {
         status(i18n::tr_fmt(
             "{name} needs Vivi {version}",
-            &[("name", &entry.name), ("version", &entry.min_vivi)],
+            &[("name", &entry_name), ("version", &entry.min_vivi)],
         ));
         return;
     }
     let bins = match entry.binaries_for(&platform()) {
         Ok(b) => b,
         Err(e) => {
-            status(format!("{}: {e}", entry.name));
+            status(format!("{entry_name}: {e}"));
             return;
         }
     };
@@ -1108,7 +1276,7 @@ pub fn install(id: &str) {
     });
     status(i18n::tr_fmt(
         "Downloading {name} {version}…",
-        &[("name", &entry.name), ("version", &entry.version)],
+        &[("name", &entry_name), ("version", &entry.version)],
     ));
     std::thread::spawn(move || {
         let res = download(&entry.url).and_then(|b| {
@@ -1127,6 +1295,8 @@ pub fn install(id: &str) {
                 }
                 e
             });
+            let locale = i18n::current_bcp47();
+            let entry_name = entry.display_name(locale);
             let msg = match res {
                 Ok(i) => {
                     let mut loaded = super::rescan_package(&i.manifest.id);
@@ -1135,24 +1305,27 @@ pub fn install(id: &str) {
                         super::setting_changed(&super::toggle_id(&i.manifest.id), "true");
                         loaded = super::rescan_package(&i.manifest.id);
                     }
+                    let pkg_name =
+                        pick_l10n_str(&i.manifest.l10n, locale, |l| Some(l.name.as_str()))
+                            .unwrap_or(&i.manifest.name);
                     match (was, loaded) {
                         (None, true) => i18n::tr_fmt(
                             "Installed {name} {version}",
-                            &[("name", &i.manifest.name), ("version", &i.manifest.version)],
+                            &[("name", &pkg_name), ("version", &i.manifest.version)],
                         ),
                         (None, false) => i18n::tr_fmt(
                             "Installed {name} {version} (enable it to load)",
-                            &[("name", &i.manifest.name), ("version", &i.manifest.version)],
+                            &[("name", &pkg_name), ("version", &i.manifest.version)],
                         ),
                         (Some(_), _) => i18n::tr_fmt(
                             "Updated {name} to {version}. Restart Vivi to use the new version",
-                            &[("name", &i.manifest.name), ("version", &i.manifest.version)],
+                            &[("name", &pkg_name), ("version", &i.manifest.version)],
                         ),
                     }
                 }
                 Err(e) => i18n::tr_fmt(
                     "Could not install {name}: {error}",
-                    &[("name", &entry.name), ("error", &e)],
+                    &[("name", &entry_name), ("error", &e)],
                 ),
             };
             toast(&msg);
@@ -1227,7 +1400,7 @@ pub fn action(id: &str, action_id: &str) {
                 with_state(|s| s.confirm = Some(id.into()));
                 status(i18n::tr1(
                     "{} asks for permissions: review and allow",
-                    &entry.name,
+                    entry.display_name(i18n::current_bcp47()),
                 ));
             } else {
                 install(id);
@@ -1569,6 +1742,231 @@ mod tests {
             }
             assert_eq!(m.binaries, e.needs, "{}", e.id);
         }
+    }
+
+    #[test]
+    fn pkg_manifest_l10n_parses_and_falls_back_cleanly() {
+        let toml_src = r#"
+id = "night-mode"
+name = "Night Mode"
+version = "1.2.0"
+description = "Compresses loud scenes"
+kind = "mpv-lua"
+entry = "night-mode.lua"
+
+[[settings]]
+key = "strength"
+title = "Strength"
+info = "How strongly peaks are compressed."
+type = "choice"
+options = ["Medium", "Light", "Strong"]
+default = "Medium"
+
+[[settings]]
+key = "sync"
+title = "Sync now"
+type = "action"
+label = "Run sync"
+
+[[settings]]
+key = "endpoint"
+title = "Endpoint"
+info = "Custom API URL."
+type = "text"
+placeholder = "https://example.com"
+
+[[contributes]]
+point = "context.player"
+label = "Toggle Night Mode"
+command = "toggle"
+
+[[contributes]]
+point = "sidebar.source"
+label = "Night Feed"
+
+[[contributes]]
+point = "home.widget"
+id = "stats"
+label = "Night Stats"
+command = "open"
+
+[[contributes]]
+point = "home.widget"
+id = "recent"
+label = "Recent Nights"
+command = "open"
+
+[l10n."zh-CN"]
+name = "夜间模式"
+description = "压缩过大的声音动态"
+
+[l10n."zh-CN".settings.strength]
+title = "压缩强度"
+info = "峰值压缩的力度。"
+options = { Light = "轻度", Strong = "强力" }
+
+[l10n."zh-CN".settings.sync]
+label = "立即同步"
+
+[l10n."zh-CN".settings.endpoint]
+placeholder = "https://example.cn"
+
+[l10n."zh-CN".contributes]
+"context.player:toggle" = "切换夜间模式"
+"sidebar.source:" = "夜间订阅"
+"home.widget:stats" = "夜间统计"
+"home.widget:recent" = "最近夜间"
+
+[l10n.zh]
+name = "夜間通用"
+description = "通用中文说明"
+
+[l10n.zh.settings.endpoint]
+info = "通用接口地址。"
+
+[l10n.fr_FR]
+name = "Mode nuit"
+"#;
+
+        let pkg: PkgManifest = toml::from_str(toml_src).unwrap();
+        assert_eq!(pick_l10n(&pkg.l10n, "zh-CN").unwrap().name, "夜间模式");
+        assert_eq!(pick_l10n(&pkg.l10n, "fr-FR").unwrap().name, "Mode nuit");
+        assert_eq!(pick_l10n(&pkg.l10n, "zh-TW").unwrap().name, "夜間通用");
+        assert!(pick_l10n(&pkg.l10n, "ja").is_none());
+
+        let m = pkg.to_manifest();
+        assert_eq!(m.name, "Night Mode");
+        assert_eq!(m.description, "Compresses loud scenes");
+        let strength = m.settings.iter().find(|s| s.key == "strength").unwrap();
+        assert_eq!(strength.info, "How strongly peaks are compressed.");
+        let sync = m.settings.iter().find(|s| s.key == "sync").unwrap();
+        let endpoint = m.settings.iter().find(|s| s.key == "endpoint").unwrap();
+        assert_eq!(endpoint.info, "Custom API URL.");
+        assert_eq!(
+            endpoint.kind,
+            SettingKind::Text("https://example.com".into())
+        );
+
+        {
+            let _g = crate::i18n::TestLocaleGuard::set("zh-CN");
+            assert_eq!(m.display_name(), "夜间模式");
+            assert_eq!(m.display_description(), "压缩过大的声音动态");
+            // Canonical fields stay English even under zh-CN.
+            assert_eq!(m.name, "Night Mode");
+            assert_eq!(m.description, "Compresses loud scenes");
+
+            assert_eq!(m.display_setting_title(strength), "压缩强度");
+            assert_eq!(m.display_setting_info(strength), "峰值压缩的力度。");
+            assert_eq!(m.display_setting_option(strength, "Light"), "轻度");
+            assert_eq!(m.display_setting_option(strength, "Strong"), "强力");
+            // Missing option key falls back cleanly to canonical English.
+            assert_eq!(m.display_setting_option(strength, "Medium"), "Medium");
+
+            assert_eq!(m.display_setting_action_label(sync), "立即同步");
+            assert_eq!(
+                m.display_setting_placeholder(endpoint),
+                "https://example.cn"
+            );
+            // Partial override in zh-CN inherits zh.settings.endpoint.info before English.
+            assert_eq!(m.display_setting_info(endpoint), "通用接口地址。");
+
+            assert_eq!(
+                m.display_contribution_label(&m.contributes[0]),
+                "切换夜间模式"
+            );
+            assert_eq!(m.display_contribution_label(&m.contributes[1]), "夜间订阅");
+            assert_eq!(m.display_contribution_label(&m.contributes[2]), "夜间统计");
+            assert_eq!(m.display_contribution_label(&m.contributes[3]), "最近夜间");
+        }
+
+        {
+            // zh-TW is not in LANGUAGES, so current_bcp47() resolves to "en".
+            let _g = crate::i18n::TestLocaleGuard::set("zh-TW");
+            assert_eq!(m.display_name(), "Night Mode");
+        }
+
+        // Direct fallback helper checks for non-bundled locale tags.
+        let zh_tw = pick_l10n(&pkg.l10n, "zh-TW").unwrap();
+        assert_eq!(zh_tw.name, "夜間通用");
+        assert_eq!(zh_tw.description, "通用中文说明");
+        assert!(zh_tw.settings.get("strength").is_none());
+
+        // Legacy manifest without [l10n] parses identically and stays English under zh-CN.
+        let legacy: PkgManifest = toml::from_str(
+            "id = \"legacy\"\nname = \"Legacy\"\nversion = \"1.0.0\"\nkind = \"mpv-lua\"\nentry = \"legacy.lua\"\n",
+        )
+        .unwrap();
+        assert!(legacy.l10n.is_empty());
+        let lm = legacy.to_manifest();
+        {
+            let _g = crate::i18n::TestLocaleGuard::set("zh-CN");
+            assert_eq!(lm.display_name(), "Legacy");
+        }
+    }
+
+    #[test]
+    fn catalog_index_l10n_parses_nested_deprecated_and_size_note() {
+        let sha = "a".repeat(64);
+        let idx = format!(
+            r#"{{"schema": 1, "plugins": [
+            {{"id": "equalizer", "name": "Equalizer", "description": "Old EQ plugin",
+              "version": "1.0.0", "kind": "package",
+              "url": "https://x/e.zip", "sha256": "{sha}",
+              "size_note": "+ helper ~2 MB",
+              "deprecated": {{"since": "0.13.0", "message": "Use the built-in Equalizer.",
+                              "replacement": "builtin:equalizer", "action": "Open Equalizer"}},
+              "l10n": {{
+                "zh-CN": {{
+                  "name": "均衡器",
+                  "description": "旧版均衡器插件",
+                  "size_note": "+ 辅助程序约 2 MB",
+                  "deprecated": {{"message": "请改用内置均衡器。", "action": "打开均衡器"}}
+                }},
+                "zh": {{
+                  "name": "均衡器（通用）",
+                  "deprecated": {{"message": "已弃用，请改用内置均衡器。"}}
+                }}
+              }}}},
+            {{"id": "plain", "name": "Plain", "description": "No l10n",
+              "version": "1.0.0", "kind": "package",
+              "url": "https://x/p.zip", "sha256": "{sha}"}}]}}"#
+        );
+        let c = parse_index(&idx).unwrap();
+        let eq = &c[0];
+        assert_eq!(eq.display_name("zh-CN"), "均衡器");
+        assert_eq!(eq.display_description("zh-CN"), "旧版均衡器插件");
+        assert_eq!(eq.display_size_note("zh-CN"), "+ 辅助程序约 2 MB");
+        assert_eq!(eq.display_deprecated_text("zh-CN"), "请改用内置均衡器。");
+        assert_eq!(eq.display_deprecated_action("zh-CN"), "打开均衡器");
+
+        // Primary-language fallback with partial nested deprecated object.
+        assert_eq!(eq.display_name("zh-TW"), "均衡器（通用）");
+        assert_eq!(eq.display_description("zh-TW"), "Old EQ plugin");
+        assert_eq!(eq.display_size_note("zh-TW"), "+ helper ~2 MB");
+        assert_eq!(
+            eq.display_deprecated_text("zh-TW"),
+            "已弃用，请改用内置均衡器。"
+        );
+        assert_eq!(eq.display_deprecated_action("zh-TW"), "Open Equalizer");
+
+        // Missing locale falls back cleanly to canonical English.
+        assert_eq!(eq.display_name("ja"), "Equalizer");
+        assert_eq!(eq.display_description("ja"), "Old EQ plugin");
+        assert_eq!(eq.display_size_note("ja"), "+ helper ~2 MB");
+        assert_eq!(
+            eq.display_deprecated_text("ja"),
+            "Use the built-in Equalizer."
+        );
+        assert_eq!(eq.display_deprecated_action("ja"), "Open Equalizer");
+
+        // Legacy entry without l10n.
+        let plain = &c[1];
+        assert!(plain.l10n.is_empty());
+        assert_eq!(plain.display_name("zh-CN"), "Plain");
+        assert_eq!(plain.display_description("zh-CN"), "No l10n");
+        assert_eq!(plain.display_size_note("zh-CN"), "");
+        assert_eq!(plain.display_deprecated_text("zh-CN"), "");
+        assert_eq!(plain.display_deprecated_action("zh-CN"), "");
     }
 }
 

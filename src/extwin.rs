@@ -110,11 +110,12 @@ pub(crate) fn confirm_uninstall(a: &AppWindow, id: &str, back: bool) {
         .find(|m| m.id == id)
         .map(|m| m.display_name().into_owned())
         .or_else(|| {
+            let locale = i18n::current_bcp47();
             plugins::packages::with_state(|s| {
                 s.catalog
                     .iter()
                     .find(|e| e.id == id)
-                    .map(|e| e.name.clone())
+                    .map(|e| e.display_name(locale).to_string())
             })
         })
         .unwrap_or_else(|| id.to_string());
@@ -415,22 +416,37 @@ pub fn refresh() {
                     .flatten()
             });
             g.set_status(status.unwrap_or_default().into());
-            let dep = (m.origin == Origin::Package)
-                .then(|| plugins::packages::deprecation(&m.id))
+            let dep_entry = (m.origin == Origin::Package)
+                .then(|| plugins::packages::deprecated_entry(&m.id))
                 .flatten();
+            let locale = i18n::current_bcp47();
             g.set_deprecated(
-                dep.as_ref()
-                    .map(|d| d.text(&m.display_name()))
+                dep_entry
+                    .as_ref()
+                    .map(|e| e.display_deprecated_text(locale))
                     .unwrap_or_default()
                     .into(),
             );
-            let label = match &dep {
-                Some(d) if d.can_open() && d.action.is_empty() => i18n::tr("Open").to_string(),
-                Some(d) if d.can_open() => d.action.clone(),
-                _ => String::new(),
-            };
+            let label = dep_entry
+                .as_ref()
+                .and_then(|e| {
+                    e.deprecated.as_ref().filter(|d| d.can_open()).map(|_| {
+                        let a = e.display_deprecated_action(locale);
+                        if a.is_empty() {
+                            i18n::tr("Open").to_string()
+                        } else {
+                            a.to_string()
+                        }
+                    })
+                })
+                .unwrap_or_default();
             g.set_replacement_label(label.into());
-            g.set_replacement(dep.map(|d| d.replacement).unwrap_or_default().into());
+            g.set_replacement(
+                dep_entry
+                    .and_then(|e| e.deprecated.map(|d| d.replacement))
+                    .unwrap_or_default()
+                    .into(),
+            );
             let mut p = places(m);
             p.push(i18n::tr("Extensions window").into());
             g.set_places(crate::util::strings(p.iter().map(String::as_str)));

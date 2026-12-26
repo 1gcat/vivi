@@ -34,6 +34,8 @@ distribution and the package format are in [plugins-architecture.md](plugins-arc
 | `fx.rs`, `peaks.rs`, `scenes.rs` | Equalizer / filters, seekbar waveform, package thumbnails. |
 | `ipc/`, `mpris.rs`, `desktop.rs`, `about.rs` | Control socket (for `vivi-mcp`): `ipc/mod.rs` socket, connection threads and the `COMMANDS` table, one file per command family (`playback.rs`, `queue.rs`, `bookmarks.rs`, `ui.rs`, `plugins.rs`); MPRIS2, desktop glue, About and update check. |
 | `error.rs` | `Error` (message, I/O, database, JSON) and `error::Result`, replacing `Result<_, String>` step by step (the control-socket commands use it). |
+| `i18n.rs`, `i18n_po.rs` | Runtime locale lookup, template formatting, live language switching, and gettext `.po` parsing shared with `build.rs` and `src/bin/vivi-i18n.rs`. |
+| `bin/vivi-i18n.rs` | Developer CLI to extract, update, and check `locales/vivi.pot` and per-locale `.po` catalogs. |
 | `ticker.rs` | The UI thread's shared scheduler for repeating tasks. |
 | `keymap.rs` | Every shortcut, in match order. |
 | `util.rs` | `clock` / `hms` / `human_size` formatting, Slint string models, `Task<T>`. |
@@ -98,6 +100,24 @@ banner with Retry / Copy), and others listed there.
   and dim parts in `#AB6314`, then run the script (see docs/design/icon-map.md).
 * Player top / bottom bar buttons set `IconButton { bar: true; }`: they follow `Theme.bar-duo`
   (Settings → *Player bar icons*); `TriIcon { flat: true; }` draws the name single-tone (`Duo.single`).
+
+## Internationalization (i18n)
+
+* Translation catalogs live in `locales/<po_dir>/LC_MESSAGES/vivi.po` (with template
+  `locales/vivi.pot`), maintained via `src/bin/vivi-i18n.rs` (`extract` / `check`) using
+  the shared parser in `src/i18n_po.rs`.
+* `build.rs` compiles the Rust catalogs into `OUT_DIR/i18n_catalog.rs` and bundles the
+  same `.po` files into Slint with `DefaultTranslationContext::None` so Slint `@tr(...)`
+  and Rust `i18n::tr(...)` share one flat msgid space.
+* `src/i18n.rs` resolves `VIVI_LANG` / `general.language` (defaulting to system locale),
+  provides `tr`, `tr_ctx`, `tr_n`, `tr_fmt`, `tr1`, `tr_dyn`, and `tr_mark`, and switches
+  locales live via `i18n::apply` (calling Slint's bundled translation selector,
+  `plugins::refresh_locale` to update `user-data/vivi/locale`, Settings rebuild, and
+  registered refresh hooks).
+* **Canonical invariance:** config values, enum/action IDs, plugin `Manifest` base fields,
+  and IPC/MCP responses stay canonical English across locales; translations are projected
+  at the UI boundary only (with Settings search keeping English `Rows.en` alongside
+  localized text).
 
 ## Conventions
 

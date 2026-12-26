@@ -44,6 +44,7 @@ use crate::AppWindow;
 use slint::ComponentHandle;
 use std::borrow::Cow;
 use std::cell::{Cell, RefCell};
+use std::collections::HashMap;
 use std::rc::Rc;
 use std::time::Duration;
 
@@ -174,6 +175,8 @@ pub struct Manifest {
     pub role: contrib::Role,
     /// Where the plugin shows up (see [`contrib`]).
     pub contributes: Vec<contrib::Contribution>,
+    /// Optional per-locale UI text overlays for packages (`[l10n.<locale>]`).
+    pub l10n: HashMap<String, packages::PkgL10n>,
 }
 
 impl Manifest {
@@ -191,6 +194,7 @@ impl Manifest {
             origin: Origin::Builtin,
             role: contrib::Role::Feature,
             contributes: Vec::new(),
+            l10n: HashMap::new(),
         }
     }
     /// A content browser: listed under Sources in the sidebar; `command` opens it.
@@ -224,47 +228,89 @@ impl Manifest {
         self
     }
 
-    /// Localized display name (canonical English for scripts/packages until Task 13 adds `PkgL10n`).
+    /// Localized display name (built-in catalog or package `[l10n.<locale>]` overlay).
     pub fn display_name(&self) -> Cow<'_, str> {
         match self.origin {
             Origin::Builtin => crate::i18n::tr_dyn(&self.name),
-            Origin::Package | Origin::Script => Cow::Borrowed(&self.name),
+            Origin::Package => Cow::Borrowed(
+                packages::pick_l10n_str(&self.l10n, crate::i18n::current_bcp47(), |l| {
+                    Some(l.name.as_str())
+                })
+                .unwrap_or(&self.name),
+            ),
+            Origin::Script => Cow::Borrowed(&self.name),
         }
     }
 
-    /// Localized display description (canonical English for scripts/packages until Task 13 adds `PkgL10n`).
+    /// Localized display description (built-in catalog or package `[l10n.<locale>]` overlay).
     pub fn display_description(&self) -> Cow<'_, str> {
         match self.origin {
             Origin::Builtin => crate::i18n::tr_dyn(&self.description),
-            Origin::Package | Origin::Script => Cow::Borrowed(&self.description),
+            Origin::Package => Cow::Borrowed(
+                packages::pick_l10n_str(&self.l10n, crate::i18n::current_bcp47(), |l| {
+                    Some(l.description.as_str())
+                })
+                .unwrap_or(&self.description),
+            ),
+            Origin::Script => Cow::Borrowed(&self.description),
         }
     }
 
     pub fn display_setting_title<'a>(&'a self, st: &'a SettingSpec) -> Cow<'a, str> {
         match self.origin {
             Origin::Builtin => st.display_title(),
-            Origin::Package | Origin::Script => Cow::Borrowed(&st.title),
+            Origin::Package => Cow::Borrowed(
+                packages::pick_l10n_str(&self.l10n, crate::i18n::current_bcp47(), |l| {
+                    l.settings.get(&st.key).map(|s| s.title.as_str())
+                })
+                .unwrap_or(&st.title),
+            ),
+            Origin::Script => Cow::Borrowed(&st.title),
         }
     }
 
     pub fn display_setting_info<'a>(&'a self, st: &'a SettingSpec) -> Cow<'a, str> {
         match self.origin {
             Origin::Builtin => st.display_info(),
-            Origin::Package | Origin::Script => Cow::Borrowed(&st.info),
+            Origin::Package => Cow::Borrowed(
+                packages::pick_l10n_str(&self.l10n, crate::i18n::current_bcp47(), |l| {
+                    l.settings.get(&st.key).map(|s| s.info.as_str())
+                })
+                .unwrap_or(&st.info),
+            ),
+            Origin::Script => Cow::Borrowed(&st.info),
         }
     }
 
     pub fn display_setting_option<'a>(&'a self, st: &'a SettingSpec, opt: &'a str) -> Cow<'a, str> {
         match self.origin {
             Origin::Builtin => st.display_option(opt),
-            Origin::Package | Origin::Script => Cow::Borrowed(opt),
+            Origin::Package => Cow::Borrowed(
+                packages::pick_l10n_str(&self.l10n, crate::i18n::current_bcp47(), |l| {
+                    l.settings
+                        .get(&st.key)
+                        .and_then(|s| s.options.get(opt))
+                        .map(String::as_str)
+                })
+                .unwrap_or(opt),
+            ),
+            Origin::Script => Cow::Borrowed(opt),
         }
     }
 
     pub fn display_setting_action_label<'a>(&'a self, st: &'a SettingSpec) -> Cow<'a, str> {
         match self.origin {
             Origin::Builtin => st.display_action_label(),
-            Origin::Package | Origin::Script => match &st.kind {
+            Origin::Package => match &st.kind {
+                SettingKind::Action(l) => Cow::Borrowed(
+                    packages::pick_l10n_str(&self.l10n, crate::i18n::current_bcp47(), |pkg| {
+                        pkg.settings.get(&st.key).map(|s| s.label.as_str())
+                    })
+                    .unwrap_or(l.as_str()),
+                ),
+                _ => Cow::Borrowed(""),
+            },
+            Origin::Script => match &st.kind {
                 SettingKind::Action(l) => Cow::Borrowed(l.as_str()),
                 _ => Cow::Borrowed(""),
             },
@@ -274,7 +320,16 @@ impl Manifest {
     pub fn display_setting_placeholder<'a>(&'a self, st: &'a SettingSpec) -> Cow<'a, str> {
         match self.origin {
             Origin::Builtin => st.display_placeholder(),
-            Origin::Package | Origin::Script => match &st.kind {
+            Origin::Package => match &st.kind {
+                SettingKind::Text(ph) => Cow::Borrowed(
+                    packages::pick_l10n_str(&self.l10n, crate::i18n::current_bcp47(), |pkg| {
+                        pkg.settings.get(&st.key).map(|s| s.placeholder.as_str())
+                    })
+                    .unwrap_or(ph.as_str()),
+                ),
+                _ => Cow::Borrowed(""),
+            },
+            Origin::Script => match &st.kind {
                 SettingKind::Text(ph) => Cow::Borrowed(ph.as_str()),
                 _ => Cow::Borrowed(""),
             },
@@ -284,7 +339,22 @@ impl Manifest {
     pub fn display_contribution_label<'a>(&'a self, c: &'a contrib::Contribution) -> Cow<'a, str> {
         match self.origin {
             Origin::Builtin => c.display_label(&self.name),
-            Origin::Package | Origin::Script => {
+            Origin::Package => {
+                let key = packages::contribution_l10n_key(c);
+                if let Some(s) =
+                    packages::pick_l10n_str(&self.l10n, crate::i18n::current_bcp47(), |l| {
+                        l.contributes.get(&key).map(String::as_str)
+                    })
+                {
+                    return Cow::Borrowed(s);
+                }
+                if c.label.is_empty() {
+                    self.display_name()
+                } else {
+                    Cow::Borrowed(&c.label)
+                }
+            }
+            Origin::Script => {
                 if c.label.is_empty() {
                     Cow::Borrowed(&self.name)
                 } else {
@@ -1316,6 +1386,10 @@ pub struct Contributed {
     pub when: contrib::When,
     /// Home widget layout (`home.widget` only).
     pub home: contrib::HomeSpec,
+    /// Optional per-locale plugin name overlays for packages.
+    pub name_l10n: HashMap<String, String>,
+    /// Optional per-locale contribution label overlays for packages.
+    pub label_l10n: HashMap<String, String>,
 }
 
 impl Contributed {
@@ -1325,19 +1399,39 @@ impl Contributed {
         menu_shown(&self.id, &self.command, self.when.hidden) && self.when.applies(now)
     }
 
-    /// Localized plugin name (canonical English for scripts/packages until Task 13 adds `PkgL10n`).
+    /// Localized plugin name (built-in catalog or package `[l10n.<locale>]` overlay).
     pub fn display_name(&self) -> Cow<'_, str> {
         match self.origin {
             Origin::Builtin => crate::i18n::tr_dyn(&self.name),
-            Origin::Package | Origin::Script => Cow::Borrowed(&self.name),
+            Origin::Package => Cow::Borrowed(
+                packages::pick_l10n_str(&self.name_l10n, crate::i18n::current_bcp47(), |s| {
+                    Some(s.as_str())
+                })
+                .unwrap_or(&self.name),
+            ),
+            Origin::Script => Cow::Borrowed(&self.name),
         }
     }
 
-    /// Localized entry label (canonical English for scripts/packages until Task 13 adds `PkgL10n`).
+    /// Localized entry label (built-in catalog or package `[l10n.<locale>]` overlay).
     pub fn display_label(&self) -> Cow<'_, str> {
         match self.origin {
             Origin::Builtin => crate::i18n::tr_dyn(&self.label),
-            Origin::Package | Origin::Script => Cow::Borrowed(&self.label),
+            Origin::Package => {
+                if let Some(s) =
+                    packages::pick_l10n_str(&self.label_l10n, crate::i18n::current_bcp47(), |s| {
+                        Some(s.as_str())
+                    })
+                {
+                    return Cow::Borrowed(s);
+                }
+                if self.label == self.name {
+                    self.display_name()
+                } else {
+                    Cow::Borrowed(&self.label)
+                }
+            }
+            Origin::Script => Cow::Borrowed(&self.label),
         }
     }
 }
@@ -1490,10 +1584,28 @@ pub fn contributions_all(point: &str) -> Vec<Contributed> {
                     .filter(|m| is_enabled(&c, m)),
             )
             .flat_map(|m| {
-                m.contributes
-                    .iter()
-                    .filter(|x| x.point == point)
-                    .map(|x| Contributed {
+                m.contributes.iter().filter(|x| x.point == point).map(|x| {
+                    let key = packages::contribution_l10n_key(x);
+                    let (name_l10n, label_l10n) = if m.l10n.is_empty() {
+                        (HashMap::new(), HashMap::new())
+                    } else {
+                        let names = m
+                            .l10n
+                            .iter()
+                            .filter(|(_, l)| !l.name.is_empty())
+                            .map(|(k, l)| (k.clone(), l.name.clone()))
+                            .collect();
+                        let labels = m
+                            .l10n
+                            .iter()
+                            .filter_map(|(k, l)| {
+                                let s = l.contributes.get(&key).filter(|s| !s.is_empty())?;
+                                Some((k.clone(), s.clone()))
+                            })
+                            .collect();
+                        (names, labels)
+                    };
+                    Contributed {
                         id: m.id.clone(),
                         name: m.name.clone(),
                         icon: if x.icon.is_empty() {
@@ -1510,7 +1622,10 @@ pub fn contributions_all(point: &str) -> Vec<Contributed> {
                         origin: m.origin,
                         when: x.conditions(),
                         home: x.home_spec(),
-                    })
+                        name_l10n,
+                        label_l10n,
+                    }
+                })
             })
             .collect();
         order_by(&order_at(&c, point), &mut v);
@@ -1859,6 +1974,8 @@ mod tests {
             origin: Origin::Builtin,
             when: Default::default(),
             home: Default::default(),
+            name_l10n: HashMap::new(),
+            label_l10n: HashMap::new(),
         };
         LAST_CONTRIBUTED.with(|l| l.borrow_mut().insert("test.point".into(), vec![e.clone()]));
         assert_eq!(contributions_all("test.point"), vec![e]);
@@ -1935,7 +2052,7 @@ mod tests {
             "Sidebar → Sources"
         );
 
-        // External scripts/packages do not pass through Vivi's built-in catalog.
+        // External scripts/packages without l10n do not pass through Vivi's built-in catalog.
         let mut script = Manifest::builtin("my-script", "Skip Intro & Credits", "", "plugins");
         script.origin = Origin::Script;
         assert_eq!(script.display_name(), "Skip Intro & Credits");
@@ -1943,6 +2060,47 @@ mod tests {
             script.display_setting_option(colors, "Album art"),
             "Album art"
         );
+    }
+
+    #[test]
+    fn package_contributed_projects_l10n_and_keeps_canonical_english() {
+        let _guard = crate::i18n::TestLocaleGuard::set("zh-CN");
+        let e_explicit = Contributed {
+            id: "night-mode".into(),
+            name: "Night Mode".into(),
+            icon: "night".into(),
+            label: "Toggle Night Mode".into(),
+            command: "toggle".into(),
+            origin: Origin::Package,
+            when: Default::default(),
+            home: Default::default(),
+            name_l10n: HashMap::from([
+                ("zh-CN".into(), "夜间模式".into()),
+                ("zh".into(), "夜間通用".into()),
+            ]),
+            label_l10n: HashMap::from([("zh-CN".into(), "切换夜间模式".into())]),
+        };
+        assert_eq!(e_explicit.name, "Night Mode");
+        assert_eq!(e_explicit.label, "Toggle Night Mode");
+        assert_eq!(e_explicit.display_name(), "夜间模式");
+        assert_eq!(e_explicit.display_label(), "切换夜间模式");
+
+        // When label equals plugin name (e.g. omitted label in [[contributes]]),
+        // display_label() falls back to the localized plugin name.
+        let e_default_label = Contributed {
+            label: "Night Mode".into(),
+            label_l10n: HashMap::new(),
+            ..e_explicit.clone()
+        };
+        assert_eq!(e_default_label.display_label(), "夜间模式");
+
+        // Explicit label without a locale override stays canonical English.
+        let e_untranslated_label = Contributed {
+            label: "Toggle Night Mode".into(),
+            label_l10n: HashMap::new(),
+            ..e_explicit
+        };
+        assert_eq!(e_untranslated_label.display_label(), "Toggle Night Mode");
     }
 
     #[test]
@@ -2073,6 +2231,8 @@ mod tests {
                 origin: Origin::Builtin,
                 when: Default::default(),
                 home: Default::default(),
+                name_l10n: HashMap::new(),
+                label_l10n: HashMap::new(),
             })
             .collect();
         order_by(&["c".into(), "a".into()], &mut v);

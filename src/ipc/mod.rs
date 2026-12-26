@@ -744,6 +744,8 @@ mod tests {
             origin: crate::plugins::Origin::Builtin,
             when: Default::default(),
             home: Default::default(),
+            name_l10n: Default::default(),
+            label_l10n: Default::default(),
         };
         let v = plugin_commands(&[
             (

@@ -31,10 +31,11 @@ pub(crate) fn extensions(r: &mut Rows) {
     if !status.is_empty() {
         r.push_localized("", &status, &status, "", "", "info", String::new());
     } else if !updates.is_empty() {
-        let names: Vec<&str> = updates.iter().map(|e| e.name.as_str()).collect();
-        let joined = names.join(", ");
-        let en = format!("Updates available: {joined}");
-        let loc = i18n::tr1("Updates available: {}", joined);
+        let locale = i18n::current_bcp47();
+        let names_en: Vec<&str> = updates.iter().map(|e| e.name.as_str()).collect();
+        let names_loc: Vec<&str> = updates.iter().map(|e| e.display_name(locale)).collect();
+        let en = format!("Updates available: {}", names_en.join(", "));
+        let loc = i18n::tr1("Updates available: {}", names_loc.join(", "));
         r.push_localized("", &en, &loc, "", "", "info", String::new());
     }
     if tab_key == "browse" {
@@ -415,23 +416,28 @@ pub(crate) fn browse(r: &mut Rows) {
             .filter(|h| cmp_version(&e.version, &h.manifest.version).is_gt())
             .map(|h| e.whats_new(&h.manifest.version))
             .filter(|n| !n.is_empty());
+        let locale = i18n::current_bcp47();
         let (info_en, info_loc) = match &e.deprecated {
             Some(d) => {
-                let text = d.text(&e.name);
+                let text_en = d.text_en(&e.name);
+                let text_loc = e.display_deprecated_text(locale);
                 (
-                    format!("Deprecated: {text}"),
-                    i18n::tr1("Deprecated: {}", text),
+                    format!("Deprecated: {text_en}"),
+                    i18n::tr1("Deprecated: {}", text_loc),
                 )
             }
             None => match news {
                 Some(n) => (format!("What's new: {n}"), i18n::tr1("What's new: {}", n)),
-                None => (e.description.clone(), e.description.clone()),
+                None => (
+                    e.description.clone(),
+                    e.display_description(locale).to_string(),
+                ),
             },
         };
         r.push_localized(
             &format!("pkg.{}", e.id),
             &e.name,
-            &e.name,
+            e.display_name(locale),
             &info_en,
             &info_loc,
             "package",
@@ -442,8 +448,9 @@ pub(crate) fn browse(r: &mut Rows) {
             },
         );
         let mut size = packages::human_size(e.download_size());
-        if !e.size_note.is_empty() {
-            size = format!("{size} {}", e.size_note);
+        let size_note = e.display_size_note(locale);
+        if !size_note.is_empty() {
+            size = format!("{size} {size_note}");
         }
         let perms = describe_permissions(&e.permissions);
         let rec = if packages::recommended_rank(&catalog, e).is_some() {
