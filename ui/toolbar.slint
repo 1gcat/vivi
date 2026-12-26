@@ -127,7 +127,7 @@ component Placed inherits Rectangle {
     }
     TriIcon { y: 7px; name: root.plug ? Icons.plugin-duo(root.meta.icon) : Tools.duo(root.id); width: 20px; height: 20px; tint: Theme.fg-1; }
     Text {
-        x: 4px; y: 30px; width: parent.width - 8px; height: 16px;
+        x: 4px; y: 29px; width: parent.width - 8px; height: 18px;
         text: root.plug ? root.meta.label : Tools.short(root.id); color: Theme.fg-a2; font-size: Metrics.font-xs;
         horizontal-alignment: center; vertical-alignment: center; overflow: elide;
     }
@@ -360,7 +360,7 @@ export component CustomizeDialog inherits Modal {
                     background: ata.has-hover ? Theme.divider : Theme.bg-a1;
                     TriIcon { y: 8px; name: parent.plabel != "" ? Icons.plugin-duo(root.available-meta[ai].icon) : Tools.duo(id); width: 20px; height: 20px; tint: Theme.fg-1; }
                     Text {
-                        x: 4px; y: 32px; width: parent.width - 8px; height: 16px;
+                        x: 4px; y: 32px; width: parent.width - 8px; height: 18px;
                         text: parent.plabel != "" ? parent.plabel : Tools.short(id); color: Theme.fg-a2; font-size: Metrics.font-xs;
                         horizontal-alignment: center; vertical-alignment: center; overflow: elide;
                     }

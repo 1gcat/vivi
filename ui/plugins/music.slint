@@ -131,7 +131,7 @@ component CoverTile inherits Rectangle {
         }
     }
     Text { x: 8px; y: root.cover-h + 14px; width: parent.width - 16px; text: root.fm.title; color: fm.selected ? Theme.accent-bright : Theme.fg-1; font-size: Metrics.font-sm; font-weight: 600; overflow: elide; }
-    Text { x: 8px; y: root.cover-h + 32px; width: parent.width - 16px; text: root.fm.sub; color: Theme.fg-a2; font-size: Metrics.font-micro; overflow: elide; }
+    Text { x: 8px; y: root.cover-h + 35px; width: parent.width - 16px; text: root.fm.sub; color: Theme.fg-a2; font-size: Metrics.font-micro; overflow: elide; }
     ta := TouchArea { accessible-role: list-item; accessible-label: root.fm.saved ? @tr("{}, {}, downloaded", root.fm.title, root.fm.sub) : (root.fm.title + ", " + root.fm.sub); accessible-item-selected: root.fm.selected; accessible-action-default => { root.activated(); } mouse-cursor: pointer; clicked => { root.clicked(); } double-clicked => { root.activated(); } }
 }
 
@@ -297,7 +297,7 @@ export component MusicBody inherits Rectangle {
                     property <length> inner: sv.width - 14px;
                     property <int> cols: max(1, floor((self.inner + self.gap) / (160px + self.gap)));
                     property <length> tile-w: (self.inner - (self.cols - 1) * self.gap) / self.cols;
-                    property <length> tile-h: self.tile-w - 16px + 60px;
+                    property <length> tile-h: self.tile-w - 16px + 64px;
                     property <length> row-h: root.grid ? self.tile-h : 52px;
                     property <length> stride: root.grid ? self.tile-h + self.gap : 54px;
                     property <int> n: root.tracks.length;
@@ -396,7 +396,7 @@ export component MusicBody inherits Rectangle {
                     property <int> cols: max(1, floor((self.inner + self.gap) / (150px + self.gap)));
                     property <length> tile-w: (self.inner - (self.cols - 1) * self.gap) / self.cols;
                     property <length> logo-h: self.tile-w * 0.62;
-                    property <length> tile-h: self.logo-h + 54px;
+                    property <length> tile-h: self.logo-h + 62px;
                     property <length> row-h: root.grid ? self.tile-h : 36px;
                     property <length> stride: root.grid ? self.tile-h + self.gap : 38px;
                     property <bool> g: root.grid;
@@ -471,7 +471,7 @@ export component MusicBody inherits Rectangle {
             }
         }
         copier := TextInput { height: 0px; visible: false; text: root.copy-text; read-only: true; }
-        if root.rich: Text { x: 12px; width: parent.width - 24px; height: 18px; text: root.status; color: Theme.fg-a2; font-size: Metrics.font-sm; overflow: elide; }
+        if root.rich: Text { x: 12px; width: parent.width - 24px; height: 20px; vertical-alignment: center; text: root.status; color: Theme.fg-a2; font-size: Metrics.font-sm; overflow: elide; }
         HorizontalLayout {
             padding: 12px; padding-top: root.rich ? 6px : 12px; spacing: 8px;
             if !root.rich: Text { horizontal-stretch: 1; text: root.status; color: Theme.fg-a2; font-size: Metrics.font-sm; wrap: word-wrap; vertical-alignment: center; }

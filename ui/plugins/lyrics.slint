@@ -543,8 +543,8 @@ export component LyricsSearchDialog inherits Modal {
             FlatButton { text: @tr("Cancel"); clicked => { root.cmd("search-close", ""); } }
             FlatButton { text: @tr("Use plain text"); enabled: root.ok; clicked => { root.cmd("search-plain", root.selected); } }
             Rectangle {
-                width: 120px; height: 32px; border-radius: Metrics.radius-md; background: Theme.accent; opacity: root.ok ? 1 : 0.5;
-                Text { text: @tr("Use lyrics"); color: Theme.bg-b2; font-weight: 600; font-size: Metrics.font-md; horizontal-alignment: center; vertical-alignment: center; }
+                width: max(120px, use-t.preferred-width + 24px); height: 32px; border-radius: Metrics.radius-md; background: Theme.accent; opacity: root.ok ? 1 : 0.5;
+                use-t := Text { text: @tr("Use lyrics"); color: Theme.bg-b2; font-weight: 600; font-size: Metrics.font-md; horizontal-alignment: center; vertical-alignment: center; }
                 TouchArea { enabled: root.ok; accessible-role: button; accessible-label: @tr("Use lyrics"); mouse-cursor: pointer; clicked => { root.cmd("search-use", root.selected); } }
             }
         }

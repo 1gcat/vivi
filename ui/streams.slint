@@ -90,7 +90,7 @@ export component StreamTile inherits Rectangle {
         text: root.card.title; color: Theme.fg-1; font-size: Metrics.font-sm; font-weight: 600; overflow: elide;
     }
     Text {
-        x: 10px; y: root.logo-h + 32px; width: parent.width - 20px;
+        x: 10px; y: root.logo-h + 35px; width: parent.width - 20px;
         text: root.card.sub; color: Theme.fg-a3; font-size: Metrics.font-micro; overflow: elide;
     }
 }
@@ -106,7 +106,7 @@ export component StreamGrid inherits Rectangle {
     property <length> inner: self.width - 14px;
     property <int> cols: max(1, floor((self.inner + self.gap) / (168px + self.gap)));
     property <length> tile-w: (self.inner - (self.cols - 1) * self.gap) / self.cols;
-    property <length> tile-h: self.tile-w * 0.62 + 56px;
+    property <length> tile-h: self.tile-w * 0.62 + 60px;
     if root.cards.length == 0: EmptyState {
         width: parent.width;
         icon: root.empty-icon; title: root.empty-title; sentence: root.empty-text;
@@ -345,7 +345,7 @@ export component StreamsRow inherits VerticalLayout {
     }
     Rectangle {
         property <length> tile-w: (self.width - (root.fit - 1) * 12px) / root.fit;
-        height: self.tile-w * 0.62 + 56px;
+        height: self.tile-w * 0.62 + 60px;
         for c[i] in Streams.home: StreamTile {
             visible: i < root.fit;
             x: i * (parent.tile-w + 12px); width: parent.tile-w; height: parent.height;

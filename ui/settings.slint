@@ -87,9 +87,9 @@ component PluginCard inherits Rectangle {
             // minimum, so a bare Text grew past the card and painted over the next row;
             // the fixed-height clipping box keeps long descriptions inside the card.
             Rectangle {
-                height: 32px; clip: true;
+                height: 38px; clip: true;
                 Text {
-                    x: 0; y: 0; width: parent.width; height: 32px;
+                    x: 0; y: 0; width: parent.width; height: 38px;
                     text: setting.info; color: Theme.fg-a2; font-size: Metrics.font-sm;
                     wrap: word-wrap; overflow: elide; vertical-alignment: top;
                 }
@@ -138,9 +138,9 @@ component PackageCard inherits Rectangle {
                 }
             }
             Rectangle {  // 2 lines, clipped (see PluginCard)
-                height: 32px; clip: true;
+                height: 38px; clip: true;
                 Text {
-                    x: 0; y: 0; width: parent.width; height: 32px;
+                    x: 0; y: 0; width: parent.width; height: 38px;
                     text: setting.info; color: Theme.fg-a2; font-size: Metrics.font-sm;
                     wrap: word-wrap; overflow: elide; vertical-alignment: top;
                 }
@@ -148,7 +148,7 @@ component PackageCard inherits Rectangle {
             Text {
                 text: root.confirm ? setting.options[4] : setting.options[3] + (setting.options[4] != "" ? "  ·  " + setting.options[4] : "");
                 color: root.confirm ? Theme.fg-1 : Theme.fg-a3; font-size: Metrics.font-xs;
-                wrap: word-wrap; overflow: elide; height: 16px;
+                wrap: word-wrap; overflow: elide; height: 18px;
             }
         }
         VerticalLayout { alignment: center; spacing: 4px;
@@ -198,7 +198,7 @@ export component Row inherits Rectangle {
     property <length> inset-l: root.in-card ? root.pad + (setting.nested ? 24px : 0px) : 0px;
     property <length> inset-r: root.in-card ? root.pad : 0px;
     property <length> ctl-w: min(300px, (root.width - root.inset-l - root.inset-r) * 0.45);
-    property <length> body: setting.kind == "plugin" ? 76px : setting.kind == "package" ? 104px
+    property <length> body: setting.kind == "plugin" ? 94px : setting.kind == "package" ? 116px
         : setting.kind == "header" ? (!root.in-card ? 48px : setting.info != "" ? 66px : 52px)
         : setting.kind == "advanced" ? 56px : setting.kind == "folder" ? 52px : setting.kind == "empty" ? 248px
         : setting.kind == "slider" && setting.labels.length > 0 ? (root.in-card ? 62px : 58px)
@@ -474,7 +474,7 @@ export component SettingsDialog inherits Modal {
                     }
                 }
             }
-            if root.status != "": Text { height: 24px; horizontal-alignment: center; text: root.status; color: Theme.fg-a3; font-size: Metrics.font-sm; }
+            if root.status != "": Text { height: 24px; horizontal-alignment: center; vertical-alignment: center; text: root.status; color: Theme.fg-a3; font-size: Metrics.font-sm; }
         }
     }
 }

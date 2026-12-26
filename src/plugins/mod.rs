@@ -1192,7 +1192,7 @@ fn tagger_acoustid(path: &str, json: &str) {
             if let Some(a) = r.app.upgrade() {
                 toast(
                     &a,
-                    "Turn on the Auto-tagger plugin to review AcoustID matches",
+                    &crate::i18n::tr("Turn on the Auto-tagger plugin to review AcoustID matches"),
                 );
             }
         });
@@ -1712,7 +1712,10 @@ pub fn run(id: &str, cmd: &str, args: &[String]) -> bool {
                     v.extend(args.iter().map(String::as_str));
                     r.player.cmd("script-message-to", &v);
                 } else if let Some(a) = r.app.upgrade() {
-                    toast(&a, "This plugin is not running yet: restart Vivi");
+                    toast(
+                        &a,
+                        &crate::i18n::tr("This plugin is not running yet: restart Vivi"),
+                    );
                 }
             });
         }

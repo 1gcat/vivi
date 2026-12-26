@@ -443,7 +443,7 @@ export component VideoFilters inherits VerticalLayout {
             for side in 2: HorizontalLayout {
                 horizontal-stretch: 1; spacing: 6px;
                 property <int> idx: row * 2 + side;
-                Text { text: [@tr("Top"), @tr("Bottom"), @tr("Left"), @tr("Right")][idx]; color: Theme.fg-a2; font-size: Metrics.font-sm; vertical-alignment: center; width: 44px; }
+                Text { text: [@tr("Top"), @tr("Bottom"), @tr("Left"), @tr("Right")][idx]; color: Theme.fg-a2; font-size: Metrics.font-sm; vertical-alignment: center; min-width: 48px; overflow: elide; }
                 ValueBox { horizontal-stretch: 1; group: "crop"; index: idx; value: FxState.crop[idx]; unit: " px"; }
             }
             Rectangle {

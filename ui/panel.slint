@@ -464,7 +464,7 @@ export component SidePanel inherits Rectangle {
                                 value: Status.sleep-fade == 0 ? @tr("No fade") : @tr("{} s", Status.sleep-fade);
                                 selected(i, o) => { Status.sleep-fade-set(i * 15); } } }
                         Line { label: @tr("A-B Loop"); hint: root.ab-state;
-                            SecondaryButton { size: ButtonSize.sm; width: 110px; text: @tr("Set A / B"); icon: @image-url("../assets/icons/repeat-right.svg"); clicked => { root.run("ab-loop"); } } }
+                            SecondaryButton { size: ButtonSize.sm; min-w: 110px; text: @tr("Set A / B"); icon: @image-url("../assets/icons/repeat-right.svg"); clicked => { root.run("ab-loop"); } } }
                     }
                     if root.lyrics-enabled: Group { title: @tr("Lyrics");
                         Line { label: @tr("Lyrics"); hint: @tr("L cycles Off, Text and Karaoke");
@@ -484,8 +484,8 @@ export component SidePanel inherits Rectangle {
                             } }
                         Line { label: @tr("Source"); hint: root.lyrics-source;
                             HorizontalLayout { spacing: 6px;
-                                if root.lyrics-manual: SecondaryButton { size: ButtonSize.sm; width: 86px; text: @tr("Reset"); icon: @image-url("../assets/icons/refresh.svg"); clicked => { root.lyrics("forget", ""); } }
-                                SecondaryButton { size: ButtonSize.sm; width: 110px; text: @tr("Search…"); icon: @image-url("../assets/icons/search.svg"); clicked => { root.lyrics("search-open", ""); } } } }
+                                if root.lyrics-manual: SecondaryButton { size: ButtonSize.sm; min-w: 86px; text: @tr("Reset"); icon: @image-url("../assets/icons/refresh.svg"); clicked => { root.lyrics("forget", ""); } }
+                                SecondaryButton { size: ButtonSize.sm; min-w: 110px; text: @tr("Search…"); icon: @image-url("../assets/icons/search.svg"); clicked => { root.lyrics("search-open", ""); } } } }
                         if root.lyrics-can-save-lrc || root.lyrics-can-embed: HorizontalLayout { spacing: 8px;
                             if root.lyrics-can-save-lrc: SecondaryButton { size: ButtonSize.sm; horizontal-stretch: 1; text: @tr("Save as .lrc"); icon: @image-url("../assets/icons/save.svg"); clicked => { root.lyrics("save-lrc", ""); } }
                             if root.lyrics-can-embed: SecondaryButton { size: ButtonSize.sm; horizontal-stretch: 1; text: @tr("Embed in tags"); icon: @image-url("../assets/icons/music.svg"); clicked => { root.lyrics("embed", ""); } } }
@@ -581,7 +581,7 @@ export component SidePanel inherits Rectangle {
                             SecondaryButton { size: ButtonSize.sm; horizontal-stretch: 1; text: @tr("Find online…"); icon: @image-url("../assets/icons/search.svg"); clicked => { root.find-subs(); } }
                         }
                         if root.subs-has-pick: Line { label: @tr("OpenSubtitles Pick"); hint: root.subs-pick-label;
-                            SecondaryButton { size: ButtonSize.sm; width: 86px; text: @tr("Forget"); icon: @image-url("../assets/icons/close.svg"); clicked => { root.subs("forget", ""); } } }
+                            SecondaryButton { size: ButtonSize.sm; min-w: 86px; text: @tr("Forget"); icon: @image-url("../assets/icons/close.svg"); clicked => { root.subs("forget", ""); } } }
                     }
                     if root.lyrics-enabled: Group { title: @tr("Lyrics");
                         Line { label: @tr("Lyrics"); hint: @tr("L cycles Off, Text and Karaoke");
@@ -754,7 +754,7 @@ export component SidePanel inherits Rectangle {
                     HorizontalLayout {
                         spacing: 6px;
                         name := TextField { placeholder: @tr("Playlist name"); label: @tr("Playlist name"); horizontal-stretch: 1; }
-                        SecondaryButton { size: ButtonSize.sm; width: 80px; text: @tr("Save"); icon: @image-url("../assets/icons/save.svg"); clicked => { root.playlist-save(name.text); name.text = ""; } }
+                        SecondaryButton { size: ButtonSize.sm; min-w: 80px; text: @tr("Save"); icon: @image-url("../assets/icons/save.svg"); clicked => { root.playlist-save(name.text); name.text = ""; } }
                     }
                     SectionHeader { text: @tr("Playlists"); }
                     if root.playlists.length == 0: EmptyState {

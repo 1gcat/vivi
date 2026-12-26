@@ -980,7 +980,7 @@ msgstr "缓存"
 
 #: src/plugins/packages.rs:932
 msgid "Can {}"
-msgstr "可以 {}"
+msgstr "可以{}"
 
 #: src/plugins/network_streams/sources.rs:720
 msgid "Canada"
@@ -1291,7 +1291,7 @@ msgstr "关闭"
 
 #: ui/filters.slint:334
 msgid "Close Equalizer"
-msgstr "关闭均衡器"
+msgstr "收起均衡器"
 
 #: src/settings/rows.rs:657
 msgid "Close button"
@@ -2627,7 +2627,7 @@ msgstr "对 ASS 字幕强制使用这些设置"
 #: src/plugins/auto_tagger/plugin.rs:104
 #: ui/panel.slint:584
 msgid "Forget"
-msgstr "遗忘"
+msgstr "清除"
 
 #: src/plugins/auto_tagger/plugin.rs:102
 msgid "Forget cached results"
@@ -3387,7 +3387,7 @@ msgstr "L  关 / 文本 / 卡拉 OK   ·   Ctrl L  搜索"
 #: ui/panel.slint:470
 #: ui/panel.slint:587
 msgid "L cycles Off, Text and Karaoke"
-msgstr "按 L 在 关、文本 和 卡拉 OK 之间切换"
+msgstr "L 切换关/文本/卡拉 OK"
 
 #: src/viz/mod.rs:213
 msgid "LED peak caps"
@@ -3620,7 +3620,7 @@ msgstr "正在加载播放列表…"
 
 #: src/settings/rows.rs:1343
 msgid "Loading subtitles"
-msgstr "正在加载字幕"
+msgstr "字幕加载"
 
 #: src/settings/extensions.rs:357
 msgid "Loading the catalog…"
@@ -4201,6 +4201,14 @@ msgstr "夜间"
 msgid "No A-B loop point to move (Alt+A sets A)"
 msgstr "没有可移动的 A-B 循环点（按 Alt+A 设置 A 点）"
 
+#: src/render/sw.rs:92
+msgid "No OpenGL driver: software rendering, video may be slow"
+msgstr "未检测到 OpenGL 驱动：正在使用软件渲染，视频可能较卡顿"
+
+#: src/render/sw.rs:67
+msgid "No OpenGL driver: video output is off, audio still plays"
+msgstr "未检测到 OpenGL 驱动：已关闭视频输出，音频仍可正常播放"
+
 #: ui/panel.slint:539
 msgid "No audio tracks"
 msgstr "无音轨"
@@ -4586,7 +4594,7 @@ msgstr "最早优先"
 
 #: src/settings/rows.rs:1028
 msgid "One"
-msgstr "单曲循环"
+msgstr "单曲"
 
 #: src/plugins/skip_intro/plugin.rs:10
 msgid "One Skip button for intros, credits and the segments extensions such as SponsorBlock find: from chapter names, your per-show ranges or the extension. Skip, ask or off per category, Undo after automatic skips, Alt+K / Alt+Shift+K."
@@ -4625,7 +4633,7 @@ msgstr "打开高级设置"
 
 #: ui/filters.slint:334
 msgid "Open Equalizer"
-msgstr "打开均衡器"
+msgstr "展开均衡器"
 
 #: src/settings/extensions.rs:54
 #: ui/streams.slint:302
@@ -4851,7 +4859,7 @@ msgstr "可选。从 Discogs 获取年份、流派/风格和封面；请在 disc
 
 #: src/settings/rows.rs:1019
 msgid "Order"
-msgstr "排序"
+msgstr "播放顺序"
 
 #: src/plugins/auto_tagger/plugin.rs:160
 msgid "Original tags restored"
@@ -5034,7 +5042,7 @@ msgstr "纯文本歌词没有可偏移的时间轴"
 
 #: ui/toolbar.slint:302
 msgid "Plain thin"
-msgstr "细纯文本"
+msgstr "简约细条"
 
 #: src/plugins/auto_tagger/review.rs:294
 msgid "Plain, {count}: {first}"
@@ -5893,7 +5901,7 @@ msgstr "混响"
 #: ui/panel.slint:447
 #: ui/panel.slint:448
 msgid "Reverse"
-msgstr "反向"
+msgstr "倒放"
 
 #: src/settings/rows.rs:894
 msgid "Reverse scroll direction"
@@ -7309,6 +7317,10 @@ msgstr "此文件没有章节标记。"
 msgid "This plugin has nothing to configure."
 msgstr "此插件没有可配置项。"
 
+#: src/plugins/mod.rs:1717
+msgid "This plugin is not running yet: restart Vivi"
+msgstr "此插件尚未运行：请重启 Vivi"
+
 #: ui/filters.slint:495
 msgid "Threshold"
 msgstr "阈值"
@@ -7400,15 +7412,15 @@ msgstr "总时间"
 #: ui/panel.slint:538
 #: ui/panel.slint:570
 msgid "Track"
-msgstr "曲目"
+msgstr "轨道"
 
 #: src/menus.rs:53
 msgid "Track Number Ascending"
-msgstr "按音轨编号升序"
+msgstr "按曲目编号升序"
 
 #: src/menus.rs:54
 msgid "Track Number Descending"
-msgstr "按音轨编号降序"
+msgstr "按曲目编号降序"
 
 #: src/plugins/free_music/plugin.rs:17
 msgid "Track downloads"
@@ -7470,6 +7482,10 @@ msgstr "请在扩展 (Ctrl+E) 中开启免费音乐或安装 YouTube Music。"
 #: ui/library.slint:875
 msgid "Turn on some widgets, or play something so they can fill in."
 msgstr "请开启部分小组件，或先播放一些内容以便填充。"
+
+#: src/plugins/mod.rs:1195
+msgid "Turn on the Auto-tagger plugin to review AcoustID matches"
+msgstr "请开启自动标签插件以查看 AcoustID 匹配结果"
 
 #: src/config.rs:773
 #: src/settings/rows.rs:530
@@ -8700,7 +8716,7 @@ msgstr "{} + 封面"
 #: ui/extensions.slint:116
 #: ui/settings.slint:445
 msgid "{} Settings"
-msgstr "{} 设置"
+msgstr "{}设置"
 
 #: src/plugins/packages.rs:1401
 msgid "{} asks for permissions: review and allow"
@@ -8809,7 +8825,7 @@ msgstr "已保存 {}"
 #: ui/drawer.slint:42
 #: ui/extensions.slint:123
 msgid "{} settings"
-msgstr "{} 设置"
+msgstr "{}设置"
 
 #: src/plugins/auto_tagger/mod.rs:575
 msgid "{} skipped"

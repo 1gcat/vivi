@@ -4203,6 +4203,14 @@ msgstr ""
 msgid "No A-B loop point to move (Alt+A sets A)"
 msgstr ""
 
+#: src/render/sw.rs:92
+msgid "No OpenGL driver: software rendering, video may be slow"
+msgstr ""
+
+#: src/render/sw.rs:67
+msgid "No OpenGL driver: video output is off, audio still plays"
+msgstr ""
+
 #: ui/panel.slint:539
 msgid "No audio tracks"
 msgstr ""
@@ -7314,6 +7322,10 @@ msgstr ""
 msgid "This plugin has nothing to configure."
 msgstr ""
 
+#: src/plugins/mod.rs:1717
+msgid "This plugin is not running yet: restart Vivi"
+msgstr ""
+
 #: ui/filters.slint:495
 msgid "Threshold"
 msgstr ""
@@ -7474,6 +7486,10 @@ msgstr ""
 
 #: ui/library.slint:875
 msgid "Turn on some widgets, or play something so they can fill in."
+msgstr ""
+
+#: src/plugins/mod.rs:1195
+msgid "Turn on the Auto-tagger plugin to review AcoustID matches"
 msgstr ""
 
 #: src/config.rs:773
