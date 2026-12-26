@@ -22,6 +22,7 @@ mod canvas;
 mod modes;
 mod tap;
 
+use crate::i18n;
 use crate::player::Player;
 use crate::plugins::{contrib, SettingSpec};
 use crate::{AppWindow, Theme};
@@ -35,11 +36,27 @@ use std::time::{Duration, Instant};
 
 const FRAME: Duration = Duration::from_millis(33); // ~30 fps
 /// Options of the *Colors* setting.
-const COLORS: [&str; 3] = ["Theme accent", "Album art", "Frequency"];
+const COLORS: [&str; 3] = [
+    i18n::tr_mark("Theme accent"),
+    i18n::tr_mark("Album art"),
+    i18n::tr_mark("Frequency"),
+];
 /// Options of *Sensitivity*, *Bar density* and *Waterfall speed* (the middle one is the default).
-const SENSITIVITY: [&str; 3] = ["Low", "Normal", "High"];
-const DENSITY: [&str; 3] = ["Fewer", "Normal", "More"];
-const SPEED: [&str; 3] = ["Slow", "Normal", "Fast"];
+const SENSITIVITY: [&str; 3] = [
+    i18n::tr_mark("Low"),
+    i18n::tr_mark("Normal"),
+    i18n::tr_mark("High"),
+];
+const DENSITY: [&str; 3] = [
+    i18n::tr_mark("Fewer"),
+    i18n::tr_mark("Normal"),
+    i18n::tr_mark("More"),
+];
+const SPEED: [&str; 3] = [
+    i18n::tr_mark("Slow"),
+    i18n::tr_mark("Normal"),
+    i18n::tr_mark("Fast"),
+];
 
 /// The plugin settings the frame task reads.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -158,43 +175,43 @@ impl crate::plugins::Plugin for VizPlugin {
     fn manifest(&self) -> crate::plugins::Manifest {
         crate::plugins::Manifest::builtin(
             "visualizer",
-            "Music Visualizer",
-            "Eight visualizer modes for music and radio (anything without video), drawn from what mpv plays, so the equalizer shows: Spectrometer, Scope, Spectrum (Bars, LED, Mountain, Dots), Envelope, Radial (Rays, Cover), Particles, Pitch and VU Meter. Pick a mode with the dropdown or V (Shift+V goes back); Spectrum and Radial have a style picker. Colors follow the theme accent, the song's album art or the frequency.",
+            i18n::tr_mark("Music Visualizer"),
+            i18n::tr_mark("Eight visualizer modes for music and radio (anything without video), drawn from what mpv plays, so the equalizer shows: Spectrometer, Scope, Spectrum (Bars, LED, Mountain, Dots), Envelope, Radial (Rays, Cover), Particles, Pitch and VU Meter. Pick a mode with the dropdown or V (Shift+V goes back); Spectrum and Radial have a style picker. Colors follow the theme accent, the song's album art or the frequency."),
             "visualizer",
         )
-        .contribute(contrib::PALETTE_COMMAND, "Next visualizer mode", "next")
-        .contribute(contrib::PALETTE_COMMAND, "Previous visualizer mode", "prev")
+        .contribute(contrib::PALETTE_COMMAND, i18n::tr_mark("Next visualizer mode"), "next")
+        .contribute(contrib::PALETTE_COMMAND, i18n::tr_mark("Previous visualizer mode"), "prev")
         .setting(SettingSpec::choice(
             "colors",
-            "Colors",
-            "Album art: the visuals take up to five main colors of the playing song's cover (a gradient from bass to treble), made readable on the theme; a cover with one clear color gives that color, and covers without one (black and white, grey) keep the theme accent. Frequency: a hue per frequency, warm bass to cool treble.",
+            i18n::tr_mark("Colors"),
+            i18n::tr_mark("Album art: the visuals take up to five main colors of the playing song's cover (a gradient from bass to treble), made readable on the theme; a cover with one clear color gives that color, and covers without one (black and white, grey) keep the theme accent. Frequency: a hue per frequency, warm bass to cool treble."),
             &COLORS,
         ))
         .setting(SettingSpec::choice_default(
             "sensitivity",
-            "Sensitivity",
-            "How strongly the visuals react to the level: Low for loud masters, High for quiet recordings.",
+            i18n::tr_mark("Sensitivity"),
+            i18n::tr_mark("How strongly the visuals react to the level: Low for loud masters, High for quiet recordings."),
             &SENSITIVITY,
             "Normal",
         ))
         .setting(SettingSpec::choice_default(
             "bars",
-            "Bar density",
-            "How many bars or dots the Spectrum styles draw across the window.",
+            i18n::tr_mark("Bar density"),
+            i18n::tr_mark("How many bars or dots the Spectrum styles draw across the window."),
             &DENSITY,
             "Normal",
         ))
         .setting(SettingSpec::choice_default(
             "speed",
-            "Waterfall speed",
-            "How fast the Spectrometer scrolls.",
+            i18n::tr_mark("Waterfall speed"),
+            i18n::tr_mark("How fast the Spectrometer scrolls."),
             &SPEED,
             "Normal",
         ))
         .setting(SettingSpec::toggle(
             "led_caps",
-            "LED peak caps",
-            "Spectrum, Bars style: the falling peak caps as glowing LED blocks instead of thin lines.",
+            i18n::tr_mark("LED peak caps"),
+            i18n::tr_mark("Spectrum, Bars style: the falling peak caps as glowing LED blocks instead of thin lines."),
             false,
         ))
     }
@@ -224,7 +241,9 @@ impl crate::plugins::Plugin for VizPlugin {
             _ => return,
         };
         if !step(cx.app, d) {
-            cx.toast("The visualizer shows while music or radio (no video) plays");
+            cx.toast(i18n::tr(
+                "The visualizer shows while music or radio (no video) plays",
+            ));
         }
     }
 }

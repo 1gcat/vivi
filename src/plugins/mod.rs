@@ -42,6 +42,7 @@ use crate::config::Config;
 use crate::player::Player;
 use crate::AppWindow;
 use slint::ComponentHandle;
+use std::borrow::Cow;
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 use std::time::Duration;
@@ -116,6 +117,32 @@ impl SettingSpec {
     }
     pub fn action(key: &str, title: &str, info: &str, label: &str) -> Self {
         Self::new(key, title, info, SettingKind::Action(label.into()), "")
+    }
+
+    pub fn display_title(&self) -> Cow<'_, str> {
+        crate::i18n::tr_dyn(&self.title)
+    }
+
+    pub fn display_info(&self) -> Cow<'_, str> {
+        crate::i18n::tr_dyn(&self.info)
+    }
+
+    pub fn display_option<'a>(&'a self, opt: &'a str) -> Cow<'a, str> {
+        crate::i18n::tr_dyn(opt)
+    }
+
+    pub fn display_action_label(&self) -> Cow<'_, str> {
+        match &self.kind {
+            SettingKind::Action(l) => crate::i18n::tr_dyn(l),
+            _ => Cow::Borrowed(""),
+        }
+    }
+
+    pub fn display_placeholder(&self) -> Cow<'_, str> {
+        match &self.kind {
+            SettingKind::Text(ph) => crate::i18n::tr_dyn(ph),
+            _ => Cow::Borrowed(""),
+        }
     }
 }
 
@@ -195,6 +222,76 @@ impl Manifest {
     pub fn default_off(mut self) -> Self {
         self.default_enabled = false;
         self
+    }
+
+    /// Localized display name (canonical English for scripts/packages until Task 13 adds `PkgL10n`).
+    pub fn display_name(&self) -> Cow<'_, str> {
+        match self.origin {
+            Origin::Builtin => crate::i18n::tr_dyn(&self.name),
+            Origin::Package | Origin::Script => Cow::Borrowed(&self.name),
+        }
+    }
+
+    /// Localized display description (canonical English for scripts/packages until Task 13 adds `PkgL10n`).
+    pub fn display_description(&self) -> Cow<'_, str> {
+        match self.origin {
+            Origin::Builtin => crate::i18n::tr_dyn(&self.description),
+            Origin::Package | Origin::Script => Cow::Borrowed(&self.description),
+        }
+    }
+
+    pub fn display_setting_title<'a>(&'a self, st: &'a SettingSpec) -> Cow<'a, str> {
+        match self.origin {
+            Origin::Builtin => st.display_title(),
+            Origin::Package | Origin::Script => Cow::Borrowed(&st.title),
+        }
+    }
+
+    pub fn display_setting_info<'a>(&'a self, st: &'a SettingSpec) -> Cow<'a, str> {
+        match self.origin {
+            Origin::Builtin => st.display_info(),
+            Origin::Package | Origin::Script => Cow::Borrowed(&st.info),
+        }
+    }
+
+    pub fn display_setting_option<'a>(&'a self, st: &'a SettingSpec, opt: &'a str) -> Cow<'a, str> {
+        match self.origin {
+            Origin::Builtin => st.display_option(opt),
+            Origin::Package | Origin::Script => Cow::Borrowed(opt),
+        }
+    }
+
+    pub fn display_setting_action_label<'a>(&'a self, st: &'a SettingSpec) -> Cow<'a, str> {
+        match self.origin {
+            Origin::Builtin => st.display_action_label(),
+            Origin::Package | Origin::Script => match &st.kind {
+                SettingKind::Action(l) => Cow::Borrowed(l.as_str()),
+                _ => Cow::Borrowed(""),
+            },
+        }
+    }
+
+    pub fn display_setting_placeholder<'a>(&'a self, st: &'a SettingSpec) -> Cow<'a, str> {
+        match self.origin {
+            Origin::Builtin => st.display_placeholder(),
+            Origin::Package | Origin::Script => match &st.kind {
+                SettingKind::Text(ph) => Cow::Borrowed(ph.as_str()),
+                _ => Cow::Borrowed(""),
+            },
+        }
+    }
+
+    pub fn display_contribution_label<'a>(&'a self, c: &'a contrib::Contribution) -> Cow<'a, str> {
+        match self.origin {
+            Origin::Builtin => c.display_label(&self.name),
+            Origin::Package | Origin::Script => {
+                if c.label.is_empty() {
+                    Cow::Borrowed(&self.name)
+                } else {
+                    Cow::Borrowed(&c.label)
+                }
+            }
+        }
     }
 }
 
@@ -1206,6 +1303,7 @@ pub struct Contributed {
     pub icon: String,
     pub label: String,
     pub command: String,
+    pub origin: Origin,
     /// When it shows in the player menus (#93); empty = always.
     pub when: contrib::When,
     /// Home widget layout (`home.widget` only).
@@ -1217,6 +1315,22 @@ impl Contributed {
     /// and the plugin has not hidden it (`vivi-menu`), or has shown a `hidden` entry.
     pub fn applies(&self, now: &contrib::Playing) -> bool {
         menu_shown(&self.id, &self.command, self.when.hidden) && self.when.applies(now)
+    }
+
+    /// Localized plugin name (canonical English for scripts/packages until Task 13 adds `PkgL10n`).
+    pub fn display_name(&self) -> Cow<'_, str> {
+        match self.origin {
+            Origin::Builtin => crate::i18n::tr_dyn(&self.name),
+            Origin::Package | Origin::Script => Cow::Borrowed(&self.name),
+        }
+    }
+
+    /// Localized entry label (canonical English for scripts/packages until Task 13 adds `PkgL10n`).
+    pub fn display_label(&self) -> Cow<'_, str> {
+        match self.origin {
+            Origin::Builtin => crate::i18n::tr_dyn(&self.label),
+            Origin::Package | Origin::Script => Cow::Borrowed(&self.label),
+        }
     }
 }
 
@@ -1385,6 +1499,7 @@ pub fn contributions_all(point: &str) -> Vec<Contributed> {
                             x.label.clone()
                         },
                         command: x.command.clone(),
+                        origin: m.origin,
                         when: x.conditions(),
                         home: x.home_spec(),
                     })
@@ -1733,6 +1848,7 @@ mod tests {
             icon: String::new(),
             label: "P".into(),
             command: "go".into(),
+            origin: Origin::Builtin,
             when: Default::default(),
             home: Default::default(),
         };
@@ -1784,6 +1900,44 @@ mod tests {
     }
 
     #[test]
+    fn registry_keeps_canonical_english_manifest_while_ui_projects_locale() {
+        let _guard = crate::i18n::TestLocaleGuard::set("zh-CN");
+        let skip = skip_intro::SkipIntro::default().manifest();
+        assert_eq!(skip.name, "Skip Intro & Credits");
+        assert_eq!(skip.display_name(), "跳过片头与片尾");
+
+        let viz = crate::viz::VizPlugin.manifest();
+        let colors = viz
+            .settings
+            .iter()
+            .find(|s| s.key == "colors")
+            .expect("colors setting");
+        let SettingKind::Choice(opts) = &colors.kind else {
+            panic!("colors should be Choice");
+        };
+        assert_eq!(opts, &["Theme accent", "Album art", "Frequency"]);
+        assert_eq!(colors.display_option("Album art"), "专辑封面");
+        assert_eq!(viz.display_setting_option(colors, "Album art"), "专辑封面");
+        assert_eq!(
+            contrib::describe(contrib::SIDEBAR_SOURCE),
+            "Sidebar → Sources"
+        );
+        assert_eq!(
+            contrib::describe_localized(contrib::SIDEBAR_SOURCE),
+            "Sidebar → Sources"
+        );
+
+        // External scripts/packages do not pass through Vivi's built-in catalog.
+        let mut script = Manifest::builtin("my-script", "Skip Intro & Credits", "", "plugins");
+        script.origin = Origin::Script;
+        assert_eq!(script.display_name(), "Skip Intro & Credits");
+        assert_eq!(
+            script.display_setting_option(colors, "Album art"),
+            "Album art"
+        );
+    }
+
+    #[test]
     fn defaults_and_overrides() {
         let m = Manifest::builtin("x", "X", "", "plugins")
             .setting(SettingSpec::toggle("a", "A", "", true))
@@ -1822,6 +1976,7 @@ mod tests {
                 icon: String::new(),
                 label: String::new(),
                 command: String::new(),
+                origin: Origin::Builtin,
                 when: Default::default(),
                 home: Default::default(),
             })

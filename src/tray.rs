@@ -101,7 +101,7 @@ pub fn entries(s: &State) -> Vec<(i32, String, bool)> {
         v.push((DOWNLOADS, i18n::tr1("Downloads: {}", &s.downloads), true));
     }
     for (i, (_, _, label)) in s.items.iter().enumerate() {
-        v.push((PLUGIN + i as i32, i18n::tr_dyn(label).into_owned(), true));
+        v.push((PLUGIN + i as i32, label.clone(), true));
     }
     v.push(sep(9));
     v.push((QUIT, i18n::tr("Quit Vivi").into(), true));
@@ -287,7 +287,10 @@ fn update_inner(force: bool) {
     // Outside UI's borrow: the plugin registry may call back into this module.
     state.items = crate::plugins::contributions(crate::plugins::contrib::TRAY_ITEM)
         .into_iter()
-        .map(|e| (e.id, e.command, e.label))
+        .map(|e| {
+            let label = e.display_label().into_owned();
+            (e.id, e.command, label)
+        })
         .collect();
     UI.with(|u| {
         let mut u = u.borrow_mut();

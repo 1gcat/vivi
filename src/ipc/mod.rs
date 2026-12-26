@@ -741,6 +741,7 @@ mod tests {
             icon: String::new(),
             label: label.into(),
             command: cmd.into(),
+            origin: crate::plugins::Origin::Builtin,
             when: Default::default(),
             home: Default::default(),
         };

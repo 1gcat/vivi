@@ -66,15 +66,16 @@ fn entries() -> Vec<Entry> {
         ));
     }
     for s in crate::streams::services() {
+        let loc_name = s.display_name();
         v.push(app(
             &format!("app:streams:music:{}", s.id),
-            &i18n::tr1("Streams: Music → {}", &s.name),
+            &i18n::tr1("Streams: Music → {}", loc_name.as_ref()),
             &format!("Streams: Music → {}", s.name),
         ));
     }
     for e in plugins::contributions(contrib::DRAWER_PANEL) {
-        let loc_group = i18n::tr_dyn(&e.name).into_owned();
-        let loc_label = i18n::tr_dyn(&e.label);
+        let loc_group = e.display_name().into_owned();
+        let loc_label = e.display_label();
         v.push(Entry {
             id: format!("drawer:{}", e.id),
             label: i18n::tr1("Side drawer: {}", loc_label.as_ref()),
@@ -89,8 +90,8 @@ fn entries() -> Vec<Entry> {
         if v.iter().any(|x| x.en_label.eq_ignore_ascii_case(&e.label)) {
             continue;
         }
-        let loc_label = i18n::tr_dyn(&e.label).into_owned();
-        let loc_group = i18n::tr_dyn(&e.name).into_owned();
+        let loc_label = e.display_label().into_owned();
+        let loc_group = e.display_name().into_owned();
         v.push(Entry {
             id: format!("plug:{}|{}", e.id, e.command),
             label: loc_label,
@@ -102,7 +103,7 @@ fn entries() -> Vec<Entry> {
     }
     // Sources open from the palette too.
     for e in plugins::contributions(contrib::SIDEBAR_SOURCE) {
-        let loc_label = i18n::tr_dyn(&e.label);
+        let loc_label = e.display_label();
         v.push(Entry {
             id: format!("plug:{}|{}", e.id, e.command),
             label: i18n::tr1("Open {}", loc_label.as_ref()),

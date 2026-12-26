@@ -724,7 +724,10 @@ impl Lib {
                 }
                 let names: Vec<(String, String)> = crate::plugins::manifests()
                     .into_iter()
-                    .map(|m| (m.id, m.name))
+                    .map(|m| {
+                        let name = m.display_name().into_owned();
+                        (m.id, name)
+                    })
                     .collect();
                 for (name, path) in lists {
                     let text = std::fs::read_to_string(&path).unwrap_or_default();

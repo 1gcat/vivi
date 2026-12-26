@@ -76,7 +76,7 @@ fn plugin_rows(point: &str, icon: &str, now: &contrib::Playing) -> Vec<MenuItem>
         .map(|e| {
             row(
                 &format!("plug:{}|{}", e.id, e.command),
-                &i18n::tr_dyn(&e.label),
+                &e.display_label(),
                 icon,
                 "",
             )
@@ -92,7 +92,7 @@ fn item_rows(point: &str, icon: &str) -> Vec<MenuItem> {
         .map(|e| {
             row(
                 &format!("plug:{}|{}", e.id, e.command),
-                &i18n::tr_dyn(&e.label),
+                &e.display_label(),
                 icon,
                 "",
             )

@@ -86,18 +86,80 @@ pub(crate) fn extensions_page(r: &mut Rows) {
     );
 }
 
+pub(crate) fn plugin_setting_rows(r: &mut Rows, m: &plugins::Manifest) {
+    use plugins::SettingKind;
+    for st in &m.settings {
+        let id = plugins::setting_id(&m.id, &st.key);
+        let val = plugins::setting_value(r.c, m, &st.key);
+        let title_loc = m.display_setting_title(st);
+        let info_loc = m.display_setting_info(st);
+        match &st.kind {
+            SettingKind::Toggle => {
+                r.push_localized(
+                    &id,
+                    &st.title,
+                    &title_loc,
+                    &st.info,
+                    &info_loc,
+                    "toggle",
+                    (val == "true").to_string(),
+                );
+            }
+            SettingKind::Choice(o) => {
+                let keys: Vec<&str> = o.iter().map(String::as_str).collect();
+                let labels_owned: Vec<std::borrow::Cow<'_, str>> = o
+                    .iter()
+                    .map(|opt| m.display_setting_option(st, opt))
+                    .collect();
+                let labels: Vec<&str> = labels_owned.iter().map(AsRef::as_ref).collect();
+                r.push_localized(
+                    &id, &st.title, &title_loc, &st.info, &info_loc, "choice", val,
+                );
+                r.last().options = strs(&keys);
+                r.last().labels = strs(&labels);
+            }
+            SettingKind::Text(_) => {
+                let ph = m.display_setting_placeholder(st);
+                r.push_localized(&id, &st.title, &title_loc, &st.info, &info_loc, "text", val);
+                r.last().options = strs(&[ph.as_ref()]);
+            }
+            SettingKind::Secret => {
+                r.push_localized(
+                    &id, &st.title, &title_loc, &st.info, &info_loc, "secret", val,
+                );
+                r.last().options = strs(&[""]);
+            }
+            SettingKind::Action(_) => {
+                let label = m.display_setting_action_label(st);
+                r.push_localized(
+                    &id,
+                    &st.title,
+                    &title_loc,
+                    &st.info,
+                    &info_loc,
+                    "action",
+                    label.into_owned(),
+                );
+            }
+        }
+    }
+}
+
 pub(crate) fn plugin_rows(
     r: &mut Rows,
     m: &plugins::Manifest,
     src: &str,
     after: impl FnOnce(&mut Rows),
 ) {
-    use plugins::SettingKind;
     let on = plugins::is_enabled(r.c, m);
-    r.push(
+    let name_loc = m.display_name();
+    let desc_loc = m.display_description();
+    r.push_localized(
         &plugins::toggle_id(&m.id),
         &m.name,
+        &name_loc,
         &m.description,
+        &desc_loc,
         "plugin",
         on.to_string(),
     );
@@ -106,29 +168,7 @@ pub(crate) fn plugin_rows(
     if !on {
         return;
     }
-    for st in &m.settings {
-        let id = plugins::setting_id(&m.id, &st.key);
-        let val = plugins::setting_value(r.c, m, &st.key);
-        match &st.kind {
-            SettingKind::Toggle => {
-                r.toggle(&id, &st.title, &st.info, val == "true");
-            }
-            SettingKind::Choice(o) => {
-                let o: Vec<&str> = o.iter().map(String::as_str).collect();
-                r.choice(&id, &st.title, &st.info, &val, &o);
-            }
-            SettingKind::Text(ph) => {
-                r.text(&id, &st.title, &st.info, &val, ph);
-            }
-            SettingKind::Secret => {
-                r.text(&id, &st.title, &st.info, &val, "");
-                r.last().kind = "secret".into();
-            }
-            SettingKind::Action(l) => {
-                r.action(&id, &st.title, &st.info, l);
-            }
-        }
-    }
+    plugin_setting_rows(r, m);
 }
 
 pub(crate) fn installed(r: &mut Rows, updates: &[plugins::packages::Entry]) {

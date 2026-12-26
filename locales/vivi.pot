@@ -7,8 +7,20 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+#: src/plugins/subtitle_search/mod.rs:373
+msgid " · could not save next to the video ({})"
+msgstr ""
+
+#: src/plugins/subtitle_search/mod.rs:370
+msgid " · saved as {}"
+msgstr ""
+
 #: ui/dialogs.slint:102
 msgid "(optional)"
+msgstr ""
+
+#: src/plugins/lyrics/sources.rs:21
+msgid ".lrc file"
 msgstr ""
 
 #: src/settings/rows.rs:1526
@@ -147,7 +159,11 @@ msgstr ""
 msgid "Add Subtitle Tracks"
 msgstr ""
 
-#: src/libview.rs:1798
+#: ui/plugins/subtitles.slint:210
+msgid "Add Subtitles"
+msgstr ""
+
+#: src/libview.rs:1801
 msgid "Add a folder to the library"
 msgstr ""
 
@@ -159,7 +175,7 @@ msgstr ""
 msgid "Add audio track"
 msgstr ""
 
-#: src/libview.rs:1574
+#: src/libview.rs:1577
 msgid "Add audio tracks"
 msgstr ""
 
@@ -188,7 +204,7 @@ msgstr ""
 msgid "Add files to the playlist"
 msgstr ""
 
-#: src/libview.rs:1660
+#: src/libview.rs:1663
 msgid "Add files to the queue"
 msgstr ""
 
@@ -225,11 +241,12 @@ msgstr ""
 msgid "Add subtitle file"
 msgstr ""
 
-#: src/libview.rs:1572
+#: src/libview.rs:1575
 msgid "Add subtitle tracks"
 msgstr ""
 
 #: src/app/panel.rs:220
+#: ui/plugins/subtitles.slint:197
 msgid "Add subtitles"
 msgstr ""
 
@@ -270,17 +287,17 @@ msgstr ""
 msgid "Added to the ReplayGain value."
 msgstr ""
 
-#: src/libview.rs:1652
+#: src/libview.rs:1655
 msgid "Added to “{}”"
 msgstr ""
 
-#: src/libview.rs:1047
+#: src/libview.rs:1050
 msgid "Added {n} item to the queue"
 msgid_plural "Added {n} items to the queue"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/libview.rs:1511
+#: src/libview.rs:1514
 msgid "Added “{}” to the queue"
 msgstr ""
 
@@ -302,8 +319,12 @@ msgstr ""
 msgid "After a delay"
 msgstr ""
 
+#: src/plugins/skip_intro/plugin.rs:39
+msgid "After you skip an intro or credits by hand, the button offers to skip them automatically for that show from now on."
+msgstr ""
+
 #: src/config.rs:806
-#: src/libview.rs:1979
+#: src/libview.rs:1982
 msgid "Album"
 msgstr ""
 
@@ -313,6 +334,14 @@ msgstr ""
 
 #: src/menus.rs:52
 msgid "Album Z-A"
+msgstr ""
+
+#: src/viz/mod.rs:41
+msgid "Album art"
+msgstr ""
+
+#: src/viz/mod.rs:187
+msgid "Album art: the visuals take up to five main colors of the playing song's cover (a gradient from bass to treble), made readable on the theme; a cover with one clear color gives that color, and covers without one (black and white, grey) keep the theme accent. Frequency: a hue per frequency, warm bass to cool treble."
 msgstr ""
 
 #: src/libview.rs:553
@@ -337,7 +366,7 @@ msgstr ""
 msgid "All shortcuts: press ? at any time."
 msgstr ""
 
-#: src/settings/extensions.rs:344
+#: src/settings/extensions.rs:384
 msgid "Allow & install"
 msgstr ""
 
@@ -353,6 +382,10 @@ msgstr ""
 msgid "Also add files whose names start with a dot."
 msgstr ""
 
+#: src/plugins/lyrics/plugin.rs:28
+msgid "Also store lyrics found on LRCLIB with the song: a .lrc file next to it (never replaces one) or embedded in its tags (a tag backup is kept, Auto-tagger → Restore)."
+msgstr ""
+
 #: src/config.rs:523
 #: src/settings/rows.rs:686
 #: src/settings/schema.rs:43
@@ -361,6 +394,10 @@ msgstr ""
 
 #: src/settings/schema.rs:99
 msgid "Always (fastest, lowest quality)"
+msgstr ""
+
+#: src/plugins/skip_intro/mod.rs:226
+msgid "Always skip the {} of this show"
 msgstr ""
 
 #: src/settings/rows.rs:647
@@ -397,8 +434,17 @@ msgstr ""
 msgid "Appearance"
 msgstr ""
 
-#: src/libview.rs:1978
+#: src/plugins/subtitle_search/mod.rs:68
+msgid "Arabic"
+msgstr ""
+
+#: src/libview.rs:1981
+#: ui/plugins/lyrics.slint:500
 msgid "Artist"
+msgstr ""
+
+#: ui/plugins/lyrics.slint:501
+msgid "Artist (optional)"
 msgstr ""
 
 #: src/menus.rs:49
@@ -453,6 +499,10 @@ msgstr ""
 msgid "Audio Visualizer"
 msgstr ""
 
+#: src/plugins/contrib.rs:403
+msgid "Audio menu"
+msgstr ""
+
 #: src/settings/rows.rs:1016
 msgid "Audio only"
 msgstr ""
@@ -480,6 +530,10 @@ msgstr ""
 msgid "Auto-hide"
 msgstr ""
 
+#: ui/plugins/subtitles.slint:315
+msgid "Auto-load exact matches"
+msgstr ""
+
 #: ui/panel.slint:607
 msgid "Auto-sync (plugin)"
 msgstr ""
@@ -505,7 +559,7 @@ msgstr ""
 msgid "Available items"
 msgstr ""
 
-#: src/settings/extensions.rs:325
+#: src/settings/extensions.rs:365
 msgid "Available plugins"
 msgstr ""
 
@@ -556,6 +610,10 @@ msgstr ""
 
 #: src/config.rs:759
 msgid "Bar"
+msgstr ""
+
+#: src/viz/mod.rs:199
+msgid "Bar density"
 msgstr ""
 
 #: src/fx.rs:23
@@ -639,9 +697,9 @@ msgstr ""
 msgid "Build date"
 msgstr ""
 
-#: src/extwin.rs:407
-#: src/settings/extensions.rs:139
-#: src/settings/extensions.rs:141
+#: src/extwin.rs:386
+#: src/settings/extensions.rs:179
+#: src/settings/extensions.rs:181
 msgid "Built-in"
 msgstr ""
 
@@ -661,13 +719,15 @@ msgstr ""
 msgid "Can {}"
 msgstr ""
 
-#: src/settings/extensions.rs:344
+#: src/settings/extensions.rs:384
 #: ui/dialogs.slint:108
 #: ui/dialogs.slint:203
 #: ui/dialogs.slint:298
 #: ui/downloads.slint:62
 #: ui/library.slint:868
 #: ui/panel.slint:278
+#: ui/plugins/lyrics.slint:543
+#: ui/plugins/subtitles.slint:322
 #: ui/toolbar.slint:383
 msgid "Cancel"
 msgstr ""
@@ -690,7 +750,7 @@ msgid_plural "Catalog updated: {n} plugins, everything is up to date"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/settings/extensions.rs:281
+#: src/settings/extensions.rs:321
 msgid "Catalog: {url}. Last checked {when}."
 msgstr ""
 
@@ -707,6 +767,10 @@ msgstr ""
 msgid "Chapters"
 msgstr ""
 
+#: src/plugins/skip_intro/plugin.rs:26
+msgid "Chapters named Intro, Opening, OP, Credits, Ending or ED. Markers like “End of intro” and post-credits scenes are not skipped."
+msgstr ""
+
 #: src/bookmarks.rs:654
 msgid "Chapters saved to {}"
 msgstr ""
@@ -721,12 +785,12 @@ msgid "Check automatically on startup"
 msgstr ""
 
 #: src/settings/extensions.rs:62
-#: src/settings/extensions.rs:308
+#: src/settings/extensions.rs:348
 msgid "Check for plugin updates daily"
 msgstr ""
 
-#: src/settings/extensions.rs:288
-#: src/settings/extensions.rs:289
+#: src/settings/extensions.rs:328
+#: src/settings/extensions.rs:329
 #: ui/about.slint:96
 msgid "Check for updates"
 msgstr ""
@@ -735,7 +799,7 @@ msgstr ""
 msgid "Check for updates automatically"
 msgstr ""
 
-#: src/settings/extensions.rs:296
+#: src/settings/extensions.rs:336
 msgid "Check now"
 msgstr ""
 
@@ -747,8 +811,12 @@ msgstr ""
 msgid "Checking for updates…"
 msgstr ""
 
-#: src/settings/extensions.rs:294
+#: src/settings/extensions.rs:334
 msgid "Checking…"
+msgstr ""
+
+#: src/plugins/subtitle_search/mod.rs:69
+msgid "Chinese"
 msgstr ""
 
 #: src/settings/schema.rs:121
@@ -765,6 +833,10 @@ msgstr ""
 
 #: src/settings/mod.rs:418
 msgid "Choose folder"
+msgstr ""
+
+#: ui/plugins/subtitles.slint:233
+msgid "Choose folder: {}"
 msgstr ""
 
 #: src/settings/rows.rs:557
@@ -791,6 +863,7 @@ msgstr ""
 msgid "Claude Desktop, Cursor and VS Code were not found. Add vivi-mcp by hand from viviplayer.app/ai-agents.html, or with the Add to Cursor / Add to VS Code buttons there."
 msgstr ""
 
+#: src/plugins/skip_intro/plugin.rs:66
 #: src/settings/mod.rs:564
 #: src/settings/mod.rs:596
 #: src/settings/rows.rs:755
@@ -826,6 +899,10 @@ msgstr ""
 #: src/settings/mod.rs:557
 #: src/settings/rows.rs:777
 msgid "Clear bookmarks"
+msgstr ""
+
+#: src/plugins/lyrics/plugin.rs:69
+msgid "Clear cache"
 msgstr ""
 
 #: ui/downloads.slint:96
@@ -867,6 +944,30 @@ msgstr ""
 msgid "Clear search"
 msgstr ""
 
+#: src/plugins/skip_intro/plugin.rs:65
+msgid "Clears its marked ranges and automatic skipping."
+msgstr ""
+
+#: ui/plugins/lyrics.slint:431
+msgid "Click a line to jump there   ·   [  ]  offset ±0.1 s   ·   Shift  ±0.5 s   ·   L  Off / Text / Karaoke   ·   Ctrl L  search"
+msgstr ""
+
+#: ui/plugins/lyrics.slint:430
+msgid "Click a line to re-sync   ·   [  ]  fine-tune ±0.1 s   ·   Shift  ±0.5 s   ·   L  Off / Text / Karaoke"
+msgstr ""
+
+#: src/plugins/lyrics/plugin.rs:40
+msgid "Click a line to sync"
+msgstr ""
+
+#: ui/plugins/lyrics.slint:429
+msgid "Click or Enter on the line being sung to sync   ·   L  Off / Text / Karaoke   ·   Ctrl L  search"
+msgstr ""
+
+#: src/plugins/lyrics/mod.rs:524
+msgid "Click the line being sung to sync the lyrics first"
+msgstr ""
+
 #: src/settings/rows.rs:1541
 msgid "Clock synchronisation"
 msgstr ""
@@ -874,6 +975,8 @@ msgstr ""
 #: ui/chrome/top-bar.slint:62
 #: ui/dialogs.slint:29
 #: ui/overlays/dialogs.slint:200
+#: ui/plugins/lyrics.slint:494
+#: ui/plugins/subtitles.slint:215
 msgid "Close"
 msgstr ""
 
@@ -895,6 +998,10 @@ msgstr ""
 
 #: ui/extensions.slint:133
 msgid "Close extensions"
+msgstr ""
+
+#: ui/plugins/lyrics.slint:422
+msgid "Close karaoke"
 msgstr ""
 
 #: ui/panel.slint:406
@@ -929,6 +1036,10 @@ msgstr ""
 msgid "Color Threshold"
 msgstr ""
 
+#: src/viz/mod.rs:186
+msgid "Colors"
+msgstr ""
+
 #: ui/filters.slint:461
 msgid "Colors & effects"
 msgstr ""
@@ -937,9 +1048,17 @@ msgstr ""
 msgid "Coming soon"
 msgstr ""
 
+#: src/plugins/subtitle_search/mod.rs:615
+msgid "Comma-separated codes, e.g. en,uk (also picked in the dialog)."
+msgstr ""
+
 #: src/keymap.rs:168
 #: ui/palette.slint:68
 msgid "Command palette"
+msgstr ""
+
+#: src/plugins/contrib.rs:407
+msgid "Command palette (Ctrl+K)"
 msgstr ""
 
 #: src/about.rs:246
@@ -1017,6 +1136,10 @@ msgstr ""
 msgid "Control Vivi from a phone or tablet browser on the same network (QR pairing, PIN). The Remote Control extension is installed but off."
 msgstr ""
 
+#: src/plugins/contrib.rs:410
+msgid "Control bar (Customize Player)"
+msgstr ""
+
 #: ui/settings.slint:363
 msgid "Controls"
 msgstr ""
@@ -1044,6 +1167,10 @@ msgstr ""
 msgid "Could not connect: {}"
 msgstr ""
 
+#: src/plugins/lyrics/mod.rs:584
+msgid "Could not embed lyrics: {}"
+msgstr ""
+
 #: src/plugins/packages.rs:1153
 msgid "Could not install {name}: {error}"
 msgstr ""
@@ -1057,8 +1184,16 @@ msgstr ""
 msgid "Could not open {name}: {why}"
 msgstr ""
 
+#: src/plugins/subtitle_search/api.rs:285
+msgid "Could not reach OpenSubtitles; check the internet connection"
+msgstr ""
+
 #: src/plugins/packages.rs:1251
 msgid "Could not roll back: {}"
+msgstr ""
+
+#: src/plugins/lyrics/mod.rs:565
+msgid "Could not save lyrics: {}"
 msgstr ""
 
 #: src/dialogs.rs:141
@@ -1226,6 +1361,10 @@ msgstr ""
 msgid "Delete Smart Playlist"
 msgstr ""
 
+#: src/plugins/lyrics/plugin.rs:68
+msgid "Delete cached lyrics, including songs remembered as not found and your manual picks."
+msgstr ""
+
 #: src/settings/rows.rs:778
 msgid "Delete every saved bookmark and its saved frame (asks first)."
 msgstr ""
@@ -1249,7 +1388,7 @@ msgstr[1] ""
 msgid "Delete {}"
 msgstr ""
 
-#: src/libview.rs:1013
+#: src/libview.rs:1016
 msgid "Deleted “{}”"
 msgstr ""
 
@@ -1257,12 +1396,16 @@ msgstr ""
 msgid "Deprecated — {}"
 msgstr ""
 
-#: src/settings/extensions.rs:383
+#: src/settings/extensions.rs:423
 msgid "Deprecated: {}"
 msgstr ""
 
 #: ui/about.slint:155
 msgid "Design inspired by Juxtopposed's VLC redesign."
+msgstr ""
+
+#: src/plugins/contrib.rs:412
+msgid "Desktop notifications"
 msgstr ""
 
 #: src/settings/extensions.rs:68
@@ -1271,6 +1414,10 @@ msgstr ""
 
 #: src/settings/schema.rs:114
 msgid "Detect automatically"
+msgstr ""
+
+#: src/plugins/skip_intro/plugin.rs:25
+msgid "Detect from chapter names"
 msgstr ""
 
 #: src/settings/rows.rs:451
@@ -1298,6 +1445,10 @@ msgstr ""
 msgid "Discarded: {}"
 msgstr ""
 
+#: ui/plugins/skip.slint:28
+msgid "Dismiss"
+msgstr ""
+
 #: ui/overlays/dialogs.slint:257
 msgid "Dismiss menu"
 msgstr ""
@@ -1312,6 +1463,10 @@ msgstr ""
 
 #: ui/panel.slint:436
 msgid "Display"
+msgstr ""
+
+#: src/plugins/lyrics/plugin.rs:30
+msgid "Don't save"
 msgstr ""
 
 #: ui/overlays/notices.slint:85
@@ -1336,11 +1491,11 @@ msgstr ""
 msgid "Download"
 msgstr ""
 
-#: src/downloads.rs:1012
+#: src/downloads.rs:1015
 msgid "Download failed"
 msgstr ""
 
-#: src/downloads.rs:1025
+#: src/downloads.rs:1028
 msgid "Download finished"
 msgstr ""
 
@@ -1349,7 +1504,7 @@ msgid "Download for offline"
 msgstr ""
 
 #: src/settings/extensions.rs:63
-#: src/settings/extensions.rs:309
+#: src/settings/extensions.rs:349
 msgid "Download the plugin catalog at most once a day when Vivi starts. Nothing else is sent."
 msgstr ""
 
@@ -1357,10 +1512,14 @@ msgstr ""
 msgid "Download {}"
 msgstr ""
 
-#: src/extwin.rs:408
-#: src/settings/extensions.rs:150
-#: src/settings/extensions.rs:165
+#: src/extwin.rs:387
+#: src/settings/extensions.rs:190
+#: src/settings/extensions.rs:205
 msgid "Downloaded"
+msgstr ""
+
+#: src/plugins/lyrics/plugin.rs:67
+msgid "Downloaded lyrics"
 msgstr ""
 
 #: src/plugins/packages.rs:1109
@@ -1368,7 +1527,8 @@ msgid "Downloading {name} {version}…"
 msgstr ""
 
 #: src/downloads.rs:634
-#: src/settings/extensions.rs:336
+#: src/plugins/subtitle_search/mod.rs:482
+#: src/settings/extensions.rs:376
 msgid "Downloading…"
 msgstr ""
 
@@ -1385,6 +1545,18 @@ msgstr[1] ""
 
 #: ui/downloads.slint:107
 msgid "Downloads from Free Music, Offline Downloads and other extensions show up here."
+msgstr ""
+
+#: src/plugins/contrib.rs:413
+msgid "Downloads panel"
+msgstr ""
+
+#: src/plugins/contrib.rs:414
+msgid "Downloads panel button"
+msgstr ""
+
+#: src/plugins/contrib.rs:415
+msgid "Downloads panel: paste a link"
 msgstr ""
 
 #: src/tray.rs:101
@@ -1428,6 +1600,10 @@ msgstr ""
 msgid "Dry Mix"
 msgstr ""
 
+#: src/plugins/subtitle_search/mod.rs:65
+msgid "Dutch"
+msgstr ""
+
 #: src/settings/extensions.rs:52
 msgid "Each plugin has a tab in the Extensions window (Ctrl+E) with its actions and settings."
 msgstr ""
@@ -1444,12 +1620,28 @@ msgstr ""
 msgid "Effects"
 msgstr ""
 
+#: src/viz/mod.rs:179
+msgid "Eight visualizer modes for music and radio (anything without video), drawn from what mpv plays, so the equalizer shows: Spectrometer, Scope, Spectrum (Bars, LED, Mountain, Dots), Envelope, Radial (Rays, Cover), Particles, Pitch and VU Meter. Pick a mode with the dropdown or V (Shift+V goes back); Spectrum and Radial have a style picker. Colors follow the theme accent, the song's album art or the frequency."
+msgstr ""
+
 #: ui/toolbar.slint:32
 msgid "Elapsed time"
 msgstr ""
 
+#: ui/plugins/lyrics.slint:418
+msgid "Embed"
+msgstr ""
+
 #: ui/panel.slint:491
 msgid "Embed in tags"
+msgstr ""
+
+#: src/plugins/lyrics/plugin.rs:32
+msgid "Embed in the file's tags"
+msgstr ""
+
+#: src/plugins/lyrics/sources.rs:22
+msgid "Embedded tags"
 msgstr ""
 
 #: ui/toolbar.slint:159
@@ -1496,6 +1688,18 @@ msgstr ""
 
 #: ui/state/status.slint:24
 msgid "End of file"
+msgstr ""
+
+#: src/plugins/subtitle_search/mod.rs:57
+msgid "English"
+msgstr ""
+
+#: src/plugins/lyrics/mod.rs:658
+msgid "Enter a title."
+msgstr ""
+
+#: src/plugins/lyrics/mod.rs:638
+msgid "Enter an artist and a title."
 msgstr ""
 
 #: src/dialogs.rs:39
@@ -1563,6 +1767,14 @@ msgstr ""
 msgid "Everything"
 msgstr ""
 
+#: src/plugins/subtitle_search/mod.rs:394
+msgid "Exact-match subtitles loaded: {lang}{note}"
+msgstr ""
+
+#: src/plugins/subtitle_search/mod.rs:392
+msgid "Exact-match subtitles loaded{}"
+msgstr ""
+
 #: ui/chrome/top-bar.slint:60
 msgid "Exit fullscreen (F)"
 msgstr ""
@@ -1579,7 +1791,7 @@ msgstr ""
 msgid "Export equalizer presets"
 msgstr ""
 
-#: src/libview.rs:1603
+#: src/libview.rs:1606
 msgid "Export playlist"
 msgstr ""
 
@@ -1587,7 +1799,7 @@ msgstr ""
 msgid "Export presets (JSON)…"
 msgstr ""
 
-#: src/libview.rs:1610
+#: src/libview.rs:1613
 msgid "Exported to {}"
 msgstr ""
 
@@ -1602,7 +1814,7 @@ msgstr ""
 msgid "Extensions (Ctrl+E)"
 msgstr ""
 
-#: src/extwin.rs:456
+#: src/extwin.rs:435
 msgid "Extensions window"
 msgstr ""
 
@@ -1643,6 +1855,10 @@ msgstr ""
 msgid "Failed · {}"
 msgstr ""
 
+#: src/viz/mod.rs:58
+msgid "Fast"
+msgstr ""
+
 #: ui/about.slint:74
 msgid "Fast, lightweight media player built on libmpv and Slint."
 msgstr ""
@@ -1661,7 +1877,7 @@ msgstr ""
 msgid "Favorites"
 msgstr ""
 
-#: src/extwin.rs:422
+#: src/extwin.rs:401
 msgid "Feature"
 msgstr ""
 
@@ -1673,8 +1889,20 @@ msgstr ""
 msgid "Feedback Gain"
 msgstr ""
 
-#: src/libview.rs:1942
+#: src/plugins/subtitle_search/mod.rs:480
+msgid "Fetching preview…"
+msgstr ""
+
+#: src/viz/mod.rs:51
+msgid "Fewer"
+msgstr ""
+
+#: src/libview.rs:1945
 msgid "File"
+msgstr ""
+
+#: src/plugins/subtitle_search/mod.rs:159
+msgid "File: {}"
 msgstr ""
 
 #: ui/panel.slint:710
@@ -1693,6 +1921,10 @@ msgstr ""
 msgid "Fill 50%"
 msgstr ""
 
+#: src/plugins/skip_intro/plugin.rs:45
+msgid "Filled in by that offer. Format: show name = intro, credits; other show = intro"
+msgstr ""
+
 #: ui/filters.slint:433
 msgid "Film Grain Variance"
 msgstr ""
@@ -1701,12 +1933,26 @@ msgstr ""
 msgid "Filters"
 msgstr ""
 
+#: ui/plugins/lyrics.slint:489
+msgid "Find Lyrics"
+msgstr ""
+
 #: src/keymap.rs:192
+#: src/plugins/lyrics/plugin.rs:13
+#: ui/plugins/lyrics.slint:479
 msgid "Find lyrics"
+msgstr ""
+
+#: src/plugins/lyrics/plugin.rs:16
+msgid "Find lyrics…"
 msgstr ""
 
 #: ui/panel.slint:581
 msgid "Find online…"
+msgstr ""
+
+#: src/plugins/subtitle_search/mod.rs:601
+msgid "Find subtitles on OpenSubtitles in the Add Subtitles dialog: by file hash first, then by name, episode (S01E05), year or IMDb id, with a text preview. The pick is remembered per file, and exact matches can load by themselves when a video opens without subtitles."
 msgstr ""
 
 #: src/config.rs:524
@@ -1740,7 +1986,7 @@ msgstr ""
 msgid "Flip"
 msgstr ""
 
-#: src/libview.rs:854
+#: src/libview.rs:857
 #: src/store.rs:111
 msgid "Folder"
 msgstr ""
@@ -1794,6 +2040,10 @@ msgstr ""
 msgid "Forget the list on the start screen."
 msgstr ""
 
+#: src/plugins/skip_intro/plugin.rs:64
+msgid "Forget this show"
+msgstr ""
+
 #: src/settings/rows.rs:760
 msgid "Forget where you left off in every file."
 msgstr ""
@@ -1808,8 +2058,16 @@ msgid_plural "Forget {n} plays?"
 msgstr[0] ""
 msgstr[1] ""
 
+#: src/plugins/skip_intro/plugin.rs:187
+msgid "Forgot ranges and automatic skipping for “{}”"
+msgstr ""
+
 #: src/settings/rows.rs:1188
 msgid "Format"
+msgstr ""
+
+#: src/plugins/skip_intro/plugin.rs:52
+msgid "Format: show name = 0:30-2:00, 21:10-end; other show = …  The show name is the file name without the episode number."
 msgstr ""
 
 #: ui/library.slint:772
@@ -1840,12 +2098,24 @@ msgstr ""
 msgid "Frame previews — install Chapter Thumbnails"
 msgstr ""
 
+#: src/plugins/subtitle_search/mod.rs:177
+msgid "Frame rate: {} fps"
+msgstr ""
+
 #: src/settings/rows.rs:1155
 msgid "Framing"
 msgstr ""
 
 #: src/store.rs:115
 msgid "Free Music"
+msgstr ""
+
+#: src/plugins/subtitle_search/mod.rs:60
+msgid "French"
+msgstr ""
+
+#: src/viz/mod.rs:42
+msgid "Frequency"
 msgstr ""
 
 #: src/home.rs:157
@@ -1858,6 +2128,14 @@ msgstr ""
 
 #: src/home.rs:164
 msgid "Frequently Visited Playlists"
+msgstr ""
+
+#: ui/plugins/subtitles.slint:224
+msgid "From Computer"
+msgstr ""
+
+#: ui/plugins/subtitles.slint:224
+msgid "From OpenSubtitles"
 msgstr ""
 
 #: ui/panel.slint:578
@@ -1921,7 +2199,7 @@ msgstr ""
 msgid "General"
 msgstr ""
 
-#: src/libview.rs:1980
+#: src/libview.rs:1983
 msgid "Genre"
 msgstr ""
 
@@ -1932,6 +2210,10 @@ msgstr ""
 
 #: ui/panel.slint:498
 msgid "Geometry"
+msgstr ""
+
+#: src/plugins/subtitle_search/mod.rs:61
+msgid "German"
 msgstr ""
 
 #: ui/onboarding.slint:181
@@ -1958,6 +2240,10 @@ msgstr ""
 #: ui/panel.slint:522
 #: ui/panel.slint:523
 msgid "HDR"
+msgstr ""
+
+#: ui/plugins/subtitles.slint:111
+msgid "HI"
 msgstr ""
 
 #: src/settings/rows.rs:1483
@@ -2026,6 +2312,7 @@ msgid "Hide {}"
 msgstr ""
 
 #: src/settings/rows.rs:1462
+#: src/viz/mod.rs:48
 msgid "High"
 msgstr ""
 
@@ -2041,8 +2328,9 @@ msgstr ""
 msgid "History"
 msgstr ""
 
-#: src/extwin.rs:272
-#: src/libview.rs:762
+#: src/extwin.rs:252
+#: src/libview.rs:765
+#: src/plugins/contrib.rs:409
 #: src/settings/rows.rs:699
 #: ui/library.slint:732
 msgid "Home"
@@ -2060,6 +2348,14 @@ msgstr ""
 msgid "How far the volume goes. Above 100% makes quiet files louder but may distort."
 msgstr ""
 
+#: src/viz/mod.rs:207
+msgid "How fast the Spectrometer scrolls."
+msgstr ""
+
+#: src/viz/mod.rs:200
+msgid "How many bars or dots the Spectrum styles draw across the window."
+msgstr ""
+
 #: src/settings/rows.rs:1457
 msgid "How much of a stream is loaded ahead: Low 32 MiB, Normal 150 MiB, High 512 MiB."
 msgstr ""
@@ -2074,6 +2370,10 @@ msgstr ""
 
 #: src/settings/rows.rs:1142
 msgid "How strong the colors are; -100 is black and white."
+msgstr ""
+
+#: src/viz/mod.rs:193
+msgid "How strongly the visuals react to the level: Low for loud masters, High for quiet recordings."
 msgstr ""
 
 #: src/settings/rows.rs:648
@@ -2122,12 +2422,13 @@ msgid "Info"
 msgstr ""
 
 #: src/preview.rs:108
-#: src/settings/extensions.rs:370
+#: src/settings/extensions.rs:410
 #: src/settings/rows.rs:739
 #: src/settings/rows.rs:912
 msgid "Install"
 msgstr ""
 
+#: src/plugins/subtitle_search/mod.rs:732
 #: src/suboffset.rs:238
 msgid "Install Subtitle Auto-Sync (Settings → Extensions → Browse) to align subtitles to the audio"
 msgstr ""
@@ -2156,11 +2457,11 @@ msgstr ""
 msgid "Installed {name} {version} (enable it to load)"
 msgstr ""
 
-#: src/settings/extensions.rs:366
+#: src/settings/extensions.rs:406
 msgid "Installed {}"
 msgstr ""
 
-#: src/settings/extensions.rs:361
+#: src/settings/extensions.rs:401
 msgid "Installed {} · update available"
 msgstr ""
 
@@ -2173,7 +2474,12 @@ msgid "Instant"
 msgstr ""
 
 #: ui/drawer.slint:59
+#: ui/plugins/lyrics.slint:370
 msgid "Instrumental track: LRCLIB lists no lyrics for it."
+msgstr ""
+
+#: src/plugins/lyrics/mod.rs:261
+msgid "Instrumental · LRCLIB"
 msgstr ""
 
 #: src/settings/mod.rs:60
@@ -2192,7 +2498,11 @@ msgstr ""
 msgid "Interrupted when Vivi closed"
 msgstr ""
 
-#: src/libview.rs:1943
+#: src/plugins/subtitle_search/mod.rs:62
+msgid "Italian"
+msgstr ""
+
+#: src/libview.rs:1946
 #: ui/panel.slint:459
 msgid "Items"
 msgstr ""
@@ -2210,12 +2520,25 @@ msgstr ""
 msgid "JSON"
 msgstr ""
 
+#: src/plugins/subtitle_search/mod.rs:70
+msgid "Japanese"
+msgstr ""
+
 #: src/settings/schema.rs:120
 msgid "Japanese (Shift JIS)"
 msgstr ""
 
 #: src/home.rs:101
 msgid "Jump Back In"
+msgstr ""
+
+#: src/plugins/skip_intro/plugin.rs:20
+msgid "Jump over intros and credits without asking; an Undo button shows for a few seconds (Alt+Shift+K undoes later too). Segments from extensions follow the extension's own setting."
+msgstr ""
+
+#: ui/plugins/lyrics.slint:119
+#: ui/plugins/lyrics.slint:326
+msgid "Jump to this line: "
 msgstr ""
 
 #: ui/drawer.slint:76
@@ -2230,9 +2553,24 @@ msgstr ""
 msgid "Jump to {}, {}"
 msgstr ""
 
+#: src/plugins/lyrics/plugin.rs:62
 #: ui/panel.slint:471
 #: ui/panel.slint:588
+#: ui/plugins/lyrics.slint:246
 msgid "Karaoke"
+msgstr ""
+
+#: src/plugins/lyrics/plugin.rs:14
+#: src/plugins/lyrics/plugin.rs:15
+msgid "Karaoke lyrics view"
+msgstr ""
+
+#: ui/plugins/lyrics.slint:246
+msgid "Karaoke: {}"
+msgstr ""
+
+#: ui/plugins/lyrics.slint:246
+msgid "Karaoke: {}, {}"
 msgstr ""
 
 #: src/settings/rows.rs:765
@@ -2241,6 +2579,14 @@ msgstr ""
 
 #: src/settings/rows.rs:1467
 msgid "Keep a read-ahead cache. Automatic uses it for network streams only."
+msgstr ""
+
+#: src/plugins/lyrics/plugin.rs:27
+msgid "Keep downloaded lyrics"
+msgstr ""
+
+#: src/plugins/subtitle_search/mod.rs:630
+msgid "Keep downloaded subtitles as <video>.<lang>.srt beside the file (else in the cache)."
 msgstr ""
 
 #: src/extwin.rs:131
@@ -2289,9 +2635,25 @@ msgstr ""
 msgid "Knee Radius"
 msgstr ""
 
+#: src/plugins/subtitle_search/mod.rs:71
+msgid "Korean"
+msgstr ""
+
+#: ui/plugins/lyrics.slint:432
+msgid "L  Off / Text / Karaoke   ·   Ctrl L  search"
+msgstr ""
+
 #: ui/panel.slint:470
 #: ui/panel.slint:587
 msgid "L cycles Off, Text and Karaoke"
+msgstr ""
+
+#: src/viz/mod.rs:213
+msgid "LED peak caps"
+msgstr ""
+
+#: src/plugins/lyrics/sources.rs:23
+msgid "LRCLIB (cached)"
 msgstr ""
 
 #: src/settings/rows.rs:831
@@ -2309,6 +2671,19 @@ msgstr ""
 
 #: src/settings/rows.rs:433
 msgid "Language of menus and dialogs. Only English is available for now."
+msgstr ""
+
+#: src/plugins/subtitle_search/mod.rs:161
+msgid "Language: {lang}  ·  {downloads}"
+msgstr ""
+
+#: src/plugins/subtitle_search/mod.rs:614
+#: ui/plugins/subtitles.slint:251
+msgid "Languages"
+msgstr ""
+
+#: src/plugins/lyrics/plugin.rs:52
+msgid "Large"
 msgstr ""
 
 #: src/fx.rs:59
@@ -2331,7 +2706,7 @@ msgstr ""
 msgid "Left double-click"
 msgstr ""
 
-#: src/libview.rs:1972
+#: src/libview.rs:1975
 msgid "Length"
 msgstr ""
 
@@ -2379,7 +2754,7 @@ msgstr ""
 msgid "List View"
 msgstr ""
 
-#: src/extwin.rs:257
+#: src/extwin.rs:237
 msgid "List this plugin under Sources in the sidebar and on Home."
 msgstr ""
 
@@ -2391,14 +2766,32 @@ msgstr ""
 msgid "Live"
 msgstr ""
 
+#: ui/plugins/lyrics.slint:62
+msgid "Live stream · click the line being sung to sync"
+msgstr ""
+
+#: ui/plugins/subtitles.slint:127
+#: ui/plugins/subtitles.slint:327
+#: ui/plugins/subtitles.slint:328
+msgid "Load"
+msgstr ""
+
 #: src/settings/extensions.rs:75
-#: src/settings/extensions.rs:226
+#: src/settings/extensions.rs:266
 msgid "Load add-ons on startup"
 msgstr ""
 
 #: src/settings/extensions.rs:76
-#: src/settings/extensions.rs:227
+#: src/settings/extensions.rs:267
 msgid "Load enabled mpv scripts and downloaded plugins when Vivi starts."
+msgstr ""
+
+#: src/plugins/subtitle_search/mod.rs:635
+msgid "Load exact matches automatically"
+msgstr ""
+
+#: ui/plugins/subtitles.slint:315
+msgid "Load exact matches automatically when a video opens without subtitles"
 msgstr ""
 
 #: src/menus.rs:308
@@ -2417,11 +2810,15 @@ msgstr ""
 msgid "Load subtitle files automatically"
 msgstr ""
 
+#: ui/plugins/subtitles.slint:128
+msgid "Load {}"
+msgstr ""
+
 #: src/settings/rows.rs:1343
 msgid "Loading subtitles"
 msgstr ""
 
-#: src/settings/extensions.rs:316
+#: src/settings/extensions.rs:356
 msgid "Loading the catalog…"
 msgstr ""
 
@@ -2433,8 +2830,8 @@ msgstr ""
 msgid "Loading…"
 msgstr ""
 
-#: src/libview.rs:1926
-#: src/libview.rs:1968
+#: src/libview.rs:1929
+#: src/libview.rs:1971
 msgid "Location"
 msgstr ""
 
@@ -2445,6 +2842,10 @@ msgstr ""
 #: src/settings/mod.rs:412
 #: src/settings/rows.rs:460
 msgid "Log file"
+msgstr ""
+
+#: src/plugins/subtitle_search/mod.rs:622
+msgid "Logged-in users get more downloads per day."
 msgstr ""
 
 #: src/settings/rows.rs:822
@@ -2461,6 +2862,10 @@ msgstr ""
 
 #: ui/panel.slint:443
 msgid "Look of the current mode"
+msgstr ""
+
+#: ui/plugins/lyrics.slint:363
+msgid "Looking for lyrics…"
 msgstr ""
 
 #: src/menus.rs:213
@@ -2504,6 +2909,7 @@ msgid "Loudness normalization is on"
 msgstr ""
 
 #: src/settings/rows.rs:1462
+#: src/viz/mod.rs:46
 msgid "Low"
 msgstr ""
 
@@ -2515,25 +2921,50 @@ msgstr ""
 msgid "Lowers the volume before pausing"
 msgstr ""
 
+#: src/plugins/lyrics/plugin.rs:9
+#: src/plugins/lyrics/plugin.rs:18
 #: ui/panel.slint:469
 #: ui/panel.slint:470
 #: ui/panel.slint:471
 #: ui/panel.slint:586
 #: ui/panel.slint:587
 #: ui/panel.slint:588
+#: ui/plugins/lyrics.slint:89
+#: ui/plugins/lyrics.slint:385
 #: ui/streams.slint:133
 msgid "Lyrics"
+msgstr ""
+
+#: src/plugins/lyrics/plugin.rs:109
+msgid "Lyrics cache cleared"
+msgstr ""
+
+#: src/plugins/lyrics/plugin.rs:57
+msgid "Lyrics display"
 msgstr ""
 
 #: src/keymap.rs:191
 msgid "Lyrics display: Off / Text / Karaoke"
 msgstr ""
 
+#: src/plugins/lyrics/mod.rs:582
+msgid "Lyrics embedded in the file's tags"
+msgstr ""
+
+#: ui/plugins/lyrics.slint:407
+msgid "Lyrics offset +0.1 s"
+msgstr ""
+
 #: ui/panel.slint:483
 msgid "Lyrics offset +{} s"
 msgstr ""
 
+#: src/plugins/lyrics/mod.rs:538
+msgid "Lyrics offset {}"
+msgstr ""
+
 #: ui/panel.slint:480
+#: ui/plugins/lyrics.slint:404
 msgid "Lyrics offset {} (double-click to reset)"
 msgstr ""
 
@@ -2541,12 +2972,28 @@ msgstr ""
 msgid "Lyrics offset {} s"
 msgstr ""
 
+#: ui/plugins/lyrics.slint:401
+msgid "Lyrics offset −0.1 s"
+msgstr ""
+
+#: src/plugins/lyrics/mod.rs:807
+msgid "Lyrics saved for this track"
+msgstr ""
+
 #: src/keymap.rs:194
 msgid "Lyrics timing offset ±0.1 s (Shift: 0.5 s)"
 msgstr ""
 
+#: src/plugins/lyrics/mod.rs:348
+msgid "Lyrics: {}"
+msgstr ""
+
 #: src/about.rs:27
 msgid "MIT License"
+msgstr ""
+
+#: ui/plugins/subtitles.slint:114
+msgid "Machine"
 msgstr ""
 
 #: ui/filters.slint:27
@@ -2569,12 +3016,29 @@ msgstr ""
 msgid "Manage"
 msgstr ""
 
+#: src/plugins/lyrics/plugin.rs:172
+msgid "Manual lyrics removed"
+msgstr ""
+
+#: src/plugins/skip_intro/plugin.rs:60
+msgid "Mark"
+msgstr ""
+
 #: src/menus.rs:588
 msgid "Mark as Unwatched"
 msgstr ""
 
 #: src/menus.rs:590
 msgid "Mark as Watched"
+msgstr ""
+
+#: src/plugins/skip_intro/plugin.rs:15
+#: src/plugins/skip_intro/plugin.rs:16
+msgid "Mark intro / credits here"
+msgstr ""
+
+#: src/plugins/skip_intro/plugin.rs:58
+msgid "Mark range for this show"
 msgstr ""
 
 #: src/settings/rows.rs:1231
@@ -2586,8 +3050,12 @@ msgstr ""
 msgid "Media"
 msgstr ""
 
-#: src/libview.rs:1927
+#: src/libview.rs:1930
 msgid "Media files"
+msgstr ""
+
+#: src/plugins/lyrics/plugin.rs:50
+msgid "Medium"
 msgstr ""
 
 #: src/settings/schema.rs:97
@@ -2642,6 +3110,7 @@ msgstr ""
 msgid "Mono"
 msgstr ""
 
+#: src/viz/mod.rs:53
 #: ui/chrome/bottom-bar.slint:120
 #: ui/library.slint:799
 msgid "More"
@@ -2675,8 +3144,8 @@ msgstr ""
 msgid "Mouse near the top or bottom edge"
 msgstr ""
 
-#: src/extwin.rs:265
-#: src/extwin.rs:284
+#: src/extwin.rs:245
+#: src/extwin.rs:264
 #: src/settings/rows.rs:732
 #: ui/panel.slint:155
 msgid "Move down"
@@ -2690,8 +3159,8 @@ msgstr ""
 msgid "Move right"
 msgstr ""
 
-#: src/extwin.rs:265
-#: src/extwin.rs:284
+#: src/extwin.rs:245
+#: src/extwin.rs:264
 #: src/settings/rows.rs:732
 #: ui/panel.slint:152
 msgid "Move up"
@@ -2714,6 +3183,10 @@ msgstr ""
 msgid "Music"
 msgstr ""
 
+#: src/viz/mod.rs:178
+msgid "Music Visualizer"
+msgstr ""
+
 #: ui/panel.slint:441
 msgid "Music and radio (no video)"
 msgstr ""
@@ -2728,6 +3201,10 @@ msgstr ""
 msgid "Mute"
 msgstr ""
 
+#: src/plugins/skip_intro/mod.rs:214
+msgid "Mute {}"
+msgstr ""
+
 #: src/settings/schema.rs:88
 msgid "NVDEC (NVIDIA)"
 msgstr ""
@@ -2736,7 +3213,7 @@ msgstr ""
 msgid "Names containing the video's name"
 msgstr ""
 
-#: src/settings/extensions.rs:348
+#: src/settings/extensions.rs:388
 msgid "Needs Vivi {} or newer"
 msgstr ""
 
@@ -2751,6 +3228,10 @@ msgstr ""
 #: ui/dialogs.slint:66
 #: ui/dialogs.slint:83
 msgid "Network URL"
+msgstr ""
+
+#: src/plugins/lyrics/plugin.rs:38
+msgid "Network streams: lyrics are looked up when the stream title changes. The song's start is unknown, so they start as a list; with synced lyrics, click the line being sung to sync them."
 msgstr ""
 
 #: src/config.rs:522
@@ -2807,6 +3288,10 @@ msgstr ""
 msgid "Next in queue"
 msgstr ""
 
+#: src/viz/mod.rs:182
+msgid "Next visualizer mode"
+msgstr ""
+
 #: src/fx.rs:67
 msgid "Night"
 msgstr ""
@@ -2831,7 +3316,7 @@ msgstr ""
 msgid "No chapters"
 msgstr ""
 
-#: src/settings/extensions.rs:154
+#: src/settings/extensions.rs:194
 msgid "No downloaded plugins yet. Open Browse to install some."
 msgstr ""
 
@@ -2857,11 +3342,33 @@ msgid "No keys"
 msgstr ""
 
 #: ui/drawer.slint:58
+#: ui/plugins/lyrics.slint:369
 msgid "No lyrics"
 msgstr ""
 
 #: ui/drawer.slint:59
+#: ui/plugins/lyrics.slint:370
 msgid "No lyrics for this track yet."
+msgstr ""
+
+#: src/plugins/lyrics/mod.rs:262
+msgid "No lyrics found"
+msgstr ""
+
+#: src/plugins/lyrics/mod.rs:724
+msgid "No lyrics found. Try another spelling, or only the title."
+msgstr ""
+
+#: src/plugins/lyrics/mod.rs:571
+msgid "No lyrics to embed"
+msgstr ""
+
+#: src/plugins/lyrics/mod.rs:549
+msgid "No lyrics to save"
+msgstr ""
+
+#: src/plugins/lyrics/mod.rs:515
+msgid "No lyrics to shift for this track"
 msgstr ""
 
 #: ui/palette.slint:76
@@ -2905,7 +3412,7 @@ msgstr ""
 msgid "No saved playlists"
 msgstr ""
 
-#: src/settings/extensions.rs:210
+#: src/settings/extensions.rs:250
 msgid "No scripts yet. Put mpv .lua or .js scripts in {} and press Rescan."
 msgstr ""
 
@@ -2917,12 +3424,20 @@ msgstr ""
 msgid "No special permissions"
 msgstr ""
 
+#: ui/plugins/subtitles.slint:79
+msgid "No subtitle file"
+msgstr ""
+
 #: src/sublocal.rs:208
 msgid "No subtitle files in this folder."
 msgstr ""
 
 #: ui/panel.slint:575
 msgid "No subtitle tracks"
+msgstr ""
+
+#: src/plugins/subtitle_search/mod.rs:822
+msgid "No subtitles found. Try another query, an IMDb id (tt…) or more languages."
 msgstr ""
 
 #: src/sublocal.rs:209
@@ -2937,6 +3452,9 @@ msgstr ""
 
 #: src/settings/rows.rs:1397
 #: src/settings/rows.rs:1462
+#: src/viz/mod.rs:47
+#: src/viz/mod.rs:52
+#: src/viz/mod.rs:57
 msgid "Normal"
 msgstr ""
 
@@ -2948,7 +3466,7 @@ msgstr ""
 msgid "Normalize loudness"
 msgstr ""
 
-#: src/settings/extensions.rs:354
+#: src/settings/extensions.rs:394
 msgid "Not available for {} yet"
 msgstr ""
 
@@ -2958,6 +3476,10 @@ msgstr ""
 
 #: ui/panel.slint:274
 msgid "Note (optional)"
+msgstr ""
+
+#: src/plugins/subtitle_search/mod.rs:193
+msgid "Notes: {}"
 msgstr ""
 
 #: src/mouse.rs:25
@@ -2990,6 +3512,14 @@ msgstr ""
 msgid "Nothing playing"
 msgstr ""
 
+#: src/plugins/skip_intro/mod.rs:355
+msgid "Nothing to skip here"
+msgstr ""
+
+#: src/plugins/skip_intro/mod.rs:321
+msgid "Nothing to undo"
+msgstr ""
+
 #: src/menus.rs:416
 msgid "Nothing yet"
 msgstr ""
@@ -3009,6 +3539,8 @@ msgstr ""
 #: src/config.rs:804
 #: src/menus.rs:296
 #: src/mini.rs:164
+#: src/plugins/lyrics/plugin.rs:42
+#: src/plugins/lyrics/plugin.rs:61
 #: src/settings/rows.rs:982
 #: src/settings/rows.rs:1027
 #: src/settings/rows.rs:1207
@@ -3025,6 +3557,10 @@ msgstr ""
 
 #: src/settings/schema.rs:92
 msgid "Off (decode on the processor)"
+msgstr ""
+
+#: src/plugins/lyrics/plugin.rs:58
+msgid "Off hides lyrics, Text is the overlay on the player, Karaoke is the full-screen view. L cycles the three."
 msgstr ""
 
 #: src/settings/rows.rs:602
@@ -3047,6 +3583,10 @@ msgstr ""
 msgid "Off: files open paused, ready to play."
 msgstr ""
 
+#: src/plugins/skip_intro/plugin.rs:38
+msgid "Offer to always skip for a show"
+msgstr ""
+
 #: ui/panel.slint:591
 #: ui/panel.slint:592
 msgid "Offset"
@@ -3058,6 +3598,10 @@ msgstr ""
 
 #: src/settings/rows.rs:1028
 msgid "One"
+msgstr ""
+
+#: src/plugins/skip_intro/plugin.rs:10
+msgid "One Skip button for intros, credits and the segments extensions such as SponsorBlock find: from chapter names, your per-show ranges or the extension. Skip, ask or off per category, Undo after automatic skips, Alt+K / Alt+Shift+K."
 msgstr ""
 
 #: src/keymap.rs:190
@@ -3076,10 +3620,10 @@ msgstr ""
 msgid "Opacity of the text color."
 msgstr ""
 
-#: src/extwin.rs:449
+#: src/extwin.rs:428
 #: src/menus.rs:512
 #: src/plugins/packages.rs:909
-#: src/settings/extensions.rs:234
+#: src/settings/extensions.rs:274
 #: ui/dialogs.slint:111
 #: ui/dialogs.slint:243
 #: ui/streams.slint:219
@@ -3140,6 +3684,10 @@ msgstr ""
 msgid "Open Vivi at the size it had when it was closed. Wayland compositors choose where windows open."
 msgstr ""
 
+#: src/plugins/skip_intro/plugin.rs:136
+msgid "Open a file first"
+msgstr ""
+
 #: ui/library.slint:854
 msgid "Open a file, or add folders in Settings → Library (Ctrl+,). Drop files anywhere to play."
 msgstr ""
@@ -3152,7 +3700,7 @@ msgstr ""
 msgid "Open a local file or click the folder bar to choose a folder."
 msgstr ""
 
-#: src/settings/extensions.rs:423
+#: src/settings/extensions.rs:463
 msgid "Open catalog"
 msgstr ""
 
@@ -3187,7 +3735,7 @@ msgstr ""
 msgid "Open stream"
 msgstr ""
 
-#: src/palette.rs:108
+#: src/palette.rs:109
 #: ui/dialogs.slint:237
 #: ui/extensions.slint:154
 #: ui/library.slint:331
@@ -3198,8 +3746,65 @@ msgstr ""
 msgid "Open {} ({})"
 msgstr ""
 
+#: src/plugins/subtitle_search/mod.rs:609
+msgid "OpenSubtitles API key"
+msgstr ""
+
 #: ui/panel.slint:583
 msgid "OpenSubtitles Pick"
+msgstr ""
+
+#: src/plugins/subtitle_search/api.rs:283
+msgid "OpenSubtitles did not answer in time; try again"
+msgstr ""
+
+#: src/plugins/subtitle_search/api.rs:312
+msgid "OpenSubtitles error {}"
+msgstr ""
+
+#: src/plugins/subtitle_search/mod.rs:47
+msgid "OpenSubtitles needs an API key. Get a free one at opensubtitles.com/consumers and enter it in Settings → Extensions → Subtitle Search."
+msgstr ""
+
+#: src/plugins/subtitle_search/api.rs:307
+msgid "OpenSubtitles rejected the API key or login"
+msgstr ""
+
+#: src/plugins/subtitle_search/api.rs:699
+msgid "OpenSubtitles sent an empty subtitle file"
+msgstr ""
+
+#: src/plugins/subtitle_search/api.rs:290
+msgid "OpenSubtitles: answer too large"
+msgstr ""
+
+#: src/plugins/subtitle_search/api.rs:310
+msgid "OpenSubtitles: daily download limit reached"
+msgstr ""
+
+#: src/plugins/subtitle_search/api.rs:601
+msgid "OpenSubtitles: login failed"
+msgstr ""
+
+#: src/plugins/subtitle_search/api.rs:291
+msgid "OpenSubtitles: network error"
+msgstr ""
+
+#: src/plugins/subtitle_search/api.rs:311
+msgid "OpenSubtitles: too many requests, try again later"
+msgstr ""
+
+#: src/plugins/subtitle_search/api.rs:288
+msgid "OpenSubtitles: unexpected redirect"
+msgstr ""
+
+#: src/plugins/subtitle_search/api.rs:447
+#: src/plugins/subtitle_search/api.rs:577
+msgid "OpenSubtitles: unreadable answer"
+msgstr ""
+
+#: src/plugins/subtitle_search/api.rs:309
+msgid "OpenSubtitles: {} (check the API key and login)"
 msgstr ""
 
 #: ui/overlays/notices.slint:11
@@ -3220,6 +3825,10 @@ msgstr ""
 
 #: src/settings/rows.rs:1019
 msgid "Order"
+msgstr ""
+
+#: ui/plugins/subtitles.slint:254
+msgid "Other codes…"
 msgstr ""
 
 #: src/settings/rows.rs:1376
@@ -3281,6 +3890,10 @@ msgstr ""
 msgid "Passthrough"
 msgstr ""
 
+#: src/plugins/subtitle_search/mod.rs:626
+msgid "Password (optional)"
+msgstr ""
+
 #: ui/streams.slint:212
 msgid "Paste a URL or search"
 msgstr ""
@@ -3329,8 +3942,16 @@ msgstr ""
 msgid "Pausing in {}"
 msgstr ""
 
+#: src/plugins/skip_intro/plugin.rs:31
+msgid "Per category or source"
+msgstr ""
+
 #: src/settings/rows.rs:1042
 msgid "Per-show presets"
+msgstr ""
+
+#: src/plugins/skip_intro/plugin.rs:51
+msgid "Per-show ranges"
 msgstr ""
 
 #: src/config.rs:761
@@ -3349,7 +3970,7 @@ msgstr ""
 msgid "Phone remote control"
 msgstr ""
 
-#: src/settings/extensions.rs:239
+#: src/settings/extensions.rs:279
 msgid "Pick up scripts added since Vivi started."
 msgstr ""
 
@@ -3358,7 +3979,16 @@ msgid "Picture"
 msgstr ""
 
 #: src/config.rs:743
+#: ui/plugins/lyrics.slint:459
 msgid "Plain"
+msgstr ""
+
+#: src/plugins/lyrics/plugin.rs:41
+msgid "Plain lyrics"
+msgstr ""
+
+#: src/plugins/lyrics/mod.rs:519
+msgid "Plain lyrics have no timing to shift"
 msgstr ""
 
 #: ui/toolbar.slint:302
@@ -3451,6 +4081,10 @@ msgstr ""
 msgid "Player bar icons"
 msgstr ""
 
+#: src/plugins/contrib.rs:408
+msgid "Player side drawer"
+msgstr ""
+
 #: src/status.rs:184
 msgid "Playing at {}"
 msgstr ""
@@ -3486,11 +4120,11 @@ msgstr ""
 msgid "Playlists"
 msgstr ""
 
-#: src/settings/extensions.rs:285
+#: src/settings/extensions.rs:325
 msgid "Plugin catalog"
 msgstr ""
 
-#: src/settings/extensions.rs:421
+#: src/settings/extensions.rs:461
 msgid "Plugin catalog on the web"
 msgstr ""
 
@@ -3508,6 +4142,10 @@ msgstr ""
 msgid "Plugins that can notify (for example when a download finishes) show a system notification. Off: the message shows in the player instead."
 msgstr ""
 
+#: src/plugins/subtitle_search/mod.rs:64
+msgid "Polish"
+msgstr ""
+
 #: src/fx.rs:75
 msgid "Pop"
 msgstr ""
@@ -3520,16 +4158,20 @@ msgstr ""
 msgid "Popup"
 msgstr ""
 
+#: src/plugins/subtitle_search/mod.rs:63
+msgid "Portuguese (BR)"
+msgstr ""
+
 #: src/settings/rows.rs:729
 #: ui/panel.slint:624
 msgid "Position"
 msgstr ""
 
-#: src/extwin.rs:262
+#: src/extwin.rs:242
 msgid "Position in Sources"
 msgstr ""
 
-#: src/extwin.rs:281
+#: src/extwin.rs:261
 msgid "Position on Home"
 msgstr ""
 
@@ -3576,8 +4218,20 @@ msgstr ""
 msgid "Press ? or Esc to close · also in Settings → Controls → Keyboard Shortcuts"
 msgstr ""
 
+#: src/plugins/skip_intro/plugin.rs:59
+msgid "Press once at the start of the intro (or credits) and again at its end."
+msgstr ""
+
 #: src/settings/rows.rs:1265
 msgid "Prevent clipping"
+msgstr ""
+
+#: src/plugins/subtitle_search/mod.rs:876
+msgid "Preview ready{}"
+msgstr ""
+
+#: ui/plugins/subtitles.slint:283
+msgid "Preview text (uses one download)"
 msgstr ""
 
 #: src/tray.rs:87
@@ -3593,6 +4247,10 @@ msgstr ""
 
 #: src/mouse.rs:20
 msgid "Previous in queue"
+msgstr ""
+
+#: src/viz/mod.rs:183
+msgid "Previous visualizer mode"
 msgstr ""
 
 #: src/settings/mod.rs:61
@@ -3684,6 +4342,18 @@ msgstr ""
 msgid "Radio & TV"
 msgstr ""
 
+#: src/plugins/lyrics/plugin.rs:37
+msgid "Radio lyrics"
+msgstr ""
+
+#: src/plugins/skip_intro/plugin.rs:146
+msgid "Range starts at {}; mark again at its end"
+msgstr ""
+
+#: src/plugins/subtitle_search/mod.rs:171
+msgid "Rating: {rating} / 10 ({votes})"
+msgstr ""
+
 #: ui/filters.slint:496
 msgid "Ratio"
 msgstr ""
@@ -3719,7 +4389,7 @@ msgstr ""
 msgid "Recently played"
 msgstr ""
 
-#: src/settings/extensions.rs:410
+#: src/settings/extensions.rs:450
 msgid "Recommended"
 msgstr ""
 
@@ -3755,6 +4425,10 @@ msgstr ""
 
 #: ui/filters.slint:494
 msgid "Release"
+msgstr ""
+
+#: src/plugins/subtitle_search/mod.rs:157
+msgid "Release: {}"
 msgstr ""
 
 #: src/settings/rows.rs:747
@@ -3891,13 +4565,17 @@ msgstr ""
 msgid "Report a bug"
 msgstr ""
 
+#: src/plugins/subtitle_search/mod.rs:610
+msgid "Required. Create a free consumer key at opensubtitles.com/consumers."
+msgstr ""
+
 #: src/settings/extensions.rs:84
-#: src/settings/extensions.rs:240
+#: src/settings/extensions.rs:280
 #: src/settings/rows.rs:369
 msgid "Rescan"
 msgstr ""
 
-#: src/settings/extensions.rs:238
+#: src/settings/extensions.rs:278
 msgid "Rescan scripts"
 msgstr ""
 
@@ -3919,6 +4597,10 @@ msgstr ""
 
 #: ui/panel.slint:606
 msgid "Reset offset"
+msgstr ""
+
+#: ui/plugins/lyrics.slint:414
+msgid "Reset pick"
 msgstr ""
 
 #: src/settings/rows.rs:1113
@@ -3996,11 +4678,19 @@ msgstr ""
 msgid "Right"
 msgstr ""
 
+#: src/plugins/contrib.rs:405
+msgid "Right-click on a library item"
+msgstr ""
+
+#: src/plugins/contrib.rs:406
+msgid "Right-click on the player"
+msgstr ""
+
 #: src/fx.rs:83
 msgid "Rock"
 msgstr ""
 
-#: src/settings/extensions.rs:184
+#: src/settings/extensions.rs:224
 msgid "Roll back"
 msgstr ""
 
@@ -4021,6 +4711,10 @@ msgstr ""
 msgid "Run"
 msgstr ""
 
+#: src/plugins/subtitle_search/mod.rs:67
+msgid "Russian"
+msgstr ""
+
 #: src/settings/rows.rs:720
 msgid "S is ⅓ of the row, M is ⅔, L is full width."
 msgstr ""
@@ -4039,8 +4733,18 @@ msgstr ""
 #: ui/dialogs.slint:206
 #: ui/panel.slint:279
 #: ui/panel.slint:757
+#: ui/plugins/subtitles.slint:327
+#: ui/plugins/subtitles.slint:328
 #: ui/toolbar.slint:384
 msgid "Save"
+msgstr ""
+
+#: ui/plugins/lyrics.slint:416
+msgid "Save .lrc"
+msgstr ""
+
+#: src/plugins/lyrics/plugin.rs:31
+msgid "Save .lrc next to the song"
 msgstr ""
 
 #: src/settings/rows.rs:454
@@ -4062,6 +4766,11 @@ msgstr ""
 
 #: ui/panel.slint:663
 msgid "Save chapters…"
+msgstr ""
+
+#: src/plugins/subtitle_search/mod.rs:629
+#: ui/plugins/subtitles.slint:319
+msgid "Save next to the video"
 msgstr ""
 
 #: ui/panel.slint:188
@@ -4104,7 +4813,15 @@ msgstr ""
 msgid "Saved to {}"
 msgstr ""
 
-#: src/libview.rs:1035
+#: src/plugins/skip_intro/plugin.rs:167
+msgid "Saved {start}–{end} for “{show}”"
+msgstr ""
+
+#: src/plugins/lyrics/mod.rs:563
+msgid "Saved {}"
+msgstr ""
+
+#: src/libview.rs:1038
 msgid "Saved “{}” to Playlists"
 msgstr ""
 
@@ -4121,7 +4838,7 @@ msgstr ""
 msgid "Scanning…"
 msgstr ""
 
-#: src/settings/extensions.rs:232
+#: src/settings/extensions.rs:272
 msgid "Scripts folder"
 msgstr ""
 
@@ -4138,6 +4855,9 @@ msgstr ""
 msgid "Scrolling down raises the volume or speed and seeks forward."
 msgstr ""
 
+#: ui/plugins/lyrics.slint:412
+#: ui/plugins/lyrics.slint:507
+#: ui/plugins/subtitles.slint:245
 #: ui/settings.slint:388
 #: ui/settings.slint:434
 msgid "Search"
@@ -4148,9 +4868,25 @@ msgstr ""
 msgid "Search (Ctrl+F)"
 msgstr ""
 
+#: src/plugins/lyrics/mod.rs:739
+msgid "Search failed: {}"
+msgstr ""
+
 #: ui/library.slint:831
 #: ui/panel.slint:695
 msgid "Search library"
+msgstr ""
+
+#: src/plugins/lyrics/plugin.rs:21
+msgid "Search lyrics online (LRCLIB)"
+msgstr ""
+
+#: ui/plugins/lyrics.slint:371
+msgid "Search lyrics…"
+msgstr ""
+
+#: src/plugins/subtitle_search/mod.rs:604
+msgid "Search online…"
 msgstr ""
 
 #: ui/settings.slint:388
@@ -4158,8 +4894,31 @@ msgstr ""
 msgid "Search settings"
 msgstr ""
 
+#: src/plugins/subtitle_search/mod.rs:605
+#: src/plugins/subtitle_search/mod.rs:606
+msgid "Search subtitles online"
+msgstr ""
+
 #: src/keymap.rs:170
 msgid "Search the library"
+msgstr ""
+
+#: ui/plugins/lyrics.slint:507
+#: ui/plugins/subtitles.slint:245
+msgid "Searching"
+msgstr ""
+
+#: src/plugins/lyrics/mod.rs:259
+#: src/plugins/lyrics/mod.rs:668
+msgid "Searching LRCLIB…"
+msgstr ""
+
+#: src/plugins/subtitle_search/mod.rs:511
+msgid "Searching OpenSubtitles by file hash…"
+msgstr ""
+
+#: src/plugins/subtitle_search/mod.rs:513
+msgid "Searching OpenSubtitles…"
 msgstr ""
 
 #: ui/panel.slint:488
@@ -4224,12 +4983,32 @@ msgstr ""
 msgid "Select Files"
 msgstr ""
 
+#: ui/plugins/lyrics.slint:534
+msgid "Select a result to preview its lyrics."
+msgstr ""
+
+#: ui/plugins/subtitles.slint:279
+msgid "Select a result to see its details. Exact matches were made for this very file and need no syncing."
+msgstr ""
+
+#: src/plugins/subtitle_search/mod.rs:454
+msgid "Select a subtitle first"
+msgstr ""
+
 #: src/sublocal.rs:236
 msgid "Select at least one subtitle file"
 msgstr ""
 
 #: ui/onboarding.slint:136
 msgid "Select your preferred theme and color."
+msgstr ""
+
+#: src/plugins/lyrics/plugin.rs:22
+msgid "Sends artist, title, album and duration to lrclib.net (radio: the stream title). Results are cached; songs not found are asked again after a week."
+msgstr ""
+
+#: src/viz/mod.rs:192
+msgid "Sensitivity"
 msgstr ""
 
 #: ui/filters.slint:475
@@ -4330,7 +5109,7 @@ msgstr ""
 msgid "Show in File Explorer"
 msgstr ""
 
-#: src/extwin.rs:256
+#: src/extwin.rs:236
 msgid "Show in Sources"
 msgstr ""
 
@@ -4338,7 +5117,7 @@ msgstr ""
 msgid "Show in folder"
 msgstr ""
 
-#: src/extwin.rs:275
+#: src/extwin.rs:255
 msgid "Show on Home"
 msgstr ""
 
@@ -4358,7 +5137,7 @@ msgstr ""
 msgid "Show the picture in this shape. Automatic uses the video's own."
 msgstr ""
 
-#: src/extwin.rs:276
+#: src/extwin.rs:256
 msgid "Show this plugin's widgets on the Home screen."
 msgstr ""
 
@@ -4378,6 +5157,10 @@ msgstr ""
 msgid "Show {}"
 msgstr ""
 
+#: src/plugins/skip_intro/plugin.rs:44
+msgid "Shows skipped automatically"
+msgstr ""
+
 #: src/menus.rs:223
 #: src/menus.rs:476
 #: src/menus.rs:540
@@ -4393,12 +5176,16 @@ msgstr ""
 msgid "Side drawer"
 msgstr ""
 
-#: src/palette.rs:80
+#: src/palette.rs:81
 msgid "Side drawer: {}"
 msgstr ""
 
-#: src/extwin.rs:253
+#: src/extwin.rs:233
 msgid "Sidebar"
+msgstr ""
+
+#: src/plugins/contrib.rs:401
+msgid "Sidebar → Sources"
 msgstr ""
 
 #: src/menus.rs:630
@@ -4414,7 +5201,7 @@ msgstr ""
 msgid "Single-tone"
 msgstr ""
 
-#: src/libview.rs:1975
+#: src/libview.rs:1978
 #: src/settings/rows.rs:719
 #: ui/filters.slint:507
 #: ui/library.slint:616
@@ -4436,12 +5223,40 @@ msgstr ""
 msgid "Skip"
 msgstr ""
 
+#: src/plugins/skip_intro/plugin.rs:9
+msgid "Skip Intro & Credits"
+msgstr ""
+
+#: src/plugins/skip_intro/plugin.rs:19
+msgid "Skip automatically"
+msgstr ""
+
 #: src/keymap.rs:212
 msgid "Skip intro, credits or segment (the Skip button)"
 msgstr ""
 
+#: src/plugins/skip_intro/plugin.rs:13
+msgid "Skip segment"
+msgstr ""
+
 #: src/settings/rows.rs:1517
 msgid "Skip the H.264 loop filter"
+msgstr ""
+
+#: src/plugins/skip_intro/mod.rs:328
+msgid "Skip undone: playing the {}"
+msgstr ""
+
+#: src/plugins/skip_intro/mod.rs:213
+msgid "Skip {}"
+msgstr ""
+
+#: src/plugins/skip_intro/mod.rs:255
+msgid "Skipped {}"
+msgstr ""
+
+#: src/plugins/skip_intro/mod.rs:223
+msgid "Skipped {} · Undo"
 msgstr ""
 
 #: ui/panel.slint:450
@@ -4475,6 +5290,14 @@ msgstr ""
 
 #: src/settings/schema.rs:56
 msgid "Slightly transparent"
+msgstr ""
+
+#: src/viz/mod.rs:56
+msgid "Slow"
+msgstr ""
+
+#: src/plugins/lyrics/plugin.rs:51
+msgid "Small"
 msgstr ""
 
 #: src/libview.rs:722
@@ -4513,9 +5336,13 @@ msgstr ""
 msgid "Solid"
 msgstr ""
 
+#: ui/plugins/lyrics.slint:504
+msgid "Song title"
+msgstr ""
+
 #: src/libview.rs:552
 #: src/libview.rs:585
-#: src/libview.rs:1963
+#: src/libview.rs:1966
 msgid "Songs"
 msgstr ""
 
@@ -4527,7 +5354,7 @@ msgstr ""
 msgid "Sort by name"
 msgstr ""
 
-#: src/extwin.rs:420
+#: src/extwin.rs:399
 #: ui/panel.slint:485
 msgid "Source"
 msgstr ""
@@ -4541,9 +5368,17 @@ msgid "Source: {}"
 msgstr ""
 
 #: src/home.rs:143
-#: src/palette.rs:109
+#: src/palette.rs:110
 #: ui/extensions.slint:88
 msgid "Sources"
+msgstr ""
+
+#: src/plugins/subtitle_search/mod.rs:59
+msgid "Spanish"
+msgstr ""
+
+#: src/viz/mod.rs:214
+msgid "Spectrum, Bars style: the falling peak caps as glowing LED blocks instead of thin lines."
 msgstr ""
 
 #: src/mouse.rs:31
@@ -4654,11 +5489,15 @@ msgstr ""
 msgid "Streams"
 msgstr ""
 
+#: src/plugins/contrib.rs:416
+msgid "Streams hub → Music"
+msgstr ""
+
 #: ui/streams.slint:282
 msgid "Streams you play show here: radio, TV, links you paste and music services."
 msgstr ""
 
-#: src/palette.rs:71
+#: src/palette.rs:72
 msgid "Streams: Music → {}"
 msgstr ""
 
@@ -4685,6 +5524,10 @@ msgstr ""
 
 #: src/menus.rs:180
 msgid "Subtitle"
+msgstr ""
+
+#: src/plugins/subtitle_search/mod.rs:600
+msgid "Subtitle Search"
 msgstr ""
 
 #: src/menus.rs:315
@@ -4716,6 +5559,10 @@ msgstr ""
 msgid "Subtitle delay {} s"
 msgstr ""
 
+#: src/plugins/subtitle_search/api.rs:687
+msgid "Subtitle download failed (HTTP {})"
+msgstr ""
+
 #: ui/panel.slint:629
 msgid "Subtitle font"
 msgstr ""
@@ -4740,6 +5587,10 @@ msgstr ""
 msgid "Subtitle offset ±0.1 s (Shift: 1 s), per file"
 msgstr ""
 
+#: src/plugins/subtitle_search/mod.rs:728
+msgid "Subtitle pick forgotten for this file"
+msgstr ""
+
 #: src/app/panel.rs:221
 #: src/settings/mod.rs:69
 #: ui/panel.slint:398
@@ -4753,6 +5604,14 @@ msgid_plural "Subtitles assigned to {n} videos"
 msgstr[0] ""
 msgstr[1] ""
 
+#: src/plugins/subtitle_search/mod.rs:403
+msgid "Subtitles loaded{}"
+msgstr ""
+
+#: src/plugins/contrib.rs:402
+msgid "Subtitles menu"
+msgstr ""
+
 #: src/settings/rows.rs:693
 msgid "Suggest seek-bar frame previews"
 msgstr ""
@@ -4765,12 +5624,26 @@ msgstr ""
 msgid "Sync"
 msgstr ""
 
+#: ui/plugins/lyrics.slint:20
+#: ui/plugins/lyrics.slint:119
+#: ui/plugins/lyrics.slint:326
+msgid "Sync lyrics to this line: "
+msgstr ""
+
+#: ui/plugins/lyrics.slint:459
+msgid "Synced"
+msgstr ""
+
+#: src/plugins/lyrics/plugin.rs:10
+msgid "Synced lyrics as a karaoke overlay, a full-screen karaoke view with word highlight or a side-drawer list, from your pick, a .lrc file, the file's tags or LRCLIB; click a line to jump there, per-track timing offset, save as .lrc or embed, radio lyrics by stream title, instrumental tracks recognised."
+msgstr ""
+
 #: ui/panel.slint:552
 #: ui/panel.slint:610
 msgid "Synchronization"
 msgstr ""
 
-#: src/libview.rs:1635
+#: src/libview.rs:1638
 msgid "Syncing “{}”…"
 msgstr ""
 
@@ -4811,6 +5684,7 @@ msgstr ""
 msgid "Techno"
 msgstr ""
 
+#: src/plugins/lyrics/plugin.rs:60
 #: ui/panel.slint:471
 #: ui/panel.slint:588
 msgid "Text"
@@ -4832,6 +5706,10 @@ msgstr ""
 msgid "Text opacity"
 msgstr ""
 
+#: src/plugins/lyrics/plugin.rs:47
+msgid "Text size"
+msgstr ""
+
 #: src/settings/rows.rs:1354
 msgid "Text subtitles only; styled (ASS) subtitles keep their own look."
 msgstr ""
@@ -4848,8 +5726,12 @@ msgstr ""
 msgid "The bars stay while you read the seek bar or a button's tooltip."
 msgstr ""
 
-#: src/settings/extensions.rs:318
+#: src/settings/extensions.rs:358
 msgid "The catalog has not been downloaded yet. Press Check now."
+msgstr ""
+
+#: src/plugins/skip_intro/plugin.rs:177
+msgid "The end must be after the start"
 msgstr ""
 
 #: src/downloads.rs:808
@@ -4857,7 +5739,7 @@ msgstr ""
 msgid "The extension that made this download is off"
 msgstr ""
 
-#: src/libview.rs:1631
+#: src/libview.rs:1634
 msgid "The extension that made this playlist is off"
 msgstr ""
 
@@ -4893,6 +5775,14 @@ msgstr ""
 msgid "The sleep timer (side panel → Playback) lowers the volume over this many seconds, then pauses and restores it. Off pauses at once."
 msgstr ""
 
+#: src/viz/mod.rs:244
+msgid "The visualizer shows while music or radio (no video) plays"
+msgstr ""
+
+#: src/plugins/skip_intro/mod.rs:373
+msgid "The {kind} of “{show}” will be skipped automatically (Settings → Skip Intro & Credits)"
+msgstr ""
+
 #: src/plugins/packages.rs:224
 msgid "The {name} plugin is deprecated: built into Vivi {version}"
 msgstr ""
@@ -4903,6 +5793,10 @@ msgstr ""
 
 #: src/settings/rows.rs:484
 msgid "Theme"
+msgstr ""
+
+#: src/viz/mod.rs:40
+msgid "Theme accent"
 msgstr ""
 
 #: ui/dialogs.slint:157
@@ -4954,12 +5848,28 @@ msgstr ""
 msgid "Timing Offset"
 msgstr ""
 
+#: ui/plugins/lyrics.slint:503
+msgid "Title"
+msgstr ""
+
 #: src/menus.rs:47
 msgid "Title A-Z"
 msgstr ""
 
 #: src/menus.rs:48
 msgid "Title Z-A"
+msgstr ""
+
+#: ui/plugins/subtitles.slint:240
+msgid "Title, episode, or IMDb id (tt0133093)"
+msgstr ""
+
+#: ui/plugins/subtitles.slint:220
+msgid "To This File"
+msgstr ""
+
+#: ui/plugins/subtitles.slint:220
+msgid "To This Folder"
 msgstr ""
 
 #: ui/panel.slint:522
@@ -4986,11 +5896,11 @@ msgstr ""
 msgid "Top this week, Most played and the other smart playlists start over. Your files and playlists are not touched."
 msgstr ""
 
-#: src/libview.rs:1929
+#: src/libview.rs:1932
 msgid "Total length"
 msgstr ""
 
-#: src/libview.rs:1928
+#: src/libview.rs:1931
 msgid "Total size"
 msgstr ""
 
@@ -4999,7 +5909,7 @@ msgid "Total time"
 msgstr ""
 
 #: src/config.rs:805
-#: src/libview.rs:1987
+#: src/libview.rs:1990
 #: ui/panel.slint:538
 #: ui/panel.slint:570
 msgid "Track"
@@ -5025,6 +5935,14 @@ msgstr ""
 msgid "Transparent"
 msgstr ""
 
+#: src/plugins/contrib.rs:411
+msgid "Tray menu"
+msgstr ""
+
+#: ui/plugins/subtitles.slint:113
+msgid "Trusted"
+msgstr ""
+
 #: ui/settings.slint:468
 msgid "Try a different search, or browse a category in the sidebar."
 msgstr ""
@@ -5035,6 +5953,10 @@ msgstr ""
 
 #: ui/filters.slint:27
 msgid "Turbo"
+msgstr ""
+
+#: src/plugins/subtitle_search/mod.rs:66
+msgid "Turkish"
 msgstr ""
 
 #: ui/extensions.slint:155
@@ -5054,7 +5976,7 @@ msgstr ""
 msgid "Two-tone"
 msgstr ""
 
-#: src/libview.rs:1969
+#: src/libview.rs:1972
 msgid "Type"
 msgstr ""
 
@@ -5074,8 +5996,16 @@ msgstr ""
 msgid "URL history"
 msgstr ""
 
+#: src/plugins/subtitle_search/mod.rs:58
+msgid "Ukrainian"
+msgstr ""
+
 #: src/settings/schema.rs:119
 msgid "Ukrainian (KOI8-U)"
+msgstr ""
+
+#: src/plugins/skip_intro/plugin.rs:14
+msgid "Undo last skip"
 msgstr ""
 
 #: src/keymap.rs:213
@@ -5088,9 +6018,9 @@ msgstr ""
 
 #: src/extwin.rs:126
 #: src/extwin.rs:129
-#: src/settings/extensions.rs:187
-#: src/settings/extensions.rs:363
-#: src/settings/extensions.rs:368
+#: src/settings/extensions.rs:227
+#: src/settings/extensions.rs:403
+#: src/settings/extensions.rs:408
 msgid "Uninstall"
 msgstr ""
 
@@ -5110,12 +6040,20 @@ msgstr ""
 msgid "Uninstall…"
 msgstr ""
 
+#: src/plugins/skip_intro/mod.rs:218
+msgid "Unmute {}"
+msgstr ""
+
+#: src/plugins/skip_intro/mod.rs:317
+msgid "Unmuted: the segment plays with sound"
+msgstr ""
+
 #: src/menus.rs:43
 msgid "Unwatched First"
 msgstr ""
 
-#: src/settings/extensions.rs:178
-#: src/settings/extensions.rs:363
+#: src/settings/extensions.rs:218
+#: src/settings/extensions.rs:403
 msgid "Update"
 msgstr ""
 
@@ -5131,12 +6069,37 @@ msgstr ""
 msgid "Updates available: {}"
 msgstr ""
 
+#: src/plugins/subtitle_search/mod.rs:196
+msgid "Uploaded by {user} on {date}"
+msgstr ""
+
+#: src/plugins/subtitle_search/mod.rs:200
+msgid "Uploaded by {}"
+msgstr ""
+
+#: src/plugins/subtitle_search/mod.rs:201
+msgid "Uploaded on {}"
+msgstr ""
+
 #: ui/panel.slint:662
 msgid "Use as chapters"
 msgstr ""
 
+#: ui/plugins/lyrics.slint:547
+#: ui/plugins/lyrics.slint:548
+msgid "Use lyrics"
+msgstr ""
+
+#: ui/plugins/lyrics.slint:544
+msgid "Use plain text"
+msgstr ""
+
 #: src/settings/rows.rs:1498
 msgid "User agent"
+msgstr ""
+
+#: src/plugins/subtitle_search/mod.rs:621
+msgid "Username (optional)"
 msgstr ""
 
 #: src/settings/schema.rs:87
@@ -5151,7 +6114,7 @@ msgstr ""
 msgid "Version"
 msgstr ""
 
-#: src/settings/extensions.rs:167
+#: src/settings/extensions.rs:207
 msgid "Version {}"
 msgstr ""
 
@@ -5178,6 +6141,10 @@ msgstr ""
 
 #: src/menus.rs:273
 msgid "Video Adjustments…"
+msgstr ""
+
+#: src/plugins/contrib.rs:404
+msgid "Video menu"
 msgstr ""
 
 #: src/settings/schema.rs:90
@@ -5268,12 +6235,16 @@ msgstr ""
 msgid "Warnings"
 msgstr ""
 
-#: src/libview.rs:1991
+#: src/libview.rs:1994
 msgid "Watched"
 msgstr ""
 
 #: src/menus.rs:44
 msgid "Watched First"
+msgstr ""
+
+#: src/viz/mod.rs:206
+msgid "Waterfall speed"
 msgstr ""
 
 #: src/config.rs:742
@@ -5340,8 +6311,12 @@ msgstr ""
 msgid "What's new"
 msgstr ""
 
-#: src/settings/extensions.rs:387
+#: src/settings/extensions.rs:427
 msgid "What's new: {}"
+msgstr ""
+
+#: src/plugins/subtitle_search/mod.rs:636
+msgid "When a local video opens without subtitles in your languages, load the most downloaded subtitle made for that exact file (hash match). Uses one download per new file."
 msgstr ""
 
 #: src/settings/rows.rs:681
@@ -5416,6 +6391,11 @@ msgstr ""
 msgid "Your library is empty"
 msgstr ""
 
+#: src/plugins/lyrics/sources.rs:20
+#: ui/plugins/subtitles.slint:110
+msgid "Your pick"
+msgstr ""
+
 #: ui/panel.slint:604
 msgid "Z / X or Alt+Z / X ±0.1 s, Shift ±1 s"
 msgstr ""
@@ -5429,8 +6409,16 @@ msgstr ""
 msgid "album"
 msgstr ""
 
+#: src/plugins/contrib.rs:374
+msgid "audio"
+msgstr ""
+
 #: src/plugins/packages.rs:53
 msgid "connect to the internet"
+msgstr ""
+
+#: src/plugins/skip_intro/mod.rs:103
+msgid "credits"
 msgstr ""
 
 #: ui/filters.slint:371
@@ -5462,21 +6450,56 @@ msgstr ""
 msgid "e.g., https://www.example.com/stream.avi"
 msgstr ""
 
+#: src/plugins/skip_intro/plugin.rs:163
+msgid "end"
+msgstr ""
+
 #: ui/library.slint:568
 #: ui/library.slint:574
 msgid "full"
 msgstr ""
 
-#: src/settings/extensions.rs:260
+#: src/plugins/subtitle_search/mod.rs:184
+msgid "hearing impaired (sound descriptions)"
+msgstr ""
+
+#: src/plugins/subtitle_search/files.rs:28
+msgid "in the cache"
+msgstr ""
+
+#: ui/plugins/lyrics.slint:119
+#: ui/plugins/lyrics.slint:132
+#: ui/plugins/lyrics.slint:326
+#: ui/plugins/lyrics.slint:339
+msgid "instrumental"
+msgstr ""
+
+#: src/plugins/skip_intro/mod.rs:102
+msgid "intro"
+msgstr ""
+
+#: src/settings/extensions.rs:300
 msgid "just now"
 msgstr ""
 
-#: src/settings/extensions.rs:205
+#: src/plugins/contrib.rs:371
+msgid "local files"
+msgstr ""
+
+#: src/plugins/subtitle_search/mod.rs:190
+msgid "machine translated"
+msgstr ""
+
+#: src/plugins/subtitle_search/mod.rs:181
+msgid "matches this exact file (hash)"
+msgstr ""
+
+#: src/settings/extensions.rs:245
 msgid "mpv Scripts"
 msgstr ""
 
-#: src/extwin.rs:409
-#: src/settings/extensions.rs:217
+#: src/extwin.rs:388
+#: src/settings/extensions.rs:257
 msgid "mpv script"
 msgstr ""
 
@@ -5488,7 +6511,7 @@ msgstr ""
 msgid "mpv stats overlay"
 msgstr ""
 
-#: src/settings/extensions.rs:276
+#: src/settings/extensions.rs:316
 msgid "never"
 msgstr ""
 
@@ -5496,7 +6519,11 @@ msgstr ""
 msgid "pacman package"
 msgstr ""
 
-#: src/settings/extensions.rs:182
+#: src/plugins/lyrics/mod.rs:245
+msgid "plain"
+msgstr ""
+
+#: src/settings/extensions.rs:222
 msgid "previous {}"
 msgstr ""
 
@@ -5506,6 +6533,22 @@ msgstr ""
 
 #: src/plugins/packages.rs:58
 msgid "run other programs"
+msgstr ""
+
+#: src/plugins/subtitle_search/files.rs:26
+msgid "saved next to the video"
+msgstr ""
+
+#: src/plugins/skip_intro/plugin.rs:32
+msgid "skip, ask or off; overrides the rest. Categories: intro, credits and the ones extensions send (sponsor, selfpromo, outro, filler, …). Sources: chapters, show, or an extension id (sponsorblock). Both: sponsorblock:intro=off."
+msgstr ""
+
+#: src/plugins/contrib.rs:372
+msgid "streams"
+msgstr ""
+
+#: src/plugins/lyrics/mod.rs:249
+msgid "synced"
 msgstr ""
 
 #: src/about.rs:142
@@ -5521,8 +6564,16 @@ msgstr ""
 msgid "track"
 msgstr ""
 
+#: src/plugins/subtitle_search/mod.rs:187
+msgid "trusted uploader"
+msgstr ""
+
 #: src/about.rs:240
 msgid "unknown"
+msgstr ""
+
+#: src/plugins/contrib.rs:373
+msgid "video"
 msgstr ""
 
 #: ui/about.slint:64
@@ -5539,6 +6590,14 @@ msgstr ""
 
 #: src/about.rs:418
 msgid "v{current} is the latest release ({latest})."
+msgstr ""
+
+#: src/plugins/contrib.rs:391
+msgid "when the plugin offers it"
+msgstr ""
+
+#: src/plugins/lyrics/mod.rs:247
+msgid "word-synced"
 msgstr ""
 
 #: src/downloads.rs:618
@@ -5559,6 +6618,14 @@ msgstr ""
 
 #: src/mini.rs:177
 msgid "{items} · {m}m"
+msgstr ""
+
+#: src/plugins/subtitle_search/files.rs:33
+msgid "{lang} · {where}"
+msgstr ""
+
+#: src/extwin.rs:209
+msgid "{line} ({when})"
 msgstr ""
 
 #: src/downloads.rs:584
@@ -5601,15 +6668,28 @@ msgid_plural "{n} bookmarks cleared"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/settings/extensions.rs:271
+#: src/settings/extensions.rs:311
 msgid "{n} day ago"
 msgid_plural "{n} days ago"
 msgstr[0] ""
 msgstr[1] ""
 
+#: src/plugins/subtitle_search/mod.rs:160
 #: ui/library.slint:815
 msgid "{n} download"
 msgid_plural "{n} downloads"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/plugins/subtitle_search/mod.rs:865
+msgid "{n} download left today"
+msgid_plural "{n} downloads left today"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/plugins/subtitle_search/mod.rs:808
+msgid "{n} exact match for this file · searching by name…"
+msgid_plural "{n} exact matches for this file · searching by name…"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -5621,12 +6701,18 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: src/libview.rs:710
-#: src/libview.rs:742
+#: src/libview.rs:745
 #: src/mini.rs:169
 #: ui/library.slint:815
 #: ui/panel.slint:460
 msgid "{n} item"
 msgid_plural "{n} items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/plugins/subtitle_search/mod.rs:826
+msgid "{n} matches this exact file"
+msgid_plural "{n} match this exact file"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -5648,15 +6734,33 @@ msgid_plural "{n} plugin updates available"
 msgstr[0] ""
 msgstr[1] ""
 
+#: src/plugins/lyrics/mod.rs:726
+msgid "{n} result"
+msgid_plural "{n} results · synced first, then closest duration"
+msgstr[0] ""
+msgstr[1] ""
+
 #: src/libview.rs:605
 msgid "{n} song"
 msgid_plural "{n} songs"
 msgstr[0] ""
 msgstr[1] ""
 
+#: src/plugins/subtitle_search/mod.rs:825
+msgid "{n} subtitle"
+msgid_plural "{n} subtitles"
+msgstr[0] ""
+msgstr[1] ""
+
 #: src/sublocal.rs:244
 msgid "{n} subtitle file added"
 msgid_plural "{n} subtitle files added"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/plugins/subtitle_search/mod.rs:836
+msgid "{n} subtitle found"
+msgid_plural "{n} subtitles found"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -5667,6 +6771,24 @@ msgid_plural "{n} videos"
 msgstr[0] ""
 msgstr[1] ""
 
+#: src/plugins/subtitle_search/mod.rs:170
+msgid "{n} vote"
+msgid_plural "{n} votes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/extwin.rs:201
+msgid "{point}: {label}"
+msgstr ""
+
+#: src/plugins/lyrics/mod.rs:251
+msgid "{source} · {kind}"
+msgstr ""
+
+#: src/plugins/subtitle_search/mod.rs:831
+msgid "{total} · {matched}"
+msgstr ""
+
 #: ui/extensions.slint:116
 #: ui/settings.slint:445
 msgid "{} Settings"
@@ -5676,7 +6798,7 @@ msgstr ""
 msgid "{} asks for permissions: review and allow"
 msgstr ""
 
-#: src/settings/extensions.rs:176
+#: src/settings/extensions.rs:216
 msgid "{} available"
 msgstr ""
 
@@ -5692,7 +6814,11 @@ msgstr ""
 msgid "{} failed"
 msgstr ""
 
-#: src/settings/extensions.rs:267
+#: ui/plugins/subtitles.slint:112
+msgid "{} fps"
+msgstr ""
+
+#: src/settings/extensions.rs:307
 msgid "{} h ago"
 msgstr ""
 
@@ -5712,7 +6838,7 @@ msgstr ""
 msgid "{} min"
 msgstr ""
 
-#: src/settings/extensions.rs:263
+#: src/settings/extensions.rs:303
 msgid "{} min ago"
 msgstr ""
 
@@ -5794,7 +6920,7 @@ msgstr ""
 msgid "{}, {}% played, favorite"
 msgstr ""
 
-#: src/settings/extensions.rs:339
+#: src/settings/extensions.rs:379
 msgid "{}. Plugins run as mpv scripts with your user's rights; install only ones you trust."
 msgstr ""
 
@@ -5811,7 +6937,7 @@ msgstr ""
 msgid "{}s left"
 msgstr ""
 
-#: src/libview.rs:1030
+#: src/libview.rs:1033
 msgid "“{}” is empty"
 msgstr ""
 
@@ -5820,6 +6946,10 @@ msgid "↑ ↓ select  ·  Enter run  ·  Esc close  ·  {n} command"
 msgid_plural "↑ ↓ select  ·  Enter run  ·  Esc close  ·  {n} commands"
 msgstr[0] ""
 msgstr[1] ""
+
+#: ui/plugins/subtitles.slint:109
+msgid "✓ Exact match"
+msgstr ""
 
 #: ui/core/controls.slint:30
 msgctxt "toggle"

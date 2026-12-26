@@ -953,7 +953,10 @@ pub fn refresh() {
     }
     let names: Vec<(String, String, String)> = crate::plugins::manifests()
         .into_iter()
-        .map(|m| (m.id, m.name, m.icon))
+        .map(|m| {
+            let name = m.display_name().into_owned();
+            (m.id, name, m.icon)
+        })
         .collect();
     let line = summary_line(&jobs);
     crate::tray::set_downloads(&line);
@@ -986,9 +989,9 @@ pub fn refresh() {
         crate::plugins::contributions(crate::plugins::contrib::DOWNLOADS_ACTION)
             .into_iter()
             .map(|e| crate::ExtAction {
+                label: e.display_label().as_ref().into(),
                 id: e.id.into(),
                 title: e.command.into(),
-                label: e.label.into(),
             })
             .collect();
     g.set_actions(ModelRc::new(VecModel::from(acts)));
@@ -1000,7 +1003,7 @@ pub fn refresh() {
         url.as_ref()
             .map_or("".into(), |e| e.command.as_str().into()),
     );
-    g.set_url_label(url.map_or("".into(), |e| e.label.into()));
+    g.set_url_label(url.map_or("".into(), |e| e.display_label().as_ref().into()));
     for t in toasts {
         crate::plugins::toast(&a, &t);
     }

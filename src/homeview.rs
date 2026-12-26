@@ -220,7 +220,10 @@ fn cell(s: &Slot, a: &AppWindow, plugin: Option<&plugins::Contributed>, edit: bo
         } else {
             s.id.as_str().into()
         },
-        title: crate::i18n::tr_dyn(&s.title).as_ref().into(),
+        title: match plugin {
+            Some(e) => e.display_label().as_ref().into(),
+            None => crate::i18n::tr_dyn(&s.title).as_ref().into(),
+        },
         size: s.size.as_str().into(),
         width: width_label(s.span).into(),
         size_opts: strs(s.sizes.chars().map(|c| c.to_ascii_uppercase().to_string())),
@@ -239,7 +242,7 @@ fn cell(s: &Slot, a: &AppWindow, plugin: Option<&plugins::Contributed>, edit: bo
         let info = plugins::manifests()
             .into_iter()
             .find(|m| m.id == e.id)
-            .map(|m| m.description)
+            .map(|m| m.display_description().into_owned())
             .unwrap_or_default();
         let lc = live.clone().unwrap_or_default();
         let items = plugin_items(&e.id, &lc);

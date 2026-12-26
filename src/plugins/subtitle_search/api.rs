@@ -280,13 +280,15 @@ pub(crate) fn net_err(e: ureq::Error) -> String {
     use ureq::Error as E;
     match e {
         E::StatusCode(c) => api_err(c, ""),
-        E::Timeout(_) => "OpenSubtitles did not answer in time; try again".into(),
+        E::Timeout(_) => i18n::tr("OpenSubtitles did not answer in time; try again").into(),
         E::HostNotFound | E::ConnectionFailed | E::Io(_) => {
-            "Could not reach OpenSubtitles; check the internet connection".into()
+            i18n::tr("Could not reach OpenSubtitles; check the internet connection").into()
         }
-        E::TooManyRedirects | E::RedirectFailed => "OpenSubtitles: unexpected redirect".into(),
-        E::BodyExceedsLimit(_) => "OpenSubtitles: answer too large".into(),
-        _ => "OpenSubtitles: network error".into(),
+        E::TooManyRedirects | E::RedirectFailed => {
+            i18n::tr("OpenSubtitles: unexpected redirect").into()
+        }
+        E::BodyExceedsLimit(_) => i18n::tr("OpenSubtitles: answer too large").into(),
+        _ => i18n::tr("OpenSubtitles: network error").into(),
     }
 }
 
@@ -301,11 +303,13 @@ pub(crate) fn api_err(code: u16, body: &str) -> String {
         })
         .unwrap_or_default();
     match code {
-        401 | 403 if msg.is_empty() => "OpenSubtitles rejected the API key or login".into(),
-        401 | 403 => format!("OpenSubtitles: {msg} (check the API key and login)"),
-        406 if msg.is_empty() => "OpenSubtitles: daily download limit reached".into(),
-        429 => "OpenSubtitles: too many requests, try again later".into(),
-        _ if msg.is_empty() => format!("OpenSubtitles error {code}"),
+        401 | 403 if msg.is_empty() => {
+            i18n::tr("OpenSubtitles rejected the API key or login").into()
+        }
+        401 | 403 => i18n::tr1("OpenSubtitles: {} (check the API key and login)", msg),
+        406 if msg.is_empty() => i18n::tr("OpenSubtitles: daily download limit reached").into(),
+        429 => i18n::tr("OpenSubtitles: too many requests, try again later").into(),
+        _ if msg.is_empty() => i18n::tr1("OpenSubtitles error {}", code),
         _ => format!("OpenSubtitles: {msg}"),
     }
 }
@@ -439,8 +443,8 @@ pub(crate) fn search(c: &Creds, q: &Query, langs: &str) -> Result<Vec<Hit>, Stri
     if !r.status().is_success() {
         return Err(api_err(r.status().as_u16(), &body));
     }
-    let v: serde_json::Value =
-        serde_json::from_str(&body).map_err(|_| "OpenSubtitles: unreadable answer".to_string())?;
+    let v: serde_json::Value = serde_json::from_str(&body)
+        .map_err(|_| i18n::tr("OpenSubtitles: unreadable answer").to_string())?;
     Ok(parse_search(&v))
 }
 
@@ -570,7 +574,7 @@ fn post(
         return Err((code, api_err(code, &s)));
     }
     serde_json::from_str::<serde_json::Value>(&s)
-        .map_err(|_| (code, "OpenSubtitles: unreadable answer".into()))
+        .map_err(|_| (code, i18n::tr("OpenSubtitles: unreadable answer").into()))
 }
 
 /// The cached login for these credentials, or a new one (`fresh`: always log in again).
@@ -594,7 +598,7 @@ fn login(a: &ureq::Agent, c: &Creds, base: &str, fresh: bool) -> Result<Session,
     let token = v["token"]
         .as_str()
         .filter(|t| !t.is_empty())
-        .ok_or("OpenSubtitles: login failed")?
+        .ok_or_else(|| i18n::tr("OpenSubtitles: login failed"))?
         .to_string();
     let s = Session {
         who: id,
@@ -680,9 +684,9 @@ pub(crate) fn download_from(
     }
     let mut r = a.get(link).call().map_err(net_err)?;
     if !r.status().is_success() {
-        return Err(format!(
+        return Err(i18n::tr1(
             "Subtitle download failed (HTTP {})",
-            r.status().as_u16()
+            r.status().as_u16(),
         ));
     }
     let bytes = r
@@ -692,7 +696,7 @@ pub(crate) fn download_from(
         .read_to_vec()
         .map_err(net_err)?;
     if bytes.is_empty() {
-        return Err("OpenSubtitles sent an empty subtitle file".into());
+        return Err(i18n::tr("OpenSubtitles sent an empty subtitle file").into());
     }
     std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
     let out = dir.join(format!("{file_id}-{name}"));

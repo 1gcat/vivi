@@ -28,3 +28,9 @@ msgstr "退出 Vivi"
 
 msgid "Command palette"
 msgstr "命令面板"
+
+msgid "Skip Intro & Credits"
+msgstr "跳过片头与片尾"
+
+msgid "Album art"
+msgstr "专辑封面"

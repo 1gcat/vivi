@@ -63,7 +63,7 @@ fn populate(a: &AppWindow, id: &str) -> Option<plugins::Contributed> {
         .iter()
         .map(|e| ExtTab {
             id: e.id.as_str().into(),
-            name: e.label.as_str().into(),
+            name: e.display_label().as_ref().into(),
             icon: e.icon.as_str().into(),
             on: true,
             source: false,
@@ -74,7 +74,7 @@ fn populate(a: &AppWindow, id: &str) -> Option<plugins::Contributed> {
     let m = plugins::manifests().into_iter().find(|m| m.id == p.id);
     g.set_info(
         m.as_ref()
-            .map(|m| m.description.clone())
+            .map(|m| m.display_description().into_owned())
             .unwrap_or_default()
             .into(),
     );
@@ -82,17 +82,17 @@ fn populate(a: &AppWindow, id: &str) -> Option<plugins::Contributed> {
         .iter()
         .flat_map(|m| {
             m.settings.iter().filter_map(|s| match &s.kind {
-                SettingKind::Action(l) => Some(ExtAction {
+                SettingKind::Action(_) => Some(ExtAction {
                     id: plugins::setting_id(&m.id, &s.key).into(),
-                    title: s.title.as_str().into(),
-                    label: l.as_str().into(),
+                    title: m.display_setting_title(s).as_ref().into(),
+                    label: m.display_setting_action_label(s).as_ref().into(),
                 }),
                 _ => None,
             })
         })
         .collect();
     g.set_actions(ModelRc::new(VecModel::from(actions)));
-    show_content(a, &p.id, &p.label);
+    show_content(a, &p.id, &p.display_label());
     Some(p)
 }
 
@@ -141,7 +141,7 @@ pub fn refresh_content(a: &AppWindow, id: &str) {
     let label = plugins::contributions(contrib::DRAWER_PANEL)
         .into_iter()
         .find(|e| e.id == id)
-        .map(|e| e.label)
+        .map(|e| e.display_label().into_owned())
         .unwrap_or_default();
     show_content(a, id, &label);
 }
