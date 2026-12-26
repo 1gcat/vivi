@@ -7414,8 +7414,6 @@ msgstr ""
 #: src/config.rs:805
 #: src/libview.rs:1990
 #: src/plugins/auto_tagger/review.rs:248
-#: ui/panel.slint:538
-#: ui/panel.slint:570
 msgid "Track"
 msgstr ""
 
@@ -8991,6 +8989,12 @@ msgstr ""
 
 #: ui/plugins/subtitles.slint:109
 msgid "✓ Exact match"
+msgstr ""
+
+#: ui/panel.slint:538
+#: ui/panel.slint:570
+msgctxt "panel"
+msgid "Track"
 msgstr ""
 
 #: ui/plugins/subtitles.slint:111

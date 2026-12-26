@@ -87,11 +87,11 @@ component PluginCard inherits Rectangle {
             // minimum, so a bare Text grew past the card and painted over the next row;
             // the fixed-height clipping box keeps long descriptions inside the card.
             Rectangle {
-                height: 38px; clip: true;
+                height: 44px; clip: true;
                 Text {
-                    x: 0; y: 0; width: parent.width; height: 38px;
+                    x: 0; y: 0; width: parent.width; height: self.preferred-height;
                     text: setting.info; color: Theme.fg-a2; font-size: Metrics.font-sm;
-                    wrap: word-wrap; overflow: elide; vertical-alignment: top;
+                    wrap: word-wrap; overflow: clip; vertical-alignment: top;
                 }
             }
         }
@@ -137,18 +137,18 @@ component PackageCard inherits Rectangle {
                     overflow: elide;
                 }
             }
-            Rectangle {  // 2 lines, clipped (see PluginCard)
-                height: 38px; clip: true;
+            Rectangle {  // up to 3 lines on Windows / 2 tall CJK lines on Linux, clipped (see PluginCard)
+                height: 44px; clip: true;
                 Text {
-                    x: 0; y: 0; width: parent.width; height: 38px;
+                    x: 0; y: 0; width: parent.width; height: self.preferred-height;
                     text: setting.info; color: Theme.fg-a2; font-size: Metrics.font-sm;
-                    wrap: word-wrap; overflow: elide; vertical-alignment: top;
+                    wrap: word-wrap; overflow: clip; vertical-alignment: top;
                 }
             }
             Text {
                 text: root.confirm ? setting.options[4] : setting.options[3] + (setting.options[4] != "" ? "  ·  " + setting.options[4] : "");
                 color: root.confirm ? Theme.fg-1 : Theme.fg-a3; font-size: Metrics.font-xs;
-                wrap: word-wrap; overflow: elide; height: 18px;
+                wrap: no-wrap; overflow: elide; height: 18px;
             }
         }
         VerticalLayout { alignment: center; spacing: 4px;
@@ -198,7 +198,7 @@ export component Row inherits Rectangle {
     property <length> inset-l: root.in-card ? root.pad + (setting.nested ? 24px : 0px) : 0px;
     property <length> inset-r: root.in-card ? root.pad : 0px;
     property <length> ctl-w: min(300px, (root.width - root.inset-l - root.inset-r) * 0.45);
-    property <length> body: setting.kind == "plugin" ? 94px : setting.kind == "package" ? 116px
+    property <length> body: setting.kind == "plugin" ? 102px : setting.kind == "package" ? 124px
         : setting.kind == "header" ? (!root.in-card ? 48px : setting.info != "" ? 66px : 52px)
         : setting.kind == "advanced" ? 56px : setting.kind == "folder" ? 52px : setting.kind == "empty" ? 248px
         : setting.kind == "slider" && setting.labels.length > 0 ? (root.in-card ? 62px : 58px)

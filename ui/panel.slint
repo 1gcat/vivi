@@ -535,7 +535,7 @@ export component SidePanel inherits Rectangle {
                 // ---- Audio ----
                 if root.tab == PanelTab.audio: VerticalLayout {
                     spacing: 6px; alignment: start;
-                    Group { first: true; title: @tr("Track");
+                    Group { first: true; title: @tr("panel" => "Track");
                         OptionList { items: root.audio-tracks; empty-text: @tr("No audio tracks"); pick(it) => { root.set-prop("aid", it.key); } }
                         Line { label: @tr("Stereo Mode");
                             Dropdown { width: 170px; options: ["auto", "stereo", "mono", "swap"]; labels: [@tr("Auto"), @tr("Stereo"), @tr("Mono"), @tr("Swap L/R")]; value: root.stereo; label: @tr("Stereo Mode");
@@ -567,7 +567,7 @@ export component SidePanel inherits Rectangle {
                 // ---- Subtitles ----
                 if root.tab == PanelTab.subtitles: VerticalLayout {
                     spacing: 6px; alignment: start;
-                    Group { first: true; title: @tr("Track");
+                    Group { first: true; title: @tr("panel" => "Track");
                         OptionList {
                             items: [{ key: "no", label: @tr("Off"), selected: false }];
                             pick(it) => { root.set-prop("sid", it.key); }

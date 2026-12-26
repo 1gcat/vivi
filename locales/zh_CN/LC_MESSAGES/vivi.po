@@ -7409,10 +7409,8 @@ msgstr "总时间"
 #: src/config.rs:805
 #: src/libview.rs:1990
 #: src/plugins/auto_tagger/review.rs:248
-#: ui/panel.slint:538
-#: ui/panel.slint:570
 msgid "Track"
-msgstr "轨道"
+msgstr "曲目"
 
 #: src/menus.rs:53
 msgid "Track Number Ascending"
@@ -8950,6 +8948,12 @@ msgstr "★ {} 已添加到收藏"
 #: ui/plugins/subtitles.slint:109
 msgid "✓ Exact match"
 msgstr "✓ 精确匹配"
+
+#: ui/panel.slint:538
+#: ui/panel.slint:570
+msgctxt "panel"
+msgid "Track"
+msgstr "轨道"
 
 #: ui/plugins/subtitles.slint:111
 msgctxt "subtitle"

@@ -286,6 +286,28 @@ mod tests {
         assert_eq!(filter("palette", vec![entry.clone()]).len(), 1);
         assert_eq!(filter("extensions", vec![entry.clone()]).len(), 1);
         assert!(filter("zzzz", vec![entry]).is_empty());
+
+        let real = entries();
+        let zh_sub = filter("字幕", real.clone());
+        let en_sub = filter("subtitle", real);
+        assert!(
+            !zh_sub.is_empty(),
+            "expected bilingual palette search for 字幕 to match subtitle actions"
+        );
+        assert!(
+            !en_sub.is_empty(),
+            "expected bilingual palette search for subtitle to match under zh-CN"
+        );
+        assert!(
+            zh_sub
+                .iter()
+                .any(|e| e.en_label.to_lowercase().contains("subtitle")),
+            "字幕 search should hit canonical English subtitle action: {zh_sub:?}"
+        );
+        assert!(
+            en_sub.iter().any(|e| e.label.contains("字幕")),
+            "subtitle search should hit localized 字幕 action: {en_sub:?}"
+        );
     }
 
     #[test]
