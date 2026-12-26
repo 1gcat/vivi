@@ -102,15 +102,8 @@ fn match_locale_tag(raw: &str) -> Option<usize> {
     let parts: Vec<&str> = lower.split('-').filter(|p| !p.is_empty()).collect();
     let primary = *parts.first()?;
 
-    // Strip script subtag (e.g. zh-Hans-CN -> zh-CN) when present.
-    if parts.len() >= 3 && parts[1].len() == 4 {
-        let lang_region = format!("{primary}-{}", parts[2]);
-        if let Some(idx) = find_exact_id(&lang_region) {
-            return Some(idx);
-        }
-    }
-
-    // Chinese script/region fallback: never map Traditional Chinese to zh-CN.
+    // Chinese script/region fallback: never map Traditional Chinese to zh-CN
+    // (or Simplified Chinese to zh-TW) by stripping the script subtag first.
     if primary == "zh" {
         let script = parts.get(1).copied().filter(|s| s.len() == 4);
         let region = parts
@@ -119,11 +112,21 @@ fn match_locale_tag(raw: &str) -> Option<usize> {
             .copied()
             .find(|p| p.len() == 2 && p.bytes().all(|b| b.is_ascii_alphabetic()));
         return match (script, region) {
-            (Some("hans"), _) | (_, Some("cn" | "sg")) => find_exact_id("zh-CN"),
-            (Some("hant"), _) | (_, Some("tw" | "hk" | "mo")) => find_exact_id("zh-TW"),
+            (Some("hans"), _) => find_exact_id("zh-CN"),
+            (Some("hant"), _) => find_exact_id("zh-TW"),
+            (_, Some("cn" | "sg")) => find_exact_id("zh-CN"),
+            (_, Some("tw" | "hk" | "mo")) => find_exact_id("zh-TW"),
             (None, None) => find_exact_id("zh-CN"),
             _ => None,
         };
+    }
+
+    // Strip script subtag (e.g. sr-Latn-RS -> sr-RS) when present.
+    if parts.len() >= 3 && parts[1].len() == 4 {
+        let lang_region = format!("{primary}-{}", parts[2]);
+        if let Some(idx) = find_exact_id(&lang_region) {
+            return Some(idx);
+        }
     }
 
     find_exact_id(primary)
@@ -281,6 +284,14 @@ mod tests {
         );
         assert_eq!(
             LANGUAGES[resolve_locale("system", Some("zh-Hant-TW"))].id,
+            "en"
+        );
+        assert_eq!(
+            LANGUAGES[resolve_locale("system", Some("zh-Hant-CN"))].id,
+            "en"
+        );
+        assert_eq!(
+            LANGUAGES[resolve_locale("system", Some("zh-Hant-SG"))].id,
             "en"
         );
         assert_eq!(LANGUAGES[resolve_locale("system", Some("fr-FR"))].id, "en");
