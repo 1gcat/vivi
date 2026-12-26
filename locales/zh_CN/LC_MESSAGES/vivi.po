@@ -934,7 +934,7 @@ msgstr "缓冲：{} 秒"
 #: src/settings/rows.rs:1453
 #: src/settings/rows.rs:1456
 msgid "Buffering"
-msgstr "正在缓冲"
+msgstr "缓冲"
 
 #: ui/overlays/notices.slint:11
 msgid "Buffering. {}"
@@ -972,7 +972,7 @@ msgstr "CC0 / 公共领域"
 
 #: ui/about.slint:152
 msgid "CREDITS"
-msgstr "片尾"
+msgstr "鸣谢"
 
 #: src/settings/rows.rs:1466
 msgid "Cache"
@@ -2481,7 +2481,7 @@ msgstr "筛选你的播放列表，然后筛选频道（点击“前往”返回
 
 #: ui/panel.slint:529
 msgid "Filters"
-msgstr "筛选"
+msgstr "滤镜"
 
 #: ui/plugins/lyrics.slint:489
 msgid "Find Lyrics"
@@ -4130,7 +4130,7 @@ msgstr "从不"
 
 #: src/plugins/free_music/mod.rs:42
 msgid "New"
-msgstr "新建"
+msgstr "最新"
 
 #: ui/dialogs.slint:134
 msgid "New Playlist"
@@ -5561,7 +5561,7 @@ msgstr "录制"
 #: src/settings/mod.rs:73
 #: src/settings/rows.rs:1549
 msgid "Recording"
-msgstr "正在录制"
+msgstr "录制"
 
 #: src/app/wiring/transport.rs:82
 msgid "Recording stopped · saved to {}"
@@ -5606,7 +5606,7 @@ msgstr "放松"
 
 #: ui/filters.slint:494
 msgid "Release"
-msgstr "发布版本"
+msgstr "释放时间"
 
 #: src/plugins/subtitle_search/mod.rs:157
 msgid "Release: {}"
@@ -5859,7 +5859,7 @@ msgstr "结果，网格"
 
 #: ui/downloads.slint:60
 msgid "Resume"
-msgstr "续播"
+msgstr "继续"
 
 #: src/settings/mod.rs:619
 msgid "Resume positions cleared"
@@ -7449,7 +7449,7 @@ msgstr "请尝试其他搜索词。"
 
 #: ui/filters.slint:27
 msgid "Turbo"
-msgstr "加速"
+msgstr "Turbo"
 
 #: src/plugins/network_streams/sources.rs:719
 msgid "Turkey"
