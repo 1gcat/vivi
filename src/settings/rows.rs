@@ -430,7 +430,7 @@ fn all_rows_with_search(c: &Config, devices: &[String]) -> Vec<(SettingRow, bool
         .choice_labeled(
             "general.language",
             i18n::tr_mark("Interface language"),
-            i18n::tr_mark("Language of menus and dialogs. Only English is available for now."),
+            i18n::tr_mark("Language of menus and dialogs."),
             &schema::get(c, "general.language"),
             &lang_keys,
             &lang_labels,
@@ -901,7 +901,7 @@ fn all_rows_with_search(c: &Config, devices: &[String]) -> Vec<(SettingRow, bool
         .iter()
         .filter(|(_, k)| !matches!(*k, "Click" | "Double-click"))
     {
-        r.push("", t, "", "key", (*k).into());
+        r.push("", t, "", "key", i18n::tr_dyn(k).into_owned());
     }
 
     // The phone remote is the Remote Control extension: a pointer with Install / Enable /

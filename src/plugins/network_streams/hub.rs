@@ -289,11 +289,15 @@ impl NetworkStreams {
         match (country, category) {
             (Some((name, code)), cat) => {
                 let url = format!("{IPTV}/countries/{}.m3u", code.to_lowercase());
-                self.open_playlist(cx, name, url);
+                self.open_playlist(cx, &i18n::tr_dyn(name), url);
                 self.chip_after = cat.map(|c| c.0.to_string());
             }
             (None, Some((label, id))) => {
-                self.open_playlist(cx, label, format!("{IPTV}/categories/{id}.m3u"));
+                self.open_playlist(
+                    cx,
+                    &i18n::tr_dyn(label),
+                    format!("{IPTV}/categories/{id}.m3u"),
+                );
             }
             (None, None) if !words.is_empty() => {
                 self.mode = M3U;

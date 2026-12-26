@@ -108,7 +108,7 @@ component SubHitRow inherits Rectangle {
             HorizontalLayout { spacing: 6px;
                 if root.hit.hash: Badge { text: @tr("✓ Exact match"); tone: BadgeTone.accent; }
                 if root.hit.pick: Badge { text: @tr("Your pick"); tone: BadgeTone.accent; }
-                if root.hit.hi: Badge { text: @tr("HI"); }
+                if root.hit.hi: Badge { text: @tr("subtitle" => "HI"); }
                 if root.hit.fps != "": Badge { text: @tr("{} fps", root.hit.fps); }
                 if root.hit.trusted: Badge { text: @tr("Trusted"); }
                 if root.hit.ai: Badge { text: @tr("Machine"); tone: BadgeTone.warn; }

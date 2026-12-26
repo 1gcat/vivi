@@ -2049,7 +2049,7 @@ mod tests {
         );
         assert_eq!(
             contrib::describe_localized(contrib::SIDEBAR_SOURCE),
-            "Sidebar → Sources"
+            "侧边栏 → 来源"
         );
 
         // External scripts/packages without l10n do not pass through Vivi's built-in catalog.

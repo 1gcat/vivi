@@ -12,6 +12,23 @@ pub use catalog::{LangInfo, LANGUAGES};
 
 static ACTIVE_LOCALE: AtomicUsize = AtomicUsize::new(0);
 
+#[cfg(test)]
+thread_local! {
+    static TEST_LOCALE: std::cell::Cell<Option<usize>> = const { std::cell::Cell::new(None) };
+}
+
+#[cfg(test)]
+fn active_locale() -> usize {
+    TEST_LOCALE
+        .with(|c| c.get())
+        .unwrap_or_else(|| ACTIVE_LOCALE.load(Ordering::Relaxed))
+}
+
+#[cfg(not(test))]
+fn active_locale() -> usize {
+    ACTIVE_LOCALE.load(Ordering::Relaxed)
+}
+
 pub type RefreshHook = fn();
 
 thread_local! {
@@ -80,6 +97,9 @@ pub fn set_active_spec(spec: &str) -> &'static LangInfo {
         None
     };
     let idx = resolve_locale(spec, sys.as_deref());
+    #[cfg(test)]
+    TEST_LOCALE.with(|c| c.set(Some(idx)));
+    #[cfg(not(test))]
     ACTIVE_LOCALE.store(idx, Ordering::Relaxed);
     let lang = LANGUAGES.get(idx).unwrap_or(&LANGUAGES[0]);
     if let Err(e) = slint::select_bundled_translation(lang.po_dir) {
@@ -179,7 +199,7 @@ fn match_locale_tag(raw: &str) -> Option<usize> {
 
 #[allow(dead_code)]
 pub fn current() -> &'static LangInfo {
-    let idx = ACTIVE_LOCALE.load(Ordering::Relaxed);
+    let idx = active_locale();
     LANGUAGES.get(idx).unwrap_or(&LANGUAGES[0])
 }
 
@@ -195,7 +215,7 @@ pub fn tr(msgid: &'static str) -> &'static str {
 
 #[allow(dead_code)]
 pub fn tr_ctx(ctx: &'static str, msgid: &'static str) -> &'static str {
-    let locale = ACTIVE_LOCALE.load(Ordering::Relaxed);
+    let locale = active_locale();
     if locale == 0 {
         return msgid;
     }
@@ -209,7 +229,7 @@ pub fn tr_n(singular: &'static str, plural: &'static str, n: u64) -> String {
 
 #[allow(dead_code)]
 pub fn tr_n_ctx(ctx: &'static str, singular: &'static str, plural: &'static str, n: u64) -> String {
-    let locale = ACTIVE_LOCALE.load(Ordering::Relaxed);
+    let locale = active_locale();
     let fallback = if n == 1 { singular } else { plural };
     let template = if locale == 0 {
         fallback
@@ -237,7 +257,7 @@ pub fn tr1(msgid: &'static str, arg: impl Display) -> String {
 
 #[allow(dead_code)]
 pub fn tr_dyn(s: &str) -> Cow<'_, str> {
-    let locale = ACTIVE_LOCALE.load(Ordering::Relaxed);
+    let locale = active_locale();
     if locale == 0 {
         return Cow::Borrowed(s);
     }
@@ -305,26 +325,24 @@ fn format_single(template: &str, arg: &dyn Display) -> String {
 
 #[cfg(test)]
 pub(crate) struct TestLocaleGuard {
-    _lock: std::sync::MutexGuard<'static, ()>,
-    prev: usize,
+    prev: Option<usize>,
 }
 
 #[cfg(test)]
 impl TestLocaleGuard {
     pub(crate) fn set(spec: &str) -> Self {
-        static LOCALE_TEST_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
-        let lock = LOCALE_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
-        let prev = ACTIVE_LOCALE.load(Ordering::Relaxed);
+        let prev = TEST_LOCALE.with(|c| c.get());
         set_active_spec(spec);
-        Self { _lock: lock, prev }
+        Self { prev }
     }
 }
 
 #[cfg(test)]
 impl Drop for TestLocaleGuard {
     fn drop(&mut self) {
-        ACTIVE_LOCALE.store(self.prev, Ordering::Relaxed);
-        let _ = slint::select_bundled_translation(LANGUAGES[self.prev].po_dir);
+        TEST_LOCALE.with(|c| c.set(self.prev));
+        let idx = self.prev.unwrap_or(0);
+        let _ = slint::select_bundled_translation(LANGUAGES[idx].po_dir);
     }
 }
 
@@ -420,8 +438,10 @@ mod tests {
         assert_eq!(tr_mark("System default"), "System default");
         assert_eq!(tr("Untranslated sentinel"), "Untranslated sentinel");
         assert_eq!(tr_ctx("other-ctx", "System default"), "System default");
-        assert_eq!(tr_n("{n} item", "{n} items", 1), "1 item");
-        assert_eq!(tr_n("{n} item", "{n} items", 3), "3 items");
+        assert_eq!(tr_n("{n} item", "{n} items", 1), "1 项");
+        assert_eq!(tr_n("{n} item", "{n} items", 3), "3 项");
+        assert_eq!(tr_n("{n} sentinel", "{n} sentinels", 1), "1 sentinel");
+        assert_eq!(tr_n("{n} sentinel", "{n} sentinels", 3), "3 sentinels");
         assert_eq!(tr_n_ctx("ctx", "{n} file", "{n} files", 2), "2 files");
         assert_eq!(
             tr_fmt("{b} / {a}", &[("a", &"{b}"), ("b", &"B")]),
@@ -431,7 +451,8 @@ mod tests {
             tr_fmt_ctx("ctx", "{b} / {a}", &[("a", &"{b}"), ("b", &"B")]),
             "B / {b}"
         );
-        assert_eq!(tr1("Open {}", "a_{}.mp4"), "Open a_{}.mp4");
+        assert_eq!(tr1("Open {}", "a_{}.mp4"), "打开 a_{}.mp4");
+        assert_eq!(tr1("Sentinel {}", "a_{}.mp4"), "Sentinel a_{}.mp4");
 
         assert_eq!(set_active_spec("en").id, "en");
         assert_eq!(current_bcp47(), "en");

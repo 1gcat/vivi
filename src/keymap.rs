@@ -226,8 +226,11 @@ pub const MOUSE: &[(&str, &str)] = &[
         tr_mark("Play / pause (default, Settings → Controls → Mouse)"),
         "Click",
     ),
-    (tr_mark("Context menu"), "Right-click"),
-    (tr_mark("Open files or add them to the queue"), "Drop files"),
+    (tr_mark("Context menu"), tr_mark("Right-click")),
+    (
+        tr_mark("Open files or add them to the queue"),
+        tr_mark("Drop files"),
+    ),
 ];
 
 fn matches(k: &K, text: &str) -> bool {

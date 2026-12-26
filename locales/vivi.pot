@@ -67,6 +67,14 @@ msgstr ""
 msgid "7 days"
 msgstr ""
 
+#: src/plugins/network_streams/sources.rs:741
+msgid "80s"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:742
+msgid "90s"
+msgstr ""
+
 #: src/abloop.rs:58
 msgid "A = {}, set B"
 msgstr ""
@@ -317,7 +325,7 @@ msgstr ""
 msgid "Add {}"
 msgstr ""
 
-#: src/plugins/network_streams/plugin.rs:295
+#: src/plugins/network_streams/plugin.rs:299
 msgid "Added to My playlists. It refreshes itself; see the My playlists source."
 msgstr ""
 
@@ -379,7 +387,7 @@ msgstr ""
 
 #: src/config.rs:806
 #: src/libview.rs:1982
-#: src/plugins/auto_tagger/review.rs:242
+#: src/plugins/auto_tagger/review.rs:244
 #: src/plugins/free_music/mod.rs:367
 msgid "Album"
 msgstr ""
@@ -400,12 +408,12 @@ msgstr ""
 msgid "Album art: the visuals take up to five main colors of the playing song's cover (a gradient from bass to treble), made readable on the theme; a cover with one clear color gives that color, and covers without one (black and white, grey) keep the theme accent. Frequency: a hue per frequency, warm bass to cool treble."
 msgstr ""
 
-#: src/plugins/auto_tagger/review.rs:243
+#: src/plugins/auto_tagger/review.rs:245
 msgid "Album artist"
 msgstr ""
 
 #: src/plugins/free_music/mod.rs:756
-#: src/plugins/free_music/plugin.rs:191
+#: src/plugins/free_music/plugin.rs:193
 msgid "Album: {}"
 msgstr ""
 
@@ -436,7 +444,7 @@ msgstr ""
 msgid "All sources"
 msgstr ""
 
-#: src/settings/extensions.rs:384
+#: src/settings/extensions.rs:385
 msgid "Allow & install"
 msgstr ""
 
@@ -448,11 +456,11 @@ msgstr ""
 msgid "Already bookmarked at {}"
 msgstr ""
 
-#: src/plugins/network_streams/plugin.rs:279
+#: src/plugins/network_streams/plugin.rs:283
 msgid "Already in My playlists"
 msgstr ""
 
-#: src/plugins/free_music/mod.rs:1085
+#: src/plugins/free_music/mod.rs:1089
 msgid "Already in the download queue"
 msgstr ""
 
@@ -491,23 +499,23 @@ msgstr ""
 msgid "Animation"
 msgstr ""
 
-#: src/plugins/packages.rs:1087
+#: src/plugins/packages.rs:1253
 msgid "Another plugin is being installed"
 msgstr ""
 
-#: src/plugins/network_streams/sources.rs:757
+#: src/plugins/network_streams/sources.rs:765
 msgid "Any bitrate"
 msgstr ""
 
-#: src/plugins/network_streams/hub.rs:108
+#: src/plugins/network_streams/hub.rs:110
 msgid "Any country"
 msgstr ""
 
-#: src/plugins/network_streams/hub.rs:137
+#: src/plugins/network_streams/hub.rs:139
 msgid "Any genre"
 msgstr ""
 
-#: src/plugins/network_streams/hub.rs:117
+#: src/plugins/network_streams/hub.rs:119
 msgid "Any group"
 msgstr ""
 
@@ -519,7 +527,7 @@ msgstr ""
 msgid "Any key shows the controls for the whole delay. Seek and volume keys can show them for about a second and a half instead, and other keys not at all."
 msgstr ""
 
-#: src/plugins/network_streams/hub.rs:145
+#: src/plugins/network_streams/hub.rs:147
 msgid "Any language"
 msgstr ""
 
@@ -570,7 +578,7 @@ msgid "Arabic"
 msgstr ""
 
 #: src/libview.rs:1981
-#: src/plugins/auto_tagger/review.rs:241
+#: src/plugins/auto_tagger/review.rs:243
 #: src/plugins/free_music/mod.rs:370
 #: ui/plugins/lyrics.slint:500
 msgid "Artist"
@@ -588,7 +596,7 @@ msgstr ""
 msgid "Artist Z-A"
 msgstr ""
 
-#: src/plugins/free_music/plugin.rs:200
+#: src/plugins/free_music/plugin.rs:202
 msgid "Artist: {}"
 msgstr ""
 
@@ -622,7 +630,7 @@ msgstr ""
 msgid "Attribution (Copy credit; also saved in the tags and a .licence.txt):"
 msgstr ""
 
-#: src/plugins/free_music/plugin.rs:203
+#: src/plugins/free_music/plugin.rs:205
 msgid "Attribution copied to the clipboard"
 msgstr ""
 
@@ -666,6 +674,14 @@ msgstr ""
 
 #: src/plugins/network_streams/library.rs:38
 msgid "Audio: {}"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:723
+msgid "Australia"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:706
+msgid "Austria"
 msgstr ""
 
 #: ui/panel.slint:523
@@ -725,7 +741,7 @@ msgstr ""
 msgid "Auto-tagger: forgot the cached results of {}"
 msgstr ""
 
-#: src/plugins/auto_tagger/mod.rs:821
+#: src/plugins/auto_tagger/mod.rs:822
 msgid "Auto-tagger: identifying untagged songs needs an AcoustID key (Extensions → Auto-tagger)"
 msgstr ""
 
@@ -733,11 +749,11 @@ msgstr ""
 msgid "Auto-tagger: the identified file is gone"
 msgstr ""
 
-#: src/plugins/auto_tagger/plugin.rs:383
+#: src/plugins/auto_tagger/plugin.rs:380
 msgid "Auto-tagger: {tagged} tagged, {failed} failed"
 msgstr ""
 
-#: src/plugins/auto_tagger/plugin.rs:388
+#: src/plugins/auto_tagger/plugin.rs:385
 msgid "Auto-tagger: {} tagged"
 msgstr ""
 
@@ -762,7 +778,7 @@ msgstr ""
 msgid "Available items"
 msgstr ""
 
-#: src/settings/extensions.rs:365
+#: src/settings/extensions.rs:366
 msgid "Available plugins"
 msgstr ""
 
@@ -803,7 +819,7 @@ msgstr ""
 msgid "Back to {}"
 msgstr ""
 
-#: src/plugins/auto_tagger/plugin.rs:379
+#: src/plugins/auto_tagger/plugin.rs:376
 msgid "Backups kept in ~/.local/share/vivi/tag-backups · Undo restores tags, covers and names"
 msgstr ""
 
@@ -825,6 +841,10 @@ msgstr ""
 
 #: src/fx.rs:23
 msgid "Bass"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:704
+msgid "Belgium"
 msgstr ""
 
 #: src/settings/rows.rs:1011
@@ -881,6 +901,10 @@ msgstr ""
 msgid "Bottom"
 msgstr ""
 
+#: src/plugins/network_streams/sources.rs:721
+msgid "Brazil"
+msgstr ""
+
 #: src/settings/rows.rs:1150
 msgid "Brightens or darkens the mid-tones."
 msgstr ""
@@ -924,9 +948,9 @@ msgstr ""
 msgid "Build date"
 msgstr ""
 
-#: src/extwin.rs:386
-#: src/settings/extensions.rs:179
-#: src/settings/extensions.rs:181
+#: src/extwin.rs:387
+#: src/settings/extensions.rs:180
+#: src/settings/extensions.rs:182
 msgid "Built-in"
 msgstr ""
 
@@ -954,11 +978,15 @@ msgstr ""
 msgid "Cache"
 msgstr ""
 
-#: src/plugins/packages.rs:780
+#: src/plugins/packages.rs:932
 msgid "Can {}"
 msgstr ""
 
-#: src/settings/extensions.rs:384
+#: src/plugins/network_streams/sources.rs:720
+msgid "Canada"
+msgstr ""
+
+#: src/settings/extensions.rs:385
 #: ui/dialogs.slint:108
 #: ui/dialogs.slint:203
 #: ui/dialogs.slint:298
@@ -972,7 +1000,7 @@ msgid "Cancel"
 msgstr ""
 
 #: src/downloads.rs:608
-#: src/plugins/free_music/api.rs:724
+#: src/plugins/free_music/api.rs:722
 msgid "Cancelled"
 msgstr ""
 
@@ -980,7 +1008,7 @@ msgstr ""
 msgid "Cancelled · {}"
 msgstr ""
 
-#: src/plugins/free_music/plugin.rs:318
+#: src/plugins/free_music/plugin.rs:320
 msgid "Cancelled “{}”"
 msgstr ""
 
@@ -988,13 +1016,13 @@ msgstr ""
 msgid "Cartoon"
 msgstr ""
 
-#: src/plugins/packages.rs:1044
+#: src/plugins/packages.rs:1210
 msgid "Catalog updated: {n} plugin, everything is up to date"
 msgid_plural "Catalog updated: {n} plugins, everything is up to date"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/settings/extensions.rs:321
+#: src/settings/extensions.rs:322
 msgid "Catalog: {url}. Last checked {when}."
 msgstr ""
 
@@ -1014,7 +1042,7 @@ msgstr ""
 msgid "Channel name; the filters pick a country or category"
 msgstr ""
 
-#: src/plugins/network_streams/sources.rs:286
+#: src/plugins/network_streams/sources.rs:290
 msgid "Channel or station name, e.g. news, jazz, bbc"
 msgstr ""
 
@@ -1044,13 +1072,13 @@ msgstr ""
 msgid "Check automatically on startup"
 msgstr ""
 
-#: src/settings/extensions.rs:62
-#: src/settings/extensions.rs:348
+#: src/settings/extensions.rs:63
+#: src/settings/extensions.rs:349
 msgid "Check for plugin updates daily"
 msgstr ""
 
-#: src/settings/extensions.rs:328
 #: src/settings/extensions.rs:329
+#: src/settings/extensions.rs:330
 #: ui/about.slint:96
 msgid "Check for updates"
 msgstr ""
@@ -1059,11 +1087,11 @@ msgstr ""
 msgid "Check for updates automatically"
 msgstr ""
 
-#: src/settings/extensions.rs:336
+#: src/settings/extensions.rs:337
 msgid "Check now"
 msgstr ""
 
-#: src/plugins/packages.rs:1001
+#: src/plugins/packages.rs:1166
 msgid "Checking for plugin updates…"
 msgstr ""
 
@@ -1071,7 +1099,7 @@ msgstr ""
 msgid "Checking for updates…"
 msgstr ""
 
-#: src/settings/extensions.rs:334
+#: src/settings/extensions.rs:335
 msgid "Checking…"
 msgstr ""
 
@@ -1087,7 +1115,7 @@ msgstr ""
 msgid "Choose a folder…"
 msgstr ""
 
-#: src/plugins/auto_tagger/mod.rs:933
+#: src/plugins/auto_tagger/mod.rs:934
 msgid "Choose an audio file or a folder"
 msgstr ""
 
@@ -1099,7 +1127,7 @@ msgstr ""
 msgid "Choose download folder"
 msgstr ""
 
-#: src/plugins/network_streams/hub.rs:249
+#: src/plugins/network_streams/hub.rs:251
 #: src/plugins/network_streams/mod.rs:479
 #: src/plugins/network_streams/plugin.rs:397
 msgid "Choose file…"
@@ -1355,7 +1383,7 @@ msgstr ""
 msgid "Command palette (Ctrl+K)"
 msgstr ""
 
-#: src/plugins/auto_tagger/review.rs:254
+#: src/plugins/auto_tagger/review.rs:256
 msgid "Comment"
 msgstr ""
 
@@ -1465,7 +1493,7 @@ msgstr ""
 msgid "Copy system info"
 msgstr ""
 
-#: src/plugins/auto_tagger/review.rs:252
+#: src/plugins/auto_tagger/review.rs:254
 msgid "Copyright"
 msgstr ""
 
@@ -1481,11 +1509,11 @@ msgstr ""
 msgid "Could not embed lyrics: {}"
 msgstr ""
 
-#: src/plugins/packages.rs:1153
+#: src/plugins/packages.rs:1326
 msgid "Could not install {name}: {error}"
 msgstr ""
 
-#: src/plugins/packages.rs:1071
+#: src/plugins/packages.rs:1237
 msgid "Could not load the plugin catalog: {}"
 msgstr ""
 
@@ -1498,7 +1526,7 @@ msgstr ""
 msgid "Could not reach OpenSubtitles; check the internet connection"
 msgstr ""
 
-#: src/plugins/packages.rs:1251
+#: src/plugins/packages.rs:1424
 msgid "Could not roll back: {}"
 msgstr ""
 
@@ -1515,11 +1543,11 @@ msgstr ""
 msgid "Could not save: {}"
 msgstr ""
 
-#: src/extwin.rs:148
+#: src/extwin.rs:149
 msgid "Could not uninstall {name}: {error}"
 msgstr ""
 
-#: src/plugins/packages.rs:1258
+#: src/plugins/packages.rs:1431
 msgid "Could not uninstall: {}"
 msgstr ""
 
@@ -1639,6 +1667,10 @@ msgstr ""
 msgid "Cyrillic (Windows-1251)"
 msgstr ""
 
+#: src/plugins/network_streams/sources.rs:707
+msgid "Czechia"
+msgstr ""
+
 #: ui/filters.slint:511
 msgid "Damp"
 msgstr ""
@@ -1657,7 +1689,7 @@ msgstr ""
 msgid "Data sources: LRCLIB, OpenSubtitles, Jamendo, Internet Archive, AcoustID / MusicBrainz, Discogs, Deezer, iTunes, Last.fm"
 msgstr ""
 
-#: src/plugins/auto_tagger/review.rs:244
+#: src/plugins/auto_tagger/review.rs:246
 msgid "Date"
 msgstr ""
 
@@ -1762,11 +1794,15 @@ msgstr ""
 msgid "Deleted “{}”"
 msgstr ""
 
+#: src/plugins/network_streams/sources.rs:717
+msgid "Denmark"
+msgstr ""
+
 #: ui/extensions.slint:146
 msgid "Deprecated — {}"
 msgstr ""
 
-#: src/settings/extensions.rs:423
+#: src/settings/extensions.rs:426
 msgid "Deprecated: {}"
 msgstr ""
 
@@ -1778,7 +1814,7 @@ msgstr ""
 msgid "Desktop notifications"
 msgstr ""
 
-#: src/settings/extensions.rs:68
+#: src/settings/extensions.rs:69
 msgid "Desktop notifications from extensions"
 msgstr ""
 
@@ -1896,8 +1932,8 @@ msgstr ""
 msgid "Download the front cover from the Cover Art Archive."
 msgstr ""
 
-#: src/settings/extensions.rs:63
-#: src/settings/extensions.rs:349
+#: src/settings/extensions.rs:64
+#: src/settings/extensions.rs:350
 msgid "Download the plugin catalog at most once a day when Vivi starts. Nothing else is sent."
 msgstr ""
 
@@ -1909,9 +1945,9 @@ msgstr ""
 msgid "Download {}"
 msgstr ""
 
-#: src/extwin.rs:387
-#: src/settings/extensions.rs:190
-#: src/settings/extensions.rs:205
+#: src/extwin.rs:388
+#: src/settings/extensions.rs:191
+#: src/settings/extensions.rs:206
 msgid "Downloaded"
 msgstr ""
 
@@ -1919,7 +1955,7 @@ msgstr ""
 msgid "Downloaded lyrics"
 msgstr ""
 
-#: src/plugins/packages.rs:1109
+#: src/plugins/packages.rs:1277
 msgid "Downloading {name} {version}…"
 msgstr ""
 
@@ -1929,7 +1965,7 @@ msgstr ""
 
 #: src/downloads.rs:634
 #: src/plugins/subtitle_search/mod.rs:482
-#: src/settings/extensions.rs:376
+#: src/settings/extensions.rs:377
 msgid "Downloading…"
 msgstr ""
 
@@ -1989,6 +2025,10 @@ msgstr ""
 msgid "Drag to re-order {}"
 msgstr ""
 
+#: src/keymap.rs:232
+msgid "Drop files"
+msgstr ""
+
 #: src/settings/rows.rs:1534
 msgid "Drop frames when the system can't keep up"
 msgstr ""
@@ -2013,7 +2053,7 @@ msgstr ""
 msgid "Each file's AcoustID answer is remembered (by path, size and modification time, at most 300 files) so identifying it again, playing it again or tagging its folder needs no new fingerprint. Clear it to look every file up again."
 msgstr ""
 
-#: src/settings/extensions.rs:52
+#: src/settings/extensions.rs:53
 msgid "Each plugin has a tab in the Extensions window (Ctrl+E) with its actions and settings."
 msgstr ""
 
@@ -2181,6 +2221,10 @@ msgstr ""
 msgid "Errors only"
 msgstr ""
 
+#: src/plugins/network_streams/sources.rs:713
+msgid "Estonia"
+msgstr ""
+
 #: src/settings/rows.rs:1249
 msgid "Even out the volume between tracks with the ReplayGain tags in the files: per track, or per album so an album keeps its own dynamics. Album uses the track value where a file has no album value."
 msgstr ""
@@ -2256,7 +2300,7 @@ msgstr ""
 msgid "Extensions (Ctrl+E)"
 msgstr ""
 
-#: src/extwin.rs:435
+#: src/extwin.rs:451
 msgid "Extensions window"
 msgstr ""
 
@@ -2324,7 +2368,7 @@ msgstr ""
 msgid "Favorites"
 msgstr ""
 
-#: src/extwin.rs:401
+#: src/extwin.rs:402
 msgid "Feature"
 msgstr ""
 
@@ -2367,7 +2411,7 @@ msgstr ""
 #: src/plugins/auto_tagger/jobs.rs:157
 #: src/plugins/auto_tagger/mod.rs:308
 #: src/plugins/auto_tagger/mod.rs:351
-#: src/plugins/auto_tagger/review.rs:249
+#: src/plugins/auto_tagger/review.rs:251
 msgid "File name"
 msgstr ""
 
@@ -2416,11 +2460,11 @@ msgstr ""
 msgid "Film Grain Variance"
 msgstr ""
 
-#: src/plugins/network_streams/sources.rs:282
+#: src/plugins/network_streams/sources.rs:284
 msgid "Filter SomaFM channels by name or genre"
 msgstr ""
 
-#: src/plugins/network_streams/sources.rs:280
+#: src/plugins/network_streams/sources.rs:281
 msgid "Filter categories, then channels by name (Go = back to categories)"
 msgstr ""
 
@@ -2428,11 +2472,11 @@ msgstr ""
 msgid "Filter countries, then channels by name (Go = back to countries)"
 msgstr ""
 
-#: src/plugins/network_streams/sources.rs:281
+#: src/plugins/network_streams/sources.rs:283
 msgid "Filter genres, then stations (Go = back to genres)"
 msgstr ""
 
-#: src/plugins/network_streams/sources.rs:285
+#: src/plugins/network_streams/sources.rs:287
 msgid "Filter your playlists, then channels (Go = back). Add one from the M3U source."
 msgstr ""
 
@@ -2480,12 +2524,16 @@ msgstr ""
 msgid "Fingerprint: AcoustID plugin (fpcalc)"
 msgstr ""
 
-#: src/plugins/auto_tagger/mod.rs:745
+#: src/plugins/auto_tagger/mod.rs:746
 msgid "Fingerprinted by the AcoustID plugin"
 msgstr ""
 
-#: src/plugins/auto_tagger/mod.rs:908
+#: src/plugins/auto_tagger/mod.rs:909
 msgid "Fingerprinting and looking up AcoustID…"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:714
+msgid "Finland"
 msgstr ""
 
 #: src/config.rs:524
@@ -2656,6 +2704,10 @@ msgstr ""
 msgid "Framing"
 msgstr ""
 
+#: src/plugins/network_streams/sources.rs:698
+msgid "France"
+msgstr ""
+
 #: src/plugins/free_music/mod.rs:746
 #: src/plugins/free_music/plugin.rs:9
 #: src/plugins/free_music/plugin.rs:15
@@ -2667,11 +2719,11 @@ msgstr ""
 msgid "Free Music  ›  {}"
 msgstr ""
 
-#: src/plugins/free_music/plugin.rs:80
+#: src/plugins/free_music/plugin.rs:82
 msgid "Free Music download folder"
 msgstr ""
 
-#: src/plugins/free_music/plugin.rs:96
+#: src/plugins/free_music/plugin.rs:98
 msgid "Free Music downloads go to {}"
 msgstr ""
 
@@ -2769,7 +2821,7 @@ msgid "General"
 msgstr ""
 
 #: src/libview.rs:1983
-#: src/plugins/auto_tagger/review.rs:247
+#: src/plugins/auto_tagger/review.rs:249
 msgid "Genre"
 msgstr ""
 
@@ -2790,6 +2842,10 @@ msgstr ""
 msgid "German"
 msgstr ""
 
+#: src/plugins/network_streams/sources.rs:697
+msgid "Germany"
+msgstr ""
+
 #: ui/onboarding.slint:181
 msgid "Get started"
 msgstr ""
@@ -2807,6 +2863,10 @@ msgstr ""
 msgid "Gradient"
 msgstr ""
 
+#: src/plugins/network_streams/sources.rs:718
+msgid "Greece"
+msgstr ""
+
 #: src/plugins/network_streams/plugin.rs:35
 msgid "Grid"
 msgstr ""
@@ -2819,29 +2879,25 @@ msgstr ""
 msgid "Grid view"
 msgstr ""
 
-#: src/plugins/auto_tagger/review.rs:446
+#: src/plugins/auto_tagger/review.rs:448
 msgid "Group front"
 msgstr ""
 
-#: src/plugins/network_streams/plugin.rs:217
+#: src/plugins/network_streams/plugin.rs:221
 msgid "Guide id: {}"
 msgstr ""
 
-#: src/plugins/network_streams/hub.rs:126
+#: src/plugins/network_streams/hub.rs:128
 msgid "Guide off"
 msgstr ""
 
-#: src/plugins/network_streams/hub.rs:125
+#: src/plugins/network_streams/hub.rs:127
 msgid "Guide on"
 msgstr ""
 
 #: ui/panel.slint:522
 #: ui/panel.slint:523
 msgid "HDR"
-msgstr ""
-
-#: ui/plugins/subtitles.slint:111
-msgid "HI"
 msgstr ""
 
 #: src/settings/rows.rs:1483
@@ -2934,7 +2990,7 @@ msgstr ""
 msgid "History"
 msgstr ""
 
-#: src/extwin.rs:252
+#: src/extwin.rs:253
 #: src/libview.rs:765
 #: src/plugins/contrib.rs:409
 #: src/settings/rows.rs:699
@@ -3007,7 +3063,7 @@ msgstr ""
 msgid "Icons on the player's top and bottom bars: two-tone with an accent detail, or single-tone. Other icons stay two-tone; small icons are always single-tone."
 msgstr ""
 
-#: src/plugins/auto_tagger/mod.rs:839
+#: src/plugins/auto_tagger/mod.rs:840
 msgid "Identified: {title} ({score}%)"
 msgstr ""
 
@@ -3024,7 +3080,7 @@ msgstr ""
 msgid "Identify untagged songs while playing"
 msgstr ""
 
-#: src/plugins/auto_tagger/review.rs:427
+#: src/plugins/auto_tagger/review.rs:429
 msgid "Image"
 msgstr ""
 
@@ -3036,7 +3092,7 @@ msgstr ""
 msgid "Images"
 msgstr ""
 
-#: src/plugins/network_streams/plugin.rs:305
+#: src/plugins/network_streams/plugin.rs:309
 msgid "Import a playlist"
 msgstr ""
 
@@ -3065,7 +3121,7 @@ msgid "Info"
 msgstr ""
 
 #: src/preview.rs:108
-#: src/settings/extensions.rs:410
+#: src/settings/extensions.rs:411
 #: src/settings/rows.rs:739
 #: src/settings/rows.rs:912
 msgid "Install"
@@ -3092,19 +3148,19 @@ msgstr ""
 msgid "Installed plugins or the downloadable catalog."
 msgstr ""
 
-#: src/plugins/packages.rs:1139
+#: src/plugins/packages.rs:1312
 msgid "Installed {name} {version}"
 msgstr ""
 
-#: src/plugins/packages.rs:1143
+#: src/plugins/packages.rs:1316
 msgid "Installed {name} {version} (enable it to load)"
 msgstr ""
 
-#: src/settings/extensions.rs:406
+#: src/settings/extensions.rs:407
 msgid "Installed {}"
 msgstr ""
 
-#: src/settings/extensions.rs:401
+#: src/settings/extensions.rs:402
 msgid "Installed {} · update available"
 msgstr ""
 
@@ -3149,16 +3205,20 @@ msgstr ""
 msgid "Italian"
 msgstr ""
 
+#: src/plugins/network_streams/sources.rs:700
+msgid "Italy"
+msgstr ""
+
 #: src/libview.rs:1946
 #: ui/panel.slint:459
 msgid "Items"
 msgstr ""
 
-#: src/extwin.rs:128
+#: src/extwin.rs:129
 msgid "Its settings and downloaded data are removed."
 msgstr ""
 
-#: src/extwin.rs:132
+#: src/extwin.rs:133
 msgid "Its settings and downloaded data stay, ready if you install it again."
 msgstr ""
 
@@ -3183,8 +3243,12 @@ msgstr ""
 msgid "Jamendo tracks stream here; download them on jamendo.com (Open on Jamendo). Jamendo's API terms do not allow in-app downloads."
 msgstr ""
 
-#: src/plugins/free_music/api.rs:481
+#: src/plugins/free_music/api.rs:479
 msgid "Jamendo: failed"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:722
+msgid "Japan"
 msgstr ""
 
 #: src/plugins/subtitle_search/mod.rs:70
@@ -3264,7 +3328,7 @@ msgstr ""
 msgid "Keep downloaded subtitles as <video>.<lang>.srt beside the file (else in the cache)."
 msgstr ""
 
-#: src/extwin.rs:131
+#: src/extwin.rs:132
 msgid "Keep its data"
 msgstr ""
 
@@ -3335,11 +3399,11 @@ msgstr ""
 msgid "LRCLIB (cached)"
 msgstr ""
 
-#: src/plugins/auto_tagger/review.rs:264
+#: src/plugins/auto_tagger/review.rs:266
 msgid "LRCLIB plain"
 msgstr ""
 
-#: src/plugins/auto_tagger/review.rs:263
+#: src/plugins/auto_tagger/review.rs:265
 msgid "LRCLIB synced"
 msgstr ""
 
@@ -3357,7 +3421,7 @@ msgid "Language codes in order of preference, separated by commas, e.g. uk,en."
 msgstr ""
 
 #: src/settings/rows.rs:433
-msgid "Language of menus and dialogs. Only English is available for now."
+msgid "Language of menus and dialogs."
 msgstr ""
 
 #: src/plugins/subtitle_search/mod.rs:161
@@ -3383,6 +3447,10 @@ msgstr ""
 
 #: src/plugins/auto_tagger/plugin.rs:42
 msgid "Last.fm API key"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:712
+msgid "Latvia"
 msgstr ""
 
 #: ui/filters.slint:446
@@ -3420,7 +3488,7 @@ msgstr ""
 msgid "Library folders"
 msgstr ""
 
-#: src/plugins/auto_tagger/review.rs:253
+#: src/plugins/auto_tagger/review.rs:255
 msgid "Licence"
 msgstr ""
 
@@ -3465,7 +3533,7 @@ msgstr ""
 msgid "List View"
 msgstr ""
 
-#: src/extwin.rs:237
+#: src/extwin.rs:238
 msgid "List this plugin under Sources in the sidebar and on Home."
 msgstr ""
 
@@ -3475,6 +3543,10 @@ msgstr ""
 
 #: src/home.rs:122
 msgid "Listen Again"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:711
+msgid "Lithuania"
 msgstr ""
 
 #: src/fx.rs:63
@@ -3495,13 +3567,13 @@ msgstr ""
 msgid "Load"
 msgstr ""
 
-#: src/settings/extensions.rs:75
-#: src/settings/extensions.rs:266
+#: src/settings/extensions.rs:76
+#: src/settings/extensions.rs:267
 msgid "Load add-ons on startup"
 msgstr ""
 
-#: src/settings/extensions.rs:76
-#: src/settings/extensions.rs:267
+#: src/settings/extensions.rs:77
+#: src/settings/extensions.rs:268
 msgid "Load enabled mpv scripts and downloaded plugins when Vivi starts."
 msgstr ""
 
@@ -3540,7 +3612,7 @@ msgstr ""
 msgid "Load {}"
 msgstr ""
 
-#: src/plugins/network_streams/hub.rs:304
+#: src/plugins/network_streams/hub.rs:310
 msgid "Loading countries…"
 msgstr ""
 
@@ -3552,7 +3624,7 @@ msgstr ""
 msgid "Loading subtitles"
 msgstr ""
 
-#: src/settings/extensions.rs:356
+#: src/settings/extensions.rs:357
 msgid "Loading the catalog…"
 msgstr ""
 
@@ -3665,7 +3737,7 @@ msgstr ""
 msgid "Lowers the volume before pausing"
 msgstr ""
 
-#: src/plugins/auto_tagger/review.rs:248
+#: src/plugins/auto_tagger/review.rs:250
 #: src/plugins/lyrics/plugin.rs:9
 #: src/plugins/lyrics/plugin.rs:18
 #: ui/panel.slint:469
@@ -3864,6 +3936,10 @@ msgstr ""
 msgid "Minutes"
 msgstr ""
 
+#: src/plugins/network_streams/sources.rs:710
+msgid "Moldova"
+msgstr ""
+
 #: ui/panel.slint:541
 msgid "Mono"
 msgstr ""
@@ -3890,15 +3966,15 @@ msgstr ""
 msgid "More options: {}"
 msgstr ""
 
-#: src/plugins/network_streams/sources.rs:767
+#: src/plugins/network_streams/sources.rs:775
 msgid "Most played"
 msgstr ""
 
-#: src/plugins/network_streams/sources.rs:314
+#: src/plugins/network_streams/sources.rs:322
 msgid "Most played right now"
 msgstr ""
 
-#: src/plugins/network_streams/sources.rs:311
+#: src/plugins/network_streams/sources.rs:317
 msgid "Most voted stations"
 msgstr ""
 
@@ -3914,8 +3990,8 @@ msgstr ""
 msgid "Mouse near the top or bottom edge"
 msgstr ""
 
-#: src/extwin.rs:245
-#: src/extwin.rs:264
+#: src/extwin.rs:246
+#: src/extwin.rs:265
 #: src/settings/rows.rs:732
 #: ui/panel.slint:155
 msgid "Move down"
@@ -3929,8 +4005,8 @@ msgstr ""
 msgid "Move right"
 msgstr ""
 
-#: src/extwin.rs:245
-#: src/extwin.rs:264
+#: src/extwin.rs:246
+#: src/extwin.rs:265
 #: src/settings/rows.rs:732
 #: ui/panel.slint:152
 msgid "Move up"
@@ -3978,16 +4054,16 @@ msgstr ""
 msgid "Music: genres"
 msgstr ""
 
-#: src/plugins/auto_tagger/review.rs:250
+#: src/plugins/auto_tagger/review.rs:252
 msgid "MusicBrainz recording"
 msgstr ""
 
-#: src/plugins/auto_tagger/review.rs:251
+#: src/plugins/auto_tagger/review.rs:253
 msgid "MusicBrainz release"
 msgstr ""
 
 #: src/plugins/auto_tagger/mod.rs:388
-#: src/plugins/auto_tagger/review.rs:266
+#: src/plugins/auto_tagger/review.rs:268
 msgid "MusicBrainz search"
 msgstr ""
 
@@ -4018,12 +4094,16 @@ msgstr ""
 msgid "Names containing the video's name"
 msgstr ""
 
-#: src/settings/extensions.rs:388
+#: src/settings/extensions.rs:389
 msgid "Needs Vivi {} or newer"
 msgstr ""
 
 #: ui/filters.slint:470
 msgid "Negate Colors"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:703
+msgid "Netherlands"
 msgstr ""
 
 #: src/settings/mod.rs:71
@@ -4071,7 +4151,7 @@ msgid "New playlist"
 msgstr ""
 
 #: src/plugins/free_music/mod.rs:83
-#: src/plugins/network_streams/sources.rs:769
+#: src/plugins/network_streams/sources.rs:777
 msgid "Newest"
 msgstr ""
 
@@ -4148,7 +4228,7 @@ msgstr ""
 msgid "No cover"
 msgstr ""
 
-#: src/settings/extensions.rs:194
+#: src/settings/extensions.rs:195
 msgid "No downloaded plugins yet. Open Browse to install some."
 msgstr ""
 
@@ -4207,7 +4287,7 @@ msgstr ""
 msgid "No lyrics to shift for this track"
 msgstr ""
 
-#: src/plugins/auto_tagger/plugin.rs:313
+#: src/plugins/auto_tagger/plugin.rs:310
 msgid "No match found on MusicBrainz"
 msgstr ""
 
@@ -4268,7 +4348,7 @@ msgstr ""
 msgid "No saved playlists"
 msgstr ""
 
-#: src/settings/extensions.rs:250
+#: src/settings/extensions.rs:251
 msgid "No scripts yet. Put mpv .lua or .js scripts in {} and press Rescan."
 msgstr ""
 
@@ -4276,7 +4356,7 @@ msgstr ""
 msgid "No settings"
 msgstr ""
 
-#: src/plugins/packages.rs:769
+#: src/plugins/packages.rs:921
 msgid "No special permissions"
 msgstr ""
 
@@ -4330,7 +4410,11 @@ msgstr ""
 msgid "Normalize loudness"
 msgstr ""
 
-#: src/settings/extensions.rs:394
+#: src/plugins/network_streams/sources.rs:716
+msgid "Norway"
+msgstr ""
+
+#: src/settings/extensions.rs:395
 msgid "Not available for {} yet"
 msgstr ""
 
@@ -4485,7 +4569,7 @@ msgstr ""
 msgid "Offer to always skip for a show"
 msgstr ""
 
-#: src/plugins/free_music/mod.rs:1076
+#: src/plugins/free_music/mod.rs:1080
 msgid "Offline Downloads is not enabled; using the built-in downloader."
 msgstr ""
 
@@ -4526,10 +4610,10 @@ msgstr ""
 msgid "Opacity of the text color."
 msgstr ""
 
-#: src/extwin.rs:428
+#: src/extwin.rs:436
 #: src/menus.rs:512
-#: src/plugins/packages.rs:909
-#: src/settings/extensions.rs:274
+#: src/plugins/packages.rs:1074
+#: src/settings/extensions.rs:275
 #: ui/dialogs.slint:111
 #: ui/dialogs.slint:243
 #: ui/streams.slint:219
@@ -4545,7 +4629,7 @@ msgstr ""
 msgid "Open Equalizer"
 msgstr ""
 
-#: src/settings/extensions.rs:53
+#: src/settings/extensions.rs:54
 #: ui/streams.slint:302
 msgid "Open Extensions"
 msgstr ""
@@ -4606,7 +4690,7 @@ msgstr ""
 msgid "Open a local file or click the folder bar to choose a folder."
 msgstr ""
 
-#: src/settings/extensions.rs:463
+#: src/settings/extensions.rs:470
 msgid "Open catalog"
 msgstr ""
 
@@ -4620,17 +4704,17 @@ msgstr ""
 msgid "Open file"
 msgstr ""
 
-#: src/keymap.rs:230
+#: src/keymap.rs:231
 msgid "Open files or add them to the queue"
 msgstr ""
 
 #: src/app/wiring/transport.rs:114
-#: src/settings/extensions.rs:83
+#: src/settings/extensions.rs:84
 #: ui/plugins/tagger.slint:227
 msgid "Open folder"
 msgstr ""
 
-#: src/plugins/network_streams/plugin.rs:348
+#: src/plugins/network_streams/plugin.rs:350
 msgid "Open it first, then favorite a stream"
 msgstr ""
 
@@ -4854,7 +4938,7 @@ msgstr ""
 msgid "Paste a link to download"
 msgstr ""
 
-#: src/plugins/network_streams/hub.rs:252
+#: src/plugins/network_streams/hub.rs:254
 msgid "Paste a playlist URL or path (.m3u / .m3u8), or Choose file…"
 msgstr ""
 
@@ -4930,7 +5014,7 @@ msgstr ""
 msgid "Pick the download folder with a dialog."
 msgstr ""
 
-#: src/settings/extensions.rs:279
+#: src/settings/extensions.rs:280
 msgid "Pick up scripts added since Vivi started."
 msgstr ""
 
@@ -4955,7 +5039,7 @@ msgstr ""
 msgid "Plain thin"
 msgstr ""
 
-#: src/plugins/auto_tagger/review.rs:292
+#: src/plugins/auto_tagger/review.rs:294
 msgid "Plain, {count}: {first}"
 msgstr ""
 
@@ -5103,7 +5187,7 @@ msgstr ""
 #: src/libview.rs:638
 #: src/libview.rs:673
 #: src/libview.rs:687
-#: src/plugins/network_streams/plugin.rs:306
+#: src/plugins/network_streams/plugin.rs:310
 #: ui/library.slint:736
 #: ui/panel.slint:759
 msgid "Playlists"
@@ -5113,26 +5197,30 @@ msgstr ""
 msgid "Plugin"
 msgstr ""
 
-#: src/settings/extensions.rs:325
+#: src/settings/extensions.rs:326
 msgid "Plugin catalog"
 msgstr ""
 
-#: src/settings/extensions.rs:461
+#: src/settings/extensions.rs:468
 msgid "Plugin catalog on the web"
 msgstr ""
 
-#: src/plugins/packages.rs:1038
+#: src/plugins/packages.rs:1204
 msgid "Plugin updates available: {} (Settings → Extensions)"
 msgstr ""
 
 #: src/menus.rs:177
-#: src/settings/extensions.rs:51
+#: src/settings/extensions.rs:52
 #: ui/about.slint:142
 msgid "Plugins"
 msgstr ""
 
-#: src/settings/extensions.rs:69
+#: src/settings/extensions.rs:70
 msgid "Plugins that can notify (for example when a download finishes) show a system notification. Off: the message shows in the player instead."
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:699
+msgid "Poland"
 msgstr ""
 
 #: src/plugins/subtitle_search/mod.rs:64
@@ -5150,12 +5238,16 @@ msgstr ""
 
 #: src/plugins/free_music/mod.rs:41
 #: src/plugins/free_music/mod.rs:82
-#: src/plugins/network_streams/sources.rs:311
+#: src/plugins/network_streams/sources.rs:316
 msgid "Popular"
 msgstr ""
 
 #: src/config.rs:760
 msgid "Popup"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:702
+msgid "Portugal"
 msgstr ""
 
 #: src/plugins/subtitle_search/mod.rs:63
@@ -5167,11 +5259,11 @@ msgstr ""
 msgid "Position"
 msgstr ""
 
-#: src/extwin.rs:242
+#: src/extwin.rs:243
 msgid "Position in Sources"
 msgstr ""
 
-#: src/extwin.rs:261
+#: src/extwin.rs:262
 msgid "Position on Home"
 msgstr ""
 
@@ -5222,11 +5314,11 @@ msgstr ""
 msgid "Press Go for the most popular stations"
 msgstr ""
 
-#: src/plugins/network_streams/sources.rs:283
+#: src/plugins/network_streams/sources.rs:285
 msgid "Press Go to show favorites"
 msgstr ""
 
-#: src/plugins/network_streams/sources.rs:284
+#: src/plugins/network_streams/sources.rs:286
 msgid "Press Go to show recently played streams"
 msgstr ""
 
@@ -5362,7 +5454,7 @@ msgstr ""
 msgid "Queued {}"
 msgstr ""
 
-#: src/plugins/free_music/mod.rs:1048
+#: src/plugins/free_music/mod.rs:1052
 msgid "Queued {}."
 msgstr ""
 
@@ -5460,7 +5552,7 @@ msgstr ""
 msgid "Recently played"
 msgstr ""
 
-#: src/settings/extensions.rs:450
+#: src/settings/extensions.rs:457
 msgid "Recommended"
 msgstr ""
 
@@ -5499,7 +5591,7 @@ msgstr ""
 msgid "Refreshing your playlists…"
 msgstr ""
 
-#: src/plugins/network_streams/plugin.rs:265
+#: src/plugins/network_streams/plugin.rs:269
 msgid "Refreshing…"
 msgstr ""
 
@@ -5616,11 +5708,11 @@ msgstr ""
 msgid "Remove {}"
 msgstr ""
 
-#: src/plugins/network_streams/plugin.rs:344
+#: src/plugins/network_streams/plugin.rs:348
 msgid "Removed playlist {}"
 msgstr ""
 
-#: src/plugins/network_streams/plugin.rs:335
+#: src/plugins/network_streams/plugin.rs:339
 msgid "Removed {}"
 msgstr ""
 
@@ -5687,13 +5779,13 @@ msgstr ""
 msgid "Required. Create a free consumer key at opensubtitles.com/consumers."
 msgstr ""
 
-#: src/settings/extensions.rs:84
-#: src/settings/extensions.rs:280
+#: src/settings/extensions.rs:85
+#: src/settings/extensions.rs:281
 #: src/settings/rows.rs:369
 msgid "Rescan"
 msgstr ""
 
-#: src/settings/extensions.rs:278
+#: src/settings/extensions.rs:279
 msgid "Rescan scripts"
 msgstr ""
 
@@ -5820,13 +5912,17 @@ msgstr ""
 msgid "Review changes…"
 msgstr ""
 
-#: src/plugins/auto_tagger/mod.rs:843
+#: src/plugins/auto_tagger/mod.rs:844
 #: ui/plugins/tagger.slint:79
 msgid "Review tags"
 msgstr ""
 
 #: ui/filters.slint:446
 msgid "Right"
+msgstr ""
+
+#: src/keymap.rs:229
+msgid "Right-click"
 msgstr ""
 
 #: src/plugins/contrib.rs:405
@@ -5842,12 +5938,16 @@ msgstr ""
 msgid "Rock"
 msgstr ""
 
-#: src/settings/extensions.rs:224
+#: src/settings/extensions.rs:225
 msgid "Roll back"
 msgstr ""
 
-#: src/plugins/packages.rs:1250
+#: src/plugins/packages.rs:1423
 msgid "Rolled back to {}. Restart Vivi to use it"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:709
+msgid "Romania"
 msgstr ""
 
 #: src/plugins/free_music/mod.rs:63
@@ -5863,7 +5963,7 @@ msgstr ""
 msgid "Rotate 90°"
 msgstr ""
 
-#: src/plugins/packages.rs:458
+#: src/plugins/packages.rs:610
 msgid "Run"
 msgstr ""
 
@@ -5981,7 +6081,7 @@ msgstr ""
 msgid "Saved {}"
 msgstr ""
 
-#: src/plugins/free_music/plugin.rs:305
+#: src/plugins/free_music/plugin.rs:307
 msgid "Saved “{}”"
 msgstr ""
 
@@ -5997,7 +6097,7 @@ msgstr ""
 msgid "Scanned for video and music, sub-folders included. Vivi also rescans on start."
 msgstr ""
 
-#: src/plugins/auto_tagger/mod.rs:900
+#: src/plugins/auto_tagger/mod.rs:901
 msgid "Scanning folder…"
 msgstr ""
 
@@ -6006,7 +6106,7 @@ msgstr ""
 msgid "Scanning…"
 msgstr ""
 
-#: src/settings/extensions.rs:272
+#: src/settings/extensions.rs:273
 msgid "Scripts folder"
 msgstr ""
 
@@ -6096,7 +6196,7 @@ msgstr ""
 msgid "Searching LRCLIB…"
 msgstr ""
 
-#: src/plugins/auto_tagger/mod.rs:906
+#: src/plugins/auto_tagger/mod.rs:907
 msgid "Searching MusicBrainz…"
 msgstr ""
 
@@ -6112,12 +6212,12 @@ msgstr ""
 msgid "Searching TV and radio…"
 msgstr ""
 
-#: src/plugins/network_streams/hub.rs:299
+#: src/plugins/network_streams/hub.rs:305
 #: src/plugins/network_streams/plugin.rs:169
 msgid "Searching iptv-org channels…"
 msgstr ""
 
-#: src/plugins/network_streams/hub.rs:235
+#: src/plugins/network_streams/hub.rs:237
 #: src/plugins/network_streams/plugin.rs:175
 msgid "Searching radio-browser.info…"
 msgstr ""
@@ -6208,9 +6308,9 @@ msgstr ""
 msgid "Select a result to see the details."
 msgstr ""
 
-#: src/plugins/network_streams/plugin.rs:241
-#: src/plugins/network_streams/plugin.rs:255
-#: src/plugins/network_streams/plugin.rs:318
+#: src/plugins/network_streams/plugin.rs:245
+#: src/plugins/network_streams/plugin.rs:259
+#: src/plugins/network_streams/plugin.rs:322
 msgid "Select a stream first"
 msgstr ""
 
@@ -6218,8 +6318,8 @@ msgstr ""
 msgid "Select a subtitle first"
 msgstr ""
 
-#: src/plugins/free_music/plugin.rs:157
-#: src/plugins/free_music/plugin.rs:163
+#: src/plugins/free_music/plugin.rs:159
+#: src/plugins/free_music/plugin.rs:165
 msgid "Select a track first"
 msgstr ""
 
@@ -6239,7 +6339,7 @@ msgstr ""
 msgid "Sensitivity"
 msgstr ""
 
-#: src/plugins/free_music/mod.rs:1069
+#: src/plugins/free_music/mod.rs:1073
 msgid "Sent “{}” to Offline Downloads (credit: Copy credit)"
 msgstr ""
 
@@ -6350,7 +6450,7 @@ msgstr ""
 msgid "Show in File Explorer"
 msgstr ""
 
-#: src/extwin.rs:236
+#: src/extwin.rs:237
 msgid "Show in Sources"
 msgstr ""
 
@@ -6358,7 +6458,7 @@ msgstr ""
 msgid "Show in folder"
 msgstr ""
 
-#: src/extwin.rs:255
+#: src/extwin.rs:256
 msgid "Show on Home"
 msgstr ""
 
@@ -6382,7 +6482,7 @@ msgstr ""
 msgid "Show the picture in this shape. Automatic uses the video's own."
 msgstr ""
 
-#: src/extwin.rs:256
+#: src/extwin.rs:257
 msgid "Show this plugin's widgets on the Home screen."
 msgstr ""
 
@@ -6429,7 +6529,7 @@ msgstr ""
 msgid "Side drawer: {}"
 msgstr ""
 
-#: src/extwin.rs:233
+#: src/extwin.rs:234
 msgid "Sidebar"
 msgstr ""
 
@@ -6554,6 +6654,10 @@ msgstr ""
 msgid "Slightly transparent"
 msgstr ""
 
+#: src/plugins/network_streams/sources.rs:708
+msgid "Slovakia"
+msgstr ""
+
 #: src/viz/mod.rs:56
 msgid "Slow"
 msgstr ""
@@ -6620,7 +6724,7 @@ msgstr ""
 msgid "Soundtrack"
 msgstr ""
 
-#: src/extwin.rs:399
+#: src/extwin.rs:400
 #: ui/panel.slint:485
 #: ui/plugins/tagger.slint:131
 msgid "Source"
@@ -6646,6 +6750,10 @@ msgstr ""
 
 #: src/plugins/auto_tagger/mod.rs:474
 msgid "Sources: {} · lyrics: LRCLIB"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:701
+msgid "Spain"
 msgstr ""
 
 #: src/plugins/subtitle_search/mod.rs:59
@@ -6920,6 +7028,14 @@ msgstr ""
 msgid "Swap L/R"
 msgstr ""
 
+#: src/plugins/network_streams/sources.rs:715
+msgid "Sweden"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:705
+msgid "Switzerland"
+msgstr ""
+
 #: src/menus.rs:453
 msgid "Sync"
 msgstr ""
@@ -6938,7 +7054,7 @@ msgstr ""
 msgid "Synced lyrics as a karaoke overlay, a full-screen karaoke view with word highlight or a side-drawer list, from your pick, a .lrc file, the file's tags or LRCLIB; click a line to jump there, per-track timing offset, save as .lrc or embed, radio lyrics by stream title, instrumental tracks recognised."
 msgstr ""
 
-#: src/plugins/auto_tagger/review.rs:287
+#: src/plugins/auto_tagger/review.rs:289
 msgid "Synced, {count}: {first}"
 msgstr ""
 
@@ -7083,8 +7199,8 @@ msgstr ""
 msgid "The artist allows streaming only, no download."
 msgstr ""
 
-#: src/plugins/free_music/api.rs:686
-#: src/plugins/free_music/mod.rs:1060
+#: src/plugins/free_music/api.rs:684
+#: src/plugins/free_music/mod.rs:1064
 msgid "The artist does not allow downloads of this track (preview only)"
 msgstr ""
 
@@ -7096,7 +7212,7 @@ msgstr ""
 msgid "The bars stay while you read the seek bar or a button's tooltip."
 msgstr ""
 
-#: src/settings/extensions.rs:358
+#: src/settings/extensions.rs:359
 msgid "The catalog has not been downloaded yet. Press Check now."
 msgstr ""
 
@@ -7153,11 +7269,11 @@ msgstr ""
 msgid "The {kind} of “{show}” will be skipped automatically (Settings → Skip Intro & Credits)"
 msgstr ""
 
-#: src/plugins/packages.rs:224
+#: src/plugins/packages.rs:332
 msgid "The {name} plugin is deprecated: built into Vivi {version}"
 msgstr ""
 
-#: src/plugins/packages.rs:229
+#: src/plugins/packages.rs:337
 msgid "The {} plugin is deprecated"
 msgstr ""
 
@@ -7218,7 +7334,7 @@ msgstr ""
 msgid "Timing Offset"
 msgstr ""
 
-#: src/plugins/auto_tagger/review.rs:240
+#: src/plugins/auto_tagger/review.rs:242
 #: ui/plugins/lyrics.slint:503
 msgid "Title"
 msgstr ""
@@ -7267,7 +7383,7 @@ msgstr ""
 msgid "Top this week, Most played and the other smart playlists start over. Your files and playlists are not touched."
 msgstr ""
 
-#: src/plugins/network_streams/sources.rs:766
+#: src/plugins/network_streams/sources.rs:774
 msgid "Top voted"
 msgstr ""
 
@@ -7285,7 +7401,7 @@ msgstr ""
 
 #: src/config.rs:805
 #: src/libview.rs:1990
-#: src/plugins/auto_tagger/review.rs:246
+#: src/plugins/auto_tagger/review.rs:248
 #: ui/panel.slint:538
 #: ui/panel.slint:570
 msgid "Track"
@@ -7319,8 +7435,8 @@ msgstr ""
 msgid "Tray menu"
 msgstr ""
 
-#: src/plugins/network_streams/sources.rs:313
-#: src/plugins/network_streams/sources.rs:768
+#: src/plugins/network_streams/sources.rs:321
+#: src/plugins/network_streams/sources.rs:776
 msgid "Trending"
 msgstr ""
 
@@ -7338,6 +7454,10 @@ msgstr ""
 
 #: ui/filters.slint:27
 msgid "Turbo"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:719
+msgid "Turkey"
 msgstr ""
 
 #: src/plugins/subtitle_search/mod.rs:66
@@ -7383,6 +7503,10 @@ msgstr ""
 
 #: ui/streams.slint:218
 msgid "URL history"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:694
+msgid "Ukraine"
 msgstr ""
 
 #: src/plugins/subtitle_search/mod.rs:58
@@ -7433,28 +7557,36 @@ msgstr ""
 msgid "Unicode (UTF-8)"
 msgstr ""
 
-#: src/extwin.rs:126
-#: src/extwin.rs:129
-#: src/settings/extensions.rs:227
-#: src/settings/extensions.rs:403
-#: src/settings/extensions.rs:408
+#: src/extwin.rs:127
+#: src/extwin.rs:130
+#: src/settings/extensions.rs:228
+#: src/settings/extensions.rs:404
+#: src/settings/extensions.rs:409
 msgid "Uninstall"
 msgstr ""
 
-#: src/extwin.rs:127
+#: src/extwin.rs:128
 msgid "Uninstall {}?"
 msgstr ""
 
-#: src/extwin.rs:144
+#: src/extwin.rs:145
 msgid "Uninstalled {}. If it is running, it stops when Vivi restarts"
 msgstr ""
 
-#: src/plugins/packages.rs:1257
+#: src/plugins/packages.rs:1430
 msgid "Uninstalled. A running script stops when Vivi restarts"
 msgstr ""
 
 #: ui/extensions.slint:170
 msgid "Uninstall…"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:696
+msgid "United Kingdom"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:695
+msgid "United States"
 msgstr ""
 
 #: src/plugins/free_music/catalog.rs:159
@@ -7477,12 +7609,12 @@ msgstr ""
 msgid "Unwatched First"
 msgstr ""
 
-#: src/settings/extensions.rs:218
-#: src/settings/extensions.rs:403
+#: src/settings/extensions.rs:219
+#: src/settings/extensions.rs:404
 msgid "Update"
 msgstr ""
 
-#: src/plugins/packages.rs:1147
+#: src/plugins/packages.rs:1320
 msgid "Updated {name} to {version}. Restart Vivi to use the new version"
 msgstr ""
 
@@ -7490,7 +7622,7 @@ msgstr ""
 msgid "Updates"
 msgstr ""
 
-#: src/settings/extensions.rs:37
+#: src/settings/extensions.rs:38
 msgid "Updates available: {}"
 msgstr ""
 
@@ -7539,7 +7671,7 @@ msgstr ""
 msgid "Version"
 msgstr ""
 
-#: src/settings/extensions.rs:207
+#: src/settings/extensions.rs:208
 msgid "Version {}"
 msgstr ""
 
@@ -7740,7 +7872,7 @@ msgstr ""
 msgid "What's new"
 msgstr ""
 
-#: src/settings/extensions.rs:427
+#: src/settings/extensions.rs:430
 msgid "What's new: {}"
 msgstr ""
 
@@ -7812,7 +7944,7 @@ msgstr ""
 msgid "Writing tags…"
 msgstr ""
 
-#: src/plugins/auto_tagger/review.rs:245
+#: src/plugins/auto_tagger/review.rs:247
 msgid "Year"
 msgstr ""
 
@@ -7845,7 +7977,7 @@ msgid "Your library is empty"
 msgstr ""
 
 #: src/plugins/auto_tagger/mod.rs:362
-#: src/plugins/auto_tagger/review.rs:265
+#: src/plugins/auto_tagger/review.rs:267
 msgid "Your pattern"
 msgstr ""
 
@@ -7863,28 +7995,61 @@ msgstr ""
 msgid "Zoom"
 msgstr ""
 
+#: src/smart.rs:485
 #: src/status.rs:145
 msgid "album"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:734
+msgid "ambient"
+msgstr ""
+
+#: src/smart.rs:492
+msgid "any length"
+msgstr ""
+
+#: src/smart.rs:486
+msgid "artist"
 msgstr ""
 
 #: src/plugins/contrib.rs:374
 msgid "audio"
 msgstr ""
 
-#: src/plugins/auto_tagger/review.rs:112
+#: src/plugins/network_streams/sources.rs:744
+msgid "blues"
+msgstr ""
+
+#: src/plugins/auto_tagger/review.rs:114
 msgid "cannot create a tag"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:735
+msgid "chillout"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:730
+msgid "classical"
 msgstr ""
 
 #: src/plugins/free_music/catalog.rs:198
 msgid "commercial use OK"
 msgstr ""
 
-#: src/plugins/packages.rs:53
+#: src/plugins/packages.rs:54
 msgid "connect to the internet"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:743
+msgid "country"
 msgstr ""
 
 #: src/plugins/skip_intro/mod.rs:103
 msgid "credits"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:759
+msgid "czech"
 msgstr ""
 
 #: ui/filters.slint:371
@@ -7895,8 +8060,16 @@ msgstr ""
 msgid "dB · preamp 12 dB = unity · auto pre-amp {} dB"
 msgstr ""
 
-#: src/plugins/free_music/api.rs:696
+#: src/plugins/network_streams/sources.rs:732
+msgid "dance"
+msgstr ""
+
+#: src/plugins/free_music/api.rs:694
 msgid "download failed ({})"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:758
+msgid "dutch"
 msgstr ""
 
 #: src/settings/rows.rs:1484
@@ -7920,7 +8093,11 @@ msgstr ""
 msgid "e.g., https://www.example.com/stream.avi"
 msgstr ""
 
-#: src/plugins/free_music/api.rs:728
+#: src/plugins/network_streams/sources.rs:731
+msgid "electronic"
+msgstr ""
+
+#: src/plugins/free_music/api.rs:726
 msgid "empty download"
 msgstr ""
 
@@ -7928,13 +8105,37 @@ msgstr ""
 msgid "end"
 msgstr ""
 
+#: src/plugins/network_streams/sources.rs:750
+msgid "english"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:746
+msgid "folk"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:753
+msgid "french"
+msgstr ""
+
 #: ui/library.slint:568
 #: ui/library.slint:574
 msgid "full"
 msgstr ""
 
+#: src/smart.rs:487
+msgid "genre"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:752
+msgid "german"
+msgstr ""
+
 #: src/plugins/subtitle_search/mod.rs:184
 msgid "hearing impaired (sound descriptions)"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:733
+msgid "hiphop"
 msgstr ""
 
 #: src/plugins/subtitle_search/files.rs:28
@@ -7952,13 +8153,37 @@ msgstr ""
 msgid "intro"
 msgstr ""
 
+#: src/plugins/network_streams/sources.rs:756
+msgid "italian"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:760
+msgid "japanese"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:729
+msgid "jazz"
+msgstr ""
+
 #: src/plugins/network_streams/library.rs:108
-#: src/settings/extensions.rs:300
+#: src/settings/extensions.rs:301
 msgid "just now"
+msgstr ""
+
+#: src/smart.rs:503
+msgid "like {}"
 msgstr ""
 
 #: src/plugins/contrib.rs:371
 msgid "local files"
+msgstr ""
+
+#: src/smart.rs:493
+msgid "longer than {}"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:736
+msgid "lounge"
 msgstr ""
 
 #: src/plugins/subtitle_search/mod.rs:190
@@ -7969,16 +8194,20 @@ msgstr ""
 msgid "matches this exact file (hash)"
 msgstr ""
 
-#: src/settings/extensions.rs:245
+#: src/plugins/network_streams/sources.rs:739
+msgid "metal"
+msgstr ""
+
+#: src/settings/extensions.rs:246
 msgid "mpv Scripts"
 msgstr ""
 
-#: src/extwin.rs:388
-#: src/settings/extensions.rs:257
+#: src/extwin.rs:389
+#: src/settings/extensions.rs:258
 msgid "mpv script"
 msgstr ""
 
-#: src/settings/extensions.rs:80
+#: src/settings/extensions.rs:81
 msgid "mpv scripts"
 msgstr ""
 
@@ -7987,8 +8216,16 @@ msgid "mpv stats overlay"
 msgstr ""
 
 #: src/plugins/network_streams/library.rs:104
-#: src/settings/extensions.rs:316
+#: src/settings/extensions.rs:317
 msgid "never"
+msgstr ""
+
+#: src/smart.rs:474
+msgid "never played"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:737
+msgid "news"
 msgstr ""
 
 #: src/plugins/free_music/catalog.rs:201
@@ -7999,8 +8236,16 @@ msgstr ""
 msgid "non-commercial use only"
 msgstr ""
 
+#: src/smart.rs:472
+msgid "not played for {days} days"
+msgstr ""
+
 #: src/plugins/auto_tagger/jobs.rs:166
 msgid "not renamed: {}"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:740
+msgid "oldies"
 msgstr ""
 
 #: src/about.rs:141
@@ -8011,12 +8256,44 @@ msgstr ""
 msgid "plain"
 msgstr ""
 
-#: src/settings/extensions.rs:222
+#: src/smart.rs:481
+msgid "played in the last {days} days"
+msgstr ""
+
+#: src/smart.rs:479
+msgid "played this month"
+msgstr ""
+
+#: src/smart.rs:478
+msgid "played this week"
+msgstr ""
+
+#: src/smart.rs:476
+msgid "played {times}+ times"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:755
+msgid "polish"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:727
+msgid "pop"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:757
+msgid "portuguese"
+msgstr ""
+
+#: src/settings/extensions.rs:223
 msgid "previous {}"
 msgstr ""
 
-#: src/plugins/packages.rs:56
+#: src/plugins/packages.rs:57
 msgid "read and write files outside its own folder"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:745
+msgid "reggae"
 msgstr ""
 
 #: src/plugins/free_music/catalog.rs:205
@@ -8027,11 +8304,15 @@ msgstr ""
 msgid "remixes must use the same licence"
 msgstr ""
 
-#: src/plugins/free_music/api.rs:442
+#: src/plugins/free_music/api.rs:441
 msgid "request failed (check the client ID)"
 msgstr ""
 
-#: src/plugins/packages.rs:58
+#: src/plugins/network_streams/sources.rs:728
+msgid "rock"
+msgstr ""
+
+#: src/plugins/packages.rs:59
 msgid "run other programs"
 msgstr ""
 
@@ -8039,8 +8320,20 @@ msgstr ""
 msgid "saved next to the video"
 msgstr ""
 
+#: src/smart.rs:494
+msgid "shorter than {}"
+msgstr ""
+
 #: src/plugins/skip_intro/plugin.rs:32
 msgid "skip, ask or off; overrides the rest. Categories: intro, credits and the ones extensions send (sponsor, selfpromo, outro, filler, …). Sources: chapters, show, or an extension id (sponsorblock). Both: sponsorblock:intro=off."
+msgstr ""
+
+#: src/smart.rs:501
+msgid "songs"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:754
+msgid "spanish"
 msgstr ""
 
 #: src/plugins/contrib.rs:372
@@ -8049,6 +8342,10 @@ msgstr ""
 
 #: src/plugins/lyrics/mod.rs:249
 msgid "synced"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:738
+msgid "talk"
 msgstr ""
 
 #: src/about.rs:142
@@ -8068,12 +8365,24 @@ msgstr ""
 msgid "trusted uploader"
 msgstr ""
 
+#: src/plugins/network_streams/sources.rs:761
+msgid "turkish"
+msgstr ""
+
+#: src/plugins/network_streams/sources.rs:751
+msgid "ukrainian"
+msgstr ""
+
 #: src/about.rs:240
 msgid "unknown"
 msgstr ""
 
 #: src/plugins/contrib.rs:373
 msgid "video"
+msgstr ""
+
+#: src/smart.rs:502
+msgid "videos"
 msgstr ""
 
 #: ui/about.slint:64
@@ -8112,7 +8421,11 @@ msgstr ""
 msgid "{favs} · {recents}"
 msgstr ""
 
-#: src/plugins/auto_tagger/jobs.rs:247
+#: src/smart.rs:489
+msgid "{field}: {value}"
+msgstr ""
+
+#: src/plugins/auto_tagger/jobs.rs:243
 msgid "{files}: {matches} to review, {skipped} unchanged or not found"
 msgstr ""
 
@@ -8136,7 +8449,7 @@ msgstr ""
 msgid "{lang} · {where}"
 msgstr ""
 
-#: src/extwin.rs:209
+#: src/extwin.rs:210
 msgid "{line} ({when})"
 msgstr ""
 
@@ -8148,11 +8461,11 @@ msgstr ""
 msgid "{name} already has vivi-mcp ({path})"
 msgstr ""
 
-#: src/plugins/packages.rs:214
+#: src/plugins/packages.rs:322
 msgid "{name} is deprecated: built into Vivi since {version}."
 msgstr ""
 
-#: src/plugins/packages.rs:1091
+#: src/plugins/packages.rs:1259
 msgid "{name} needs Vivi {version}"
 msgstr ""
 
@@ -8190,7 +8503,7 @@ msgid_plural "{n} bookmarks cleared"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/plugins/auto_tagger/plugin.rs:316
+#: src/plugins/auto_tagger/plugin.rs:313
 msgid "{n} candidate"
 msgid_plural "{n} candidates"
 msgstr[0] ""
@@ -8214,7 +8527,7 @@ msgid_plural "{n} countries"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/settings/extensions.rs:311
+#: src/settings/extensions.rs:312
 msgid "{n} day ago"
 msgid_plural "{n} days ago"
 msgstr[0] ""
@@ -8276,7 +8589,7 @@ msgid_plural "{n} items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/plugins/auto_tagger/review.rs:284
+#: src/plugins/auto_tagger/review.rs:286
 msgid "{n} line"
 msgid_plural "{n} lines"
 msgstr[0] ""
@@ -8306,7 +8619,7 @@ msgid_plural "{n} playlists"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/plugins/packages.rs:1049
+#: src/plugins/packages.rs:1215
 msgid "{n} plugin update available"
 msgid_plural "{n} plugin updates available"
 msgstr[0] ""
@@ -8337,7 +8650,7 @@ msgid_plural "{n} songs"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/plugins/network_streams/sources.rs:324
+#: src/plugins/network_streams/sources.rs:332
 msgid "{n} station"
 msgid_plural "{n} stations"
 msgstr[0] ""
@@ -8392,7 +8705,7 @@ msgstr[1] ""
 msgid "{pct}% · identifying {i}/{total}: {name} · {found} matched, {skipped} skipped"
 msgstr ""
 
-#: src/extwin.rs:201
+#: src/extwin.rs:202
 msgid "{point}: {label}"
 msgstr ""
 
@@ -8400,7 +8713,7 @@ msgstr ""
 msgid "{selected} of {total} files selected · {changes} changes · ⇄ switches to another source's value · 🔍 enlarges a cover"
 msgstr ""
 
-#: src/plugins/network_streams/plugin.rs:203
+#: src/plugins/network_streams/plugin.rs:207
 #: src/plugins/network_streams/plugin.rs:421
 msgid "{shown} of {total}"
 msgstr ""
@@ -8430,11 +8743,11 @@ msgstr ""
 msgid "{} Settings"
 msgstr ""
 
-#: src/plugins/packages.rs:1228
+#: src/plugins/packages.rs:1401
 msgid "{} asks for permissions: review and allow"
 msgstr ""
 
-#: src/settings/extensions.rs:216
+#: src/settings/extensions.rs:217
 msgid "{} available"
 msgstr ""
 
@@ -8464,7 +8777,7 @@ msgid "{} fps"
 msgstr ""
 
 #: src/plugins/network_streams/library.rs:110
-#: src/settings/extensions.rs:307
+#: src/settings/extensions.rs:308
 msgid "{} h ago"
 msgstr ""
 
@@ -8472,11 +8785,11 @@ msgstr ""
 msgid "{} hex"
 msgstr ""
 
-#: src/plugins/packages.rs:212
+#: src/plugins/packages.rs:320
 msgid "{} is deprecated."
 msgstr ""
 
-#: src/plugins/packages.rs:1060
+#: src/plugins/packages.rs:1226
 msgid "{} is not in the plugin catalog"
 msgstr ""
 
@@ -8485,7 +8798,7 @@ msgid "{} min"
 msgstr ""
 
 #: src/plugins/network_streams/library.rs:109
-#: src/settings/extensions.rs:303
+#: src/settings/extensions.rs:304
 msgid "{} min ago"
 msgstr ""
 
@@ -8604,11 +8917,11 @@ msgstr ""
 msgid "{}. Pick one, or use the filters."
 msgstr ""
 
-#: src/settings/extensions.rs:379
+#: src/settings/extensions.rs:380
 msgid "{}. Plugins run as mpv scripts with your user's rights; install only ones you trust."
 msgstr ""
 
-#: src/plugins/auto_tagger/plugin.rs:317
+#: src/plugins/auto_tagger/plugin.rs:314
 msgid "{}. Select one to preview the changes."
 msgstr ""
 
@@ -8626,19 +8939,19 @@ msgstr ""
 msgid "{}s left"
 msgstr ""
 
-#: src/plugins/network_streams/plugin.rs:230
+#: src/plugins/network_streams/plugin.rs:234
 msgid "— Playing —"
 msgstr ""
 
-#: src/plugins/network_streams/plugin.rs:223
+#: src/plugins/network_streams/plugin.rs:227
 msgid "— Program guide —"
 msgstr ""
 
-#: src/plugins/free_music/plugin.rs:320
+#: src/plugins/free_music/plugin.rs:322
 msgid "“{title}” failed: {err}"
 msgstr ""
 
-#: src/plugins/free_music/mod.rs:1079
+#: src/plugins/free_music/mod.rs:1083
 msgid "“{}” is already downloaded"
 msgstr ""
 
@@ -8662,6 +8975,11 @@ msgstr ""
 
 #: ui/plugins/subtitles.slint:109
 msgid "✓ Exact match"
+msgstr ""
+
+#: ui/plugins/subtitles.slint:111
+msgctxt "subtitle"
+msgid "HI"
 msgstr ""
 
 #: ui/core/controls.slint:30

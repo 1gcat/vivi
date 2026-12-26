@@ -8,6 +8,7 @@
 //!   `$XDG_DATA_HOME/vivi/smart.json` and evaluated as one SQL query ([`evaluate`]).
 //!   *Similar to this track* is a temporary smart list seeded by a file ([`similar`]).
 
+use crate::i18n;
 use crate::library::{self, Field, Media, MediaKind};
 use rusqlite::Connection;
 use serde::{Deserialize, Serialize};
@@ -467,26 +468,39 @@ pub fn describe(l: &SmartList) -> String {
         .rules
         .iter()
         .map(|r| match r {
-            Rule::NotPlayedFor { days } => format!("not played for {days} days"),
-            Rule::NeverPlayed => "never played".into(),
-            Rule::PlayedAtLeast { times } => format!("played {times}+ times"),
-            Rule::PlayedWithin { days: 7 } => "played this week".into(),
-            Rule::PlayedWithin { days: 30 } => "played this month".into(),
-            Rule::PlayedWithin { days } => format!("played in the last {days} days"),
-            Rule::Tag { field, value } => format!("{}: {value}", field.col()),
+            Rule::NotPlayedFor { days } => {
+                i18n::tr_fmt("not played for {days} days", &[("days", days)])
+            }
+            Rule::NeverPlayed => i18n::tr("never played").into(),
+            Rule::PlayedAtLeast { times } => {
+                i18n::tr_fmt("played {times}+ times", &[("times", times)])
+            }
+            Rule::PlayedWithin { days: 7 } => i18n::tr("played this week").into(),
+            Rule::PlayedWithin { days: 30 } => i18n::tr("played this month").into(),
+            Rule::PlayedWithin { days } => {
+                i18n::tr_fmt("played in the last {days} days", &[("days", days)])
+            }
+            Rule::Tag { field, value } => {
+                let label = match field {
+                    Field::Album => i18n::tr("album"),
+                    Field::Artist => i18n::tr("artist"),
+                    Field::Genre => i18n::tr("genre"),
+                };
+                i18n::tr_fmt("{field}: {value}", &[("field", &label), ("value", value)])
+            }
             Rule::Length { min, max } => match (min, max) {
-                (0, 0) => "any length".into(),
-                (m, 0) => format!("longer than {}", crate::util::clock(*m as i64)),
-                (0, x) => format!("shorter than {}", crate::util::clock(*x as i64)),
+                (0, 0) => i18n::tr("any length").into(),
+                (m, 0) => i18n::tr1("longer than {}", crate::util::clock(*m as i64)),
+                (0, x) => i18n::tr1("shorter than {}", crate::util::clock(*x as i64)),
                 (m, x) => format!(
                     "{}–{}",
                     crate::util::clock(*m as i64),
                     crate::util::clock(*x as i64)
                 ),
             },
-            Rule::Kind { kind } if kind == "audio" => "songs".into(),
-            Rule::Kind { .. } => "videos".into(),
-            Rule::SimilarTo { path } => format!("like {}", crate::store::display_name(path)),
+            Rule::Kind { kind } if kind == "audio" => i18n::tr("songs").into(),
+            Rule::Kind { .. } => i18n::tr("videos").into(),
+            Rule::SimilarTo { path } => i18n::tr1("like {}", crate::store::display_name(path)),
         })
         .collect();
     let mut s = parts.join(" · ");

@@ -189,7 +189,11 @@ impl Plugin for NetworkStreams {
                 if self.category_chips {
                     if let Some((label, id)) = CATEGORY_CHIPS.iter().find(|x| x.0 == c) {
                         self.chip.clear();
-                        self.open_playlist(cx, label, format!("{IPTV}/categories/{id}.m3u"));
+                        self.open_playlist(
+                            cx,
+                            &i18n::tr_dyn(label),
+                            format!("{IPTV}/categories/{id}.m3u"),
+                        );
                     }
                     return;
                 }
