@@ -8,6 +8,20 @@ use std::rc::Rc;
 thread_local! {
     /// Screenshot hook (`VIVI_VOLUME`). Owns `Rc<Player>` until it fires (#134).
     static VOLUME: RefCell<Option<slint::Timer>> = const { RefCell::new(None) };
+    /// Weak handles so locale refresh does not keep `Player` alive past shutdown (#134).
+    static LOCALE_STATE: RefCell<Option<(slint::Weak<AppWindow>, std::rc::Weak<Player>)>> =
+        const { RefCell::new(None) };
+}
+
+pub fn refresh_locale() {
+    let state = LOCALE_STATE.with(|slot| {
+        slot.borrow()
+            .as_ref()
+            .and_then(|(w, p)| Some((w.upgrade()?, p.upgrade()?)))
+    });
+    if let Some((a, p)) = state {
+        refresh_lists(&a, &p, false);
+    }
 }
 
 /// Drop the volume timer if a screenshot run quit before it fired (#134).
@@ -124,6 +138,10 @@ pub(crate) fn refresh_lists(a: &AppWindow, p: &Player, log: bool) {
 }
 
 pub(crate) fn side_panel(app: &AppWindow, player: &Rc<Player>, log: bool) {
+    let weak = app.as_weak();
+    let weak_player = Rc::downgrade(player);
+    LOCALE_STATE.with(|slot| *slot.borrow_mut() = Some((weak, weak_player)));
+    crate::i18n::register_refresh_hook(refresh_locale);
     let p = player.clone();
     let weak = app.as_weak();
     app.global::<crate::Panel>()

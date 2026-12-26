@@ -8,8 +8,26 @@ use crate::plugins::content::{self, Surface, MAX_ROWS};
 use crate::plugins::{self, contrib, SettingKind};
 use crate::{AppWindow, ExtAction, ExtTab};
 use slint::{ComponentHandle, ModelRc, VecModel};
+use std::cell::RefCell;
+
+thread_local! {
+    static APP: RefCell<Option<slint::Weak<AppWindow>>> = const { RefCell::new(None) };
+}
+
+pub fn refresh_locale() {
+    let app = APP.with(|slot| slot.borrow().as_ref().and_then(slint::Weak::upgrade));
+    let Some(a) = app else { return };
+    if !a.global::<crate::Overlays>().get_drawer_open() {
+        return;
+    }
+    let id = a.global::<crate::Drawer>().get_tab().to_string();
+    populate(&a, &id);
+}
 
 pub fn setup(app: &AppWindow) {
+    let weak = app.as_weak();
+    APP.with(|slot| *slot.borrow_mut() = Some(weak));
+    crate::i18n::register_refresh_hook(refresh_locale);
     let w = app.as_weak();
     app.global::<crate::Drawer>().on_open(move |id| {
         if let Some(a) = w.upgrade() {
@@ -32,22 +50,14 @@ pub fn setup(app: &AppWindow) {
     });
 }
 
-/// Open the drawer on plugin `id`'s panel ("" = the first one). False when no
-/// enabled plugin contributes a panel.
-pub fn open(a: &AppWindow, id: &str) -> bool {
+/// Fill drawer tabs, description, actions and live content without firing the panel's command.
+fn populate(a: &AppWindow, id: &str) -> Option<plugins::Contributed> {
     let panels = plugins::contributions(contrib::DRAWER_PANEL);
-    let Some(p) = panels
+    let p = panels
         .iter()
         .find(|e| e.id == id)
         .or(panels.first())
-        .cloned()
-    else {
-        crate::plugins::toast(
-            a,
-            "No plugin offers a drawer panel: turn one on in Extensions",
-        );
-        return false;
-    };
+        .cloned()?;
     let g = a.global::<crate::Drawer>();
     let tabs: Vec<ExtTab> = panels
         .iter()
@@ -83,6 +93,19 @@ pub fn open(a: &AppWindow, id: &str) -> bool {
         .collect();
     g.set_actions(ModelRc::new(VecModel::from(actions)));
     show_content(a, &p.id, &p.label);
+    Some(p)
+}
+
+/// Open the drawer on plugin `id`'s panel ("" = the first one). False when no
+/// enabled plugin contributes a panel.
+pub fn open(a: &AppWindow, id: &str) -> bool {
+    let Some(p) = populate(a, id) else {
+        crate::plugins::toast(
+            a,
+            "No plugin offers a drawer panel: turn one on in Extensions",
+        );
+        return false;
+    };
     a.global::<crate::Overlays>().set_drawer_open(true);
     if !p.command.is_empty() {
         plugins::run(&p.id, &p.command, &[]);

@@ -43,6 +43,7 @@ pub fn setup(app: &AppWindow, cfg: AppState) {
             lines: Vec::new(),
         })
     });
+    crate::i18n::register_refresh_hook(repack);
     let g = app.global::<crate::Library>();
     g.on_home_action(|a, id, v| action(&a, &id, &v));
     g.on_home_narrow(|n| {

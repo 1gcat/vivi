@@ -177,6 +177,9 @@ export component MusicBody inherits Rectangle {
     in property <[string]> chips;   // optional filter chips (Network Streams groups / categories)
     in property <string> chip;
     in property <[string]> actions; // optional extra footer buttons
+    in property <[string]> action-ids; // parallel canonical action ids (falls back to `actions`)
+    in property <string> copy-action-id; // action id that puts `copy-text` on the clipboard
+    in property <bool> secondary-enabled: true; // computed in Rust (no localized text checks)
     in property <[FmRow]> tracks;     // Free Music rows (replace `results` rendering when set)
     in property <bool> rich;          // render `tracks` (Free Music)
     in property <[MdFilter]> filters; // optional dropdown filters under the chips
@@ -470,10 +473,12 @@ export component MusicBody inherits Rectangle {
             if !root.rich: Text { horizontal-stretch: 1; text: root.status; color: Theme.fg-a2; font-size: Metrics.font-sm; wrap: word-wrap; vertical-alignment: center; }
             if root.rich: Rectangle { horizontal-stretch: 1; }
             if !root.page: FlatButton { text: "Close"; clicked => { root.close(); } }
-            for act in root.actions: FlatButton { text: act; enabled: !root.busy || root.rich; clicked => {
-                if act == "Copy credit" { copier.select-all(); copier.copy(); copier.clear-selection(); }
-                root.action(act, root.selected); } }
-            if !root.info-only || root.secondary-text != "": FlatButton { text: root.secondary-text; enabled: root.info-only || ((!root.busy || root.rich) && root.secondary-text != "Preview only" && (root.secondary-text == "Choose file…" || ((root.selected >= 0 || root.secondary-text == "Write all" || (root.rich && root.detail != "")) && root.results.length > 0))); clicked => { root.secondary(root.selected); } }
+            for act[idx] in root.actions: FlatButton {
+                property <string> act-id: idx < root.action-ids.length ? root.action-ids[idx] : act;
+                text: act; enabled: !root.busy || root.rich; clicked => {
+                if root.copy-action-id != "" && self.act-id == root.copy-action-id { copier.select-all(); copier.copy(); copier.clear-selection(); }
+                root.action(self.act-id, root.selected); } }
+            if !root.info-only || root.secondary-text != "": FlatButton { text: root.secondary-text; enabled: root.info-only || root.secondary-enabled; clicked => { root.secondary(root.selected); } }
             if !root.info-only || root.primary-text != "": Rectangle {
                 property <bool> on: root.info-only || ((root.selected >= 0 || (root.rich && root.detail != "")) && (!root.busy || root.rich));
                 width: max(96px, pt.preferred-width + 24px); height: 32px; border-radius: Metrics.radius-md;

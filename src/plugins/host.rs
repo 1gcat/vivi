@@ -392,6 +392,56 @@ fn strings(v: &[String]) -> ModelRc<SharedString> {
     ))
 }
 
+const COPY_CREDIT_ACTION: &str = "Copy credit";
+
+fn default_action_ids(actions: &[String]) -> (Vec<String>, String) {
+    let ids = actions.to_vec();
+    let copy_id = if actions.iter().any(|a| a == COPY_CREDIT_ACTION) {
+        COPY_CREDIT_ACTION.to_string()
+    } else {
+        String::new()
+    };
+    (ids, copy_id)
+}
+
+fn compute_secondary_enabled(
+    secondary: &str,
+    selected: i32,
+    detail: &str,
+    results_len: usize,
+    info_only: bool,
+    busy: bool,
+    rich: bool,
+) -> bool {
+    if info_only {
+        return true;
+    }
+    if busy && !rich {
+        return false;
+    }
+    if secondary == "Preview only" {
+        return false;
+    }
+    if secondary == "Choose file…" {
+        return true;
+    }
+    results_len > 0 && (selected >= 0 || secondary == "Write all" || (rich && !detail.is_empty()))
+}
+
+fn sync_secondary_enabled(st: &crate::MusicDialogState<'_>, selected: i32) {
+    let caps = st.get_caps();
+    let enabled = compute_secondary_enabled(
+        st.get_secondary().as_str(),
+        selected,
+        st.get_detail().as_str(),
+        st.get_results().row_count(),
+        caps.info,
+        st.get_busy(),
+        caps.rich,
+    );
+    st.set_secondary_enabled(enabled);
+}
+
 /// Rebuild the dialog's rows from the package's rows and the decoded covers.
 fn refresh_rows() {
     let Some(a) = app() else { return };
@@ -479,6 +529,8 @@ pub fn dialog(a: &crate::AppWindow, id: &str, u: DialogUpdate) {
         st.set_results(ModelRc::new(VecModel::from(Vec::<crate::Item>::new())));
         st.set_filters(ModelRc::new(VecModel::from(Vec::<crate::MdFilter>::new())));
         st.set_actions(strings(&[]));
+        st.set_action_ids(strings(&[]));
+        st.set_copy_action_id("".into());
         st.set_sources(strings(&[]));
         st.set_chips(strings(&[]));
         st.set_detail("".into());
@@ -488,6 +540,7 @@ pub fn dialog(a: &crate::AppWindow, id: &str, u: DialogUpdate) {
         st.set_title("".into());
         st.set_primary("Play".into());
         st.set_secondary("".into());
+        st.set_secondary_enabled(false);
         st.set_search_label("Search".into());
         HOST.with(|h| h.borrow_mut().rows.clear());
     }
@@ -533,7 +586,10 @@ pub fn dialog(a: &crate::AppWindow, id: &str, u: DialogUpdate) {
         st.set_chips(strings(v));
     }
     if let Some(v) = &u.actions {
+        let (ids, copy_id) = default_action_ids(v);
         st.set_actions(strings(v));
+        st.set_action_ids(strings(&ids));
+        st.set_copy_action_id(copy_id.into());
     }
     if let Some(v) = u.busy {
         st.set_busy(v);
@@ -577,6 +633,7 @@ pub fn dialog(a: &crate::AppWindow, id: &str, u: DialogUpdate) {
         refresh_rows();
         want_covers(urls);
     }
+    sync_secondary_enabled(&st, st.get_selected());
     if u.open {
         ov.set_settings_open(false);
         // A page of the Streams hub for sources, a modal otherwise (#86).
@@ -611,6 +668,20 @@ pub fn ui_event(id: &str, name: &str, args: &[String]) {
         return;
     }
     let a = app();
+    if let Some(a) = &a {
+        let st = a.global::<crate::MusicDialogState>();
+        match name {
+            "select" => {
+                let sel = args
+                    .first()
+                    .and_then(|s| s.parse::<i32>().ok())
+                    .unwrap_or_else(|| st.get_selected());
+                sync_secondary_enabled(&st, sel);
+            }
+            "search" | "chip" | "filter" => sync_secondary_enabled(&st, -1),
+            _ => {}
+        }
+    }
     if name == "view" {
         let g = args.first().map(String::as_str) == Some("grid");
         HOST.with(|h| h.borrow_mut().grid = g);
@@ -940,5 +1011,73 @@ mod tests {
             "cdn.example"
         );
         assert_eq!(url_host("http://i.ytimg.com/vi/x.webp"), "i.ytimg.com");
+    }
+
+    #[test]
+    fn action_ids_and_secondary_enabled_are_decoupled() {
+        let actions = vec!["Queue".into(), "Copy credit".into()];
+        let (ids, copy_id) = default_action_ids(&actions);
+        assert_eq!(ids, actions);
+        assert_eq!(copy_id, "Copy credit");
+
+        let no_copy = vec!["Queue".into()];
+        let (ids2, copy_id2) = default_action_ids(&no_copy);
+        assert_eq!(ids2, no_copy);
+        assert_eq!(copy_id2, "");
+
+        assert!(compute_secondary_enabled(
+            "Download", 0, "", 2, false, false, true
+        ));
+        assert!(!compute_secondary_enabled(
+            "Preview only",
+            0,
+            "",
+            2,
+            false,
+            false,
+            true
+        ));
+        assert!(compute_secondary_enabled(
+            "Choose file…",
+            -1,
+            "",
+            0,
+            false,
+            false,
+            false
+        ));
+        assert!(!compute_secondary_enabled(
+            "Choose file…",
+            -1,
+            "",
+            0,
+            false,
+            true,
+            false
+        ));
+        assert!(compute_secondary_enabled(
+            "Write all",
+            -1,
+            "",
+            3,
+            false,
+            false,
+            false
+        ));
+        assert!(!compute_secondary_enabled(
+            "Download", -1, "", 0, false, false, true
+        ));
+        assert!(compute_secondary_enabled(
+            "Download", -1, "details", 1, false, false, true
+        ));
+        assert!(compute_secondary_enabled(
+            "Preview only",
+            -1,
+            "",
+            0,
+            true,
+            true,
+            true
+        ));
     }
 }

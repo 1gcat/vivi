@@ -119,7 +119,7 @@ impl Plugin for NetworkStreams {
                     self.filtered_by = q.clone();
                     self.mode = mode;
                     self.clear(cx);
-                    Self::ui(
+                    self.ui(
                         cx,
                         if mode == MY_PL {
                             "Refreshing your playlists…"
@@ -130,7 +130,7 @@ impl Plugin for NetworkStreams {
                     );
                     let ttl = Self::ttl(cx);
                     if mode == MY_PL && playlists().is_empty() {
-                        Self::ui(
+                        self.ui(
                             cx,
                             "No playlists yet. Load an M3U URL in the M3U / IPTV source, then Add to My playlists.",
                             false,
@@ -147,7 +147,7 @@ impl Plugin for NetworkStreams {
                     return;
                 }
                 if q.is_empty() && mode != 1 {
-                    Self::ui(cx, "Type something first", false);
+                    self.ui(cx, "Type something first", false);
                     return;
                 }
                 self.note = None;
@@ -161,7 +161,7 @@ impl Plugin for NetworkStreams {
                 }
                 self.mode = mode;
                 self.clear(cx);
-                Self::ui(
+                self.ui(
                     cx,
                     if tv_search {
                         "Searching iptv-org channels…"
@@ -196,7 +196,7 @@ impl Plugin for NetworkStreams {
                 cx.app
                     .global::<crate::MusicDialogState>()
                     .set_detail("".into());
-                Self::ui(
+                self.ui(
                     cx,
                     &format!("{} of {}", self.list.len(), self.all.len()),
                     false,
@@ -226,7 +226,7 @@ impl Plugin for NetworkStreams {
             }
             "primary" => {
                 let Some(s) = idx().and_then(|i| self.list.get(i)).cloned() else {
-                    Self::ui(cx, "Select a stream first", false);
+                    self.ui(cx, "Select a stream first", false);
                     return;
                 };
                 if s.source == PICK {
@@ -240,7 +240,7 @@ impl Plugin for NetworkStreams {
                 match &n[4..] {
                     "Add to queue" | "Mini player" => {
                         let Some(s) = sel.filter(|s| s.source != PICK) else {
-                            Self::ui(cx, "Select a stream first", false);
+                            self.ui(cx, "Select a stream first", false);
                             return;
                         };
                         self.play(cx, &s, if n.ends_with("queue") { 1 } else { 2 });
@@ -250,7 +250,7 @@ impl Plugin for NetworkStreams {
                         else {
                             return;
                         };
-                        Self::ui(cx, "Refreshing…", true);
+                        self.ui(cx, "Refreshing…", true);
                         self.note = Some("Refreshed. {n} playlists.".into());
                         self.clear(cx);
                         let ttl = Self::ttl(cx);
@@ -264,7 +264,7 @@ impl Plugin for NetworkStreams {
                         let src = self.loaded_src.clone();
                         let mut v = playlists();
                         if v.iter().any(|p| p.url == src) {
-                            Self::ui(cx, "Already in My playlists", false);
+                            self.ui(cx, "Already in My playlists", false);
                             return;
                         }
                         v.push(Playlist {
@@ -278,7 +278,7 @@ impl Plugin for NetworkStreams {
                         std::thread::spawn(move || {
                             let _ = fetch_playlist(&src, ttl, true);
                         });
-                        Self::ui(
+                        self.ui(
                             cx,
                             "Added to My playlists. It refreshes itself; see the My playlists source.",
                             false,
@@ -288,14 +288,7 @@ impl Plugin for NetworkStreams {
                     _ => {}
                 }
             }
-            "secondary"
-                if cx
-                    .app
-                    .global::<crate::MusicDialogState>()
-                    .get_secondary()
-                    .as_str()
-                    == "Choose file…" =>
-            {
+            "secondary" if self.choose_file => {
                 let Some(f) = rfd::FileDialog::new()
                     .set_title("Import a playlist")
                     .add_filter("Playlists", &["m3u", "m3u8"])
@@ -310,7 +303,7 @@ impl Plugin for NetworkStreams {
             }
             "secondary" => {
                 let Some(i) = idx().filter(|i| *i < self.list.len()) else {
-                    Self::ui(cx, "Select a stream first", false);
+                    self.ui(cx, "Select a stream first", false);
                     return;
                 };
                 let s = self.list[i].clone();
@@ -327,7 +320,7 @@ impl Plugin for NetworkStreams {
                     cx.app
                         .global::<crate::MusicDialogState>()
                         .set_detail("".into());
-                    Self::ui(cx, &format!("Removed {}", s.name), false);
+                    self.ui(cx, &format!("Removed {}", s.name), false);
                 } else if s.source == PICK {
                     if let Some(src) = s.url.strip_prefix(PL) {
                         let mut v = playlists();
@@ -336,9 +329,9 @@ impl Plugin for NetworkStreams {
                         let _ = std::fs::remove_file(playlist_cache(src));
                         self.all.retain(|o| o.url != s.url);
                         self.apply_view(cx);
-                        Self::ui(cx, &format!("Removed playlist {}", s.name), false);
+                        self.ui(cx, &format!("Removed playlist {}", s.name), false);
                     } else {
-                        Self::ui(cx, "Open it first, then favorite a stream", false);
+                        self.ui(cx, "Open it first, then favorite a stream", false);
                     }
                 } else {
                     // The hub's ★: the same favorites as every other stream.
@@ -348,7 +341,7 @@ impl Plugin for NetworkStreams {
                     self.show_rows(cx);
                     self.selected = Some(i);
                     self.buttons(cx);
-                    Self::ui(
+                    self.ui(
                         cx,
                         &if was {
                             format!("Removed {} from favorites", s.name)
@@ -382,14 +375,16 @@ impl Plugin for NetworkStreams {
                     .global::<crate::MusicDialogState>()
                     .set_placeholder(placeholder(m).into());
                 if self.mode != m {
+                    self.choose_file = m == M3U;
                     cx.app.global::<crate::MusicDialogState>().set_secondary(
-                        if m == M3U {
+                        if self.choose_file {
                             "Choose file…"
                         } else {
                             "Favorite"
                         }
                         .into(),
                     );
+                    self.sync_secondary(cx);
                 }
             }
         }
@@ -405,7 +400,7 @@ impl Plugin for NetworkStreams {
             if q != self.filtered_by {
                 self.filtered_by = q.clone();
                 self.apply_view(cx);
-                Self::ui(
+                self.ui(
                     cx,
                     &format!("{} of {}", self.list.len(), self.all.len()),
                     false,
@@ -461,21 +456,18 @@ impl Plugin for NetworkStreams {
                 }
                 self.apply_view(cx);
                 self.want_epg(cx);
-                Self::ui(
-                    cx,
-                    &if let Some(note) = self.note.take() {
-                        note.replace("{n}", &n.to_string())
-                    } else if n == 0 {
-                        "Nothing found".to_string()
-                    } else {
-                        format!("{n} streams. Double-click to play.")
-                    },
-                    false,
-                );
+                let msg = if let Some(note) = self.note.take() {
+                    note.replace("{n}", &n.to_string())
+                } else if n == 0 {
+                    "Nothing found".to_string()
+                } else {
+                    format!("{n} streams. Double-click to play.")
+                };
+                self.ui(cx, &msg, false);
             }
             Err(e) => {
                 self.note = None;
-                Self::ui(cx, &e, false)
+                self.ui(cx, &e, false)
             }
         }
     }

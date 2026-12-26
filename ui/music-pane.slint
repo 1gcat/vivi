@@ -19,6 +19,9 @@ export component MusicPane inherits MusicBody {
     source <=> MusicDialogState.source; query <=> MusicDialogState.query; selected <=> MusicDialogState.selected;
     chips: MusicDialogState.caps.chips ? MusicDialogState.chips : []; chip: MusicDialogState.chip;
     actions: MusicDialogState.caps.chips ? MusicDialogState.actions : [];
+    action-ids: MusicDialogState.caps.chips ? MusicDialogState.action-ids : [];
+    copy-action-id: MusicDialogState.copy-action-id;
+    secondary-enabled: MusicDialogState.secondary-enabled;
     rich: MusicDialogState.caps.rich; tracks: MusicDialogState.caps.rich ? MusicDialogState.tracks : [];
     // Pages show every owner's filters (the hub's Radio / TV filters are dropdowns too).
     filters: MusicDialogState.caps.rich || root.page ? MusicDialogState.filters : []; copy-text: MusicDialogState.copy;

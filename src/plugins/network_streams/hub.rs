@@ -56,7 +56,11 @@ impl NetworkStreams {
                 }
                 .into(),
             );
+            self.choose_file = false;
+            st.set_action_ids(ModelRc::new(VecModel::from(Vec::<SharedString>::new())));
+            st.set_copy_action_id("".into());
             st.set_secondary("Favorite".into());
+            st.set_secondary_enabled(false);
             self.hub_filters(cx);
             crate::streams::open_dialog(a);
             std::thread::spawn(|| prune_logos(64 * 1024 * 1024));
@@ -195,7 +199,7 @@ impl NetworkStreams {
         if self.hub == "radio" {
             self.mode = 0;
             self.clear(cx);
-            Self::ui(cx, "Searching radio-browser.info…", true);
+            self.ui(cx, "Searching radio-browser.info…", true);
             let q = self.radio_query(&words);
             self.spawn(move || radio_filtered(&q));
             return;
@@ -206,10 +210,11 @@ impl NetworkStreams {
             if mode == M3U && words.is_empty() {
                 self.mode = M3U;
                 self.clear(cx);
+                self.choose_file = true;
                 cx.app
                     .global::<crate::MusicDialogState>()
                     .set_secondary("Choose file…".into());
-                Self::ui(
+                self.ui(
                     cx,
                     "Paste a playlist URL or path (.m3u / .m3u8), or Choose file…",
                     false,
@@ -258,12 +263,12 @@ impl NetworkStreams {
             (None, None) if !words.is_empty() => {
                 self.mode = M3U;
                 self.clear(cx);
-                Self::ui(cx, "Searching iptv-org channels…", true);
+                self.ui(cx, "Searching iptv-org channels…", true);
                 self.spawn(move || iptv_search(&words));
             }
             (None, None) => {
                 self.clear(cx);
-                Self::ui(cx, "Loading countries…", true);
+                self.ui(cx, "Loading countries…", true);
                 self.note = Some("{n} countries. Pick one, or use the filters.".into());
                 self.spawn(|| iptv_index(true));
             }

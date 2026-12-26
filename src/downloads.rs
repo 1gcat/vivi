@@ -738,6 +738,7 @@ pub fn setup(app: &AppWindow, player: &Rc<Player>, cfg: crate::app::state::AppSt
             model,
         })
     });
+    crate::i18n::register_refresh_hook(refresh_locale);
     let jobs: Vec<Job> = std::fs::read_to_string(file())
         .ok()
         .and_then(|s| serde_json::from_str(&s).ok())
@@ -899,6 +900,12 @@ pub fn open(a: &AppWindow) {
     a.global::<crate::Library>()
         .invoke_navigate("downloads".into());
     a.global::<crate::Overlays>().set_library_open(true);
+}
+
+/// Force-rebuild the downloads view after a locale change.
+pub fn refresh_locale() {
+    ST.with(|s| s.borrow_mut().dirty = true);
+    refresh();
 }
 
 /// Push the list to the UI, save, notify and update the tray line.

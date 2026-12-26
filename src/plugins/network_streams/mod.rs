@@ -215,17 +215,26 @@ pub struct NetworkStreams {
     t_country: usize,
     t_category: usize,
     guide_off: bool,
+    /// Whether the secondary button currently opens the local M3U file picker.
+    choose_file: bool,
     /// Group chip to apply when the playlist that is loading arrives (TV country +
     /// category).
     chip_after: Option<String>,
 }
 
 impl NetworkStreams {
-    fn ui(cx: &Ctx, status: &str, busy: bool) {
-        cx.app
-            .global::<crate::MusicDialogState>()
-            .set_status(status.into());
-        cx.app.global::<crate::MusicDialogState>().set_busy(busy);
+    fn sync_secondary(&self, cx: &Ctx) {
+        let st = cx.app.global::<crate::MusicDialogState>();
+        let busy = st.get_busy();
+        let enabled =
+            !busy && (self.choose_file || (self.selected.is_some() && !self.list.is_empty()));
+        st.set_secondary_enabled(enabled);
+    }
+    fn ui(&self, cx: &Ctx, status: &str, busy: bool) {
+        let st = cx.app.global::<crate::MusicDialogState>();
+        st.set_status(status.into());
+        st.set_busy(busy);
+        self.sync_secondary(cx);
     }
     fn reload_favs(&mut self) {
         self.favs = hub_store::favorites().into_iter().map(|s| s.url).collect();
@@ -374,9 +383,10 @@ impl NetworkStreams {
             .set_results(ModelRc::new(VecModel::from(items)));
     }
     /// Secondary button and the extra actions for the current selection.
-    fn buttons(&self, cx: &Ctx) {
+    fn buttons(&mut self, cx: &Ctx) {
         let sel = self.selected.and_then(|i| self.list.get(i));
         let picker = sel.is_some_and(|s| s.source == PICK);
+        self.choose_file = matches!((self.mode, sel), (M3U, None));
         let t = match (self.mode, sel) {
             (SAVED | RECENT, _) => "Remove",
             (MY_PL, Some(_)) if picker => "Remove",
@@ -384,9 +394,8 @@ impl NetworkStreams {
             (_, Some(s)) if !picker && self.favs.contains(&s.url) => "Unfavorite",
             _ => "Favorite",
         };
-        cx.app
-            .global::<crate::MusicDialogState>()
-            .set_secondary(t.into());
+        let st = cx.app.global::<crate::MusicDialogState>();
+        st.set_secondary(t.into());
         let mut acts: Vec<SharedString> = Vec::new();
         if sel.is_some() && !picker {
             acts.push("Add to queue".into());
@@ -398,9 +407,11 @@ impl NetworkStreams {
         if self.mode == M3U && !self.loaded_src.is_empty() && !self.all.is_empty() {
             acts.push("Add to My playlists".into());
         }
-        cx.app
-            .global::<crate::MusicDialogState>()
-            .set_actions(ModelRc::new(VecModel::from(acts)));
+        let act_ids = acts.clone();
+        st.set_actions(ModelRc::new(VecModel::from(acts)));
+        st.set_action_ids(ModelRc::new(VecModel::from(act_ids)));
+        st.set_copy_action_id("".into());
+        self.sync_secondary(cx);
     }
     /// Source mode of the dropdown (the hub tabs have their own short lists).
     fn cur_mode(&self, cx: &Ctx) -> usize {
@@ -451,7 +462,7 @@ impl NetworkStreams {
             .global::<crate::MusicDialogState>()
             .set_detail("".into());
         let what = if mode == SAVED { "favorite" } else { "recent" };
-        Self::ui(
+        self.ui(
             cx,
             &if self.list.is_empty() {
                 format!("No {what} streams yet")
@@ -518,7 +529,7 @@ impl NetworkStreams {
         if how == 1 {
             cx.player.enqueue(&s.url);
             cx.toast(&format!("Added {} to the queue", display_name(&s.name)));
-            Self::ui(cx, &format!("Queued {}", s.name), false);
+            self.ui(cx, &format!("Queued {}", s.name), false);
             return;
         }
         // Recent first, so the now-playing card knows the station when it loads.
@@ -529,7 +540,7 @@ impl NetworkStreams {
             radio_click(&s.stationuuid);
         }
         cx.toast(&format!("Playing {}", s.name));
-        Self::ui(cx, &format!("Playing {}", s.name), false);
+        self.ui(cx, &format!("Playing {}", s.name), false);
         if how == 2 {
             cx.app.global::<crate::Overlays>().set_md_open(false);
             if !cx.app.get_mini() {
@@ -543,7 +554,7 @@ impl NetworkStreams {
             .global::<crate::MusicDialogState>()
             .set_query("".into());
         self.filtered_by.clear();
-        Self::ui(cx, &format!("Loading {name}…"), true);
+        self.ui(cx, &format!("Loading {name}…"), true);
         self.note = Some(format!(
             "{name}: {{n}} streams. Type to filter, Go to go back."
         ));

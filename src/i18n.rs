@@ -1,4 +1,5 @@
 use std::borrow::Cow;
+use std::cell::RefCell;
 use std::fmt::{Display, Write as _};
 use std::sync::atomic::{AtomicUsize, Ordering};
 
@@ -10,6 +11,50 @@ mod catalog {
 pub use catalog::{LangInfo, LANGUAGES};
 
 static ACTIVE_LOCALE: AtomicUsize = AtomicUsize::new(0);
+
+pub type RefreshHook = fn();
+
+thread_local! {
+    static REFRESH_HOOKS: RefCell<Vec<RefreshHook>> = const { RefCell::new(Vec::new()) };
+}
+
+/// Registers a zero-argument hook invoked by [`apply`] after the active locale changes.
+/// Duplicate registrations of the same function pointer are ignored.
+pub fn register_refresh_hook(hook: RefreshHook) {
+    REFRESH_HOOKS.with(|hooks| {
+        let mut hooks = hooks.borrow_mut();
+        if !hooks.iter().any(|&h| h as usize == hook as usize) {
+            hooks.push(hook);
+        }
+    });
+}
+
+fn run_refresh_hooks() {
+    let hooks: Vec<RefreshHook> = REFRESH_HOOKS.with(|h| h.borrow().clone());
+    for hook in hooks {
+        hook();
+    }
+}
+
+fn apply_locale_transition(spec: &str, update_ui: impl FnOnce()) {
+    set_active_spec(spec);
+    update_ui();
+    run_refresh_hooks();
+}
+
+/// Switches the active locale, updates Slint's bundled translations, notifies plugins,
+/// rebuilds Settings categories and rows, and invokes all registered module refresh hooks.
+pub fn apply(app: &crate::AppWindow, player: &crate::player::Player, spec: &str) {
+    use slint::ComponentHandle;
+    apply_locale_transition(spec, || {
+        crate::plugins::refresh_locale(player);
+        app.global::<crate::Settings>()
+            .set_categories(slint::ModelRc::new(slint::VecModel::from(
+                crate::settings::category_names(),
+            )));
+        crate::settings::refresh_ui_locale();
+    });
+}
 
 /// Initializes the active locale from `VIVI_LANG` (if non-empty) or `cfg.general.language`,
 /// and notifies Slint of the selected bundled translation.
@@ -392,5 +437,53 @@ mod tests {
         assert_eq!(current_bcp47(), "en");
         assert_eq!(tr("System default"), "System default");
         assert_eq!(tr_dyn("System default"), "System default");
+    }
+
+    #[test]
+    fn apply_updates_active_locale_and_invokes_registered_refresh_hooks() {
+        let _restore = TestLocaleGuard::set("en");
+        static EVENTS: std::sync::Mutex<Vec<(&'static str, &'static str)>> =
+            std::sync::Mutex::new(Vec::new());
+        fn hook_a() {
+            EVENTS
+                .lock()
+                .unwrap_or_else(|e| e.into_inner())
+                .push(("a", current_bcp47()));
+        }
+        fn hook_b() {
+            EVENTS
+                .lock()
+                .unwrap_or_else(|e| e.into_inner())
+                .push(("b", current_bcp47()));
+        }
+
+        let prev_hooks = REFRESH_HOOKS.with(|h| std::mem::take(&mut *h.borrow_mut()));
+        EVENTS.lock().unwrap_or_else(|e| e.into_inner()).clear();
+
+        register_refresh_hook(hook_a);
+        register_refresh_hook(hook_b);
+        register_refresh_hook(hook_a); // duplicate must be ignored
+
+        apply_locale_transition("en", || {});
+        assert_eq!(current_bcp47(), "en");
+        apply_locale_transition("zh-CN", || {});
+        assert_eq!(current_bcp47(), "zh-CN");
+        apply_locale_transition("en", || {});
+        assert_eq!(current_bcp47(), "en");
+
+        let got = EVENTS.lock().unwrap_or_else(|e| e.into_inner()).clone();
+        REFRESH_HOOKS.with(|h| *h.borrow_mut() = prev_hooks);
+
+        assert_eq!(
+            got,
+            vec![
+                ("a", "en"),
+                ("b", "en"),
+                ("a", "zh-CN"),
+                ("b", "zh-CN"),
+                ("a", "en"),
+                ("b", "en"),
+            ]
+        );
     }
 }

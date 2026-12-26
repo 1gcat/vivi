@@ -562,13 +562,13 @@ component SizePicker inherits Rectangle {
                     HorizontalLayout {
                         padding-left: 10px; padding-right: 8px; spacing: 8px;
                         Text { text: o; color: Theme.fg-1; font-size: Metrics.font-sm; font-weight: 600; vertical-alignment: center; }
-                        Text { text: o == "S" ? "⅓" : (o == "L" ? "full" : "⅔"); color: Theme.fg-a3; font-size: Metrics.font-sm; vertical-alignment: center; horizontal-stretch: 1; }
+                        Text { text: o == "S" ? "⅓" : (o == "L" ? @tr("full") : "⅔"); color: Theme.fg-a3; font-size: Metrics.font-sm; vertical-alignment: center; horizontal-stretch: 1; }
                         if o == root.value: Icon { y: (parent.height - 16px) / 2; width: 16px; height: 16px; source: @image-url("../assets/icons/check-active.svg"); tint: Theme.accent; }
                     }
                     ota := TouchArea {
                         mouse-cursor: pointer;
                         accessible-role: list-item;
-                        accessible-label: o + " " + (o == "S" ? "⅓" : (o == "L" ? "full" : "⅔"));
+                        accessible-label: o + " " + (o == "S" ? "⅓" : (o == "L" ? @tr("full") : "⅔"));
                         accessible-item-selected: o == root.value;
                         clicked => { root.selected(o); pop.close(); }
                     }

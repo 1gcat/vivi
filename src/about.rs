@@ -10,6 +10,35 @@ use std::rc::Rc;
 thread_local! {
     /// What the Download button opens: the matching asset or the release page.
     static TARGET: RefCell<String> = const { RefCell::new(String::new()) };
+    static LOCALE_STATE: RefCell<Option<(slint::Weak<AppWindow>, Rc<Build>)>> = const { RefCell::new(None) };
+}
+
+fn push_build_info(a: &AppWindow, build: &Build) {
+    let g = a.global::<About>();
+    let rows = build_rows(build);
+    let s = |v: Vec<String>| {
+        ModelRc::new(VecModel::from(
+            v.into_iter().map(SharedString::from).collect::<Vec<_>>(),
+        ))
+    };
+    g.set_build_keys(s(rows.iter().map(|r| r.0.to_string()).collect()));
+    g.set_build_values(s(rows.iter().map(|r| r.1.clone()).collect()));
+    g.set_license("MIT License".into());
+    g.set_sysinfo(system_info(build).into());
+    if g.get_state().is_empty() {
+        g.set_message(format!("Installed: v{VERSION} ({})", detect_install().name()).into());
+    }
+}
+
+pub fn refresh_locale() {
+    let state = LOCALE_STATE.with(|slot| {
+        slot.borrow()
+            .as_ref()
+            .and_then(|(w, b)| Some((w.upgrade()?, b.clone())))
+    });
+    if let Some((a, build)) = state {
+        push_build_info(&a, &build);
+    }
 }
 
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
@@ -297,18 +326,12 @@ pub fn setup(
     let build = Rc::new(Build { mpv });
     let g = app.global::<About>();
     g.set_version(VERSION.into());
-    let rows = build_rows(&build);
-    let s = |v: Vec<String>| {
-        ModelRc::new(VecModel::from(
-            v.into_iter().map(SharedString::from).collect::<Vec<_>>(),
-        ))
-    };
-    g.set_build_keys(s(rows.iter().map(|r| r.0.to_string()).collect()));
-    g.set_build_values(s(rows.iter().map(|r| r.1.clone()).collect()));
-    g.set_license("MIT License".into());
-    g.set_sysinfo(system_info(&build).into());
+    push_build_info(app, &build);
     g.set_auto_check(cfg.config().general.check_updates);
-    g.set_message(format!("Installed: v{VERSION} ({})", detect_install().name()).into());
+    let weak = app.as_weak();
+    let build_for_locale = build.clone();
+    LOCALE_STATE.with(|slot| *slot.borrow_mut() = Some((weak, build_for_locale)));
+    crate::i18n::register_refresh_hook(refresh_locale);
 
     TARGET.with(|t| *t.borrow_mut() = format!("{REPO}/releases/latest"));
     let check = {

@@ -183,6 +183,11 @@ pub fn sync() {
     update();
 }
 
+/// Re-evaluate tray state after a locale switch.
+pub fn refresh_locale() {
+    update();
+}
+
 /// Hook the close button and start the tray shortly after startup.
 pub fn setup(app: &AppWindow, player: &Rc<Player>, cfg: crate::app::state::AppState) {
     let (tx, rx) = std::sync::mpsc::channel();
@@ -197,6 +202,7 @@ pub fn setup(app: &AppWindow, player: &Rc<Player>, cfg: crate::app::state::AppSt
             vid: None,
         })
     });
+    crate::i18n::register_refresh_hook(refresh_locale);
     // The top-bar close button closes the window like its title-bar button.
     let wc = app.as_weak();
     app.on_close_window(move || {

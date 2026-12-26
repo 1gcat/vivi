@@ -483,7 +483,7 @@ pub fn refresh() {
         for (i, r) in new.into_iter().enumerate() {
             if rows
                 .row_data(i)
-                .is_some_and(|o| o.value != r.value || o.info != r.info)
+                .is_some_and(|o| settings::row_changed(&o, &r))
             {
                 rows.set_row_data(i, r);
             }

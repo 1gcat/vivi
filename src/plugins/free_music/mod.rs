@@ -341,6 +341,9 @@ impl FreeMusic {
             cx.app
                 .global::<crate::MusicDialogState>()
                 .set_has_detail_cover(false);
+            cx.app
+                .global::<crate::MusicDialogState>()
+                .set_secondary_enabled(false);
         } else {
             self.base = self.tracks.clone();
         }
@@ -600,10 +603,14 @@ impl FreeMusic {
             // A direct link to the track's page (Jamendo's API terms ask for one).
             acts.push(page_label(t).into());
         }
-        cx.app
-            .global::<crate::MusicDialogState>()
-            .set_actions(ModelRc::new(VecModel::from(acts)));
-        cx.app.global::<crate::MusicDialogState>().set_secondary(
+        let st = cx.app.global::<crate::MusicDialogState>();
+        let act_ids = acts.clone();
+        st.set_actions(ModelRc::new(VecModel::from(acts)));
+        st.set_action_ids(ModelRc::new(VecModel::from(act_ids)));
+        st.set_copy_action_id("Copy credit".into());
+        let preview_only =
+            matches!(self.selected(), Some(t) if t.source != JAMENDO && t.download.is_empty());
+        st.set_secondary(
             match self.selected() {
                 Some(t) if t.source == JAMENDO => "Open on Jamendo",
                 Some(t) if t.download.is_empty() => "Preview only",
@@ -611,6 +618,10 @@ impl FreeMusic {
             }
             .into(),
         );
+        let enabled = !preview_only
+            && (self.selected().is_some() || !st.get_detail().is_empty())
+            && !self.tracks.is_empty();
+        st.set_secondary_enabled(enabled);
     }
 
     fn filters(&self, cx: &Ctx) {
@@ -781,6 +792,12 @@ impl FreeMusic {
             .set_search_label("Search".into());
         a.global::<crate::MusicDialogState>()
             .set_primary("Play".into());
+        a.global::<crate::MusicDialogState>()
+            .set_action_ids(ModelRc::new(VecModel::from(Vec::<SharedString>::new())));
+        a.global::<crate::MusicDialogState>()
+            .set_copy_action_id("Copy credit".into());
+        a.global::<crate::MusicDialogState>()
+            .set_secondary_enabled(false);
         let src: Vec<SharedString> = SOURCES.iter().map(|s| (*s).into()).collect();
         a.global::<crate::MusicDialogState>()
             .set_sources(ModelRc::new(VecModel::from(src)));

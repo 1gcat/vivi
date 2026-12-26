@@ -184,35 +184,47 @@ impl AutoTagger {
         }
     }
 
+    fn sync_secondary(a: &crate::AppWindow, busy: bool, selected: i32, results_len: usize) {
+        a.global::<crate::MusicDialogState>()
+            .set_secondary_enabled(!busy && selected >= 0 && results_len > 0);
+    }
+
     fn ui(cx: &Ctx, status: &str, busy: bool) {
-        cx.app
-            .global::<crate::MusicDialogState>()
-            .set_status(status.into());
-        cx.app.global::<crate::MusicDialogState>().set_busy(busy);
+        use slint::Model;
+        let st = cx.app.global::<crate::MusicDialogState>();
+        st.set_status(status.into());
+        st.set_busy(busy);
+        Self::sync_secondary(
+            cx.app,
+            busy,
+            st.get_selected(),
+            st.get_results().row_count(),
+        );
     }
 
     fn open(&mut self, cx: &Ctx, target: String) {
         let a = cx.app;
-        a.global::<crate::MusicDialogState>().set_owner(ID.into());
-        a.global::<crate::MusicDialogState>()
-            .set_caps(crate::MdCaps::default());
-        a.global::<crate::MusicDialogState>()
-            .set_title("Auto-tagger".into());
-        a.global::<crate::MusicDialogState>()
-            .set_placeholder("File or folder to tag".into());
-        a.global::<crate::MusicDialogState>()
-            .set_search_label("Identify".into());
-        a.global::<crate::MusicDialogState>()
-            .set_primary("Review changes…".into());
-        a.global::<crate::MusicDialogState>()
-            .set_secondary("Review all files…".into());
-        a.global::<crate::MusicDialogState>()
-            .set_sources(ModelRc::new(VecModel::from(
-                Vec::<slint::SharedString>::new(),
-            )));
-        a.global::<crate::MusicDialogState>()
-            .set_query(target.into());
-        a.global::<crate::MusicDialogState>().set_detail("".into());
+        let st = a.global::<crate::MusicDialogState>();
+        st.set_owner(ID.into());
+        st.set_caps(crate::MdCaps::default());
+        st.set_title("Auto-tagger".into());
+        st.set_placeholder("File or folder to tag".into());
+        st.set_search_label("Identify".into());
+        st.set_primary("Review changes…".into());
+        st.set_secondary("Review all files…".into());
+        st.set_secondary_enabled(false);
+        st.set_actions(ModelRc::new(VecModel::from(
+            Vec::<slint::SharedString>::new(),
+        )));
+        st.set_action_ids(ModelRc::new(VecModel::from(
+            Vec::<slint::SharedString>::new(),
+        )));
+        st.set_copy_action_id("".into());
+        st.set_sources(ModelRc::new(VecModel::from(
+            Vec::<slint::SharedString>::new(),
+        )));
+        st.set_query(target.into());
+        st.set_detail("".into());
         crate::streams::open_dialog(a);
         self.rows.clear();
         self.show_rows(cx, None);
@@ -254,9 +266,15 @@ impl AutoTagger {
                 }
             })
             .collect();
-        cx.app
-            .global::<crate::MusicDialogState>()
-            .set_results(ModelRc::new(VecModel::from(items)));
+        let st = cx.app.global::<crate::MusicDialogState>();
+        let len = items.len();
+        st.set_results(ModelRc::new(VecModel::from(items)));
+        Self::sync_secondary(
+            cx.app,
+            st.get_busy(),
+            selected.map_or_else(|| st.get_selected(), |i| i as i32),
+            len,
+        );
     }
 
     fn detail(&self, i: usize) -> String {
@@ -650,26 +668,27 @@ impl AutoTagger {
         self.cancel = Arc::new(AtomicBool::new(false));
         let a = cx.app;
         a.global::<crate::Overlays>().set_settings_open(false);
-        a.global::<crate::MusicDialogState>().set_owner(ID.into());
-        a.global::<crate::MusicDialogState>()
-            .set_caps(crate::MdCaps::default());
-        a.global::<crate::MusicDialogState>()
-            .set_title("Auto-tagger".into());
-        a.global::<crate::MusicDialogState>()
-            .set_placeholder("File or folder to tag".into());
-        a.global::<crate::MusicDialogState>()
-            .set_search_label("Identify".into());
-        a.global::<crate::MusicDialogState>()
-            .set_primary("Review changes…".into());
-        a.global::<crate::MusicDialogState>()
-            .set_secondary("Review all files…".into());
-        a.global::<crate::MusicDialogState>()
-            .set_sources(ModelRc::new(VecModel::from(
-                Vec::<slint::SharedString>::new(),
-            )));
-        a.global::<crate::MusicDialogState>()
-            .set_query(path.as_str().into());
-        a.global::<crate::MusicDialogState>().set_detail("".into());
+        let st = a.global::<crate::MusicDialogState>();
+        st.set_owner(ID.into());
+        st.set_caps(crate::MdCaps::default());
+        st.set_title("Auto-tagger".into());
+        st.set_placeholder("File or folder to tag".into());
+        st.set_search_label("Identify".into());
+        st.set_primary("Review changes…".into());
+        st.set_secondary("Review all files…".into());
+        st.set_secondary_enabled(false);
+        st.set_actions(ModelRc::new(VecModel::from(
+            Vec::<slint::SharedString>::new(),
+        )));
+        st.set_action_ids(ModelRc::new(VecModel::from(
+            Vec::<slint::SharedString>::new(),
+        )));
+        st.set_copy_action_id("".into());
+        st.set_sources(ModelRc::new(VecModel::from(
+            Vec::<slint::SharedString>::new(),
+        )));
+        st.set_query(path.as_str().into());
+        st.set_detail("".into());
         crate::streams::open_dialog(a);
         self.batch = false;
         self.rows.clear();

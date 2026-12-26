@@ -107,13 +107,35 @@ pub fn category(name: &str) -> i32 {
 }
 
 thread_local! {
-    static REFRESH: RefCell<Option<Rc<dyn Fn()>>> = const { RefCell::new(None) };
+    static REFRESH: RefCell<Option<Rc<dyn Fn(bool)>>> = const { RefCell::new(None) };
+}
+
+fn model_eq(a: &ModelRc<SharedString>, b: &ModelRc<SharedString>) -> bool {
+    a.row_count() == b.row_count() && a.iter().zip(b.iter()).all(|(x, y)| x == y)
+}
+
+pub(crate) fn row_changed(o: &SettingRow, r: &SettingRow) -> bool {
+    o.value != r.value
+        || o.info != r.info
+        || o.enabled != r.enabled
+        || o.card != r.card
+        || o.card_end != r.card_end
+        || !model_eq(&o.options, &r.options)
+        || !model_eq(&o.labels, &r.labels)
+        || !model_eq(&o.actions, &r.actions)
 }
 
 /// Rebuild the visible settings rows (e.g. after a background plugin job finished).
 pub fn refresh_ui() {
     if let Some(f) = REFRESH.with(|r| r.borrow().clone()) {
-        f();
+        f(false);
+    }
+}
+
+/// Force-replace all visible settings rows on locale switch (and refresh Extensions).
+pub fn refresh_ui_locale() {
+    if let Some(f) = REFRESH.with(|r| r.borrow().clone()) {
+        f(true);
     }
 }
 
@@ -183,26 +205,21 @@ pub fn setup(app: &AppWindow, player: &Rc<Player>, cfg: AppState, log: bool) {
         .set_rows(ModelRc::from(rows.clone()));
     // Update rows in place when the set of rows is unchanged, so focused
     // widgets (e.g. the language text fields) are not recreated.
-    let refresh = {
+    let refresh_with = {
         let cfg = cfg.clone();
         let query = query.clone();
-        move || {
+        move |force: bool| {
             let q = query.borrow();
             let new = filtered(&cfg.config(), &devices, q.0, &q.1, q.2);
-            let same = new.len() == rows.row_count()
+            let same = !force
+                && new.len() == rows.row_count()
                 && new
                     .iter()
                     .zip(rows.iter())
                     .all(|(a, b)| a.id == b.id && a.title == b.title && a.kind == b.kind);
             if same {
                 for (i, r) in new.into_iter().enumerate() {
-                    if rows.row_data(i).is_some_and(|o| {
-                        o.value != r.value
-                            || o.info != r.info
-                            || o.enabled != r.enabled
-                            || o.card != r.card
-                            || o.card_end != r.card_end
-                    }) {
+                    if rows.row_data(i).is_some_and(|o| row_changed(&o, &r)) {
                         rows.set_row_data(i, r);
                     }
                 }
@@ -212,6 +229,10 @@ pub fn setup(app: &AppWindow, player: &Rc<Player>, cfg: AppState, log: bool) {
             // The Extensions window and the sidebar's Sources show the same plugins.
             crate::extwin::refresh();
         }
+    };
+    let refresh = {
+        let refresh_with = refresh_with.clone();
+        move || refresh_with(false)
     };
     let save = {
         let w = app.as_weak();
@@ -228,8 +249,8 @@ pub fn setup(app: &AppWindow, player: &Rc<Player>, cfg: AppState, log: bool) {
     };
 
     {
-        let refresh = refresh.clone();
-        REFRESH.with(|r| *r.borrow_mut() = Some(Rc::new(refresh)));
+        let refresh_with = refresh_with.clone();
+        REFRESH.with(|r| *r.borrow_mut() = Some(Rc::new(refresh_with)));
     }
     crate::about::setup(app, player, &cfg, save.clone());
     customize(app, player, &cfg, save.clone(), log);
@@ -372,6 +393,7 @@ pub fn setup(app: &AppWindow, player: &Rc<Player>, cfg: AppState, log: bool) {
                 }
                 let mut rescan = false;
                 let mut remote = None;
+                let mut language = None;
                 // File dialogs block this thread: pick before borrowing the config, so no
                 // borrow is held across them.
                 let picked = match id.as_str() {
@@ -408,6 +430,9 @@ pub fn setup(app: &AppWindow, player: &Rc<Player>, cfg: AppState, log: bool) {
                                 // The same switch is on Settings → About.
                                 a.global::<crate::About>()
                                     .set_auto_check(c.general.check_updates);
+                            }
+                            if id == "general.language" {
+                                language = Some(c.general.language.clone());
                             }
                         }
                         "general.log_file" | "video.screenshot_dir" | "recording.dir" => {
@@ -619,7 +644,11 @@ pub fn setup(app: &AppWindow, player: &Rc<Player>, cfg: AppState, log: bool) {
                 apply_player(&p, &cfg.config());
                 sync_panel(&a, &p);
                 save();
-                refresh();
+                if let Some(lang) = language {
+                    crate::i18n::apply(&a, &p, &lang);
+                } else {
+                    refresh();
+                }
                 if rescan {
                     a.global::<crate::Library>().invoke_rescan();
                 }
@@ -911,5 +940,61 @@ mod tests {
         assert!(filtered(&c, &[], 0, "log file", false)
             .iter()
             .any(|r| r.id.as_str() == "general.log_file"));
+    }
+
+    #[test]
+    fn row_diff_detects_option_label_changes() {
+        let make = |opts: &[&str], labels: &[&str], actions: &[&str]| SettingRow {
+            id: "general.language".into(),
+            category: "General".into(),
+            title: "Interface language".into(),
+            info: "Language".into(),
+            kind: "choice".into(),
+            value: "system".into(),
+            options: strings(opts.iter().copied()),
+            swatches: ModelRc::default(),
+            labels: strings(labels.iter().copied()),
+            actions: strings(actions.iter().copied()),
+            minimum: 0.0,
+            maximum: 0.0,
+            step: 0.0,
+            enabled: true,
+            card: "row".into(),
+            card_end: false,
+            nested: false,
+        };
+        let base = make(
+            &["system", "en", "zh-CN"],
+            &["System default", "English", "简体中文"],
+            &[],
+        );
+        let same = make(
+            &["system", "en", "zh-CN"],
+            &["System default", "English", "简体中文"],
+            &[],
+        );
+        let label_changed = make(
+            &["system", "en", "zh-CN"],
+            &["跟随系统", "English", "简体中文"],
+            &[],
+        );
+        let option_changed = make(&["system", "en"], &["System default", "English"], &[]);
+        let action_changed = make(
+            &["system", "en", "zh-CN"],
+            &["System default", "English", "简体中文"],
+            &["run"],
+        );
+        let mut value_changed = make(
+            &["system", "en", "zh-CN"],
+            &["System default", "English", "简体中文"],
+            &[],
+        );
+        value_changed.value = "zh-CN".into();
+
+        assert!(!row_changed(&base, &same));
+        assert!(row_changed(&base, &label_changed));
+        assert!(row_changed(&base, &option_changed));
+        assert!(row_changed(&base, &action_changed));
+        assert!(row_changed(&base, &value_changed));
     }
 }

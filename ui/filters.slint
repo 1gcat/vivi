@@ -17,10 +17,12 @@ export global FxState {
     in property <[float]> reverb: [0, 8, 10, 4, 3, 3];
     in property <[float]> delay: [0, 20, 20, 30, 80];
     in property <string> preset: "Flat";
+    in property <string> preset-label: "Flat";
     // Auto pre-amp / prevent clipping, and the gain it results in (dB, ≤ 0 when on).
     in property <bool> auto-preamp: true;
     in property <float> effective-preamp;
     in property <[string]> builtin;
+    in property <[string]> builtin-labels;
     in property <[string]> custom;
     in property <[string]> gradients: ["Turbo", "Magma", "Viridis", "Heat", "Cividis"];
     in property <string> extract-color: "#FF0000";
@@ -256,10 +258,10 @@ export component PresetDropdown inherits Rectangle {
     background: ta.has-hover ? Theme.field-raised : Theme.field;
     HorizontalLayout {
         padding-left: 12px; padding-right: 8px; spacing: 6px;
-        Text { text: FxState.preset; color: Theme.fg-a2; font-size: Metrics.font-md; vertical-alignment: center; horizontal-stretch: 1; overflow: elide; }
+        Text { text: FxState.preset-label != "" ? FxState.preset-label : FxState.preset; color: Theme.fg-a2; font-size: Metrics.font-md; vertical-alignment: center; horizontal-stretch: 1; overflow: elide; }
         Icon { y: (parent.height - 16px) / 2; width: 16px; height: 16px; tint: Theme.fg-a2; source: @image-url("../assets/icons/chevron-down.svg"); }
     }
-    ta := TouchArea { accessible-role: combobox; accessible-label: "Equalizer preset"; accessible-value: FxState.preset; mouse-cursor: pointer; clicked => { pop.show(); } }
+    ta := TouchArea { accessible-role: combobox; accessible-label: "Equalizer preset"; accessible-value: FxState.preset-label != "" ? FxState.preset-label : FxState.preset; mouse-cursor: pointer; clicked => { pop.show(); } }
     property <int> rows: 3 + FxState.custom.length + FxState.builtin.length;
     pop := PopupWindow {
         x: 0; y: root.height + 4px; width: root.width;
@@ -293,8 +295,9 @@ export component PresetDropdown inherits Rectangle {
                         delete => { FxState.preset-action("delete", c, ""); pop.close(); }
                     }
                     Rectangle { height: 6px; Rectangle { y: 3px; height: 1px; background: Theme.divider; } }
-                    for b in FxState.builtin: PresetRow {
-                        text: b; icon: Icons.preset(b); selected: b == FxState.preset;
+                    for b[i] in FxState.builtin: PresetRow {
+                        text: i < FxState.builtin-labels.length ? FxState.builtin-labels[i] : b;
+                        icon: Icons.preset(b); selected: b == FxState.preset;
                         clicked => { FxState.preset-action("select", b, ""); pop.close(); }
                     }
                 }

@@ -669,6 +669,9 @@ pub fn rescan() -> usize {
     n
 }
 
+/// Hook invoked on live locale changes (populated in Task 12 to push `user-data/vivi/locale`).
+pub fn refresh_locale(_player: &crate::player::Player) {}
+
 /// Rescan after installing package `id`; whether it is now loaded in mpv.
 pub fn rescan_package(id: &str) -> bool {
     rescan();

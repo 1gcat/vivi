@@ -188,9 +188,12 @@ impl Plugin for AutoTagger {
             }
             "select" => {
                 if let Some(i) = idx() {
-                    cx.app
-                        .global::<crate::MusicDialogState>()
-                        .set_detail(self.detail(i).into());
+                    let st = cx.app.global::<crate::MusicDialogState>();
+                    st.set_detail(self.detail(i).into());
+                    Self::sync_secondary(cx.app, st.get_busy(), i as i32, self.rows.len());
+                } else {
+                    let st = cx.app.global::<crate::MusicDialogState>();
+                    Self::sync_secondary(cx.app, st.get_busy(), -1, self.rows.len());
                 }
             }
             "primary" => self.review(cx, idx().into_iter().collect()),

@@ -689,6 +689,25 @@ pub fn preset_action(a: &crate::AppWindow, action: &str, name: &str, arg: &str) 
         .invoke_preset_action(action.into(), name.into(), arg.into());
 }
 
+thread_local! {
+    static REFRESH: std::cell::RefCell<Option<std::rc::Rc<dyn Fn()>>> =
+        const { std::cell::RefCell::new(None) };
+}
+
+fn preset_display(fx: &Fx) -> String {
+    if fx.preset == "Custom" || PRESETS.iter().any(|(n, _)| *n == fx.preset) {
+        crate::i18n::tr_dyn(&fx.preset).into_owned()
+    } else {
+        fx.preset.clone()
+    }
+}
+
+pub fn refresh_locale() {
+    if let Some(f) = REFRESH.with(|r| r.borrow().clone()) {
+        f();
+    }
+}
+
 pub fn setup(app: &crate::AppWindow, player: &std::rc::Rc<crate::player::Player>) {
     use crate::FxState;
     use slint::ComponentHandle;
@@ -727,11 +746,18 @@ pub fn setup(app: &crate::AppWindow, player: &std::rc::Rc<crate::player::Player>
             g.set_reverb(floats(fx.get("reverb")));
             g.set_delay(floats(fx.get("delay")));
             g.set_preset(fx.preset.clone().into());
+            g.set_preset_label(preset_display(fx).into());
             g.set_auto_preamp(fx.auto_preamp);
             g.set_effective_preamp(fx.effective_preamp());
             g.set_custom(strings(fx.custom.iter().map(|c| c.name.clone()).collect()));
             g.set_builtin(strings(
                 PRESETS.iter().map(|(n, _)| n.to_string()).collect(),
+            ));
+            g.set_builtin_labels(strings(
+                PRESETS
+                    .iter()
+                    .map(|(n, _)| crate::i18n::tr(n).to_string())
+                    .collect(),
             ));
             g.set_extract_color(fx.extract_color.clone().into());
             g.set_threshold_color(fx.threshold_color.clone().into());
@@ -764,6 +790,11 @@ pub fn setup(app: &crate::AppWindow, player: &std::rc::Rc<crate::player::Player>
         apply(g);
     }
     push();
+    {
+        let push = push.clone();
+        REFRESH.with(|r| *r.borrow_mut() = Some(push));
+    }
+    crate::i18n::register_refresh_hook(refresh_locale);
     let changed = {
         let st = st.clone();
         let (apply, push) = (apply.clone(), push.clone());

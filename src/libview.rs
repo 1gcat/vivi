@@ -21,6 +21,14 @@ thread_local! {
     /// The image file behind each thumbnail key (a library file's thumbnail, a cover).
     static SRCS: RefCell<std::collections::HashMap<slint::SharedString, std::path::PathBuf>> =
         RefCell::new(Default::default());
+    static APP: RefCell<Option<slint::Weak<AppWindow>>> = const { RefCell::new(None) };
+}
+
+pub fn refresh_locale() {
+    let app = APP.with(|slot| slot.borrow().as_ref().and_then(slint::Weak::upgrade));
+    if let Some(a) = app {
+        a.global::<crate::Library>().invoke_refresh();
+    }
 }
 
 /// How long the library search waits after the last key before it runs (#117).
@@ -1102,6 +1110,9 @@ impl HomeRows {
 use crate::util::strings;
 
 pub fn setup(app: &AppWindow, player: &Rc<Player>, cfg: crate::app::state::AppState, log: bool) {
+    let weak = app.as_weak();
+    APP.with(|slot| *slot.borrow_mut() = Some(weak));
+    crate::i18n::register_refresh_hook(refresh_locale);
     let items = Rc::new(VecModel::default());
     let (cont, recent, pinned) = (
         Rc::new(VecModel::default()),

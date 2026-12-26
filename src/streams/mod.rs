@@ -139,6 +139,13 @@ pub fn refresh_later() {
     });
 }
 
+pub fn refresh_locale() {
+    let app = with(|h| h.app.upgrade());
+    if let Some(a) = app {
+        refresh(&a);
+    }
+}
+
 /// Ask the plugin registry again (outside plugin commands: from the tick or `later`).
 fn learn_plugins() {
     // An empty answer while the registry is busy is not news.
@@ -696,6 +703,7 @@ pub fn setup(app: &AppWindow, player: &Rc<Player>) {
         h.app = app.as_weak();
         h.player = Some(player.clone());
     });
+    crate::i18n::register_refresh_hook(refresh_locale);
     let st = app.global::<crate::Streams>();
     let w = app.as_weak();
     st.on_open_page(move |s| {
