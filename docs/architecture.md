@@ -35,7 +35,7 @@ distribution and the package format are in [plugins-architecture.md](plugins-arc
 | `ipc/`, `mpris.rs`, `desktop.rs`, `about.rs` | Control socket (for `vivi-mcp`): `ipc/mod.rs` socket, connection threads and the `COMMANDS` table, one file per command family (`playback.rs`, `queue.rs`, `bookmarks.rs`, `ui.rs`, `plugins.rs`); MPRIS2, desktop glue, About and update check. |
 | `error.rs` | `Error` (message, I/O, database, JSON) and `error::Result`, replacing `Result<_, String>` step by step (the control-socket commands use it). |
 | `i18n.rs`, `i18n_po.rs` | Runtime locale lookup, template formatting, live language switching, and gettext `.po` parsing shared with `build.rs` and `src/bin/vivi-i18n.rs`. |
-| `bin/vivi-i18n.rs` | Developer CLI to extract, update, and check `locales/vivi.pot` and per-locale `.po` catalogs. |
+| `bin/vivi-i18n.rs` | Developer CLI to extract an on-demand `locales/vivi.pot` template and to update and check the per-locale `.po` catalogs. |
 | `ticker.rs` | The UI thread's shared scheduler for repeating tasks. |
 | `keymap.rs` | Every shortcut, in match order. |
 | `util.rs` | `clock` / `hms` / `human_size` formatting, Slint string models, `Task<T>`. |
@@ -103,9 +103,11 @@ banner with Retry / Copy), and others listed there.
 
 ## Internationalization (i18n)
 
-* Translation catalogs live in `locales/<po_dir>/LC_MESSAGES/vivi.po` (with template
-  `locales/vivi.pot`), maintained via `src/bin/vivi-i18n.rs` (`extract` / `check`) using
-  the shared parser in `src/i18n_po.rs`.
+* Translation catalogs live in `locales/<po_dir>/LC_MESSAGES/vivi.po`, maintained via
+  `src/bin/vivi-i18n.rs` (`extract` / `update` / `check`) using the shared parser in
+  `src/i18n_po.rs`. The `locales/vivi.pot` template is generated on demand by `extract`
+  and not committed; `.po` files carry no `#: file:line` references, and `update` /
+  `check` read the current source strings directly.
 * `build.rs` compiles the Rust catalogs into `OUT_DIR/i18n_catalog.rs` and bundles the
   same `.po` files into Slint with `DefaultTranslationContext::None` so Slint `@tr(...)`
   and Rust `i18n::tr(...)` share one flat msgid space.

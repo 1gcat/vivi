@@ -259,6 +259,14 @@ pub fn tr_dyn(s: &str) -> Cow<'_, str> {
     }
 }
 
+/// Whether `label` is `msgid` itself or its translation in any bundled locale.
+/// Lets host logic recognize a canonical English label even when an external plugin
+/// sent the localized text (for example a dialog's secondary button).
+pub fn is_msgid_or_translation(label: &str, msgid: &str) -> bool {
+    label == msgid
+        || (1..LANGUAGES.len()).any(|locale| catalog::lookup(locale, "", msgid) == Some(label))
+}
+
 /// Compile-time no-op marker for canonical English strings stored in static tables
 /// or manifests so `vivi-i18n extract` picks them up while UI projections call [`tr_dyn`].
 pub const fn tr_mark(s: &'static str) -> &'static str {

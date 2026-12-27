@@ -424,13 +424,16 @@ fn compute_secondary_enabled(
     if busy && !rich {
         return false;
     }
-    if secondary == "Preview only" {
+    // `secondary` is the displayed label: an external plugin may send it localized, so
+    // match the canonical English label or any bundled translation of it.
+    let is = |msgid: &str| crate::i18n::is_msgid_or_translation(secondary, msgid);
+    if is("Preview only") {
         return false;
     }
-    if secondary == "Choose file…" {
+    if is("Choose file…") {
         return true;
     }
-    results_len > 0 && (selected >= 0 || secondary == "Write all" || (rich && !detail.is_empty()))
+    results_len > 0 && (selected >= 0 || is("Write all") || (rich && !detail.is_empty()))
 }
 
 fn sync_secondary_enabled(st: &crate::MusicDialogState<'_>, selected: i32) {
@@ -1097,6 +1100,26 @@ mod tests {
             true,
             true,
             true
+        ));
+
+        // Localized labels (zh_CN) behave like their canonical English counterparts.
+        assert!(!compute_secondary_enabled(
+            "仅试听",
+            0,
+            "",
+            2,
+            false,
+            false,
+            true
+        ));
+        assert!(compute_secondary_enabled(
+            "选择文件…",
+            -1,
+            "",
+            0,
+            false,
+            false,
+            false
         ));
     }
 }

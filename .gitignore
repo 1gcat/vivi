@@ -9,5 +9,4 @@
 !docs/site/video/*.webm
 /result
 /result-*
-/mpv
-/mpv-dev.7z
+/locales/vivi.pot

@@ -55,7 +55,6 @@ struct PoRecord {
     obsolete: bool,
     comment: Option<String>,
     tcomment: Option<String>,
-    occurrences: Vec<(String, String)>,
     flags: Vec<String>,
     previous_msgctxt: Option<String>,
     previous_msgid: Option<String>,
@@ -1028,18 +1027,6 @@ fn format_po_record(rec: &PoRecord) -> String {
             }
         }
     }
-    if !rec.obsolete {
-        for (path, line) in &rec.occurrences {
-            if path.is_empty() {
-                continue;
-            }
-            if line.is_empty() || line == "0" {
-                let _ = writeln!(out, "#: {path}");
-            } else {
-                let _ = writeln!(out, "#: {path}:{line}");
-            }
-        }
-    }
     if !rec.flags.is_empty() {
         let _ = writeln!(out, "#, {}", rec.flags.join(", "));
     }
@@ -1090,11 +1077,6 @@ fn render_pot(entries: &BTreeMap<EntryKey, ExtractedEntry>) -> String {
 
     for entry in entries.values() {
         out.push('\n');
-        let occurrences = entry
-            .occurrences
-            .iter()
-            .map(|(p, l)| (p.clone(), l.to_string()))
-            .collect();
         let msgstr_plural = if entry.msgid_plural.is_some() {
             vec![String::new(), String::new()]
         } else {
@@ -1113,7 +1095,6 @@ fn render_pot(entries: &BTreeMap<EntryKey, ExtractedEntry>) -> String {
             obsolete: false,
             comment: None,
             tcomment: None,
-            occurrences,
             flags: Vec::new(),
             previous_msgctxt: None,
             previous_msgid: None,
@@ -1297,7 +1278,6 @@ fn merge_po_content(
             obsolete: false,
             comment: pot_entry.comment,
             tcomment,
-            occurrences: pot_entry.occurrences,
             flags,
             previous_msgctxt: prev_ctx,
             previous_msgid: prev_id,
@@ -1319,7 +1299,6 @@ fn merge_po_content(
             obsolete: true,
             comment: ex.comment,
             tcomment: ex.tcomment,
-            occurrences: Vec::new(),
             flags: ex.flags,
             previous_msgctxt: ex.previous_msgctxt,
             previous_msgid: ex.previous_msgid,
@@ -1495,6 +1474,47 @@ fn check_po_file(po_dir: &str, po: &rspolib::POFile) -> Result<(usize, usize), V
     }
 }
 
+/// Report active `.po` entries missing from the sources (stale) and source strings
+/// missing from the `.po` file.
+fn check_against_sources(
+    po_dir: &str,
+    po: &rspolib::POFile,
+    entries: &BTreeMap<EntryKey, ExtractedEntry>,
+) -> Vec<String> {
+    let mut errors = Vec::new();
+    let mut present = BTreeSet::new();
+    for entry in &po.entries {
+        if entry.obsolete || entry.msgid.is_empty() {
+            continue;
+        }
+        let key = EntryKey::new(entry.msgctxt.clone(), entry.msgid.clone());
+        match entries.get(&key) {
+            Some(src) => {
+                if src.msgid_plural.is_some() != entry.msgid_plural.is_some() {
+                    errors.push(format!(
+                        "{po_dir}: plural form of {:?} differs from the sources",
+                        entry.msgid
+                    ));
+                }
+            }
+            None => errors.push(format!(
+                "{po_dir}: stale entry {:?} (ctx={:?}) is no longer in the sources",
+                entry.msgid, entry.msgctxt
+            )),
+        }
+        present.insert(key);
+    }
+    for key in entries.keys() {
+        if !present.contains(key) {
+            errors.push(format!(
+                "{po_dir}: missing entry {:?} (ctx={:?}); run `vivi-i18n update`",
+                key.msgid, key.msgctxt
+            ));
+        }
+    }
+    errors
+}
+
 fn check_locales(
     locales_dir: &Path,
     requires: &[(String, f64)],
@@ -1502,12 +1522,27 @@ fn check_locales(
     let mut errors = Vec::new();
     let mut reports = Vec::new();
 
-    let pot_path = locales_dir.join("vivi.pot");
-    if pot_path.is_file() {
-        if let Err(e) = parse_po_path(&pot_path) {
-            errors.push(e);
+    // Compare catalogs against the strings currently in the sources, so no committed
+    // `locales/vivi.pot` is needed. Skipped when `locales_dir` has no source tree beside it.
+    let source_root = locales_dir.parent().map(|p| {
+        if p.as_os_str().is_empty() {
+            Path::new(".")
+        } else {
+            p
         }
-    }
+    });
+    let extracted = match source_root {
+        Some(root) if root.join("src").is_dir() || root.join("ui").is_dir() => {
+            match extract_from_dir(root) {
+                Ok(entries) => Some(entries),
+                Err(e) => {
+                    errors.push(e);
+                    None
+                }
+            }
+        }
+        _ => None,
+    };
 
     let po_files = match i18n_po::discover_po_files(locales_dir) {
         Ok(list) => list,
@@ -1526,6 +1561,9 @@ fn check_locales(
                 continue;
             }
         };
+        if let Some(entries) = &extracted {
+            errors.extend(check_against_sources(&po_dir, &po, entries));
+        }
         match check_po_file(&po_dir, &po) {
             Ok((translated, total)) => {
                 let pct = if total == 0 {
@@ -1634,15 +1672,9 @@ fn run() -> Result<(), String> {
                 ));
             }
             let locales_dir = Path::new("locales");
-            let pot_path = locales_dir.join("vivi.pot");
-            if !pot_path.is_file() {
-                return Err(format!(
-                    "{} not found; run `vivi-i18n extract` first",
-                    pot_path.display()
-                ));
-            }
-            let pot_content = std::fs::read_to_string(&pot_path)
-                .map_err(|e| format!("failed to read {}: {e}", pot_path.display()))?;
+            // Extract straight from the sources; `locales/vivi.pot` is not committed.
+            let entries = extract_from_dir(Path::new("."))?;
+            let pot_content = render_pot(&entries);
             let po_files = i18n_po::discover_po_files(locales_dir)?;
             for (po_dir, po_path) in po_files {
                 let existing = std::fs::read_to_string(&po_path)
