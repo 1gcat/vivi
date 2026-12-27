@@ -1889,7 +1889,7 @@ name = "Mode nuit"
         let zh_tw = pick_l10n(&pkg.l10n, "zh-TW").unwrap();
         assert_eq!(zh_tw.name, "夜間通用");
         assert_eq!(zh_tw.description, "通用中文说明");
-        assert!(zh_tw.settings.get("strength").is_none());
+        assert!(!zh_tw.settings.contains_key("strength"));
 
         // Legacy manifest without [l10n] parses identically and stays English under zh-CN.
         let legacy: PkgManifest = toml::from_str(

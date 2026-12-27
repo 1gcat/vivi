@@ -107,8 +107,10 @@ pub fn category(name: &str) -> i32 {
         .unwrap_or(0) as i32
 }
 
+type RefreshFn = Rc<dyn Fn(bool)>;
+
 thread_local! {
-    static REFRESH: RefCell<Option<Rc<dyn Fn(bool)>>> = const { RefCell::new(None) };
+    static REFRESH: RefCell<Option<RefreshFn>> = const { RefCell::new(None) };
 }
 
 fn model_eq(a: &ModelRc<SharedString>, b: &ModelRc<SharedString>) -> bool {

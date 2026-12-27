@@ -97,7 +97,7 @@ fn show_notice(app: &crate::AppWindow, msg: &'static str) {
     let w = app.as_weak();
     slint::Timer::single_shot(std::time::Duration::from_secs(1), move || {
         if let Some(a) = w.upgrade() {
-            crate::plugins::toast(&a, &crate::i18n::tr(msg));
+            crate::plugins::toast(&a, crate::i18n::tr(msg));
         }
     });
 }

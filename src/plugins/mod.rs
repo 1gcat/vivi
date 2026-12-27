@@ -1244,7 +1244,7 @@ fn tagger_acoustid(path: &str, json: &str) {
             if let Some(a) = r.app.upgrade() {
                 toast(
                     &a,
-                    &crate::i18n::tr("Turn on the Auto-tagger plugin to review AcoustID matches"),
+                    crate::i18n::tr("Turn on the Auto-tagger plugin to review AcoustID matches"),
                 );
             }
         });
@@ -1768,7 +1768,7 @@ pub fn run(id: &str, cmd: &str, args: &[String]) -> bool {
                 } else if let Some(a) = r.app.upgrade() {
                     toast(
                         &a,
-                        &crate::i18n::tr("This plugin is not running yet: restart Vivi"),
+                        crate::i18n::tr("This plugin is not running yet: restart Vivi"),
                     );
                 }
             });
