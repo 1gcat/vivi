@@ -70,6 +70,37 @@ fn main() {
         embed_resource::compile("packaging/windows/vivi.rc", embed_resource::NONE)
             .manifest_optional()
             .expect("failed to compile packaging/windows/vivi.rc");
+        // If `packaging/windows/fetch-libmpv.ps1` populated .\mpv, expose it to the
+        // linker and stage libmpv-2.dll so `cargo run` / `cargo test` work without manual env vars.
+        if let Ok(manifest_dir) = std::env::var("CARGO_MANIFEST_DIR") {
+            let mpv_dir = Path::new(&manifest_dir).join("mpv");
+            if mpv_dir.join("mpv.lib").exists() {
+                println!("cargo:rerun-if-changed=mpv/mpv.lib");
+                println!("cargo:rustc-link-search=native={}", mpv_dir.display());
+            }
+            let dll = mpv_dir.join("libmpv-2.dll");
+            if dll.exists() {
+                println!("cargo:rerun-if-changed=mpv/libmpv-2.dll");
+                let sync_dll = |dst: &Path| {
+                    let same = match (std::fs::metadata(&dll), std::fs::metadata(dst)) {
+                        (Ok(s), Ok(d)) => s.len() == d.len(),
+                        _ => false,
+                    };
+                    if !same {
+                        let _ = std::fs::copy(&dll, dst);
+                    }
+                };
+                sync_dll(&Path::new(&out_dir).join("libmpv-2.dll"));
+                println!("cargo:rustc-link-search=native={out_dir}");
+                if let Some(profile_dir) = Path::new(&out_dir)
+                    .ancestors()
+                    .find(|p| p.file_name().is_some_and(|n| n == "build"))
+                    .and_then(Path::parent)
+                {
+                    sync_dll(&profile_dir.join("libmpv-2.dll"));
+                }
+            }
+        }
     }
 
     // Dark std-widgets (LineEdit, ScrollView) to match the Figma dark theme.

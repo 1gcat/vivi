@@ -36,6 +36,7 @@ pub(crate) fn system_dark() -> bool {
     }
 }
 
+#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 fn gnome_color_scheme() -> Option<String> {
     #[cfg(target_os = "linux")]
     {
@@ -59,6 +60,7 @@ fn gnome_color_scheme() -> Option<String> {
     }
 }
 
+#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 pub(crate) fn system_dark_from(gtk_theme: Option<&str>, color_scheme: Option<&str>) -> bool {
     if let Some(t) = gtk_theme {
         let t = t.to_lowercase();

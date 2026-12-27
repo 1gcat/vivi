@@ -535,6 +535,7 @@ impl SubtitleSearch {
     }
 }
 
+#[cfg_attr(not(unix), allow(dead_code))]
 fn ctx_creds(ctx: &serde_json::Value) -> Result<Creds, String> {
     let s = |k: &str| ctx[k].as_str().unwrap_or("").to_string();
     let c = Creds {
@@ -550,6 +551,7 @@ fn ctx_creds(ctx: &serde_json::Value) -> Result<Creds, String> {
 
 /// Control socket `search_subtitles`: `query` (default: from the file name, IMDb ids
 /// accepted), `languages` (default: the plugin setting), `limit`.
+#[cfg_attr(not(unix), allow(dead_code))]
 pub fn mcp_search(
     ctx: &serde_json::Value,
     args: &serde_json::Value,
@@ -577,6 +579,7 @@ pub fn mcp_search(
 }
 
 /// Control socket `load_subtitle`: download `file_id` (or reuse the cached copy).
+#[cfg_attr(not(unix), allow(dead_code))]
 pub fn mcp_download(
     ctx: &serde_json::Value,
     args: &serde_json::Value,

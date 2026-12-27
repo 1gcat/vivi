@@ -110,6 +110,7 @@ pub struct Hit {
     pub uploaded: String,
 }
 
+#[cfg_attr(not(unix), allow(dead_code))]
 impl Hit {
     pub fn to_json(&self) -> serde_json::Value {
         serde_json::json!({

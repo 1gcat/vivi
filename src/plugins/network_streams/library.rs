@@ -237,6 +237,7 @@ pub enum Kind {
     Tv,
 }
 
+#[cfg_attr(not(unix), allow(dead_code))]
 impl Kind {
     pub fn parse(s: &str) -> Option<Self> {
         match s.trim().to_ascii_lowercase().as_str() {

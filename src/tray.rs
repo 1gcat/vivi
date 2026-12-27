@@ -24,6 +24,7 @@ use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
 /// What the tray asks the UI thread to do.
+#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 #[derive(Debug, Clone, PartialEq)]
 pub enum Cmd {
     Toggle,
@@ -52,16 +53,25 @@ pub struct State {
 }
 
 /// Menu entry ids (plugin entries are `PLUGIN + index`).
+#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 const TITLE: i32 = 1;
+#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 const PLAY: i32 = 3;
+#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 const PREV: i32 = 4;
+#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 const NEXT: i32 = 5;
+#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 const SHOW: i32 = 7;
+#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 const DOWNLOADS: i32 = 8;
+#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 const QUIT: i32 = 10;
+#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 const PLUGIN: i32 = 100;
 
 /// One menu row: id, label ("" = separator), enabled.
+#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 pub fn entries(s: &State) -> Vec<(i32, String, bool)> {
     let sep = |id| (id, String::new(), true);
     let mut v = vec![(
@@ -109,6 +119,7 @@ pub fn entries(s: &State) -> Vec<(i32, String, bool)> {
 }
 
 /// The command of menu entry `id`.
+#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 pub fn command_of(s: &State, id: i32) -> Option<Cmd> {
     Some(match id {
         PLAY => Cmd::PlayPause,
@@ -387,7 +398,9 @@ pub fn show(a: &AppWindow) {
 }
 
 /// Name another `vivi` forwards its files to while the tray is up.
+#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 pub const INSTANCE_NAME: &str = "io.github.loafer19.Vivi";
+#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 const INSTANCE_PATH: &str = "/io/github/loafer19/Vivi";
 
 /// Second launch: when a Vivi with a tray icon is running, hand it `files` (made
@@ -499,7 +512,7 @@ mod windows_ipc {
                         continue;
                     }
                     let mut files = Vec::new();
-                    for l in lines.flatten() {
+                    for l in lines.map_while(Result::ok) {
                         let s = l.trim().to_string();
                         if s == "--END--" {
                             break;

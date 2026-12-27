@@ -268,6 +268,7 @@ pub fn step(a: &AppWindow, d: i32) -> bool {
 /// when nothing is playing. Err while the plugin is off or for an unknown mode.
 /// Old names (Classic, Cover, Waveform, …) and bare style names (LED, Bars, Rays)
 /// set the matching mode and style.
+#[cfg_attr(not(unix), allow(dead_code))]
 pub fn select(a: &AppWindow, mode: &str) -> Result<(), String> {
     if !enabled() {
         return Err("the Music Visualizer is turned off (Settings → Extensions)".into());
@@ -295,6 +296,7 @@ pub fn select(a: &AppWindow, mode: &str) -> Result<(), String> {
 }
 
 /// Select a style of the current mode (Bars / LED / Mountain / Dots, or Rays / Cover).
+#[cfg_attr(not(unix), allow(dead_code))]
 pub fn select_style(a: &AppWindow, style: &str) -> Result<(), String> {
     if !enabled() {
         return Err("the Music Visualizer is turned off (Settings → Extensions)".into());
@@ -324,6 +326,7 @@ pub fn select_style(a: &AppWindow, style: &str) -> Result<(), String> {
 }
 
 /// Snapshot of the visualizer for IPC / MCP.
+#[cfg_attr(not(unix), allow(dead_code))]
 #[derive(Clone, Debug)]
 pub struct State {
     pub mode: String,
@@ -334,6 +337,7 @@ pub struct State {
 }
 
 /// Current mode, style, the lists, and whether the visualizer is on screen now.
+#[cfg_attr(not(unix), allow(dead_code))]
 pub fn state(a: &AppWindow) -> State {
     let v = a.global::<crate::Viz>();
     let names: Vec<String> = v.get_modes().iter().map(|m| m.to_string()).collect();
@@ -374,6 +378,7 @@ fn mode_index(names: &[impl AsRef<str>], name: &str) -> Option<usize> {
     names.iter().position(|n| modes::norm(n.as_ref()) == want)
 }
 
+#[cfg_attr(not(unix), allow(dead_code))]
 fn set_pending_styles(r: modes::Resolved) {
     CTX.with(|c| {
         if let Some((_, _, viz)) = c.borrow().as_ref() {

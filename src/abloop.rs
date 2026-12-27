@@ -209,6 +209,7 @@ pub fn nudge_last(app: &AppWindow, p: &Player, dir: f64) {
 
 /// Loop points from the control socket: each point set, kept (`None` in `keep`) or
 /// cleared; A after B swaps them. Err for a negative or non-finite time.
+#[cfg_attr(not(unix), allow(dead_code))]
 pub fn set_both(
     app: &AppWindow,
     p: &Player,
@@ -232,6 +233,7 @@ pub fn set_both(
 }
 
 /// Control socket `ab_loop` state: the points (null = unset) and the panel's line.
+#[cfg_attr(not(unix), allow(dead_code))]
 pub fn state_json(p: &Player) -> serde_json::Value {
     let (a, b) = (point(p, "ab-loop-a"), point(p, "ab-loop-b"));
     let state_en = match (a, b) {
